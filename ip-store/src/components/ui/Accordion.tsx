@@ -19,7 +19,7 @@ export function Accordion({ items, defaultOpenId = null, className }: AccordionP
   const baseId = useId();
 
   return (
-    <div className={cn('divide-y divide-line border-y border-line', className)}>
+    <div className={cn('divide-y divide-line border-y border-line dark:divide-white/10 dark:border-white/10', className)}>
       {items.map((item) => {
         const isOpen = openId === item.id;
         const panelId = `${baseId}-${item.id}-panel`;
@@ -33,14 +33,14 @@ export function Accordion({ items, defaultOpenId = null, className }: AccordionP
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenId(isOpen ? null : item.id)}
-                className="group flex w-full items-start justify-between gap-6 py-5 text-left transition-colors duration-150 ease-smooth hover:text-ink"
+                className="group flex w-full items-start justify-between gap-6 py-5 text-left transition-colors duration-150 ease-smooth hover:text-ink dark:hover:text-white"
               >
-                <span className="font-display text-[16px] font-semibold leading-snug text-ink sm:text-[17px]">{item.question}</span>
+                <span className="font-display text-[16px] font-semibold leading-snug text-ink dark:text-slate-100 sm:text-[17px]">{item.question}</span>
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'relative mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors duration-200 ease-smooth group-hover:border-emerald-500/40 group-hover:text-emerald-700',
-                    isOpen && 'border-emerald-600 bg-emerald-600 text-white group-hover:border-emerald-600 group-hover:text-white',
+                    'relative mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors duration-200 ease-smooth group-hover:border-emerald-500/40 group-hover:text-emerald-700 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-300 dark:group-hover:border-emerald-400/50 dark:group-hover:text-emerald-300',
+                    isOpen && 'border-emerald-600 bg-emerald-600 text-white group-hover:border-emerald-600 group-hover:text-white dark:border-emerald-500 dark:bg-emerald-500 dark:text-slate-950 dark:group-hover:text-slate-950',
                   )}
                 >
                   <span className="h-[1.75px] w-3 rounded-full bg-current" />

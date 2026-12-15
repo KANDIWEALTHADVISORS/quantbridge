@@ -53,7 +53,7 @@ export function PricingPage() {
                   <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-white/10 pb-2.5">
                     <dt className="text-slate-300">Extra / switch broker</dt>
                     <dd className="font-mono font-medium text-white num">
-                      {formatInr(pricingConfig.extraBrokerMonthlyInr)}/mo or change
+                      {formatInr(pricingConfig.extraBrokerMonthlyInr)}/mo extra · {formatInr(pricingConfig.extraBrokerMonthlyInr)}/mo switch (prorated)
                     </dd>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 pt-0.5">

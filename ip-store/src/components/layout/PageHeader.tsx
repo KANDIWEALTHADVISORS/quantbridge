@@ -17,7 +17,7 @@ export function PageHeader({ eyebrow, title, intro, aside, className }: PageHead
   return (
     <section
       className={cn(
-        'bg-fintech-hero bg-fintech-grid-light relative overflow-hidden border-b border-slate-200/80',
+        'bg-fintech-hero bg-fintech-grid-light relative overflow-hidden border-b border-slate-200/80 dark:border-white/10',
         className,
       )}
     >

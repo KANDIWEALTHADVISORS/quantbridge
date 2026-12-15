@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { pricingCopy } from '@/config/siteConfig';
+import { brokers } from '@/config/brokers';
 import { plans, pricingConfig, terms } from '@/config/pricing';
 import { calculateQuote, formatInr } from '@/lib/pricing';
 import { pricingService } from '@/services/api/pricingService';
@@ -15,7 +16,7 @@ import type { IpProtocol, TermMonths } from '@/types';
 
 function Check() {
   return (
-    <span className="grid h-4 w-4 shrink-0 place-items-center rounded bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20">
+    <span className="grid h-4 w-4 shrink-0 place-items-center rounded bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20 dark:bg-emerald-950/60 dark:text-emerald-300 dark:ring-emerald-400/25">
       <svg width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true">
         <path
           d="M1.5 6.5 4.5 9.5 10.5 3"
@@ -37,7 +38,9 @@ function IsometricProtocolMark({ isMint }: { isMint: boolean }) {
         aria-hidden="true"
         className={cn(
           'grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-transform duration-300 ease-spring group-hover:scale-105 sm:h-10 sm:w-10 sm:rounded-xl',
-          isMint ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-ink',
+          isMint
+            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+            : 'bg-slate-100 text-ink dark:bg-white/10 dark:text-slate-100',
         )}
       >
         {isMint ? (
@@ -54,8 +57,8 @@ function IsometricProtocolMark({ isMint }: { isMint: boolean }) {
         ) : (
           <svg width="18" height="18" viewBox="0 0 28 28" fill="none" className="sm:h-[21px] sm:w-[21px]">
             <rect x="4" y="5" width="8.5" height="7.5" rx="2" stroke="currentColor" strokeWidth="1.6" />
-            <rect x="15.5" y="5" width="8.5" height="7.5" rx="2" fill="rgba(15,23,42,0.08)" stroke="currentColor" strokeWidth="1.6" />
-            <rect x="4" y="15.5" width="8.5" height="7.5" rx="2" fill="rgba(15,23,42,0.08)" stroke="currentColor" strokeWidth="1.6" />
+            <rect x="15.5" y="5" width="8.5" height="7.5" rx="2" fill="rgba(148,163,184,0.14)" stroke="currentColor" strokeWidth="1.6" />
+            <rect x="4" y="15.5" width="8.5" height="7.5" rx="2" fill="rgba(148,163,184,0.14)" stroke="currentColor" strokeWidth="1.6" />
             <rect x="15.5" y="15.5" width="8.5" height="7.5" rx="2" stroke="currentColor" strokeWidth="1.6" />
           </svg>
         )}
@@ -64,12 +67,12 @@ function IsometricProtocolMark({ isMint }: { isMint: boolean }) {
         <span
           className={cn(
             'block truncate font-mono text-[10px] font-semibold uppercase tracking-[0.07em] sm:text-[11px] sm:tracking-[0.08em]',
-            isMint ? 'text-emerald-700' : 'text-slate-600',
+            isMint ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-300',
           )}
         >
           {isMint ? 'IPv6 · Modern 128-bit' : 'IPv4 · Universal 32-bit'}
         </span>
-        <span className="mt-0.5 block truncate font-mono text-[10px] text-slate-500 sm:text-[11px]">
+        <span className="mt-0.5 block truncate font-mono text-[10px] text-slate-500 dark:text-slate-400 sm:text-[11px]">
           {isMint ? '2001:db8::x · Listed IPv6 brokers' : '103.x.x.x · Every broker on our list'}
         </span>
       </div>
@@ -91,7 +94,7 @@ function TermSelector({
   return (
     <div className={cn('flex w-full min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between', align === 'end' && 'sm:flex-col sm:items-end')}>
       <div className="flex w-full min-w-0 flex-wrap items-center gap-2.5 sm:w-auto sm:gap-3">
-        <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-slate-600">
+        <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-slate-600 dark:text-slate-300">
           {pricingCopy.termLabel}
         </p>
         <SlidingTabs
@@ -109,7 +112,7 @@ function TermSelector({
                   <span
                     className={cn(
                       'ml-1.5 font-mono text-xs font-semibold transition-colors duration-200 num',
-                      term.months === value ? 'text-emerald-300' : 'text-emerald-700',
+                      term.months === value ? 'text-emerald-300 dark:text-slate-950' : 'text-emerald-700 dark:text-emerald-400',
                     )}
                   >
                     −{term.discountPercent}%
@@ -120,7 +123,7 @@ function TermSelector({
           }))}
         />
       </div>
-      <p className="font-mono text-[11.5px] text-slate-600 num">
+      <p className="font-mono text-[11.5px] text-slate-600 dark:text-slate-300 num">
         Billed upfront for {value} {value === 1 ? 'month' : 'months'} · +{pricingConfig.gstPercent}% GST
       </p>
     </div>
@@ -149,20 +152,21 @@ function PlanCard({
   const frontFace = (
     <article
       className={cn(
-        'group relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl bg-white p-3.5 transition-all duration-300 ease-smooth sm:p-5',
-        'border border-slate-200/90 shadow-[0_12px_36px_-14px_rgba(15,23,42,0.08)] hover:border-emerald-500/45 hover:shadow-[0_22px_48px_-16px_rgba(15,23,42,0.13)]',
-        isMint ? 'border-t-[3px] border-t-emerald-600' : 'border-t-[3px] border-t-ink',
-        highlighted && 'ring-2 ring-emerald-600/60',
+        'group relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl p-3.5 transition-all duration-300 ease-smooth sm:p-5',
+        isMint
+          ? 'border border-emerald-200/90 border-t-[3px] border-t-emerald-600 bg-[#EFFCF6] shadow-[0_12px_36px_-14px_rgba(16,185,129,0.14)] hover:border-emerald-500/60 hover:shadow-[0_22px_48px_-16px_rgba(16,185,129,0.2)] dark:border-emerald-400/25 dark:border-t-emerald-400 dark:bg-[#102523] dark:shadow-[0_12px_36px_-14px_rgba(0,0,0,0.55)] dark:hover:border-emerald-400/50'
+          : 'border border-slate-200/90 border-t-[3px] border-t-ink bg-white shadow-[0_12px_36px_-14px_rgba(15,23,42,0.08)] hover:border-emerald-500/45 hover:shadow-[0_22px_48px_-16px_rgba(15,23,42,0.13)] dark:border-white/10 dark:border-t-slate-200 dark:bg-[#171A2E] dark:shadow-[0_12px_36px_-14px_rgba(0,0,0,0.55)] dark:hover:border-emerald-400/45',
+        highlighted && 'ring-2 ring-emerald-600/60 dark:ring-emerald-400/70',
       )}
     >
       {/* Subtle architectural top accent */}
       <div
         aria-hidden="true"
         className={cn(
-          'pointer-events-none absolute inset-x-0 top-0 h-16 opacity-50 sm:h-20',
+          'pointer-events-none absolute inset-x-0 top-0 h-16 opacity-60 sm:h-20',
           isMint
-            ? 'bg-gradient-to-b from-emerald-50/70 to-transparent'
-            : 'bg-gradient-to-b from-slate-50/90 to-transparent',
+            ? 'bg-gradient-to-b from-emerald-100/80 to-transparent dark:from-emerald-400/15'
+            : 'bg-gradient-to-b from-slate-50/90 to-transparent dark:from-white/[0.04]',
         )}
       />
 
@@ -174,8 +178,8 @@ function PlanCard({
               className={cn(
                 'hidden whitespace-nowrap rounded-full border px-3 py-0.5 font-display text-[11px] font-semibold tracking-tight sm:inline-flex',
                 isMint
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                  : 'border-slate-900 bg-ink text-white',
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300'
+                  : 'border-slate-900 bg-ink text-white dark:border-emerald-400/40 dark:bg-emerald-500 dark:text-slate-950',
               )}
             >
               {isMint ? 'Lower cost' : 'Popular'}
@@ -184,35 +188,35 @@ function PlanCard({
               type="button"
               onClick={() => setFlipped(true)}
               aria-label={`View ${plan.name} cost and rule breakdown`}
-              className="shrink-0 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 shadow-sm transition-all duration-200 ease-smooth hover:border-emerald-600/50 hover:bg-emerald-50/70 hover:text-emerald-800 active:scale-[0.97] sm:px-2.5 sm:text-xs"
+              className="shrink-0 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 shadow-sm transition-all duration-200 ease-smooth hover:border-emerald-600/50 hover:bg-emerald-50/70 hover:text-emerald-800 active:scale-[0.97] dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300 sm:px-2.5 sm:text-xs"
             >
               Breakdown ↻
             </button>
           </div>
         </div>
 
-        <div className="mt-2.5 border-b border-slate-200/80 pb-2 sm:mt-3.5 sm:pb-3">
+        <div className="mt-2.5 border-b border-slate-200/80 pb-2 dark:border-white/10 sm:mt-3.5 sm:pb-3">
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-display text-[17.5px] font-bold tracking-[-0.02em] text-ink sm:text-[20px]">
+              <h3 className="font-display text-[17.5px] font-bold tracking-[-0.02em] text-ink dark:text-slate-50 sm:text-[20px]">
                 {plan.name}
               </h3>
               <span
                 className={cn(
                   'inline-flex whitespace-nowrap rounded-full border px-2.5 py-0.5 font-display text-[10px] font-semibold tracking-tight sm:hidden',
                   isMint
-                    ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                    : 'border-slate-900 bg-ink text-white',
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    : 'border-slate-900 bg-ink text-white dark:border-emerald-400/40 dark:bg-emerald-500 dark:text-slate-950',
                 )}
               >
                 {isMint ? 'Lower cost' : 'Popular'}
               </span>
             </div>
-            <span className={cn('font-mono text-[10.5px] font-medium sm:text-[11px]', isMint ? 'text-emerald-700' : 'text-slate-600')}>
+            <span className={cn('font-mono text-[10.5px] font-medium sm:text-[11px]', isMint ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-300')}>
               {isMint ? 'Check broker support' : 'every broker on our list'}
             </span>
           </div>
-          <p className="mt-0.5 max-w-[38ch] text-[13px] leading-snug text-slate-600 sm:mt-1 sm:min-h-[2.6rem] sm:text-[14.5px]">
+          <p className="mt-0.5 max-w-[38ch] text-[13px] leading-snug text-slate-600 dark:text-slate-300 sm:mt-1 sm:min-h-[2.6rem] sm:text-[14.5px]">
             {plan.tagline}
           </p>
         </div>
@@ -221,44 +225,51 @@ function PlanCard({
         <div className="mt-2.5 min-w-0 sm:mt-3.5">
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 sm:gap-x-2">
-              <span className="font-display text-[26px] font-bold leading-none tracking-[-0.035em] text-ink num sm:text-[40px]">
+              <span className="font-display text-[26px] font-bold leading-none tracking-[-0.035em] text-ink dark:text-white num sm:text-[40px]">
                 {formatInr(monthly)}
               </span>
-              <span className="text-xs font-medium text-slate-600 sm:text-sm">/month + GST</span>
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">/month + GST</span>
             </div>
             {!isMint ? (
               <SmartLink
                 to="/compare"
-                className="text-xs font-medium text-slate-500 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-ink"
+                className="text-xs font-medium text-slate-500 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-ink dark:text-slate-400 dark:decoration-white/25 dark:hover:text-white"
               >
                 {pricingCopy.cloudBenchmarkNote} →
               </SmartLink>
             ) : null}
           </div>
 
-          <div className="mt-2 flex w-full min-w-0 flex-col justify-center gap-0.5 rounded-xl border border-slate-200/85 bg-slate-50/85 px-2.5 py-1.5 font-mono text-[11px] num sm:mt-2.5 sm:min-h-[3.85rem] sm:gap-1 sm:px-3.5 sm:py-2 sm:text-[12px]">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-slate-700 sm:min-h-[1.25rem]">
+          <div
+            className={cn(
+              'mt-2 flex w-full min-w-0 flex-col justify-center gap-0.5 rounded-xl border px-2.5 py-1.5 font-mono text-[11px] num sm:mt-2.5 sm:min-h-[3.85rem] sm:gap-1 sm:px-3.5 sm:py-2 sm:text-[12px]',
+              isMint
+                ? 'border-emerald-200/80 bg-white/80 dark:border-emerald-400/20 dark:bg-emerald-950/35'
+                : 'border-slate-200/85 bg-slate-50/85 dark:border-white/10 dark:bg-white/[0.04]',
+            )}
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-slate-700 dark:text-slate-300 sm:min-h-[1.25rem]">
               <span className="sm:whitespace-nowrap">
                 Base ({formatInr(monthly)} × {months} {months === 1 ? 'mo' : 'mos'})
               </span>
-              <span className="whitespace-nowrap text-right font-semibold text-ink sm:min-w-[11ch]">
+              <span className="whitespace-nowrap text-right font-semibold text-ink dark:text-white sm:min-w-[11ch]">
                 {formatInr(quote.subtotalInr)}
               </span>
             </div>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-slate-600 sm:min-h-[1.25rem]">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-slate-600 dark:text-slate-400 sm:min-h-[1.25rem]">
               <span className="sm:whitespace-nowrap">
                 + {pricingConfig.gstPercent}% GST ({formatInr(quote.gstInr)})
               </span>
-              <span className="whitespace-nowrap text-right font-semibold text-emerald-700 sm:min-w-[14ch]">
+              <span className="whitespace-nowrap text-right font-semibold text-emerald-700 dark:text-emerald-400 sm:min-w-[14ch]">
                 Total {formatInr(quote.totalInr)} incl. GST
               </span>
             </div>
           </div>
         </div>
 
-        <ul className="mt-2.5 grid grid-cols-2 gap-x-2 gap-y-1.5 border-t border-slate-200/75 pt-2.5 sm:mt-4 sm:gap-x-3 sm:gap-y-2 sm:pt-3.5">
+        <ul className="mt-2.5 grid grid-cols-2 gap-x-2 gap-y-1.5 border-t border-slate-200/75 pt-2.5 dark:border-white/10 sm:mt-4 sm:gap-x-3 sm:gap-y-2 sm:pt-3.5">
           {plan.features.map((feature) => (
-            <li key={feature} className="flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-slate-700 sm:gap-2 sm:text-[13.5px]">
+            <li key={feature} className="flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-slate-700 dark:text-slate-200 sm:gap-2 sm:text-[13.5px]">
               <Check />
               <span className="min-w-0 leading-tight sm:leading-snug">{feature}</span>
             </li>
@@ -280,19 +291,19 @@ function PlanCard({
           {isMint ? (
             <SmartLink
               to={pricingCopy.ipv6SupportLink.to}
-              className="link-underline w-fit text-[12px] text-emerald-700 hover:text-emerald-900 sm:text-[13.5px]"
+              className="link-underline w-fit text-[12px] text-emerald-700 hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300 sm:text-[13.5px]"
             >
               {pricingCopy.ipv6SupportLink.label}
             </SmartLink>
           ) : (
             <SmartLink
               to="/brokers"
-              className="link-underline w-fit text-[12px] text-slate-600 hover:text-ink sm:text-[13.5px]"
+              className="link-underline w-fit text-[12px] text-slate-600 hover:text-ink dark:text-slate-300 dark:hover:text-white sm:text-[13.5px]"
             >
               Works with every broker on our list →
             </SmartLink>
           )}
-          <span className="font-mono text-[10.5px] text-slate-400 sm:text-[11px]">
+          <span className="font-mono text-[10.5px] text-slate-400 dark:text-slate-500 sm:text-[11px]">
             Click Breakdown for tax view
           </span>
         </div>
@@ -411,12 +422,12 @@ function Stepper({
   return (
     <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
       <div className="min-w-0 max-w-sm">
-        <span className="block font-display text-[15px] font-semibold text-ink">{label}</span>
-        {help ? <p className="mt-1 text-[13px] leading-relaxed text-slate-500">{help}</p> : null}
+        <span className="block font-display text-[15px] font-semibold text-ink dark:text-slate-100">{label}</span>
+        {help ? <p className="mt-1 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">{help}</p> : null}
       </div>
 
       <div className="flex shrink-0 items-center gap-2.5">
-        <span className="mr-1 min-w-[4.5ch] text-right font-mono text-xs font-medium text-slate-400 num">
+        <span className="mr-1 min-w-[4.5ch] text-right font-mono text-xs font-medium text-slate-400 dark:text-slate-500 num">
           {value} / {max}
         </span>
         <button
@@ -424,7 +435,7 @@ function Stepper({
           aria-label={`Decrease ${label}`}
           onClick={() => onChange(Math.max(min, value - 1))}
           disabled={disabled || value <= min}
-          className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 bg-white text-ink transition-all duration-200 ease-smooth hover:border-emerald-500/60 hover:bg-emerald-50/60 active:scale-[0.96] disabled:opacity-40"
+          className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 bg-white text-ink transition-all duration-200 ease-smooth hover:border-emerald-500/60 hover:bg-emerald-50/60 active:scale-[0.96] disabled:opacity-40 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-500/15"
         >
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M2 6h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
@@ -440,14 +451,14 @@ function Stepper({
             if (Number.isFinite(next)) onChange(Math.min(max, Math.max(min, Math.trunc(next))));
           }}
           aria-label={label}
-          className="h-10 w-14 rounded-lg border border-slate-300 bg-white text-center font-mono text-[15px] font-semibold text-ink transition-colors duration-200 ease-smooth num focus:border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
+          className="h-10 w-14 rounded-lg border border-slate-300 bg-white text-center font-mono text-[15px] font-semibold text-ink transition-colors duration-200 ease-smooth num focus:border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 dark:border-white/15 dark:bg-[#0D1628] dark:text-slate-100 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/20"
         />
         <button
           type="button"
           aria-label={`Increase ${label}`}
           onClick={() => onChange(Math.min(max, value + 1))}
           disabled={disabled || value >= max}
-          className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 bg-white text-ink transition-all duration-200 ease-smooth hover:border-emerald-500/60 hover:bg-emerald-50/60 active:scale-[0.96] disabled:opacity-40"
+          className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 bg-white text-ink transition-all duration-200 ease-smooth hover:border-emerald-500/60 hover:bg-emerald-50/60 active:scale-[0.96] disabled:opacity-40 dark:border-white/15 dark:bg-[#0D1628] dark:text-slate-100 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-500/15"
         >
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M6 2v8M2 6h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
@@ -494,15 +505,15 @@ function OrderCalculator({
   return (
     <div className="mt-4 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
       {/* Left: Open architectural configurator controls */}
-      <div className="min-w-0 divide-y divide-slate-200/90">
+      <div className="min-w-0 divide-y divide-slate-200/90 dark:divide-white/10">
         <div className="pb-5">
-          <p className="eyebrow text-slate-500">Order estimator</p>
-          <h3 className="mt-1.5 font-display text-[24px] font-bold tracking-[-0.025em] text-ink sm:text-[26px]">
+          <p className="eyebrow text-slate-500 dark:text-slate-400">Order estimator</p>
+          <h3 className="mt-1.5 font-display text-[24px] font-bold tracking-[-0.025em] text-ink dark:text-slate-50 sm:text-[26px]">
             {pricingCopy.calculator.title}
           </h3>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
             <div className="min-w-0 max-w-full">
-              <p className="mb-2 font-display text-[13.5px] font-semibold text-ink">
+              <p className="mb-2 font-display text-[13.5px] font-semibold text-ink dark:text-slate-100">
                 {pricingCopy.calculator.protocolLabel}
               </p>
               <SlidingTabs
@@ -519,14 +530,14 @@ function OrderCalculator({
             </div>
 
             <div className="flex flex-col items-start sm:items-end">
-              <p className="mb-1.5 font-display text-[13.5px] font-semibold text-ink">
+              <p className="mb-1.5 font-display text-[13.5px] font-semibold text-ink dark:text-slate-100">
                 Selected billing term
               </p>
-              <div className="inline-flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm shadow-sm">
-                <span className="font-mono font-semibold text-ink num">
+              <div className="inline-flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm shadow-sm dark:border-white/10 dark:bg-[#0D1628]">
+                <span className="font-mono font-semibold text-ink dark:text-slate-100 num">
                   {months} {months === 1 ? 'month' : 'months'}
                 </span>
-                <span aria-hidden="true" className="text-slate-300">·</span>
+                <span aria-hidden="true" className="text-slate-300 dark:text-white/20">·</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -535,7 +546,7 @@ function OrderCalculator({
                     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                     el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
                   }}
-                  className="font-display text-xs font-semibold text-emerald-700 transition-colors hover:text-emerald-900"
+                  className="font-display text-xs font-semibold text-emerald-700 transition-colors hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300"
                 >
                   Change above ↑
                 </button>
@@ -549,7 +560,7 @@ function OrderCalculator({
             label={pricingCopy.calculator.brokerLabel}
             value={brokerCount}
             min={1}
-            max={5}
+            max={brokers.length}
             onChange={setBrokerCount}
             help={pricingCopy.calculator.brokersHelp}
           />
@@ -565,24 +576,24 @@ function OrderCalculator({
             help={pricingCopy.calculator.quantityHelp}
           />
           {overStock ? (
-            <p className="mt-2.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+            <p className="mt-2.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-400/30 dark:bg-amber-950/50 dark:text-amber-200">
               {pricingCopy.calculator.lowStockMessage(availableStock, protocol)}
             </p>
           ) : null}
           {needsPan ? (
-            <p className="mt-2.5 rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs text-sky-900">
+            <p className="mt-2.5 rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs text-sky-900 dark:border-sky-400/30 dark:bg-sky-950/50 dark:text-sky-200">
               {pricingCopy.calculator.panRequiredMessage}
             </p>
           ) : null}
         </div>
 
         <div className="py-5">
-          <label className="flex cursor-pointer items-start gap-3 text-sm font-medium text-slate-800">
+          <label className="flex cursor-pointer items-start gap-3 text-sm font-medium text-slate-800 dark:text-slate-200">
             <input
               type="checkbox"
               checked={business}
               onChange={(event) => setBusiness(event.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25"
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25 dark:border-white/25 dark:bg-[#0D1628]"
             />
             <span>{pricingCopy.calculator.businessToggleLabel}</span>
           </label>
@@ -609,8 +620,8 @@ function OrderCalculator({
             </div>
           </div>
 
-          <p className="mt-4 text-sm leading-relaxed text-slate-500">
-            <span className="font-semibold text-ink">{pricingCopy.exampleLabel}: </span>
+          <p className="mt-4 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+            <span className="font-semibold text-ink dark:text-slate-100">{pricingCopy.exampleLabel}: </span>
             {pricingCopy.example}
           </p>
         </div>
@@ -737,14 +748,14 @@ export function PricingSection({
     <>
       <section
         id="pricing"
-        className="bg-fintech-pricing bg-fintech-grid-light relative scroll-mt-[72px] overflow-hidden border-b border-slate-200/80 py-6 sm:scroll-mt-[84px] sm:py-10 lg:py-12"
+        className="bg-fintech-pricing bg-fintech-grid-light relative scroll-mt-[72px] overflow-hidden border-b border-slate-200/80 py-6 dark:border-white/10 sm:scroll-mt-[84px] sm:py-10 lg:py-12"
       >
         <div
           aria-hidden="true"
           className="ambient-glow drift-aura -left-20 top-8 h-72 w-72 bg-emerald-400/18"
         />
         <div className="shell relative">
-          <div className="space-y-3 border-b border-slate-200/80 pb-3.5 sm:space-y-3.5 sm:pb-4">
+          <div className="space-y-3 border-b border-slate-200/80 pb-3.5 dark:border-white/10 sm:space-y-3.5 sm:pb-4">
             {showHeading ? (
               <div className="max-w-2xl">
                 <p className="eyebrow">{pricingCopy.eyebrow}</p>
@@ -753,15 +764,15 @@ export function PricingSection({
               </div>
             ) : (
               <div className="max-w-2xl">
-                <p className="font-display text-sm font-semibold text-ink">
+                <p className="font-display text-sm font-semibold text-ink dark:text-slate-100">
                   Compare IPv4 and IPv6
                 </p>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
                   Flip either plan card for a complete GST and broker-slot breakdown.
                 </p>
               </div>
             )}
-            <div id="pricing-term-selector" className="scroll-mt-[84px] border-t border-slate-200/70 pt-3 sm:scroll-mt-[96px] sm:pt-3.5">
+            <div id="pricing-term-selector" className="scroll-mt-[84px] border-t border-slate-200/70 pt-3 dark:border-white/10 sm:scroll-mt-[96px] sm:pt-3.5">
               <TermSelector value={months} onChange={setMonths} align="start" />
             </div>
           </div>
@@ -775,48 +786,48 @@ export function PricingSection({
           {/* Architectural Editorial Rule Strip */}
           <Reveal
             delay={60}
-            className="mt-7 grid items-stretch divide-y divide-slate-200/90 border-y border-slate-200/90 md:grid-cols-3 md:divide-x md:divide-y-0"
+            className="mt-7 grid items-stretch divide-y divide-slate-200/90 border-y border-slate-200/90 dark:divide-white/10 dark:border-white/10 md:grid-cols-3 md:divide-x md:divide-y-0"
           >
             <div className="flex items-start gap-3 py-4 md:pr-6">
-              <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-50 text-emerald-700" aria-hidden="true">
+              <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300" aria-hidden="true">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
                   <rect x="3" y="7" width="6" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
                   <path d="M9 12h6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                  <rect x="15" y="7" width="6" height="10" rx="1.5" fill="#D1FAE5" stroke="currentColor" strokeWidth="1.6" />
+                  <rect x="15" y="7" width="6" height="10" rx="1.5" fill="var(--diagram-mint)" stroke="currentColor" strokeWidth="1.6" />
                 </svg>
               </span>
               <div className="min-w-0">
-                <p className="font-display text-[14.5px] font-semibold text-ink">1 IP = 1 broker included</p>
-                <p className="mt-0.5 text-[13px] leading-relaxed text-slate-600">
+                <p className="font-display text-[14.5px] font-semibold text-ink dark:text-slate-100">1 IP = 1 broker included</p>
+                <p className="mt-0.5 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
                   Your first broker is included at no extra fee.
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3 py-4 md:px-6">
-              <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-slate-100 text-ink" aria-hidden="true">
+              <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-slate-100 text-ink dark:bg-white/10 dark:text-slate-100" aria-hidden="true">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
                   <path d="M7 7h10m0 0-2.5-2.5M17 7l-2.5 2.5M17 17H7m0 0 2.5-2.5M7 17l2.5 2.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
               <div className="min-w-0">
-                <p className="font-display text-[14.5px] font-semibold text-ink">₹50/month extra or switch broker</p>
-                <p className="mt-0.5 text-[13px] leading-relaxed text-slate-600">
+                <p className="font-display text-[14.5px] font-semibold text-ink dark:text-slate-100">₹50/month extra or switch broker</p>
+                <p className="mt-0.5 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
                   Extra brokers ₹50/month (prorated). Switching is ₹50/month, prorated, once a day per IP.
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3 py-4 md:pl-6">
-              <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-50 text-sky-800" aria-hidden="true">
+              <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-50 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300" aria-hidden="true">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
                   <path d="M12 3 19 6v5c0 4.5-3 7.8-7 9.5C8 18.8 5 15.5 5 11V6l7-3Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
                   <path d="m9.5 12 1.8 1.8 3.5-3.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
               <div className="min-w-0">
-                <p className="font-display text-[14.5px] font-semibold text-ink">As many IPs as you need · +GST</p>
-                <p className="mt-0.5 text-[13px] leading-relaxed text-slate-600">
+                <p className="font-display text-[14.5px] font-semibold text-ink dark:text-slate-100">As many IPs as you need · +GST</p>
+                <p className="mt-0.5 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
                   Add optional GSTIN for input tax credit. Subject to stock. Non-refundable once issued.
                 </p>
               </div>
@@ -826,13 +837,13 @@ export function PricingSection({
       </section>
 
       {/* Soft Sky Atmospheric Studio Section for Interactive Order Configurator */}
-      <section className="bg-fintech-sky border-b border-slate-200/80 py-12 sm:py-16">
+      <section className="bg-fintech-sky border-b border-slate-200/80 py-12 dark:border-white/10 sm:py-16">
         <div className="shell">
           <Reveal>
             <OrderCalculator months={months} />
           </Reveal>
 
-          <div className="mt-8 grid gap-6 border-t border-slate-200/80 pt-5 text-[13.5px] leading-relaxed text-slate-500 sm:grid-cols-2 sm:gap-10">
+          <div className="mt-8 grid gap-6 border-t border-slate-200/80 pt-5 text-[13.5px] leading-relaxed text-slate-500 dark:border-white/10 dark:text-slate-400 sm:grid-cols-2 sm:gap-10">
             <p>{pricingCopy.moreBrokers}</p>
             <p>{pricingCopy.smallPrint}</p>
           </div>

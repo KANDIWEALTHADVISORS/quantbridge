@@ -18,11 +18,16 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(options?: { th
       return;
     }
 
-    const rect = node.getBoundingClientRect();
-    if (rect.top <= window.innerHeight * 0.96 && rect.bottom >= 0) {
-      setVisible(true);
-      return;
-    }
+    const checkVisible = () => {
+      const r = node.getBoundingClientRect();
+      if (r.top <= window.innerHeight * 0.98 && r.bottom >= 0) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkVisible()) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -37,7 +42,16 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(options?: { th
     );
 
     observer.observe(node);
-    return () => observer.disconnect();
+    const onScrollOrHash = () => {
+      if (checkVisible()) observer.disconnect();
+    };
+    window.addEventListener('hashchange', onScrollOrHash);
+    window.addEventListener('scroll', onScrollOrHash, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('hashchange', onScrollOrHash);
+      window.removeEventListener('scroll', onScrollOrHash);
+    };
   }, [options?.threshold]);
 
   return { ref, visible };

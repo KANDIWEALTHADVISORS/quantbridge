@@ -97,26 +97,26 @@ export function BrokerCheck() {
   };
 
   return (
-    <section id="brokers" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-20">
+    <section id="brokers" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-16 dark:border-white/10 sm:py-20">
       <div className="shell">
         <Reveal className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-14">
           <div className="min-w-0">
-            <p className="eyebrow text-slate-500">Broker compatibility</p>
+            <p className="eyebrow text-slate-500 dark:text-emerald-400">Broker compatibility</p>
             <h2 className="h2 mt-3">{brokerCheck.label}</h2>
           </div>
 
           <TiltCard maxTilt={2.2} className="min-w-0">
             <div className="fx-card min-w-0 max-w-full overflow-hidden p-5 sm:p-6">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <label htmlFor="broker-search" className="font-display text-sm font-semibold text-ink">
+                <label htmlFor="broker-search" className="font-display text-sm font-semibold text-ink dark:text-slate-100">
                   Broker lookup
                 </label>
-                <span className="text-xs font-medium text-slate-500">
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Instant compatibility check
                 </span>
               </div>
             <div className="relative">
-              <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+              <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500">
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <circle cx="7" cy="7" r="4.6" stroke="currentColor" strokeWidth="1.5" />
                   <path d="m10.6 10.6 3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -129,7 +129,7 @@ export function BrokerCheck() {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={brokerCheck.placeholder}
                 autoComplete="off"
-                className="w-full rounded-lg border border-slate-300 bg-slate-50/50 py-3 pl-10 pr-3.5 text-[15px] text-ink placeholder:text-slate-400 transition-colors duration-200 ease-smooth focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
+                className="w-full rounded-lg border border-slate-300 bg-slate-50/50 py-3 pl-10 pr-3.5 text-[15px] text-ink placeholder:text-slate-400 transition-colors duration-200 ease-smooth focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-[#0A1324] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-400 dark:focus:bg-[#0A1324] dark:focus:ring-emerald-400/15"
               />
             </div>
 
@@ -151,8 +151,8 @@ export function BrokerCheck() {
                       className={cn(
                         'inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-sm font-medium transition-all duration-200 ease-smooth active:scale-[0.97]',
                         isActive
-                          ? 'border-ink bg-ink text-white shadow-xs'
-                          : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-500/50 hover:bg-emerald-50/60 hover:text-ink',
+                          ? 'border-ink bg-ink text-white shadow-xs dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-500/50 hover:bg-emerald-50/60 hover:text-ink dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-white',
                       )}
                     >
                       <BrokerLogo id={broker.id} size="sm" className="!h-5 !w-5 !rounded-md border-0 shadow-none" />
@@ -169,8 +169,8 @@ export function BrokerCheck() {
               ) : null}
 
               {state.status === 'found' ? (
-                <div key={state.broker.id} className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-4 fade-in">
-                  <p className="flex items-start gap-2.5 text-[15px] leading-relaxed text-ink">
+                <div key={state.broker.id} className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-4 fade-in dark:border-emerald-400/30 dark:bg-emerald-500/10">
+                  <p className="flex items-start gap-2.5 text-[15px] leading-relaxed text-ink dark:text-slate-100">
                     <span className="mt-1 grid h-4 w-4 shrink-0 place-items-center rounded bg-emerald-600">
                       <svg width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                         <path d="M1.5 6.5 4.5 9.5 10.5 3" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -178,7 +178,7 @@ export function BrokerCheck() {
                     </span>
                     <SmartLink
                       to={state.broker.guidePath}
-                      className="font-medium underline decoration-emerald-600/30 decoration-1 underline-offset-4 transition-colors duration-150 ease-smooth hover:text-emerald-800 hover:decoration-emerald-700"
+                      className="font-medium underline decoration-emerald-600/30 decoration-1 underline-offset-4 transition-colors duration-150 ease-smooth hover:text-emerald-800 hover:decoration-emerald-700 dark:text-emerald-300 dark:decoration-emerald-400/40 dark:hover:text-emerald-200"
                     >
                       {state.broker.protocols
                         ? brokerCheck.foundTemplate(
@@ -192,12 +192,12 @@ export function BrokerCheck() {
               ) : null}
 
               {state.status === 'not-found' ? (
-                <div key={state.query} className="rounded-lg border border-slate-200 bg-slate-50/80 p-4 fade-in">
-                  <p className="text-[15px] leading-relaxed text-ink">
+                <div key={state.query} className="rounded-lg border border-slate-200 bg-slate-50/80 p-4 fade-in dark:border-white/15 dark:bg-white/[0.04]">
+                  <p className="text-[15px] leading-relaxed text-ink dark:text-slate-100">
                     {brokerCheck.notFoundTemplate(state.query)}
                   </p>
                   {submitted ? (
-                    <p className="mt-3 text-[15px] font-medium text-emerald-700 fade-in">
+                    <p className="mt-3 text-[15px] font-medium text-emerald-700 fade-in dark:text-emerald-400">
                       Request received. We’ll check {state.query} and email you.
                     </p>
                   ) : (
@@ -225,12 +225,12 @@ export function BrokerCheck() {
         </Reveal>
 
         {/* Left-to-right flowable broker selector & animated connection strip */}
-        <Reveal delay={90} className="mt-10 border-t border-slate-200/80 pt-8">
+        <Reveal delay={90} className="mt-10 border-t border-slate-200/80 pt-8 dark:border-white/10">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-slate-600">
+            <span className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-slate-600 dark:text-slate-400">
               Hover or select any broker logo to preview your static route
             </span>
-            <span className="font-mono text-xs font-medium text-emerald-700">
+            <span className="font-mono text-xs font-medium text-emerald-700 dark:text-emerald-400">
               {activeFlowBroker.name} · {activeFlowBroker.protocols?.includes('ipv6') ? 'IPv4 & IPv6' : 'Dedicated IPv4'}
             </span>
           </div>
@@ -276,10 +276,10 @@ export function BrokerCheck() {
                           isHovered
                             ? 'z-10 -translate-y-1.5 scale-[1.04] border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_18px_36px_-14px_rgba(7,13,22,0.68)]'
                             : hasHover
-                              ? 'scale-[0.98] border-slate-200/80 bg-white/80 text-slate-600 opacity-65 shadow-none'
+                              ? 'scale-[0.98] border-slate-200/80 bg-white/80 text-slate-600 opacity-65 shadow-none dark:border-white/10 dark:bg-[#0D1628]/60 dark:text-slate-400'
                               : isSelected
-                                ? 'border-slate-300 bg-white/95 text-slate-700 shadow-xs'
-                                : 'border-slate-200/85 bg-white/90 text-slate-600 shadow-none',
+                                ? 'border-slate-300 bg-white/95 text-slate-700 shadow-xs dark:border-emerald-400/40 dark:bg-[#0D1628] dark:text-slate-100'
+                                : 'border-slate-200/85 bg-white/90 text-slate-600 shadow-none dark:border-white/12 dark:bg-[#0D1628]/85 dark:text-slate-300',
                         )}
                       >
                         <BrokerLogo
@@ -294,7 +294,7 @@ export function BrokerCheck() {
                           <span
                             className={cn(
                               'block truncate font-display text-[13.5px] font-semibold transition-colors duration-300',
-                              isHovered ? 'text-white' : 'text-ink',
+                              isHovered ? 'text-white' : 'text-ink dark:text-slate-100',
                             )}
                           >
                             {broker.name}
@@ -302,7 +302,7 @@ export function BrokerCheck() {
                           <span
                             className={cn(
                               'mt-0.5 flex items-center gap-1.5 font-mono text-[10.5px] transition-colors duration-300',
-                              isHovered ? 'text-emerald-300' : 'text-slate-500',
+                              isHovered ? 'text-emerald-300' : 'text-slate-500 dark:text-slate-400',
                             )}
                           >
                             {isSelected ? (
@@ -310,7 +310,7 @@ export function BrokerCheck() {
                                 aria-hidden="true"
                                 className={cn(
                                   'h-1.5 w-1.5 rounded-full',
-                                  isHovered ? 'bg-emerald-400' : 'bg-emerald-600',
+                                  isHovered ? 'bg-emerald-400' : 'bg-emerald-600 dark:bg-emerald-400',
                                 )}
                               />
                             ) : null}
@@ -326,32 +326,32 @@ export function BrokerCheck() {
           </div>
 
           {/* Open horizontal Left -> Right traffic routing track (zero card-in-card nesting) */}
-          <div className="mt-5 border-t border-slate-300/65 pt-6">
+          <div className="mt-5 border-t border-slate-300/65 pt-6 dark:border-white/10">
             <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.15fr)_auto_minmax(0,1fr)]">
               {/* Stage 1: Left Origin */}
-              <div className="flex items-center gap-3.5 rounded-xl border border-slate-200/90 bg-white/95 px-4 py-3.5 shadow-xs">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700" aria-hidden="true">
+              <div className="flex items-center gap-3.5 rounded-xl border border-slate-200/90 bg-white/95 px-4 py-3.5 shadow-xs dark:border-white/12 dark:bg-[#0D1628]">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                     <rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" strokeWidth="1.6" />
                     <path d="M8 20h8M12 17v3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                   </svg>
                 </span>
                 <div className="min-w-0">
-                  <span className="block font-display text-sm font-semibold text-ink">Your Algo / Code</span>
-                  <span className="block font-mono text-[11px] text-slate-500">Laptop · Home PC · Server</span>
+                  <span className="block font-display text-sm font-semibold text-ink dark:text-slate-100">Your Algo / Code</span>
+                  <span className="block font-mono text-[11px] text-slate-500 dark:text-slate-400">Laptop · Home PC · Server</span>
                 </div>
               </div>
 
               {/* Flow 1 */}
               <div className="flex items-center justify-center" aria-hidden="true">
-                <svg width="56" height="18" viewBox="0 0 56 18" fill="none" className="hidden text-emerald-600 lg:block">
-                  <path d="M2 9h48" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" />
+                <svg width="56" height="18" viewBox="0 0 56 18" fill="none" className="hidden text-emerald-600 dark:text-emerald-400 lg:block">
+                  <path d="M2 9h48" stroke="var(--diagram-border)" strokeWidth="1.6" strokeLinecap="round" />
                   <path d="M2 9h48" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="packet-flow" />
                   <circle cx="4" cy="9" r="2.8" fill="#10B981" className="packet-pulse-x" />
                   <path d="m46 5 5 4-5 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                <svg width="18" height="24" viewBox="0 0 18 24" fill="none" className="text-emerald-600 lg:hidden">
-                  <path d="M9 2v18" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" />
+                <svg width="18" height="24" viewBox="0 0 18 24" fill="none" className="text-emerald-600 dark:text-emerald-400 lg:hidden">
+                  <path d="M9 2v18" stroke="var(--diagram-border)" strokeWidth="1.6" strokeLinecap="round" />
                   <path d="M9 2v18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="packet-flow" />
                   <circle cx="9" cy="3" r="2.6" fill="#10B981" className="packet-pulse-y" />
                   <path d="m5 16 4 5 4-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -375,14 +375,14 @@ export function BrokerCheck() {
 
               {/* Flow 2 */}
               <div className="flex items-center justify-center" aria-hidden="true">
-                <svg width="56" height="18" viewBox="0 0 56 18" fill="none" className="hidden text-emerald-600 lg:block">
-                  <path d="M2 9h48" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" />
+                <svg width="56" height="18" viewBox="0 0 56 18" fill="none" className="hidden text-emerald-600 dark:text-emerald-400 lg:block">
+                  <path d="M2 9h48" stroke="var(--diagram-border)" strokeWidth="1.6" strokeLinecap="round" />
                   <path d="M2 9h48" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="packet-flow" />
                   <circle cx="4" cy="9" r="2.8" fill="#059669" className="packet-pulse-x packet-pulse-delay" />
                   <path d="m46 5 5 4-5 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                <svg width="18" height="24" viewBox="0 0 18 24" fill="none" className="text-emerald-600 lg:hidden">
-                  <path d="M9 2v18" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" />
+                <svg width="18" height="24" viewBox="0 0 18 24" fill="none" className="text-emerald-600 dark:text-emerald-400 lg:hidden">
+                  <path d="M9 2v18" stroke="var(--diagram-border)" strokeWidth="1.6" strokeLinecap="round" />
                   <path d="M9 2v18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="packet-flow" />
                   <circle cx="9" cy="3" r="2.6" fill="#059669" className="packet-pulse-y packet-pulse-delay" />
                   <path d="m5 16 4 5 4-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -393,20 +393,20 @@ export function BrokerCheck() {
               <SmartLink
                 key={activeFlowBroker.id}
                 to={activeFlowBroker.guidePath}
-                className="flex items-center justify-between gap-3 rounded-xl border border-emerald-500/45 bg-white/95 px-4 py-3.5 shadow-xs transition-all duration-200 hover:border-emerald-600 hover:shadow-sm fade-in"
+                className="flex items-center justify-between gap-3 rounded-xl border border-emerald-500/45 bg-white/95 px-4 py-3.5 shadow-xs transition-all duration-200 hover:border-emerald-600 hover:shadow-sm fade-in dark:border-emerald-400/35 dark:bg-[#0D1628] dark:hover:border-emerald-400"
               >
                 <div className="flex min-w-0 items-center gap-3">
                   <BrokerLogo id={activeFlowBroker.id} size="md" />
                   <div className="min-w-0">
-                    <span className="block truncate font-display text-sm font-semibold text-ink">
+                    <span className="block truncate font-display text-sm font-semibold text-ink dark:text-slate-100">
                       {activeFlowBroker.name} API
                     </span>
-                    <span className="block font-mono text-[11px] font-medium text-emerald-700">
+                    <span className="block font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
                       Registered static IP ✓
                     </span>
                   </div>
                 </div>
-                <span className="shrink-0 font-mono text-xs font-semibold text-emerald-700">
+                <span className="shrink-0 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                   Guide →
                 </span>
               </SmartLink>

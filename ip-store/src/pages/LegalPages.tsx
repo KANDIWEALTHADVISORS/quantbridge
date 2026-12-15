@@ -6,155 +6,540 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { ButtonLink } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
 
-interface ClauseItem {
+interface AgreementClause {
   id: string;
   title: string;
-  paragraphs: string[];
+  items: {
+    code?: string;
+    text: string;
+    bullets?: string[];
+  }[];
 }
 
-const masterAgreementClauses: ClauseItem[] = [
+const masterAgreementClauses: AgreementClause[] = [
   {
     id: 'clause-1',
-    title: '1. Limited Lease & No Ownership',
-    paragraphs: [
-      'K&I Wealth Tech Private Limited ("QuantBridge") grants you a limited, non-exclusive, revocable, non-transferable, time-bound right to route broker API traffic through assigned static IPv4 or IPv6 addresses solely during an active paid term.',
-      'No title, ownership, permanent allocation, or perpetual routing right in any IP address or subnet is transferred to you. All IP resources revert to QuantBridge upon expiry or termination.',
+    title: '1. Definitions',
+    items: [
+      {
+        code: '1.1',
+        text: 'IP Address / IP Numbers: Any IPv4 or IPv6 Internet Protocol address or range of addresses, including any subnet or address block, made available by the Company to the Customer.',
+      },
+      {
+        code: '1.2',
+        text: 'IP Block / Subnet: A contiguous range of IP addresses identified by its applicable network prefix, including, without limitation, /24, /23, /22, /21 and other subnet sizes.',
+      },
+      {
+        code: '1.3',
+        text: 'Upstream Provider: Any third-party IP address owner, holder, lessor, IP address marketplace, broker, network operator, Local Internet Registry (LIR), hosting provider or other entity from whom the Company directly or indirectly procures, leases, obtains or derives the right to use, manage, route, announce, assign or otherwise make IP addresses available to Customers.',
+      },
+      {
+        code: '1.4',
+        text: 'Upstream Provider Terms: All terms and conditions, agreements, acceptable use policies, abuse policies, technical requirements, operational guidelines, registry policies and other requirements imposed by an Upstream Provider or any relevant network operator or Regional Internet Registry (RIR), to the extent applicable to the IP addresses or services supplied to the Customer.',
+      },
+      {
+        code: '1.5',
+        text: 'RIR: A Regional Internet Registry responsible for the allocation and administration of Internet number resources, including APNIC, RIPE NCC, ARIN, AFRINIC and LACNIC, or their respective successors.',
+      },
+      {
+        code: '1.6',
+        text: 'Services: The leasing or provision of IP addresses and any associated technical, administrative or network-related services provided by the Company.',
+      },
+      {
+        code: '1.7',
+        text: 'Lease Order: The electronic or written order placed by the Customer, identifying the relevant IP address or block, quantity, lease duration, commercial terms and other applicable service parameters.',
+      },
+      {
+        code: '1.8',
+        text: 'Acceptable Use Policy (AUP): The policy governing permitted and prohibited activities in connection with the use of IP addresses, as published by the Company and amended from time to time (Schedule I).',
+      },
+      {
+        code: '1.9',
+        text: 'Abuse: Any actual or suspected unlawful, unauthorised, malicious, fraudulent, prohibited or otherwise unacceptable activity involving the IP addresses, including activities that may compromise network security, IP reputation, routing integrity or the interests of the Company, its Upstream Providers or third parties.',
+      },
+      {
+        code: '1.10',
+        text: 'Customer End User: Any employee, contractor, customer, affiliate, associate, subscriber or other person or entity who directly or indirectly uses or benefits from the IP addresses through or under the Customer.',
+      },
+      {
+        code: '1.11',
+        text: 'Lease Period: The period during which the Customer is authorised to use the IP addresses, as specified in the relevant Lease Order.',
+      },
+      {
+        code: '1.12',
+        text: 'Policies: Collectively, this Agreement, the AUP, the Upstream Provider Terms, applicable RIR policies, technical requirements and other policies expressly incorporated into this Agreement.',
+      },
+      {
+        code: '1.13',
+        text: 'Platform / QuantBridge: The Company’s online platform known as "QuantBridge", including its website, web store, customer dashboard, APIs and related services, through which the Services are offered and administered.',
+      },
+      {
+        code: '1.14',
+        text: 'Broker: Any stockbroker, trading member or other financial intermediary whose systems or services the Customer connects to through the leased IP addresses, as designated by the Customer on the Platform or in the relevant Lease Order.',
+      },
+      {
+        code: '1.15',
+        text: 'Access Credentials: The usernames, passwords, ports and other authentication parameters issued by the Company for use of the leased IP addresses, including Broker-specific credentials displayed on the Platform dashboard.',
+      },
+      {
+        code: '1.16',
+        text: 'Grace Period: The period following expiry of a Lease Period, as published on the Platform from time to time (currently three (3) days), during which the Customer may renew the lease and retain the same IP addresses.',
+      },
+      {
+        code: '1.17',
+        text: 'Wallet / Credits: Any promotional, referral or stored balances made available on the Platform, as described in Clause 22.',
+      },
     ],
   },
   {
     id: 'clause-2',
-    title: '2. Upstream Provider Terms & RIR Rules',
-    paragraphs: [
-      'Your use of assigned static IPs is subject to applicable upstream connectivity provider terms, Acceptable Use Policies (AUP), and Regional Internet Registry (RIR / APNIC) number-resource policies incorporated by reference.',
+    title: '2. Nature and Scope of the Lease',
+    items: [
+      {
+        code: '2.1',
+        text: 'The Company grants the Customer a limited, non-exclusive, revocable, non-transferable and time-bound right to use the IP addresses specified in the relevant Lease Order, subject to this Agreement.',
+      },
+      {
+        code: '2.2',
+        text: 'The IP addresses are made available to the Company through arrangements with one or more Upstream Providers. The Company may itself be a lessee, intermediary, authorised reseller, sub-lessor or other permitted downstream provider, depending on the applicable upstream arrangement.',
+      },
+      {
+        code: '2.3',
+        text: 'Nothing in this Agreement shall be construed as a sale, transfer or assignment of ownership of the IP addresses to the Customer.',
+      },
+      {
+        code: '2.4',
+        text: 'The Customer acquires no proprietary, ownership, perpetual, exclusive or transferable rights in the IP addresses.',
+      },
+      {
+        code: '2.5',
+        text: 'The Customer’s rights are limited strictly to the Lease Period and the scope of use permitted under this Agreement.',
+      },
+      {
+        code: '2.6',
+        text: 'The Company does not guarantee that the Customer will retain the same IP addresses indefinitely or that any IP address will remain available beyond the relevant Lease Period.',
+      },
+      {
+        code: '2.7',
+        text: 'The Company may procure IP addresses from different Upstream Providers and may change, replace or supplement such providers from time to time, subject to the continuity and other provisions of this Agreement.',
+      },
+      {
+        code: '2.8',
+        text: 'The Company may offer IPv4 and IPv6 addresses in different subnet sizes and configurations. The Customer’s rights shall be limited to the specific address range and configuration identified in the relevant Lease Order.',
+      },
     ],
   },
   {
     id: 'clause-3',
-    title: '3. Customer Representations, KYC, PAN & GSTIN',
-    paragraphs: [
-      'You represent that account registration details are accurate and kept current, and that you hold lawful authority to enter this agreement on behalf of yourself or your business.',
-      'For any single invoice exceeding ₹2,00,000 (including 18% GST), valid PAN is mandatory before checkout completes. Optional GSTIN may be provided to claim GST input tax credit.',
+    title: '3. Upstream Provider Terms and Back-to-Back Obligations',
+    items: [
+      {
+        code: '3.1',
+        text: 'The Customer expressly acknowledges that the Company’s ability to provide the Services is dependent on its contractual and operational arrangements with one or more Upstream Providers.',
+      },
+      {
+        code: '3.2',
+        text: 'The Customer agrees to comply with all applicable Upstream Provider Terms, including their acceptable use policies, abuse management policies, security requirements, routing requirements, RIR policies and other technical or operational conditions.',
+      },
+      {
+        code: '3.3',
+        text: 'The applicable Upstream Provider Terms shall be incorporated into and form an integral part of this Agreement by reference, to the extent relevant to the IP addresses or Services provided to the Customer.',
+      },
+      {
+        code: '3.4',
+        text: 'The Company makes available Schedule II (Upstream Provider Requirements) setting out the relevant obligations applicable to the Customer.',
+      },
+      {
+        code: '3.5',
+        text: 'The Customer acknowledges that:',
+        bullets: [
+          '(a) the Company may change its Upstream Providers from time to time;',
+          '(b) different IP address blocks may be procured from different Upstream Providers;',
+          '(c) different providers may prescribe different conditions for the use of IP addresses; and',
+          '(d) the applicable conditions may vary depending on the IP block, RIR, jurisdiction, routing arrangement or service configuration.',
+        ],
+      },
+      {
+        code: '3.6–3.9',
+        text: 'The Customer agrees to comply with additional or amended requirements following any Upstream Provider change. Where an amendment materially affects Customer rights, the Company shall notify the Customer where reasonably practicable. Where an amendment materially and adversely affects permitted use, the Customer may request termination of the affected Lease Order subject to any minimum commitment, outstanding liabilities, and immediate mandatory security or upstream compliance measures.',
+      },
+      {
+        code: '3.10–3.12',
+        text: 'Where an upstream condition is inconsistent with this Agreement, the more stringent applicable requirement shall prevail in relation to use of the relevant IP addresses. Nothing requires the Company to disclose commercially confidential pricing or agreements of Upstream Providers, and the Customer shall not challenge, circumvent or knowingly cause the Company to breach Upstream Provider Terms.',
+      },
     ],
   },
   {
     id: 'clause-4',
-    title: '4. Permitted Use & Family Scope',
-    paragraphs: [
-      'Assigned static IPs may be used strictly for sending authenticated order/market API requests to brokers enabled on your IP, in line with SEBI retail algorithmic trading circulars for yourself and your immediate family (self, spouse, dependent children, and dependent parents).',
+    title: '4. Customer Representations and Warranties',
+    items: [
+      {
+        code: '4.1–4.9',
+        text: 'The Customer represents, warrants and undertakes that: all registration and order information is accurate, complete and current; the Customer has legal capacity (and requisite authority if acting for a corporate entity); the IP addresses will be used solely for legitimate, lawful and authorised purposes; the Customer will comply with all laws, RIR policies, network requirements and third-party rights; the Customer will avoid conduct exposing the Company or Upstream Providers to legal, regulatory, operational or reputational risk; the Customer will maintain adequate security controls and promptly notify the Company of any suspected security incident or abuse complaint.',
+      },
+      {
+        code: '4.10',
+        text: 'The Customer shall provide such know-your-customer (KYC), tax, sanctions-screening and verification information as the Company may reasonably require, including PAN and GST particulars where applicable, and shall keep such information current.',
+      },
     ],
   },
   {
     id: 'clause-5',
-    title: '5. Prohibited Activities',
-    paragraphs: [
-      'You must not use QuantBridge static IPs for unsolicited bulk messaging or spam, phishing, malware distribution, denial-of-service (DDoS) attacks, unauthorised port scanning or network intrusion, unlawful or sanctioned activities, unlicensed gambling, IP hijacking, blocklist-inducing traffic, or reaching destinations outside your designated brokers.',
+    title: '5. Acceptable Use and Prohibited Activities',
+    items: [
+      {
+        code: '5.1',
+        text: 'The Customer shall use the IP addresses only for lawful purposes and in compliance with the AUP attached to this Agreement as Schedule I.',
+      },
+      {
+        code: '5.2',
+        text: 'Without limiting the AUP, the Customer shall not use, or permit the use of, the IP addresses for:',
+        bullets: [
+          '(a) Spam, unsolicited bulk email, deceptive mass communications or unauthorised marketing campaigns.',
+          '(b) Phishing, identity theft, impersonation, online fraud or financial scams.',
+          '(c) Malware distribution, ransomware, botnets, viruses, spyware, malicious scripts or other harmful code.',
+          '(d) Distributed denial-of-service (DDoS) attacks, traffic flooding, deliberate service disruption or other network interference.',
+          '(e) Unauthorised port scanning, vulnerability exploitation, intrusion attempts, packet spoofing or unauthorised network monitoring.',
+          '(f) Unauthorised access to computer systems, networks, accounts or data.',
+          '(g) Hosting, distributing or transmitting unlawful, infringing or prohibited content.',
+          '(h) Activities involving illegal gambling, prohibited financial schemes, sanctions evasion or other unlawful commercial activity.',
+          '(i) Circumventing IP-based security controls, access restrictions, rate limits or authentication systems for unlawful or unauthorised purposes.',
+          '(j) IP address hijacking, unauthorised BGP announcements, route manipulation or any other unauthorised routing activity.',
+          '(k) Activities that result in, or are reasonably likely to result in, the listing of the IP addresses on major spam, malware, threat intelligence or other reputation blocklists.',
+          '(l) Any activity prohibited by the applicable Upstream Provider Terms or relevant RIR policies.',
+          '(m) Accessing, or attempting to access, any broker or third-party service not designated for the relevant IP addresses on the Customer’s account.',
+        ],
+      },
+      {
+        code: '5.3–5.5',
+        text: 'The Customer shall not use IP addresses for purposes requiring prior approval without obtaining it, and the Company may issue additional technical restrictions where reasonably necessary to protect network infrastructure or Upstream Provider relationships.',
+      },
     ],
   },
   {
     id: 'clause-6',
-    title: '6. End-User & Onward-Use Restrictions',
-    paragraphs: [
-      'You may not resell, sub-lease, pool across unrelated third parties, operate open/public proxies, or share credentials with external investors or third-party algo clients.',
+    title: '6. Customer End Users and Onward Use',
+    items: [
+      {
+        code: '6.1–6.3',
+        text: 'The Customer remains fully responsible for all activities carried out through the leased IP addresses by itself or any Customer End User, and shall enforce suitable contractual, technical and administrative safeguards.',
+      },
+      {
+        code: '6.4–6.7',
+        text: 'The Customer shall not assign, transfer, resell, sub-lease, sublicense or otherwise make the IP addresses available to any third party independently of the permitted use specified in the Lease Order without the Company’s prior written approval. Where onward use is expressly permitted, the Customer remains primarily and fully liable and must impose equivalent restrictions.',
+      },
     ],
   },
   {
     id: 'clause-7',
-    title: '7. Abuse Response SLA (24 Hours)',
-    paragraphs: [
-      'If an abuse report, regulatory inquiry, or upstream complaint is received concerning your assigned IP, you must acknowledge and remediate or supply requested logs within 24 hours. Severe abuse may result in immediate suspension pending review.',
+    title: '7. IP Address Reputation, Blacklisting and Abuse',
+    items: [
+      {
+        code: '7.1–7.5',
+        text: 'The Customer shall take reasonable precautions to preserve IP reputation and shall immediately notify the Company if any leased IP address is listed on a blocklist, subject to an abuse complaint or security incident, involved in suspicious activity, or subject to a routing dispute. The Company may monitor IP status and receive notifications from Upstream Providers, RIRs, network operators, blocklist operators and law enforcement.',
+      },
+      {
+        code: '7.6–7.7',
+        text: 'The Customer shall cooperate fully and promptly in investigating and resolving any abuse incident, providing explanations, logs and remediation details as requested, and shall acknowledge and respond to abuse-related communications from the Company within twenty-four (24) hours, or any shorter period notified where required by an Upstream Provider or competent authority.',
+      },
+      {
+        code: '7.8–7.10',
+        text: 'Where an abuse incident is attributable to the Customer or a Customer End User, the Customer shall bear reasonable investigation, remediation, delisting and restoration costs. Delisting from third-party reputation databases cannot be guaranteed, and the Company is not liable for business loss or interruption arising from blacklisting except to the extent caused by wilful misconduct or non-excludable statutory liability.',
+      },
     ],
   },
   {
     id: 'clause-8',
-    title: '8. Monitoring & Regulatory Disclosure',
-    paragraphs: [
-      'QuantBridge does not inspect the contents of TLS-encrypted API payloads carrying your keys or orders, and maintains metadata/connection logs and dashboard credential access audit logs required for security and legal compliance.',
-      'QuantBridge may disclose subscriber, IP allocation, and timestamp records when required by applicable law, court order, RIR audit, SEBI, stock exchanges, or competent law enforcement.',
+    title: '8. Monitoring, Investigation and Information Requirements',
+    items: [
+      {
+        code: '8.1–8.4',
+        text: 'The Company reserves the right to undertake reasonable monitoring of IP usage, routing information, reputation status and technical parameters for security, abuse prevention and compliance (without obligation to inspect every packet). The Company may request information on the Customer’s identity and beneficial owners, intended IP use, infrastructure, End Users, usage logs/timestamps and incident remediation steps.',
+      },
+      {
+        code: '8.5–8.6',
+        text: 'The Company may disclose Customer information and relevant technical records to an Upstream Provider, network operator, RIR, law enforcement agency, governmental authority or other competent third party where reasonably necessary to investigate abuse, comply with applicable law, enforce this Agreement or protect the network, limited to what is reasonably necessary.',
+      },
     ],
   },
   {
     id: 'clause-9',
-    title: '9. Routing, BGP, ROA & Reverse-DNS Restrictions',
-    paragraphs: [
-      'QuantBridge retains exclusive control over BGP announcements, Route Origin Authorisations (ROA/RPKI), ASN peering, and reverse DNS (PTR) records. Customers may not independently announce, modify, or spoof routing advertisements.',
+    title: '9. Technical Requirements and Routing',
+    items: [
+      {
+        code: '9.1–9.5',
+        text: 'The Customer shall comply with all technical instructions regarding configuration, announcement and use, and shall not independently modify, manipulate or interfere with routing information, BGP announcements, Route Origin Authorisations (ROAs), reverse DNS records, WHOIS/RDAP information or registry configurations without prior written authorisation.',
+      },
+      {
+        code: '9.6–9.8',
+        text: 'The Customer shall ensure its configuration does not cause route leaks, prefix hijacking or routing instability. The Company does not guarantee any particular routing propagation time, latency, geolocation accuracy or uninterrupted availability, and the Customer shall promptly implement reasonable technical changes required by the Company or Upstream Providers.',
+      },
     ],
   },
   {
     id: 'clause-10',
-    title: '10. Broker Connectivity & Non-Broker Trading Disclaimer',
-    paragraphs: [
-      'K&I Wealth Tech Private Limited (QuantBridge) is an infrastructure provider, not a SEBI-registered broker, investment adviser, research analyst, or algo provider. Your broker determines API eligibility and static IP whitelisting.',
-      'A static IP does not guarantee broker API uptime, order acceptance, latency, or trading profits.',
+    title: '10. Platform Use, Broker Connectivity and Trading Disclaimer',
+    items: [
+      {
+        code: '10.1–10.3',
+        text: 'The IP addresses are provisioned to provide connectivity between the Customer’s trading or other authorised systems and the Broker(s) designated on the Platform. The Company may apply technical controls restricting outbound connections strictly to designated Broker systems and domains (connections elsewhere may be refused automatically). All Access Credentials are strictly confidential and all activity under them is the Customer’s responsibility.',
+      },
+      {
+        code: '10.4',
+        text: 'Use, or attempted use, of a leased IP address with any broker or service other than the designated Broker(s) constitutes a material breach and may be detected via automated and periodic checks, resulting in suspension or blocking without refund.',
+      },
+      {
+        code: '10.5',
+        text: 'Broker changes and additions are carried out through the Platform subject to displayed charges and limits (currently one broker switch per IP address per day). Upon a broker change, Access Credentials for the replaced Broker cease to operate. Brokers added to an IP address share that IP’s validity period and are included in its next renewal by default.',
+      },
+      {
+        code: '10.6',
+        text: 'The Customer is solely responsible for verifying before placing a Lease Order that each designated Broker supports and accepts the relevant IP addresses, including address family (IPv4 or IPv6) and Broker-side whitelisting rules. Fees are non-refundable if a selected Broker does not support, accept, or continue accepting the IP addresses (including IPv6).',
+      },
+      {
+        code: '10.7',
+        text: 'The Customer shall comply with each designated Broker’s API terms and all applicable securities laws, including SEBI circulars and stock exchange byelaws.',
+      },
+      {
+        code: '10.8–10.9',
+        text: 'The Company provides network and IP address infrastructure only. K&I Wealth Tech Private Limited is NOT a stockbroker, sub-broker, authorised person, investment adviser, research analyst, portfolio manager or SEBI-registered intermediary, nor a member of any stock exchange. It does not handle, route, execute or settle orders or funds, cannot read encrypted traffic contents, and has zero liability for trading losses, missed/delayed/rejected orders, Broker/exchange downtime, API changes, or regulatory penalties.',
+      },
     ],
   },
   {
     id: 'clause-11',
-    title: '11. Allotment & 48-Hour Provisioning SLA',
-    paragraphs: [
-      'Static IP credentials are ordinarily allotted immediately on payment confirmation. Where upstream or provisioning checks are queued, allotment completes within 48 hours at most.',
+    title: '11. Lease Orders, Commencement, Allotment and Renewal',
+    items: [
+      {
+        code: '11.1–11.4',
+        text: 'Following confirmation of payment, IP addresses are ordinarily allotted immediately; where delayed, the Company shall complete allotment within forty-eight (48) hours of payment confirmation (failing which Clause 15.3 applies). Orders may be rejected or cancelled if requested IPs are unavailable or restricted upstream.',
+      },
+      {
+        code: '11.5–11.6',
+        text: 'The Company does NOT operate auto-renewal or automatic charging. Renewal occurs only when the Customer initiates and completes payment. Any renewal reminders are a courtesy only.',
+      },
+      {
+        code: '11.7',
+        text: 'Where the Customer renews during the three (3) day Grace Period, the Customer retains the same IP addresses, but the renewed Lease Period commences on the date of payment (and not on the previous expiry date). Access Credentials remain disabled between expiry and renewal.',
+      },
+      {
+        code: '11.8–11.12',
+        text: 'If the Customer does not renew within the Grace Period, the IP addresses are released, may be quarantined, and may thereafter be allotted to other customers. Brokers not retained at renewal cease to operate at the end of the term. Prices may be revised prospectively, and no renewal confers ownership.',
+      },
     ],
   },
   {
     id: 'clause-12',
-    title: '12. Billing, No Auto-Renewal, 3-Day Grace & Quarantine',
-    paragraphs: [
-      'Plans are billed upfront for the selected 1, 3, 6, or 12-month term with no automatic recurring charges. Renewal reminders are emailed 7, 3, and 1 day before expiry.',
-      'If you miss expiry, proxy credentials are disabled immediately while the IP enters a 3-day grace window. If renewed within those 3 days, the same static IP stays yours and the renewed term starts on the payment date. After grace expires, the IP is released into quarantine.',
+    title: '12. Fees, Payments and Taxes',
+    items: [
+      {
+        code: '12.1–12.7',
+        text: 'All stated prices are exclusive of applicable GST and statutory taxes added at checkout. Non-payment, chargeback or payment reversal permits immediate suspension. The Company may set off overdue amounts against refunds or credits as permitted by law.',
+      },
+      {
+        code: '12.8',
+        text: 'Where required under applicable law, the Customer shall furnish its PAN before making payment against any single invoice exceeding ₹2,00,000 (including GST), together with prescribed tax particulars.',
+      },
+      {
+        code: '12.9',
+        text: 'The Company may levy or pass through reasonable charges arising from chargebacks, reversals and upstream abuse-management fees attributable to the Customer, plus lawful interest on overdue amounts.',
+      },
     ],
   },
   {
     id: 'clause-13',
-    title: '13. Taxes, Extra Brokers & Broker Switching',
-    paragraphs: [
-      'All prices are subject to 18% GST. Your first broker on an IP is included; additional brokers cost ₹50/month + GST (prorated mid-term). Switching primary brokers is ₹50/month + GST, prorated for remaining term days, limited to once a day per IP.',
+    title: '13. Suspension of Services',
+    items: [
+      {
+        code: '13.1',
+        text: 'The Company may suspend, restrict, withdraw or disable access to any IP address or block, temporarily or permanently, if: (a) breach of Agreement/AUP; (b) suspected unlawful activity, fraud or unauthorised use; (c) blacklisting or serious abuse complaints; (d) Upstream Provider, RIR, operator or authority direction; (e) material legal, security or reputational risk; (f) failure to cooperate in investigations; (g) payment default; (h) attempted unauthorised transfer, sub-leasing or routing announcement; or (i) use/attempted use with an undesignated broker or service.',
+      },
+      {
+        code: '13.2–13.7',
+        text: 'Immediate suspension without prior notice applies where delay risks material harm or upstream breach. Restoration requires adequate remediation and Upstream Provider permission. Suspension does not relieve accrued payment obligations, and no refund is payable for suspensions attributable to Customer breach or default.',
+      },
     ],
   },
   {
     id: 'clause-14',
-    title: '14. Suspension, Termination & Deregistration',
-    paragraphs: [
-      'We may suspend or terminate an IP upon material breach, non-payment, prohibited activity, or upstream/regulatory directive. On termination, proxy credentials are revoked and you should promptly deregister the IP from broker API portals before it enters quarantine and re-allocation.',
+    title: '14. Termination and Withdrawal of IP Addresses',
+    items: [
+      {
+        code: '14.1–14.3',
+        text: 'The Company may terminate immediately for material breach, unlawful activity, serious abuse/blacklisting, repeated AUP breaches (including non-designated broker use), Upstream/RIR/authority direction, upstream withdrawal, insolvency, or unacceptable risk. Either party may terminate per applicable notice/commercial conditions.',
+      },
+      {
+        code: '14.4–14.9',
+        text: 'Upon termination or expiry, all usage rights cease immediately; the Customer must stop all traffic and BGP announcements and remove/deregister the IP addresses from its servers and each designated Broker’s API/whitelisting settings (and confirm removal if requested). An IP left registered with a Broker after termination may be re-allotted to another customer, and the Customer bears all resulting risks. Continued use after termination may be treated as IP hijacking and billed per day for recovery/upstream penalties.',
+      },
+      {
+        code: '14.10–14.11',
+        text: 'The Company may retain released IP addresses for a reasonable quarantine or remediation period before re-allotment. Customer-initiated account closure is processed through customer support after settling active leases, dues and Wallet balances.',
+      },
     ],
   },
   {
     id: 'clause-15',
-    title: '15. No Refund Policy (Clauses 15.3 & 15.5–15.6 Exceptions)',
-    paragraphs: [
-      'Because static IP addresses are dedicated, limited resources allotted to your account, fees paid are non-refundable once an IP is allotted.',
-      'Under Clauses 15.3 and 15.5–15.6, refunds apply strictly to verified duplicate payments or cases where QuantBridge is unable to provision the ordered static IP within the 48-hour SLA.',
+    title: '15. Refunds and Service Credits',
+    items: [
+      {
+        code: '15.1–15.2',
+        text: 'Except as expressly stated or required by law, fees paid for the Lease Period are non-refundable once the IP addresses have been allotted — including where no longer needed, unusable with a designated Broker (including IPv6 compatibility under Clause 10.6), or terminated early without cause.',
+      },
+      {
+        code: '15.3',
+        text: 'Where the Company is unable to provision ordered IP addresses within 48 hours of payment confirmation (Clause 11.3) due to causes within its reasonable control, it may offer replacement IP addresses, service credits or a refund of the affected unutilised portion.',
+      },
+      {
+        code: '15.4–15.7',
+        text: 'No refund applies for suspension/termination due to Customer breach or default. Where an Upstream Provider withdraws IP addresses, the Company may provide comparable replacements or refund the prepaid unutilised Lease Period (net of amounts due from the Customer).',
+      },
     ],
   },
   {
     id: 'clause-16',
-    title: '16. As-Is Disclaimer & 7-Day Allotment Claim Window',
-    paragraphs: [
-      'Services are provided on an "as is" and "as available" basis without implied warranties of merchantability or fitness for a particular trading strategy.',
-      'Any claim that an allotted IP failed basic connectivity or allotment specifications must be raised within 7 days of initial allotment.',
+    title: '16. Disclaimer of Warranties',
+    items: [
+      {
+        code: '16.1–16.4',
+        text: 'Services are subject to Upstream Provider and network availability. The Company does not warrant uninterrupted/error-free availability, specific latency or routing path, universal third-party acceptance, geolocation classification, absence of prior reputation history, compatibility with every broker/firewall, or permanent IP retention.',
+      },
+      {
+        code: '16.5–16.6',
+        text: 'IP addresses are provided on an "as is" and "as available" basis as at allotment. The Company endeavours not to allot IPs actively listed on major blocklists, without warranting historical reputation. Any claim regarding IP condition as at allotment must be raised within seven (7) days of allotment (failing which the IPs are deemed accepted); sole remedy is replacement or Clause 15.3 relief. Statutory non-excludable rights remain unaffected.',
+      },
     ],
   },
   {
     id: 'clause-17',
     title: '17. Indemnification',
-    paragraphs: [
-      'You agree to indemnify K&I Wealth Tech Private Limited and its directors, employees, and upstream partners against third-party or regulatory claims arising from prohibited use, unauthorised onward sharing, or breach of broker or exchange rules.',
+    items: [
+      {
+        code: '17.1–17.5',
+        text: 'The Customer shall indemnify, defend and hold harmless the Company, its directors, officers, affiliates and Upstream Providers against all claims, damages, penalties, legal fees, abuse-handling costs and upstream charges arising from: use/misuse by Customer or End Users; breach of Agreement/AUP/Upstream Terms; unlawful/fraudulent activity; spam/malware/DDoS/blacklisting; failure to deregister terminated IPs from Broker settings; or violation of securities laws, Broker terms or exchange requirements. This survives termination.',
+      },
     ],
   },
   {
     id: 'clause-18',
-    title: '18. Force Majeure',
-    paragraphs: [
-      'Neither party is liable for delay or failure caused by events beyond reasonable control, including upstream fibre cuts, exchange/broker outages, power grid failures, cyberattacks, or regulatory orders.',
+    title: '18. Limitation of Liability',
+    items: [
+      {
+        code: '18.1',
+        text: 'To the maximum extent permitted by law, the Company is not liable for loss of profits/revenue/opportunities, loss of data/goodwill, indirect or consequential damages, upstream/ISP disruptions, compliant suspension/termination, third-party blacklisting/geolocation errors, failure to stop using terminated IPs, or any trading losses, missed/delayed/rejected orders, or Broker/exchange/regulator penalties.',
+      },
+      {
+        code: '18.2–18.4',
+        text: 'Subject to Clause 18.4, the Company’s aggregate liability arising out of or in connection with a particular Lease Order shall not exceed the fees actually paid by the Customer under that Lease Order during the three (3) months immediately preceding the event giving rise to the claim. Nothing excludes liability for fraud, wilful misconduct, or other non-excludable statutory obligations.',
+      },
     ],
   },
   {
     id: 'clause-19',
-    title: '19.1(a)–(c). Limitation of Liability',
-    paragraphs: [
-      '(a) To the maximum extent permitted by law, QuantBridge is not liable for indirect, incidental, lost-profit, or trading-loss damages.',
-      '(b) Subject to (c), QuantBridge’s aggregate liability arising out of or relating to this Agreement is capped at the total subscription fees paid by you to QuantBridge in the 3 months immediately preceding the event giving rise to the claim.',
-      '(c) Nothing in this Agreement limits liability that cannot legally be excluded under Indian law (such as fraud or wilful misconduct).',
+    title: '19. Force Majeure',
+    items: [
+      {
+        code: '19.1–19.3',
+        text: 'Neither party is liable for delay or failure caused by events beyond reasonable control, including natural disasters, war/emergencies, regulatory/sanctions orders, upstream network/telecom failures, widespread cyberattacks, power/connectivity failure, mandatory RIR changes, or Broker/exchange system or API outages.',
+      },
     ],
   },
+  {
+    id: 'clause-20',
+    title: '20. Data Protection and Confidentiality',
+    items: [
+      {
+        code: '20.1–20.5',
+        text: 'The Company collects and retains Customer data for account management, KYC/verification, billing, provisioning, abuse prevention and legal compliance in line with its Privacy Policy and applicable data protection law, and may share necessary records with Upstream Providers, operators, payment processors and authorities. Customers must keep Access Credentials strictly confidential.',
+      },
+      {
+        code: '20.6',
+        text: 'The Company logs connections made through leased IP addresses (including timestamps, source, and destination Broker service) for billing, security, abuse prevention and reconciliation. The Company does not access the contents of the Customer’s encrypted traffic. Dashboard actions such as revealing or copying Access Credentials may also be logged.',
+      },
+    ],
+  },
+  {
+    id: 'clause-21',
+    title: '21. Audit and Verification Rights',
+    items: [
+      {
+        code: '21.1–21.4',
+        text: 'The Company may request documentation to verify Customer identity, intended use, technical setup and compliance (including KYC/sanctions checks), or investigate suspected violations. Failure to provide requested information within the specified timeframe may lead to suspension or termination.',
+      },
+    ],
+  },
+  {
+    id: 'clause-22',
+    title: '22. Referral Program, Wallet and Credits',
+    items: [
+      {
+        code: '22.1–22.7',
+        text: 'Any referral program or Wallet offered on the Platform is governed by published rules: referral attribution happens only at sign-up of a new customer (codes cannot be added retroactively, edited or regenerated); credits accrue only after the referee order is active and paid for and reverse upon refunds/chargebacks; self-referral or circumvention forfeits credits and risks suspension. Promotional credits are non-withdrawable; permissible withdrawals follow RBI/verification rules; Wallet balances are not deposits or e-money and bear no interest.',
+      },
+    ],
+  },
+  {
+    id: 'clause-23',
+    title: '23. Amendment of Terms',
+    items: [
+      {
+        code: '23.1–23.6',
+        text: 'The Company may amend this Agreement, the AUP and related Policies prospectively upon publishing updated version numbers and effective dates (and notifying existing Customers where practicable). Continued use constitutes acceptance, and upon amendment Customers may be required to re-accept the updated version at next login (recording version and timestamp). Customers who disagree may discontinue affected Services.',
+      },
+    ],
+  },
+  {
+    id: 'clause-24',
+    title: '24. Notices and Communications',
+    items: [
+      {
+        code: '24.1–24.4',
+        text: 'Notices may be sent via registered email, Customer dashboard, website, SMS or other electronic channels. Customers must keep contact details accurate and monitor communications for abuse complaints, technical notices and payment defaults.',
+      },
+    ],
+  },
+  {
+    id: 'clause-25',
+    title: '25. Dispute Resolution and Governing Law',
+    items: [
+      {
+        code: '25.1–25.7',
+        text: 'Governed by the laws of India. Parties shall endeavour amicable resolution within 30 days, failing which disputes may be referred to sole-arbitrator arbitration under the Arbitration and Conciliation Act, 1996 (seat and venue: Mumbai, Maharashtra, India; language: English). Subject to arbitration and mandatory statutory remedies, courts at Mumbai have exclusive jurisdiction.',
+      },
+    ],
+  },
+  {
+    id: 'clause-26',
+    title: '26. General Provisions & Priority of Documents',
+    items: [
+      {
+        code: '26.1–26.7',
+        text: 'This Agreement (with Lease Orders, AUP and Schedule II) forms the entire agreement; invalid provisions are severable; non-enforcement is not waiver; Customers may not assign without consent; relationship is independent; payment/indemnity/liability/post-termination clauses survive; and electronic clickwrap acceptance is legally binding.',
+      },
+      {
+        code: '26.8–26.9',
+        text: 'Priority of Documents in inconsistency: (a) mandatory law and regulatory/RIR rules; (b) applicable Upstream Provider Terms (relevant to affected IPs); (c) applicable Lease Order; (d) this Master Agreement; (e) the AUP and supplementary policies (except stricter usage restrictions).',
+      },
+    ],
+  },
+];
+
+const scheduleOneProhibited = [
+  '1. Sending spam, unsolicited bulk email or deceptive communications.',
+  '2. Phishing, impersonation, identity theft and fraudulent transactions.',
+  '3. Hosting or distributing malware, ransomware, viruses or malicious software.',
+  '4. Operating botnets or participating in coordinated cyberattacks.',
+  '5. Conducting unauthorised penetration testing, port scanning or network intrusion.',
+  '6. Undertaking DDoS attacks, traffic flooding or deliberate network disruption.',
+  '7. Unauthorised interception, monitoring or collection of third-party data.',
+  '8. Forging packet headers, source IP information or routing announcements.',
+  '9. IP address hijacking or unauthorised BGP announcements.',
+  '10. Hosting unlawful or infringing material.',
+  '11. Circumventing third-party access controls or security restrictions through deceptive or unlawful means.',
+  '12. Violating applicable sanctions, export controls or other mandatory restrictions.',
+  '13. Any activity expressly prohibited by an applicable Upstream Provider or RIR.',
+  '14. Using the IP addresses to access, or attempt to access, any broker or service not designated for those IP addresses on the Customer’s account.',
+  '15. Any use in breach of a designated Broker’s terms (including API terms) or applicable securities laws and regulations.',
 ];
 
 function PolicyShell({
@@ -171,10 +556,10 @@ function PolicyShell({
   return (
     <>
       <PageHeader eyebrow={eyebrow} title={title} intro={<p>{intro}</p>} />
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-14 sm:py-16">
+      <section className="bg-fintech-indigo border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
         <div className="shell max-w-4xl">
           <Reveal className="space-y-4">{children}</Reveal>
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 dark:border-white/10">
             <p className="small">
               K&amp;I Wealth Tech Private Limited · {operationalCopy.supportEmail} ({operationalCopy.supportHoursWindow}) ·{' '}
               {withPlaceholder.lastUpdated()}
@@ -194,22 +579,54 @@ export function TermsPage() {
 
   return (
     <PolicyShell
-      eyebrow="Legal · Version 1.0"
-      title="Master IP Address Leasing Agreement"
-      intro="Governing use of QuantBridge static IP proxy services operated by K&I Wealth Tech Private Limited (Clauses 1 to 19.1(c))."
+      eyebrow="Version: 1.0 · Effective Date: [●] · Last Updated: [●]"
+      title="K&I Wealth Tech Private Limited — QuantBridge — Master IP Address Leasing Agreement"
+      intro="Terms and Conditions governing the lease and use of Static IP addresses offered by K&I Wealth Tech Private Limited through QuantBridge."
     >
-      <div className="fx-card bg-white p-5 sm:p-6">
-        <p className="eyebrow text-slate-600">Jump to clause</p>
+      <div className="fx-card p-5 sm:p-6">
+        <p className="body-sm text-slate-700 dark:text-slate-300">
+          By registering for an account, placing an order, accepting these Terms, making payment or using any IP address provided by the Company, the Customer agrees to be legally bound by this Agreement. Where the Customer is an entity, the accepting individual represents and warrants authority to bind that entity.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3 text-xs font-medium">
+          <Link to={routes.acceptableUse} className="link-underline">
+            Schedule I: Acceptable Use Policy →
+          </Link>
+          <Link to={routes.graceSuspension} className="link-underline">
+            Grace Period &amp; Suspension summary →
+          </Link>
+          <Link to={routes.refunds} className="link-underline">
+            Refund Policy →
+          </Link>
+        </div>
+        <p className="eyebrow mt-5 text-slate-600 dark:text-slate-400">Jump to clause or schedule</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {masterAgreementClauses.map((clause) => (
             <a
               key={clause.id}
               href={`#${clause.id}`}
-              className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-800"
+              className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-800 dark:border-slate-700 dark:bg-[#0B1324] dark:text-slate-300 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-200"
             >
               {clause.title}
             </a>
           ))}
+          <a
+            href="#schedule-1"
+            className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
+          >
+            Schedule I · AUP
+          </a>
+          <a
+            href="#schedule-2"
+            className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
+          >
+            Schedule II · Upstream
+          </a>
+          <a
+            href="#schedule-3"
+            className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
+          >
+            Schedule III · Acceptance
+          </a>
         </div>
       </div>
 
@@ -217,16 +634,122 @@ export function TermsPage() {
         <article
           key={clause.id}
           id={clause.id}
-          className="fx-card scroll-mt-[88px] bg-white p-6"
+          className="fx-card scroll-mt-[88px] p-6"
         >
-          <h2 className="h4 text-ink">{clause.title}</h2>
-          <div className="mt-2.5 space-y-2.5 body-sm text-slate-700">
-            {clause.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
+          <h2 className="h4 text-ink dark:text-slate-100">{clause.title}</h2>
+          <div className="mt-3 space-y-3 body-sm text-slate-700 dark:text-slate-300">
+            {clause.items.map((item, idx) => (
+              <div key={`${clause.id}-${idx}`} className="space-y-1.5">
+                <p>
+                  {item.code ? (
+                    <span className="mr-1.5 font-mono text-xs font-semibold text-ink dark:text-slate-100">{item.code}.</span>
+                  ) : null}
+                  {item.text}
+                </p>
+                {item.bullets ? (
+                  <ul className="space-y-1 pl-4 text-slate-700 dark:text-slate-300">
+                    {item.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
             ))}
           </div>
         </article>
       ))}
+
+      {/* Schedule I */}
+      <article id="schedule-1" className="fx-card scroll-mt-[88px] p-6">
+        <h2 className="h4 text-ink dark:text-slate-100">Schedule I — Acceptable Use Policy</h2>
+        <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+          This AUP forms an integral part of the Master IP Address Leasing Agreement.
+        </p>
+        <div className="mt-4 space-y-4 body-sm text-slate-700 dark:text-slate-300">
+          <div>
+            <h3 className="font-display font-semibold text-ink dark:text-slate-100">A. General principles</h3>
+            <p className="mt-1">A.1. All IP addresses must be used in a lawful, responsible and technically appropriate manner.</p>
+            <p className="mt-1">A.2. The Customer shall ensure all activities undertaken through the IP addresses are authorised and compliant with applicable laws and network requirements.</p>
+            <p className="mt-1">A.3. The Customer shall not use the IP addresses in a manner compromising internet or connected network security, stability, availability or reputation.</p>
+          </div>
+          <div>
+            <h3 className="font-display font-semibold text-ink dark:text-slate-100">B. Prohibited activities (items 1–15)</h3>
+            <ul className="mt-1.5 space-y-1">
+              {scheduleOneProhibited.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-display font-semibold text-ink dark:text-slate-100">C. Abuse complaints</h3>
+            <p className="mt-1">C.1–C.4. The Customer must promptly investigate abuse complaints, furnish requested logs/information, immediately stop abusive/unauthorised activity, and cooperate in remediation.</p>
+            <p className="mt-1">C.5. The Customer shall acknowledge abuse-related communications from the Company within twenty-four (24) hours, or any shorter period required by an Upstream Provider or competent authority.</p>
+          </div>
+          <div>
+            <h3 className="font-display font-semibold text-ink dark:text-slate-100">D. Enforcement</h3>
+            <p className="mt-1">D.1–D.3. Any AUP breach constitutes a breach of the Master Agreement. Depending on severity, the Company may warn, restrict ports/protocols, temporarily suspend, immediately terminate without advance cure period where urgent, report to Upstream Providers or authorities, recover reasonable costs, or suspend the account.</p>
+          </div>
+        </div>
+      </article>
+
+      {/* Schedule II */}
+      <article id="schedule-2" className="fx-card scroll-mt-[88px] p-6">
+        <h2 className="h4 text-ink dark:text-slate-100">Schedule II — Upstream Provider Requirements</h2>
+        <div className="mt-3 space-y-3 body-sm text-slate-700 dark:text-slate-300">
+          <p>
+            <span className="mr-1.5 font-mono text-xs font-semibold text-ink dark:text-slate-100">1.</span>
+            <strong>Incorporation of upstream requirements.</strong> IP addresses may be obtained from one or more Upstream Providers (as at the Effective Date, including bulk IP address leasing marketplaces/platforms such as IPXO and similar providers across varying subnet sizes including /24, /23, /22 and /21). The Company may add, replace or discontinue providers and block sizes at any time.
+          </p>
+          <div>
+            <p>
+              <span className="mr-1.5 font-mono text-xs font-semibold text-ink dark:text-slate-100">2.</span>
+              <strong>Compliance obligations.</strong> The Customer shall comply with all applicable requirements concerning permitted/prohibited use, abuse reporting and remediation, spam/blocklist management, IP reputation, routing and BGP announcements, ROA and RPKI validation, reverse DNS and registry records, IP registration/reassignment, security/network integrity, suspension/termination/relinquishment, and applicable RIR policies.
+            </p>
+          </div>
+          <p>
+            <span className="mr-1.5 font-mono text-xs font-semibold text-ink dark:text-slate-100">3–5.</span>
+            <strong>Provider changes, block restrictions &amp; continuing compliance.</strong> The Company may replace Upstream Providers or subnet sizes without separate agreement provided applicable requirements are notified or made accessible. Block-specific restrictions may be stated in the Lease Order, and obligations continue until all IP addresses are relinquished and post-termination duties are fulfilled.
+          </p>
+        </div>
+      </article>
+
+      {/* Schedule III */}
+      <article id="schedule-3" className="fx-card scroll-mt-[88px] p-6">
+        <h2 className="h4 text-ink dark:text-slate-100">Schedule III — Record of Customer Acceptance</h2>
+        <p className="mt-2 body-sm text-slate-700 dark:text-slate-300">
+          This Agreement is accepted electronically at account creation and, where amended, upon re-acceptance at next login (Clause 23.5). Acceptance applies to all Lease Orders placed under the account:
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="doc-table w-full text-sm">
+            <thead>
+              <tr>
+                <th scope="col">Particular</th>
+                <th scope="col">Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['Customer name', '[●]'],
+                ['Customer ID', '[●]'],
+                ['Registered email', '[●]'],
+                ['Acceptance event', 'Account creation / Re-acceptance at login'],
+                ['Acceptance method', '[Clickwrap checkbox / Electronic confirmation]'],
+                ['Agreement version accepted', '[●]'],
+                ['Acceptance timestamp', '[●]'],
+                ['IP address and device of acceptance', '[●]'],
+              ].map(([label, val]) => (
+                <tr key={label}>
+                  <th scope="row" className="font-medium text-slate-700 dark:text-slate-200">{label}</th>
+                  <td className="font-mono text-slate-600 dark:text-slate-300">{val}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 body-sm text-slate-700 dark:text-slate-300">
+          By accepting, the Customer confirms review and acceptance of: (1) The Master IP Address Leasing Agreement; (2) Schedule I — Acceptable Use Policy; (3) Schedule II — Upstream Provider Requirements; and (4) The Privacy Policy published on the Platform. Commercial particulars of each order (IP addresses, subnet, designated Brokers, lease period, fees and taxes) are recorded in the Lease Order and tax invoice (Clause 11.1).
+        </p>
+      </article>
     </PolicyShell>
   );
 }
@@ -236,25 +759,29 @@ export function PrivacyPage() {
 
   return (
     <PolicyShell
-      eyebrow="Legal"
+      eyebrow="Legal · Version 1.0 · Effective Date: [●]"
       title="Privacy Policy"
-      intro="How K&I Wealth Tech Private Limited collects, uses, and protects your account, KYC, and connection metadata."
+      intro="How K&I Wealth Tech Private Limited collects, uses, logs, and protects your account, KYC, and connection metadata under Clause 20 and applicable Indian data protection law."
     >
       {[
         {
-          title: 'Account & billing details',
-          body: 'We collect your name, email address, mobile number, and optional GSTIN/PAN (required above ₹2,00,000 incl. GST) solely to provision your static IP, deliver renewal reminders, and issue GST-compliant tax invoices.',
+          title: '1. Account, KYC & tax particulars (Clauses 4.10, 12.8 & 20.1)',
+          body: 'We collect your registered email address, mobile number, and optional GSTIN — plus PAN where required under applicable tax/KYC rules (mandatory before payment on any single invoice exceeding ₹2,00,000 including GST) — to provision services, send renewal notices, run sanctions/KYC screening, and issue GST invoices.',
         },
         {
-          title: 'What traffic we see and what stays private',
-          body: 'Your broker API requests are TLS-encrypted end-to-end between your machine and your broker. We do not inspect request bodies, API keys, access tokens, or order payloads.',
+          title: '2. Zero payload inspection & connection logging (Clause 20.6)',
+          body: 'Your broker API connections are end-to-end TLS-encrypted; the Company does not access or inspect encrypted payloads, API keys, access tokens, or order contents. We log connections made through leased IP addresses (timestamps, source, and destination Broker service) and dashboard actions (such as revealing or copying Access Credentials) for billing, security, abuse prevention, and reconciliation.',
         },
         {
-          title: 'Security & audit logs',
-          body: 'Proxy passwords are stored hashed on data-plane servers. Every dashboard credential reveal, copy action, broker change, and IP allotment is logged for security auditing and regulatory compliance under Clause 8.',
+          title: '3. Lawful disclosures (Clauses 8.5 & 20.2)',
+          body: 'Relevant subscriber and technical records may be shared with Upstream Providers (such as IPXO or LIRs), network operators, payment processors, RIRs, SEBI/exchanges, law enforcement agencies, or competent authorities only where reasonably necessary to investigate abuse, enforce the Agreement, or comply with applicable law.',
+        },
+        {
+          title: '4. Retention & account closure (Clause 14.11)',
+          body: 'Customer-initiated account closure is handled through customer support after settling active Lease Orders, outstanding dues, and Wallet/credit balances. Statutory billing and security logs are retained as required by Indian law.',
         },
       ].map((block) => (
-        <article key={block.title} className="fx-card bg-white p-6">
+        <article key={block.title} className="fx-card p-6">
           <h2 className="h4">{block.title}</h2>
           <p className="mt-2 body-sm">{block.body}</p>
         </article>
@@ -268,25 +795,29 @@ export function RefundsPage() {
 
   return (
     <PolicyShell
-      eyebrow="Legal · Clause 15"
+      eyebrow="Legal · Clauses 10.6, 11.3, 15 & 16.5"
       title="Refund & Cancellation Policy"
       intro={pricingCopy.smallPrint}
     >
       {[
         {
-          title: 'Non-refundable once allotted',
-          body: 'Under Clause 15 of the Master IP Address Leasing Agreement, static IPs are dedicated, non-transferable resources allotted exclusively to you; subscriptions cannot be refunded or prorated back once an IP is allotted.',
+          title: 'Non-refundable once allotted (Clauses 15.1–15.2 & 10.6)',
+          body: 'Fees paid for a Lease Period are non-refundable once the relevant IP addresses have been allotted — including where you no longer need them, terminate early without cause, or a designated Broker does not support, accept, or continue accepting the IP addresses (including IPv6). Always check Broker support before ordering.',
         },
         {
-          title: 'Exceptions under Clauses 15.3 & 15.5–15.6',
-          body: 'If you are charged twice for the same order (duplicate payment) or QuantBridge is unable to allot your static IP within the 48-hour maximum provisioning SLA, contact support with your order reference for a full refund to the original payment method.',
+          title: 'Provisioning failure within 48 hours (Clauses 11.3 & 15.3)',
+          body: 'Ordinarily IP addresses are allotted straight away. Where the Company is unable to complete allotment within 48 hours of payment confirmation due to circumstances within its reasonable control, it may offer replacement IP addresses, service credits, or a refund of the affected unutilised portion.',
         },
         {
-          title: '7-day allotment condition window',
-          body: 'Under Clause 16, notify support within 7 days of initial allotment if an assigned IP fails basic connectivity specifications.',
+          title: 'Upstream discontinuation & duplicate payments (Clauses 15.5–15.7)',
+          body: 'If an Upstream Provider withdraws your IP block and no reasonably acceptable replacement is available, the Company may refund the prepaid unutilised Lease Period (net of amounts due). Verified duplicate or erroneous charges are refunded to the original payment method.',
+        },
+        {
+          title: '7-day allotment-condition window (Clause 16.5)',
+          body: 'IP addresses are provided "as is" and "as available" as at allotment. Any claim regarding IP condition as at allotment must be raised within seven (7) days of allotment; otherwise the IPs are deemed accepted.',
         },
       ].map((block) => (
-        <article key={block.title} className="fx-card bg-white p-6">
+        <article key={block.title} className="fx-card p-6">
           <h2 className="h4">{block.title}</h2>
           <p className="mt-2 body-sm">{block.body}</p>
         </article>
@@ -300,29 +831,40 @@ export function AcceptableUsePage() {
 
   return (
     <PolicyShell
-      eyebrow="Legal · Clauses 4–9"
+      eyebrow="Legal · Clauses 5–9 & Schedule I"
       title="Acceptable Use Policy"
-      intro="Rules keeping QuantBridge dedicated static IPs clean, trusted by Indian brokers, and compliant with SEBI guidelines."
+      intro="Schedule I of the Master IP Address Leasing Agreement governing lawful, broker-designated use of QuantBridge dedicated static IPs."
     >
-      {[
-        {
-          title: 'Authorised broker API use only',
-          body: 'Your static IP only forwards connections to brokers attached to your IP, for trading by you and your immediate family (self, spouse, dependent children, dependent parents).',
-        },
-        {
-          title: 'Zero tolerance for abuse',
-          body: 'Spam, phishing, malware, DDoS, port scanning, network intrusion, unlawful/sanctioned activity, unlicensed gambling, IP hijacking, or third-party proxy reselling results in immediate suspension under Clauses 5–6.',
-        },
-        {
-          title: '24-hour abuse response SLA',
-          body: 'Customers must respond to any upstream or regulatory abuse notice within 24 hours under Clause 7.',
-        },
-      ].map((block) => (
-        <article key={block.title} className="fx-card bg-white p-6">
-          <h2 className="h4">{block.title}</h2>
-          <p className="mt-2 body-sm">{block.body}</p>
-        </article>
-      ))}
+      <article className="fx-card p-6">
+        <h2 className="h4">Designated broker &amp; family boundaries (Clauses 5.2(m), 6 &amp; 10.2–10.4)</h2>
+        <p className="mt-2 body-sm">
+          Leased IP addresses are restricted technically and contractually to the Broker(s) designated on your account for trading by you and your immediate family (self, spouse, dependent children, dependent parents). Using or attempting to use an IP with an undesignated broker or service, or reselling/sub-leasing/sharing with third parties, is a material breach resulting in suspension or termination without refund.
+        </p>
+      </article>
+
+      <article className="fx-card p-6">
+        <h2 className="h4">Prohibited activities (Schedule I, Part B, items 1–15)</h2>
+        <ul className="mt-2.5 space-y-1.5 body-sm text-slate-700 dark:text-slate-300">
+          {scheduleOneProhibited.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </article>
+
+      <article className="fx-card p-6">
+        <h2 className="h4">24-hour abuse response SLA &amp; enforcement (Clauses 7.7 &amp; 13, Schedule I Part C–D)</h2>
+        <p className="mt-2 body-sm">
+          Customers must acknowledge and respond to any abuse notice or investigation request from QuantBridge within 24 hours (or sooner if required by an Upstream Provider or competent authority), bear reasonable remediation/delisting costs where attributable, and note that urgent threats may result in immediate suspension without prior notice.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-4 text-sm">
+          <Link to={routes.graceSuspension} className="link-underline">
+            Grace Period &amp; Suspension →
+          </Link>
+          <Link to={routes.terms} className="link-underline">
+            Full Master Agreement →
+          </Link>
+        </div>
+      </article>
     </PolicyShell>
   );
 }
@@ -332,34 +874,34 @@ export function GraceSuspensionPage() {
 
   return (
     <PolicyShell
-      eyebrow="Legal · Clauses 12 & 14"
+      eyebrow="Legal · Clauses 11.6–11.9, 13 & 14"
       title="Grace Period & Suspension Policy"
-      intro="How renewals, the 3-day grace window, credential disabling, and IP quarantine work."
+      intro="How renewals, the 3-day Grace Period, disabled credentials, broker deregistration, and IP quarantine work."
     >
       {[
         {
-          title: 'No auto-renewal & advance reminders',
-          body: 'Plans never auto-debit. QuantBridge emails reminders 7, 3, and 1 day before your plan expires.',
+          title: 'No auto-renewal & courtesy reminders (Clause 11.6)',
+          body: 'QuantBridge never auto-renews or auto-charges your card or UPI. Renewal occurs only when you initiate and complete payment. Reminder emails sent 7, 3, and 1 day before expiry are a courtesy only.',
         },
         {
-          title: '3-day grace period (Clause 12)',
-          body: 'Once expired, proxy credentials stop working immediately. Your static IP stays reserved for 3 days so you can renew and keep the exact same IP; when renewed during grace, the new term starts on the payment date.',
+          title: '3-day Grace Period & credential disabling (Clauses 1.16 & 11.7)',
+          body: 'Between expiry and renewal, your Access Credentials remain disabled so orders cannot route through an expired IP. You have a 3-day Grace Period after expiry to renew and keep the exact same IP address; when renewed during the Grace Period, the renewed Lease Period starts on the date of payment (not the previous expiry date).',
         },
         {
-          title: 'Post-grace release & quarantine',
-          body: 'If not renewed within 3 days, the IP is released and placed in quarantine before being allocated again. Remember to remove expired IPs from your broker portal as needed.',
+          title: 'Post-grace release, quarantine & broker deregistration (Clauses 11.8 & 14.4)',
+          body: 'If not renewed within the 3-day Grace Period, the IP address is released, may be quarantined for remediation (Clause 14.10), and may thereafter be allotted to another customer. Upon expiry or termination, you must remove the IP address from each designated Broker’s API or static-IP whitelisting settings; any risk from leaving a terminated IP registered with a Broker rests with you (Clause 14.4(g)).',
         },
         {
-          title: 'Related policy pages',
-          body: 'Review the full Master IP Address Leasing Agreement or Refunds Policy for complete details.',
+          title: 'Suspension triggers (Clause 13)',
+          body: 'Access may be suspended or disabled immediately without prior notice upon non-payment, chargeback, AUP/Agreement breach, blacklisting, upstream/RIR/authority direction, failure to assist in an abuse investigation, or attempted access to an undesignated broker.',
         },
       ].map((block, idx) => (
-        <article key={block.title} className="fx-card bg-white p-6">
+        <article key={block.title} className="fx-card p-6">
           <h2 className="h4">{block.title}</h2>
           <p className="mt-2 body-sm">{block.body}</p>
           {idx === 3 ? (
-            <div className="mt-3 flex gap-4 text-sm">
-              <Link to={routes.terms} className="link-underline">Read Terms →</Link>
+            <div className="mt-3 flex flex-wrap gap-4 text-sm">
+              <Link to={routes.terms} className="link-underline">Read full Master Agreement →</Link>
               <Link to={routes.refunds} className="link-underline">Read Refunds →</Link>
             </div>
           ) : null}

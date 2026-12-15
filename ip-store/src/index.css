@@ -51,62 +51,161 @@
         rgba(5, 7, 13, 0.36) 100%
       );
 
-    /* Soft Pastel-Fintech Gradient Bands (#ECFDF5, #F0F9FF, #EEF2FF) */
-    --bg-section-hero-base: #ecfdf5;
+    /* Soft Fintech Alternating Tints anchored to #F8FAFC (Indigo / Mint / Sky) */
+    --bg-section-hero-base: #f8fafc;
     --bg-section-hero:
-      radial-gradient(ellipse 75% 60% at 15% -5%, rgba(16, 185, 129, 0.12), transparent 65%),
-      radial-gradient(ellipse 65% 55% at 88% 8%, rgba(56, 189, 248, 0.12), transparent 62%),
-      linear-gradient(165deg, #ecfdf5 0%, #f0f9ff 52%, #eef2ff 100%);
+      radial-gradient(ellipse 75% 60% at 15% -5%, rgba(16, 185, 129, 0.1), transparent 65%),
+      radial-gradient(ellipse 65% 55% at 88% 8%, rgba(56, 189, 248, 0.09), transparent 62%),
+      linear-gradient(165deg, #f3faf7 0%, #f8fafc 52%, #f1f4fc 100%);
 
-    --bg-section-indigo-base: #eef2ff;
+    --bg-section-indigo-base: #f2f5fc;
     --bg-section-indigo:
-      radial-gradient(ellipse 70% 50% at 85% 12%, rgba(99, 102, 241, 0.09), transparent 65%),
-      radial-gradient(ellipse 55% 45% at 10% 90%, rgba(16, 185, 129, 0.07), transparent 60%),
-      linear-gradient(180deg, #eef2ff 0%, #f0f9ff 56%, #eef2ff 100%);
+      radial-gradient(ellipse 70% 50% at 85% 12%, rgba(99, 102, 241, 0.08), transparent 65%),
+      radial-gradient(ellipse 55% 45% at 10% 90%, rgba(16, 185, 129, 0.05), transparent 60%),
+      linear-gradient(180deg, #f1f4fc 0%, #f8fafc 56%, #f0f4fc 100%);
 
-    --bg-section-mint-base: #ecfdf5;
+    --bg-section-mint-base: #effaf5;
     --bg-section-mint:
-      radial-gradient(ellipse 70% 55% at 12% 10%, rgba(16, 185, 129, 0.12), transparent 62%),
-      radial-gradient(ellipse 60% 45% at 90% 85%, rgba(56, 189, 248, 0.08), transparent 60%),
-      linear-gradient(180deg, #ecfdf5 0%, #f3fdf9 54%, #ecf9f5 100%);
+      radial-gradient(ellipse 70% 55% at 12% 10%, rgba(16, 185, 129, 0.1), transparent 62%),
+      radial-gradient(ellipse 60% 45% at 90% 85%, rgba(56, 189, 248, 0.06), transparent 60%),
+      linear-gradient(180deg, #eefaf4 0%, #f8fafc 56%, #edf9f3 100%);
 
-    --bg-section-warm-base: #f0f9ff;
+    --bg-section-warm-base: #f2f7fc;
     --bg-section-warm:
-      radial-gradient(ellipse 65% 50% at 84% 10%, rgba(56, 189, 248, 0.1), transparent 62%),
-      radial-gradient(ellipse 55% 50% at 14% 92%, rgba(16, 185, 129, 0.08), transparent 65%),
-      linear-gradient(180deg, #f0f9ff 0%, #f5f9ff 54%, #eef2ff 100%);
+      radial-gradient(ellipse 65% 50% at 84% 10%, rgba(56, 189, 248, 0.09), transparent 62%),
+      radial-gradient(ellipse 55% 50% at 14% 92%, rgba(99, 102, 241, 0.06), transparent 65%),
+      linear-gradient(180deg, #f1f7fc 0%, #f8fafc 56%, #f0f4fc 100%);
 
-    --bg-section-sky-base: #f0f9ff;
+    --bg-section-sky-base: #f0f7fc;
     --bg-section-sky:
-      radial-gradient(ellipse 70% 50% at 88% 12%, rgba(56, 189, 248, 0.12), transparent 62%),
-      radial-gradient(ellipse 55% 45% at 14% 85%, rgba(16, 185, 129, 0.09), transparent 62%),
-      linear-gradient(180deg, #f0f9ff 0%, #f4faff 54%, #ebf5ff 100%);
+      radial-gradient(ellipse 70% 50% at 88% 12%, rgba(56, 189, 248, 0.11), transparent 62%),
+      radial-gradient(ellipse 55% 45% at 14% 85%, rgba(16, 185, 129, 0.07), transparent 62%),
+      linear-gradient(180deg, #eef6fc 0%, #f8fafc 56%, #edf5fc 100%);
 
-    --bg-section-pricing-base: #ecfdf5;
+    --bg-section-pricing-base: #effaf5;
     --bg-section-pricing:
-      radial-gradient(ellipse 75% 50% at 50% 0%, rgba(16, 185, 129, 0.12), transparent 65%),
-      radial-gradient(ellipse 60% 45% at 90% 90%, rgba(99, 102, 241, 0.09), transparent 65%),
-      linear-gradient(180deg, #ecfdf5 0%, #f0f9ff 52%, #eef2ff 100%);
+      radial-gradient(ellipse 75% 50% at 50% 0%, rgba(16, 185, 129, 0.1), transparent 65%),
+      radial-gradient(ellipse 60% 45% at 90% 90%, rgba(99, 102, 241, 0.07), transparent 65%),
+      linear-gradient(180deg, #eefaf4 0%, #f8fafc 52%, #f1f4fc 100%);
 
-    --bg-section-paper-base: #f0f9ff;
+    --bg-section-paper-base: #f8fafc;
     --bg-section-paper:
-      radial-gradient(ellipse 70% 45% at 15% 0%, rgba(16, 185, 129, 0.08), transparent 60%),
-      radial-gradient(ellipse 65% 45% at 90% 15%, rgba(56, 189, 248, 0.09), transparent 60%),
-      linear-gradient(180deg, #f0f9ff 0%, #eef2ff 100%);
+      radial-gradient(ellipse 70% 45% at 15% 0%, rgba(16, 185, 129, 0.07), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 90% 15%, rgba(56, 189, 248, 0.08), transparent 60%),
+      linear-gradient(180deg, #f2f7fc 0%, #f8fafc 54%, #f1f4fc 100%);
 
-    /* Dark Card & Dark Section Band Gradients (#05070D to #0D2B26) */
-    --bg-surface-dark-base: #05070d;
+    /* Dark Card & Dark Section Band Gradients (#0A0E1D to #111322) */
+    --bg-surface-dark-base: #111322;
     --bg-surface-dark:
-      radial-gradient(70% 75% at 100% 0%, rgba(16, 185, 129, 0.18) 0%, rgba(16, 185, 129, 0) 70%),
-      radial-gradient(60% 65% at 0% 100%, rgba(56, 189, 248, 0.1) 0%, rgba(56, 189, 248, 0) 70%),
-      linear-gradient(140deg, #05070d 0%, #091727 52%, #0d2b26 100%);
+      radial-gradient(70% 75% at 100% 0%, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0) 70%),
+      radial-gradient(60% 65% at 0% 100%, rgba(20, 184, 166, 0.1) 0%, rgba(20, 184, 166, 0) 70%),
+      linear-gradient(145deg, #0b0e1a 0%, #111322 58%, #0f1d24 100%);
     --bg-section-dark-band:
       radial-gradient(65% 65% at 88% 12%, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0) 70%),
-      linear-gradient(135deg, #05070d 0%, #091626 52%, #0d2b26 100%);
+      linear-gradient(135deg, #0a0e1d 0%, #111322 60%, #0f1f26 100%);
 
     /* Architectural Grid Overlay Tokens */
     --bg-grid-light-line: rgba(15, 23, 42, 0.036);
     --bg-grid-dark-line: rgba(255, 255, 255, 0.042);
+
+    /* Theme-Adaptive Inline SVG Diagram Tokens */
+    --diagram-surface: #ffffff;
+    --diagram-card: #f8fafc;
+    --diagram-border: #cbd5e1;
+    --diagram-mint: #ecfdf5;
+    --diagram-mint-border: #10b981;
+    --diagram-rose: #fff1f2;
+    --diagram-rose-border: #f43f5e;
+    --diagram-indigo: #eef2ff;
+    --diagram-indigo-border: #6366f1;
+    --diagram-sky: #f0f9ff;
+    --diagram-sky-border: #0ea5e9;
+    --diagram-amber: #fffbeb;
+    --diagram-amber-border: #f59e0b;
+    --diagram-ink: #0f172a;
+    --diagram-muted: #475569;
+    --diagram-subtle: #64748b;
+    --diagram-emerald: #047857;
+    --diagram-rose-text: #be123c;
+    --diagram-indigo-text: #4338ca;
+    --diagram-line: #e2e8f0;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+
+    --bg-page-body: #111322;
+    --bg-hero-exit-fade: linear-gradient(
+      180deg,
+      rgba(10, 14, 29, 0) 0%,
+      rgba(14, 17, 34, 0.65) 55%,
+      var(--bg-section-indigo-base) 100%
+    );
+
+    --bg-section-hero-base: #111322;
+    --bg-section-hero:
+      radial-gradient(ellipse 75% 60% at 15% -5%, rgba(16, 185, 129, 0.13), transparent 65%),
+      radial-gradient(ellipse 65% 55% at 88% 8%, rgba(56, 189, 248, 0.09), transparent 62%),
+      linear-gradient(165deg, #111322 0%, #14192e 55%, #111d29 100%);
+
+    --bg-section-indigo-base: #111322;
+    --bg-section-indigo:
+      radial-gradient(ellipse 70% 50% at 85% 12%, rgba(99, 102, 241, 0.13), transparent 65%),
+      radial-gradient(ellipse 55% 45% at 10% 90%, rgba(16, 185, 129, 0.07), transparent 60%),
+      linear-gradient(180deg, #111322 0%, #161a32 56%, #111322 100%);
+
+    --bg-section-mint-base: #111322;
+    --bg-section-mint:
+      radial-gradient(ellipse 70% 55% at 12% 10%, rgba(16, 185, 129, 0.12), transparent 62%),
+      radial-gradient(ellipse 60% 45% at 90% 85%, rgba(20, 184, 166, 0.08), transparent 60%),
+      linear-gradient(180deg, #111322 0%, #121f27 54%, #111322 100%);
+
+    --bg-section-warm-base: #111322;
+    --bg-section-warm:
+      radial-gradient(ellipse 65% 50% at 84% 10%, rgba(56, 189, 248, 0.1), transparent 62%),
+      radial-gradient(ellipse 55% 50% at 14% 92%, rgba(99, 102, 241, 0.08), transparent 65%),
+      linear-gradient(180deg, #111322 0%, #14192d 54%, #111322 100%);
+
+    --bg-section-sky-base: #111322;
+    --bg-section-sky:
+      radial-gradient(ellipse 70% 50% at 88% 12%, rgba(56, 189, 248, 0.11), transparent 62%),
+      radial-gradient(ellipse 55% 45% at 14% 85%, rgba(16, 185, 129, 0.08), transparent 62%),
+      linear-gradient(180deg, #111322 0%, #131c30 54%, #111322 100%);
+
+    --bg-section-pricing-base: #111322;
+    --bg-section-pricing:
+      radial-gradient(ellipse 75% 50% at 50% 0%, rgba(16, 185, 129, 0.12), transparent 65%),
+      radial-gradient(ellipse 60% 45% at 90% 90%, rgba(99, 102, 241, 0.1), transparent 65%),
+      linear-gradient(180deg, #111322 0%, #131b2c 52%, #111322 100%);
+
+    --bg-section-paper-base: #111322;
+    --bg-section-paper:
+      radial-gradient(ellipse 70% 45% at 15% 0%, rgba(16, 185, 129, 0.09), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 90% 15%, rgba(56, 189, 248, 0.09), transparent 60%),
+      linear-gradient(180deg, #111322 0%, #15192d 100%);
+
+    --bg-grid-light-line: rgba(148, 163, 184, 0.055);
+
+    --diagram-surface: #171a2e;
+    --diagram-card: #1d2138;
+    --diagram-border: #2c3252;
+    --diagram-mint: #0e2924;
+    --diagram-mint-border: #34d399;
+    --diagram-rose: #2b1420;
+    --diagram-rose-border: #fb7185;
+    --diagram-indigo: #1a1f3f;
+    --diagram-indigo-border: #818cf8;
+    --diagram-sky: #0f253c;
+    --diagram-sky-border: #38bdf8;
+    --diagram-amber: #291e10;
+    --diagram-amber-border: #fbbf24;
+    --diagram-ink: #f8fafc;
+    --diagram-muted: #cbd5e1;
+    --diagram-subtle: #94a3b8;
+    --diagram-emerald: #34d399;
+    --diagram-rose-text: #fda4af;
+    --diagram-indigo-text: #a5b4fc;
+    --diagram-line: #272d47;
   }
 
   *,
@@ -128,7 +227,7 @@
   }
 
   body {
-    @apply text-slate-700 antialiased;
+    @apply text-slate-700 dark:text-slate-300 antialiased;
     background-color: var(--bg-page-body);
     font-family: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     text-rendering: optimizeLegibility;
@@ -138,7 +237,7 @@
   }
 
   ::selection {
-    @apply bg-mint-200 text-ink;
+    @apply bg-mint-200 text-ink dark:bg-emerald-500/30 dark:text-white;
   }
 
   :focus-visible {
@@ -151,7 +250,7 @@
   h2,
   h3,
   h4 {
-    @apply font-display font-semibold text-ink;
+    @apply font-display font-semibold text-ink dark:text-slate-50;
     overflow-wrap: break-word;
     word-wrap: break-word;
     text-wrap: balance;
@@ -181,7 +280,7 @@
   /* ---------------- type roles ---------------- */
 
   .h1 {
-    @apply font-display font-bold leading-[1.06] tracking-[-0.03em] text-ink;
+    @apply font-display font-bold leading-[1.06] tracking-[-0.03em] text-ink dark:text-slate-50;
     font-size: clamp(2rem, 1.35rem + 3vw, 3.65rem);
     overflow-wrap: break-word;
     word-wrap: break-word;
@@ -189,7 +288,7 @@
   }
 
   .h2 {
-    @apply font-display font-bold leading-[1.15] tracking-[-0.025em] text-ink;
+    @apply font-display font-bold leading-[1.15] tracking-[-0.025em] text-ink dark:text-slate-50;
     font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.35rem);
     overflow-wrap: break-word;
     word-wrap: break-word;
@@ -197,50 +296,55 @@
   }
 
   .h3 {
-    @apply font-display text-lg font-semibold leading-snug tracking-[-0.015em] text-ink sm:text-[20px];
+    @apply font-display text-lg font-semibold leading-snug tracking-[-0.015em] text-ink dark:text-slate-50 sm:text-[20px];
     overflow-wrap: break-word;
     word-wrap: break-word;
   }
 
   .h4 {
-    @apply font-display text-[17px] font-semibold leading-snug tracking-[-0.01em] text-ink sm:text-[18px];
+    @apply font-display text-[17px] font-semibold leading-snug tracking-[-0.01em] text-ink dark:text-slate-100 sm:text-[18px];
   }
 
   .eyebrow {
-    @apply font-display text-[12px] font-semibold uppercase tracking-[0.1em] text-green-700;
+    @apply font-display text-[12px] font-semibold uppercase tracking-[0.1em] text-green-700 dark:text-emerald-400;
   }
 
   /* Bold label, as the copy deck marks them ("Label:", "Sub:", "Small print:"). */
   .label {
-    @apply text-sm font-semibold text-slate-800;
+    @apply text-sm font-semibold text-slate-800 dark:text-slate-200;
   }
 
   .body-lg {
-    @apply text-base leading-[1.65] text-slate-600 sm:text-[17px];
+    @apply text-base leading-[1.65] text-slate-600 dark:text-slate-300 sm:text-[17px];
   }
 
   .body {
-    @apply text-[15.5px] leading-[1.65] text-slate-600;
+    @apply text-[15.5px] leading-[1.65] text-slate-600 dark:text-slate-300;
   }
 
   .body-sm {
-    @apply text-[15px] leading-[1.6] text-slate-600;
+    @apply text-[15px] leading-[1.6] text-slate-600 dark:text-slate-300;
   }
 
   .small {
-    @apply text-sm leading-relaxed text-slate-500;
+    @apply text-sm leading-relaxed text-slate-500 dark:text-slate-400;
   }
 
   .footnote {
-    @apply text-[13px] leading-relaxed text-slate-500;
+    @apply text-[13px] leading-relaxed text-slate-500 dark:text-slate-400;
   }
 
   /* ---------------- surfaces ---------------- */
 
   .card {
-    @apply max-w-full rounded-2xl bg-white text-left transition-all duration-200 ease-out;
+    @apply max-w-full rounded-2xl bg-white dark:bg-[#171A2E] text-left transition-all duration-200 ease-out;
     border: 1px solid rgba(226, 232, 240, 0.9);
     box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+  }
+
+  .dark .card {
+    border-color: rgba(148, 163, 184, 0.18);
+    box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.55);
   }
 
   .num {
@@ -248,11 +352,11 @@
   }
 
   .link-underline {
-    @apply inline-flex max-w-full flex-wrap items-center gap-1.5 font-medium text-green-700 underline decoration-emerald-500/35 decoration-1 underline-offset-4 transition-colors duration-150 ease-smooth hover:text-emerald-800 hover:decoration-emerald-700;
+    @apply inline-flex max-w-full flex-wrap items-center gap-1.5 font-medium text-green-700 underline decoration-emerald-500/35 decoration-1 underline-offset-4 transition-colors duration-150 ease-smooth hover:text-emerald-800 hover:decoration-emerald-700 dark:text-emerald-400 dark:decoration-emerald-400/40 dark:hover:text-emerald-300 dark:hover:decoration-emerald-300;
   }
 
   .nav-link {
-    @apply whitespace-nowrap shrink-0 rounded-md px-2.5 py-1.5 text-[14px] font-medium text-slate-600 transition-colors duration-150 ease-smooth hover:text-ink;
+    @apply whitespace-nowrap shrink-0 rounded-md px-2.5 py-1.5 text-[14px] font-medium text-slate-600 transition-colors duration-150 ease-smooth hover:text-ink dark:text-slate-300 dark:hover:text-white;
   }
 
   .table-wrap,
@@ -268,15 +372,15 @@
   }
 
   .doc-table thead th {
-    @apply border-b border-slate-200 bg-slate-50/90 px-4 py-3.5 align-bottom text-[12px] font-semibold uppercase tracking-[0.08em] text-slate-500;
+    @apply border-b border-slate-200 bg-slate-50/90 px-4 py-3.5 align-bottom text-[12px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:border-slate-700/70 dark:bg-slate-900/70 dark:text-slate-400;
   }
 
   .doc-table tbody th {
-    @apply border-b border-slate-200/80 px-4 py-4 align-top text-sm font-semibold text-ink sm:text-[15px];
+    @apply border-b border-slate-200/80 px-4 py-4 align-top text-sm font-semibold text-ink dark:border-slate-800/80 dark:text-slate-100 sm:text-[15px];
   }
 
   .doc-table tbody td {
-    @apply border-b border-slate-200/80 px-4 py-4 align-top text-sm text-slate-600 sm:text-[15px];
+    @apply border-b border-slate-200/80 px-4 py-4 align-top text-sm text-slate-600 dark:border-slate-800/80 dark:text-slate-300 sm:text-[15px];
   }
 
   .doc-table tbody tr:last-child th,
@@ -285,7 +389,7 @@
   }
 
   .doc-table tbody tr {
-    @apply transition-colors duration-150 ease-smooth hover:bg-slate-50/80;
+    @apply transition-colors duration-150 ease-smooth hover:bg-slate-50/80 dark:hover:bg-white/[0.03];
   }
 
   /* ---------------- fintech architectural & layered surfaces ---------------- */
@@ -371,6 +475,16 @@
     color: #334155;
   }
 
+  .dark .bg-fintech-hero,
+  .dark .bg-fintech-indigo,
+  .dark .bg-fintech-mint,
+  .dark .bg-fintech-warm,
+  .dark .bg-fintech-sky,
+  .dark .bg-fintech-pricing,
+  .dark .bg-fintech-paper {
+    color: #cbd5e1;
+  }
+
   .bg-fintech-dark-band {
     background-color: var(--bg-surface-dark-base);
     background-image: var(--bg-section-dark-band);
@@ -391,7 +505,7 @@
 
   /* High-craft fintech bento card with smooth upward lift on hover/click and clean return down. */
   .fx-card {
-    @apply max-w-full rounded-2xl bg-white text-left;
+    @apply max-w-full rounded-2xl bg-white dark:bg-[#171A2E] text-left;
     border: 1px solid rgba(203, 213, 225, 0.78);
     box-shadow:
       0 1px 2px rgba(15, 23, 42, 0.04),
@@ -404,12 +518,38 @@
     will-change: transform;
   }
 
+  .dark .fx-card {
+    border-color: rgba(148, 163, 184, 0.18);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.3),
+      0 14px 32px -12px rgba(0, 0, 0, 0.65);
+  }
+
   .fx-card:hover {
     transform: translate3d(0, -6px, 0);
     border-color: rgba(16, 185, 129, 0.48);
     box-shadow:
       0 8px 18px -6px rgba(16, 185, 129, 0.12),
       0 22px 42px -14px rgba(15, 23, 42, 0.14);
+  }
+
+  .dark .fx-card:hover {
+    border-color: rgba(52, 211, 153, 0.45);
+    box-shadow:
+      0 10px 22px -6px rgba(16, 185, 129, 0.16),
+      0 24px 48px -14px rgba(0, 0, 0, 0.75);
+  }
+
+  /* Printable GST tax invoice sheet keeps paper contrast regardless of UI theme. */
+  .invoice-paper {
+    background-color: #ffffff;
+    color: #090d16;
+  }
+  .invoice-paper h1,
+  .invoice-paper h2,
+  .invoice-paper h3,
+  .invoice-paper h4 {
+    color: #090d16;
   }
 
   /* Inside TiltCard, let outer .tilt-hover-float handle vertical hover lift cleanly. */
@@ -725,6 +865,10 @@
   .grid-noise {
     background-image: radial-gradient(rgba(11, 18, 32, 0.06) 1px, transparent 1px);
     background-size: 22px 22px;
+  }
+
+  .dark .grid-noise {
+    background-image: radial-gradient(rgba(226, 232, 240, 0.07) 1px, transparent 1px);
   }
 
   /* Scroll reveal: slow, silky 3D perspective glide across sections and grids. */

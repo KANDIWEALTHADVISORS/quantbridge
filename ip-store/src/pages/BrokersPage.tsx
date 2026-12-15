@@ -111,7 +111,7 @@ export function BrokersPage() {
         }
       />
 
-      <section className="bg-fintech-mint border-b border-slate-200 py-10 sm:py-12">
+      <section className="bg-fintech-mint border-b border-slate-200 py-10 dark:border-white/10 sm:py-12">
         <div className="shell space-y-6">
           <Reveal>
             <RoutingDiagram variant="light" />
@@ -138,8 +138,8 @@ export function BrokersPage() {
               <TiltCard key={step.num} maxTilt={3} className="h-full">
                 <div className="fx-card flex h-full flex-col justify-between p-6">
                   <div>
-                    <span className="font-mono text-xs font-semibold text-emerald-700 num">{step.num}</span>
-                    <h2 className="h4 mt-2.5 text-ink">{step.title}</h2>
+                    <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 num">{step.num}</span>
+                    <h2 className="h4 mt-2.5 text-ink dark:text-slate-100">{step.title}</h2>
                     <p className="body-sm mt-2">{step.body}</p>
                   </div>
                 </div>
@@ -148,11 +148,11 @@ export function BrokersPage() {
           </Reveal>
 
           {/* Split Interactive Protocol & Route Simulator */}
-          <Reveal delay={80} className="fx-card bg-white p-5 sm:p-7">
+          <Reveal delay={80} className="fx-card bg-white p-5 dark:bg-[#0D1628] sm:p-7">
             <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
               <div className="min-w-0">
                 <p className="eyebrow">Interactive route simulator</p>
-                <h2 className="h3 mt-2 text-ink">Compare how brokers see each route</h2>
+                <h2 className="h3 mt-2 text-ink dark:text-slate-100">Compare how brokers see each route</h2>
                 <p className="body-sm mt-2">
                   Switch between a dedicated QuantBridge address and a standard home internet connection.
                 </p>
@@ -175,16 +175,16 @@ export function BrokersPage() {
                           'flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all duration-200 ease-smooth',
                           active
                             ? mode.allowed
-                              ? 'border-emerald-600 bg-gradient-to-r from-[#ECFDF5] to-[#EEF2FF]/60 ring-2 ring-emerald-500/25'
-                              : 'border-rose-400 bg-rose-50/70 ring-2 ring-rose-400/20'
-                            : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50',
+                              ? 'border-emerald-600 bg-gradient-to-r from-[#ECFDF5] to-[#EEF2FF]/60 ring-2 ring-emerald-500/25 dark:border-emerald-400 dark:from-emerald-950/60 dark:to-indigo-950/40'
+                              : 'border-rose-400 bg-rose-50/70 ring-2 ring-rose-400/20 dark:border-rose-400/70 dark:bg-rose-950/45'
+                            : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/25 dark:hover:bg-white/[0.06]',
                         )}
                       >
-                        <span className="min-w-0 font-display text-sm font-semibold text-ink">{mode.label}</span>
+                        <span className="min-w-0 font-display text-sm font-semibold text-ink dark:text-slate-100">{mode.label}</span>
                         <span
                           className={cn(
                             'whitespace-nowrap shrink-0 font-mono text-xs font-medium num',
-                            mode.allowed ? 'text-emerald-700' : 'text-rose-700',
+                            mode.allowed ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300',
                           )}
                         >
                           {mode.statusNote}
@@ -296,7 +296,7 @@ export function BrokersPage() {
 
       <BrokerCheck />
 
-      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 sm:py-16">
+      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
         <div className="shell">
           <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -350,8 +350,8 @@ export function BrokersPage() {
                               isHovered
                                 ? 'z-10 -translate-y-1.5 scale-[1.03] border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
                                 : hasHover
-                                  ? 'scale-[0.97] border-slate-200/60 bg-white/60 opacity-40 grayscale-[35%] shadow-none'
-                                  : 'border-slate-200/75 bg-white/75 opacity-80 shadow-xs',
+                                  ? 'scale-[0.97] border-slate-200/60 bg-white/60 opacity-40 grayscale-[35%] shadow-none dark:border-white/10 dark:bg-[#0D1628]/50'
+                                  : 'border-slate-200/75 bg-white/75 opacity-80 shadow-xs dark:border-white/10 dark:bg-[#0D1628]/85',
                             )}
                           >
                             <div>
@@ -368,7 +368,7 @@ export function BrokersPage() {
                                   <span
                                     className={cn(
                                       'truncate font-display text-[16px] font-semibold transition-colors duration-300',
-                                      isHovered ? 'text-white' : 'text-ink',
+                                      isHovered ? 'text-white' : 'text-ink dark:text-slate-100',
                                     )}
                                   >
                                     {broker.name}
@@ -401,7 +401,7 @@ export function BrokersPage() {
                               <p
                                 className={cn(
                                   'mt-4 text-[13.5px] leading-relaxed transition-colors duration-300',
-                                  isHovered ? 'text-slate-300' : 'text-slate-600',
+                                  isHovered ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300',
                                 )}
                               >
                                 {broker.protocols?.includes('ipv6')
@@ -413,13 +413,13 @@ export function BrokersPage() {
                             <div
                               className={cn(
                                 'mt-5 flex items-center justify-between border-t pt-3.5 text-xs transition-colors duration-300',
-                                isHovered ? 'border-white/10' : 'border-slate-100',
+                                isHovered ? 'border-white/10' : 'border-slate-100 dark:border-white/10',
                               )}
                             >
                               <span
                                 className={cn(
                                   'font-medium transition-colors duration-300',
-                                  isHovered ? 'text-emerald-300' : 'text-slate-500',
+                                  isHovered ? 'text-emerald-300' : 'text-slate-500 dark:text-slate-400',
                                 )}
                               >
                                 View {broker.name} setup guide
@@ -428,7 +428,7 @@ export function BrokersPage() {
                                 aria-hidden="true"
                                 className={cn(
                                   'font-mono font-semibold transition-all duration-300 ease-smooth',
-                                  isHovered ? 'translate-x-1 text-emerald-400' : 'text-slate-400',
+                                  isHovered ? 'translate-x-1 text-emerald-400' : 'text-slate-400 dark:text-slate-500',
                                 )}
                               >
                                 →
@@ -456,14 +456,14 @@ export function BrokersPage() {
                         'group flex h-full flex-col justify-between rounded-2xl border p-6 text-left transition-all duration-300 ease-smooth',
                         isHovered
                           ? '-translate-y-1.5 scale-[1.02] border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
-                          : 'border-slate-200/80 bg-white/80 opacity-85 shadow-xs',
+                          : 'border-slate-200/80 bg-white/80 opacity-85 shadow-xs dark:border-white/10 dark:bg-[#0D1628]/85',
                       )}
                     >
                       <div>
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex min-w-0 items-center gap-3">
                             <BrokerLogo id={broker.id} size="md" />
-                            <span className={cn('truncate font-display text-[16px] font-semibold', isHovered ? 'text-white' : 'text-ink')}>
+                            <span className={cn('truncate font-display text-[16px] font-semibold', isHovered ? 'text-white' : 'text-ink dark:text-slate-100')}>
                               {broker.name}
                             </span>
                           </div>
@@ -479,15 +479,15 @@ export function BrokersPage() {
                             ))}
                           </span>
                         </div>
-                        <p className={cn('mt-4 text-[13.5px] leading-relaxed', isHovered ? 'text-slate-300' : 'text-slate-600')}>
+                        <p className={cn('mt-4 text-[13.5px] leading-relaxed', isHovered ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300')}>
                           Supports dedicated IPv4 and IPv6 static IPs for API order whitelisting.
                         </p>
                       </div>
-                      <div className={cn('mt-5 flex items-center justify-between border-t pt-3.5 text-xs', isHovered ? 'border-white/10' : 'border-slate-100')}>
-                        <span className={cn('font-medium', isHovered ? 'text-emerald-300' : 'text-slate-500')}>
+                      <div className={cn('mt-5 flex items-center justify-between border-t pt-3.5 text-xs', isHovered ? 'border-white/10' : 'border-slate-100 dark:border-white/10')}>
+                        <span className={cn('font-medium', isHovered ? 'text-emerald-300' : 'text-slate-500 dark:text-slate-400')}>
                           View {broker.name} setup guide
                         </span>
-                        <span aria-hidden="true" className={cn('font-mono font-semibold', isHovered ? 'text-emerald-400' : 'text-slate-400')}>
+                        <span aria-hidden="true" className={cn('font-mono font-semibold', isHovered ? 'text-emerald-400' : 'text-slate-400 dark:text-slate-500')}>
                           →
                         </span>
                       </div>

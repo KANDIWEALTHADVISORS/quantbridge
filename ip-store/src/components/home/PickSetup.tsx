@@ -13,14 +13,16 @@ const deskQuote = calculateQuote({ protocol: 'ipv4', months: 1, quantity: 10, ex
 
 /** Mini SVG glyph shown inside each persona card. */
 function PersonaGlyph({ index, active }: { index: number; active: boolean }) {
-  const stroke = active ? '#047857' : '#64748B';
-  const fill = active ? '#ECFDF5' : '#F8FAFC';
+  const stroke = active ? 'var(--diagram-emerald)' : 'var(--diagram-subtle)';
+  const fill = active ? 'var(--diagram-mint)' : 'var(--diagram-card)';
   return (
     <span
       aria-hidden="true"
       className={cn(
         'grid h-9 w-9 shrink-0 place-items-center rounded-lg border transition-colors duration-200 ease-smooth',
-        active ? 'border-emerald-300 bg-emerald-50' : 'border-slate-200 bg-white',
+        active
+          ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-400/40 dark:bg-emerald-500/15'
+          : 'border-slate-200 bg-white dark:border-white/15 dark:bg-white/[0.06]',
       )}
     >
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
@@ -33,8 +35,8 @@ function PersonaGlyph({ index, active }: { index: number; active: boolean }) {
           <>
             <rect x="2.5" y="4" width="19" height="16" rx="3" fill={fill} stroke={stroke} strokeWidth="1.5" />
             <path d="M6 9.5h12M6 14.5h12" stroke={stroke} strokeWidth="1.5" strokeLinecap="round" />
-            <circle cx="9" cy="9.5" r="1.8" fill="#fff" stroke={stroke} strokeWidth="1.5" />
-            <circle cx="15" cy="14.5" r="1.8" fill="#fff" stroke={stroke} strokeWidth="1.5" />
+            <circle cx="9" cy="9.5" r="1.8" fill="var(--diagram-surface)" stroke={stroke} strokeWidth="1.5" />
+            <circle cx="15" cy="14.5" r="1.8" fill="var(--diagram-surface)" stroke={stroke} strokeWidth="1.5" />
           </>
         ) : index === 2 ? (
           <>
@@ -78,7 +80,7 @@ function StageFrame({
   const [proxyEnabled, setProxyEnabled] = useState(true);
   const [selectedFamily, setSelectedFamily] = useState(0);
 
-  const codeSnippet = `PROXY_URL = "http://USERNAME:PASSWORD@103.x.x.x:443"\nsession.proxies = {"http": PROXY_URL, "https": PROXY_URL}`;
+  const codeSnippet = `PROXY_URL = "http://USERNAME:PASSWORD@103.x.x.x:8080"\nsession.proxies = {"http": PROXY_URL, "https": PROXY_URL}`;
 
   const handleCopy = async () => {
     onUserInteract();
@@ -108,7 +110,7 @@ function StageFrame({
         <div className="overflow-x-auto rounded-lg border border-white/10 bg-[#050810] p-4 font-mono text-xs leading-relaxed text-slate-200 sm:text-[13px]">
           <div className="text-slate-500"># Send every order through your static IP</div>
           <div className="mt-1 text-emerald-300">
-            PROXY_URL = &quot;http://USER:PASS@103.x.x.x:443&quot;
+            PROXY_URL = &quot;http://USER:PASS@103.x.x.x:8080&quot;
           </div>
           <div className="text-sky-200">
             session.proxies = &#123;&quot;http&quot;: PROXY_URL, &quot;https&quot;: PROXY_URL&#125;
@@ -158,7 +160,7 @@ function StageFrame({
             </div>
             <div className="rounded-lg border border-white/10 bg-[#050810] px-3 py-2.5">
               <span className="block text-[10px] uppercase text-slate-500">Port</span>
-              <span className="mt-0.5 block text-white">443</span>
+              <span className="mt-0.5 block text-white">8080</span>
             </div>
           </div>
 
@@ -300,7 +302,7 @@ export function PickSetup() {
   return (
     <section
       id="pick-your-setup"
-      className="bg-fintech-sky scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-24"
+      className="bg-fintech-sky scroll-mt-[84px] border-b border-slate-200/80 py-16 dark:border-white/10 sm:py-24"
     >
       <div className="shell">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -312,7 +314,7 @@ export function PickSetup() {
           <button
             type="button"
             onClick={() => setIsPaused((p) => !p)}
-            className="inline-flex items-center gap-2 self-start rounded-full border border-slate-300/80 bg-white/85 px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-emerald-500/50 hover:text-ink sm:self-auto"
+            className="inline-flex items-center gap-2 self-start rounded-full border border-slate-300/80 bg-white/85 px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-emerald-500/50 hover:text-ink dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:border-emerald-400/50 dark:hover:text-white sm:self-auto"
           >
             {isPaused ? 'Paused · Resume rotation' : 'Auto-cycling · Pause'}
           </button>
@@ -327,7 +329,7 @@ export function PickSetup() {
             aria-label="Trading setup modes"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
-            className="flex flex-col divide-y divide-slate-300/75 border-y border-slate-300/75"
+            className="flex flex-col divide-y divide-slate-300/75 border-y border-slate-300/75 dark:divide-white/12 dark:border-white/12"
           >
             {pickSetup.personas.map((persona, index) => {
               const active = activeIndex === index;
@@ -337,8 +339,8 @@ export function PickSetup() {
                   className={cn(
                     'relative transition-colors duration-200 ease-smooth',
                     active
-                      ? 'bg-white/90'
-                      : 'hover:bg-white/55',
+                      ? 'bg-white/90 dark:bg-[#0D1628]/95'
+                      : 'hover:bg-white/55 dark:hover:bg-white/[0.04]',
                   )}
                 >
                   <button
@@ -351,18 +353,18 @@ export function PickSetup() {
                     <div className="flex items-center justify-between gap-3">
                       <span className="flex min-w-0 items-center gap-3">
                         <PersonaGlyph index={index} active={active} />
-                        <h3 className="h4 text-ink">{persona.title}</h3>
+                        <h3 className="h4 text-ink dark:text-slate-100">{persona.title}</h3>
                       </span>
                       <span
                         className={cn(
                           'font-mono text-xs font-semibold num',
-                          active ? 'text-emerald-700' : 'text-slate-400',
+                          active ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500',
                         )}
                       >
                         0{index + 1}
                       </span>
                     </div>
-                    <p className="mt-2 body-sm text-slate-600">{persona.body}</p>
+                    <p className="mt-2 body-sm text-slate-600 dark:text-slate-300">{persona.body}</p>
                   </button>
 
                   {persona.to && active ? (

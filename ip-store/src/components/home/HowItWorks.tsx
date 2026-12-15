@@ -10,7 +10,7 @@ export function HowItWorks() {
   const helpBot = useHelpBot();
 
   return (
-    <section id="how-it-works" className="bg-fintech-mint scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-24">
+    <section id="how-it-works" className="bg-fintech-mint scroll-mt-[84px] border-b border-slate-200/80 py-16 dark:border-white/10 sm:py-24">
       <div className="shell">
         <Reveal className="max-w-2xl">
           <p className="eyebrow">{howItWorks.eyebrow}</p>
@@ -26,7 +26,7 @@ export function HowItWorks() {
           <div className="relative">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-4 right-4 top-[19px] hidden h-px bg-gradient-to-r from-emerald-600/45 via-slate-300 to-emerald-600/45 lg:block"
+              className="pointer-events-none absolute left-4 right-4 top-[19px] hidden h-px bg-gradient-to-r from-emerald-600/45 via-slate-300 to-emerald-600/45 dark:via-white/20 lg:block"
             />
             <Reveal
               as="ol"
@@ -38,18 +38,18 @@ export function HowItWorks() {
                   className="group relative w-[82%] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none"
                 >
                   <div className="relative flex items-center justify-between gap-3">
-                    <span className="relative z-10 inline-flex h-10 items-center rounded-full border border-emerald-600/30 bg-white px-3.5 font-mono text-xs font-bold text-emerald-800 shadow-xs transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white num">
+                    <span className="relative z-10 inline-flex h-10 items-center rounded-full border border-emerald-600/30 bg-white px-3.5 font-mono text-xs font-bold text-emerald-800 shadow-xs transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/35 dark:bg-[#0D1628] dark:text-emerald-300 dark:group-hover:border-emerald-400 dark:group-hover:bg-emerald-500 dark:group-hover:text-slate-950 num">
                       Step {String(index + 1).padStart(2, '0')}
                     </span>
                     <span
                       aria-hidden="true"
-                      className="font-display text-4xl font-bold leading-none tracking-[-0.04em] text-emerald-950/15 transition-colors duration-300 ease-smooth group-hover:text-emerald-700/35 num"
+                      className="font-display text-4xl font-bold leading-none tracking-[-0.04em] text-emerald-950/15 transition-colors duration-300 ease-smooth group-hover:text-emerald-700/35 dark:text-emerald-300/15 dark:group-hover:text-emerald-400/40 num"
                     >
                       {String(index + 1).padStart(2, '0')}
                     </span>
                   </div>
-                  <h3 className="mt-5 h4 text-ink">{step.title}</h3>
-                  <p className="mt-2 body-sm text-slate-600">{step.body}</p>
+                  <h3 className="mt-5 h4 text-ink dark:text-slate-100">{step.title}</h3>
+                  <p className="mt-2 body-sm text-slate-600 dark:text-slate-300">{step.body}</p>
                 </li>
               ))}
             </Reveal>
@@ -76,7 +76,7 @@ export function HowItWorks() {
           <button
             type="button"
             onClick={() => helpBot.open()}
-            className="text-sm font-medium text-green-700 underline decoration-green-300 underline-offset-4 transition-colors hover:text-emerald-900"
+            className="text-sm font-medium text-green-700 underline decoration-green-300 underline-offset-4 transition-colors hover:text-emerald-900 dark:text-emerald-400 dark:decoration-emerald-400/40 dark:hover:text-emerald-300"
           >
             Open Help Bot →
           </button>

@@ -9,24 +9,25 @@ import { useHelpBot } from '@/components/ui/HelpBot';
 import { Reveal } from '@/components/ui/Reveal';
 import { cn } from '@/lib/cn';
 
-type TopicId = 'all' | 'eligibility' | 'brokers' | 'pricing' | 'renewals';
+type TopicId =
+  | 'all'
+  | 'Getting started'
+  | 'Safety and speed'
+  | 'Changing things later'
+  | 'Paying and renewing';
 
 const helpTopics: {
   id: Exclude<TopicId, 'all'>;
   title: string;
   subtitle: string;
-  faqIds: string[];
-  activeBg: string;
   iconBg: string;
   icon: JSX.Element;
 }[] = [
   {
-    id: 'eligibility',
-    title: 'Need & SEBI rule',
-    subtitle: 'Do I need one & why brokers ask',
-    faqIds: ['need-one', 'why'],
-    activeBg: 'border-emerald-600 bg-[#ECFDF5]/80 ring-2 ring-emerald-500/30',
-    iconBg: 'border-emerald-200 bg-[#ECFDF5] text-emerald-700',
+    id: 'Getting started',
+    title: 'Getting started',
+    subtitle: 'SEBI rules, home ISPs, brokers & speed',
+    iconBg: 'border-emerald-200 bg-[#ECFDF5] text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
@@ -40,12 +41,24 @@ const helpTopics: {
     ),
   },
   {
-    id: 'brokers',
-    title: 'Brokers & multi-broker',
-    subtitle: 'Supported brokers & extra slots',
-    faqIds: ['brokers', 'several-brokers'],
-    activeBg: 'border-indigo-600 bg-[#EEF2FF]/80 ring-2 ring-indigo-500/30',
-    iconBg: 'border-indigo-200 bg-[#EEF2FF] text-indigo-700',
+    id: 'Safety and speed',
+    title: 'Safety and speed',
+    subtitle: 'Encrypted keys, Mumbai routing & outages',
+    iconBg: 'border-indigo-200 bg-[#EEF2FF] text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="4" y="4" width="16" height="7" rx="1.8" stroke="currentColor" strokeWidth="1.6" />
+        <rect x="4" y="13" width="16" height="7" rx="1.8" stroke="currentColor" strokeWidth="1.6" />
+        <circle cx="8" cy="7.5" r="1" fill="currentColor" />
+        <circle cx="8" cy="16.5" r="1" fill="currentColor" />
+      </svg>
+    ),
+  },
+  {
+    id: 'Changing things later',
+    title: 'Changing things later',
+    subtitle: 'Multi-broker, switching, family & desks',
+    iconBg: 'border-teal-200 bg-[#D1FAE5]/55 text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/15 dark:text-teal-300',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <rect x="3" y="5" width="7" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
@@ -56,32 +69,14 @@ const helpTopics: {
     ),
   },
   {
-    id: 'pricing',
-    title: 'Pricing & setup speed',
-    subtitle: 'IPv4/IPv6 rates & 4-step launch',
-    faqIds: ['price', 'setup'],
-    activeBg: 'border-sky-600 bg-[#E0F2FE]/80 ring-2 ring-sky-500/30',
-    iconBg: 'border-sky-200 bg-[#E0F2FE]/70 text-sky-700',
+    id: 'Paying and renewing',
+    title: 'Paying and renewing',
+    subtitle: 'Plans, discounts, grace, refunds, GST & PAN',
+    iconBg: 'border-sky-200 bg-[#E0F2FE]/70 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/15 dark:text-sky-300',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.6" />
         <path d="M12 7.5v5l3.2 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  {
-    id: 'renewals',
-    title: 'Renewals & outages',
-    subtitle: 'Reminders, grace period & hotspot',
-    faqIds: ['renewal', 'internet-down'],
-    activeBg: 'border-teal-600 bg-[#ECFDF5]/85 ring-2 ring-teal-500/30',
-    iconBg: 'border-teal-200 bg-[#D1FAE5]/55 text-teal-800',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <rect x="4" y="4" width="16" height="7" rx="1.8" stroke="currentColor" strokeWidth="1.6" />
-        <rect x="4" y="13" width="16" height="7" rx="1.8" stroke="currentColor" strokeWidth="1.6" />
-        <circle cx="8" cy="7.5" r="1" fill="currentColor" />
-        <circle cx="8" cy="16.5" r="1" fill="currentColor" />
       </svg>
     ),
   },
@@ -98,9 +93,7 @@ export function HelpPage() {
   const filteredFaqs = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const byTopic =
-      activeTopic === 'all'
-        ? faqs
-        : faqs.filter((f) => helpTopics.find((t) => t.id === activeTopic)?.faqIds.includes(f.id));
+      activeTopic === 'all' ? faqs : faqs.filter((f) => f.category === activeTopic);
     if (!q) return byTopic;
     return byTopic.filter(
       (faq) =>
@@ -114,8 +107,8 @@ export function HelpPage() {
     if (topicId === 'all') {
       setSelectedFaqId(faqs[0]?.id ?? null);
     } else {
-      const topic = helpTopics.find((t) => t.id === topicId);
-      setSelectedFaqId(topic?.faqIds[0] ?? null);
+      const firstInCategory = faqs.find((f) => f.category === topicId);
+      setSelectedFaqId(firstInCategory?.id ?? null);
     }
   };
 
@@ -128,12 +121,12 @@ export function HelpPage() {
       />
 
       {/* Visual topic filter cards + instant FAQ keyword search */}
-      <section className="bg-fintech-mint border-b border-slate-200 py-10 sm:py-12">
+      <section className="bg-fintech-mint border-b border-slate-200 py-10 dark:border-white/10 sm:py-12">
         <div className="shell">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="eyebrow">Browse by topic</p>
-              <h2 className="mt-1 font-display text-lg font-semibold text-ink">
+              <h2 className="mt-1 font-display text-lg font-semibold text-ink dark:text-slate-100">
                 Pick a topic or search questions directly
               </h2>
             </div>
@@ -144,7 +137,7 @@ export function HelpPage() {
                   handleSelectTopic('all');
                   setSearchQuery('');
                 }}
-                className="whitespace-nowrap shrink-0 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors duration-200 ease-smooth hover:border-slate-400 hover:bg-slate-50"
+                className="whitespace-nowrap shrink-0 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors duration-200 ease-smooth hover:border-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0D1628] dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-slate-800"
               >
                 Show all {faqs.length} questions
               </button>
@@ -154,6 +147,7 @@ export function HelpPage() {
           <Reveal className="reveal-stagger mt-6 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {helpTopics.map((topic) => {
               const selected = activeTopic === topic.id;
+              const topicCount = faqs.filter((f) => f.category === topic.id).length;
               return (
                 <TiltCard key={topic.id} maxTilt={3} className="h-full">
                   <button
@@ -163,7 +157,7 @@ export function HelpPage() {
                     className={cn(
                       'group fx-card flex h-full w-full flex-col justify-between p-6 text-left transition-all duration-200 ease-smooth',
                       selected
-                        ? 'border-emerald-600 bg-white ring-2 ring-emerald-500'
+                        ? 'border-emerald-600 bg-white ring-2 ring-emerald-500 dark:border-emerald-400 dark:bg-[#0D1628] dark:ring-emerald-400/70'
                         : 'hover:border-emerald-500/40',
                     )}
                   >
@@ -172,7 +166,9 @@ export function HelpPage() {
                       <span
                         className={cn(
                           'grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition-colors duration-200 ease-smooth',
-                          selected ? 'border-emerald-600 bg-emerald-600 text-white' : topic.iconBg,
+                          selected
+                            ? 'border-emerald-600 bg-emerald-600 text-white dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950'
+                            : topic.iconBg,
                         )}
                       >
                         {topic.icon}
@@ -180,29 +176,31 @@ export function HelpPage() {
                       <span
                         className={cn(
                           'font-mono text-[11px] font-semibold uppercase tracking-[0.06em]',
-                          selected ? 'text-emerald-700' : 'text-slate-400',
+                          selected ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500',
                         )}
                       >
                         {selected ? 'Active' : 'Topic'}
                       </span>
                     </div>
-                    <p className="mt-4 font-display text-[15.5px] font-semibold leading-snug text-ink">
+                    <p className="mt-4 font-display text-[15.5px] font-semibold leading-snug text-ink dark:text-slate-100">
                       {topic.title}
                     </p>
-                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-300">
                       {topic.subtitle}
                     </p>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs">
-                    <span className="font-mono font-medium text-slate-500 num">
-                      {topic.faqIds.length} questions
+                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs dark:border-slate-800">
+                    <span className="font-mono font-medium text-slate-500 num dark:text-slate-400">
+                      {topicCount} questions
                     </span>
                     <span
                       aria-hidden="true"
                       className={cn(
                         'font-medium transition-transform duration-200 ease-smooth group-hover:translate-x-1',
-                        selected ? 'text-emerald-700' : 'text-slate-400 group-hover:text-emerald-700',
+                        selected
+                          ? 'text-emerald-700 dark:text-emerald-400'
+                          : 'text-slate-400 group-hover:text-emerald-700 dark:text-slate-500 dark:group-hover:text-emerald-400',
                       )}
                     >
                       {selected ? 'Selected ✓' : 'Filter →'}
@@ -220,7 +218,7 @@ export function HelpPage() {
                 Search help questions
               </label>
               <div className="relative">
-                <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <circle cx="7" cy="7" r="4.6" stroke="currentColor" strokeWidth="1.5" />
                     <path d="m10.6 10.6 3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -232,7 +230,7 @@ export function HelpPage() {
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
                   placeholder="Search e.g. GST, grace period, IPv6, family, refund…"
-                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-[15px] text-ink shadow-xs placeholder:text-slate-400 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
+                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-[15px] text-ink shadow-xs placeholder:text-slate-400 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-[#0D1628] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-400"
                 />
               </div>
             </div>
@@ -240,7 +238,7 @@ export function HelpPage() {
             <div className="flex flex-wrap items-center gap-3">
               <p
                 aria-live="polite"
-                className="font-mono text-xs font-medium text-slate-600 num"
+                className="font-mono text-xs font-medium text-slate-600 num dark:text-slate-400"
               >
                 Showing {filteredFaqs.length} of {faqs.length} questions
               </p>
@@ -251,7 +249,7 @@ export function HelpPage() {
                     handleSelectTopic('all');
                     setSearchQuery('');
                   }}
-                  className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition-colors duration-200 ease-smooth hover:border-emerald-500/50 hover:bg-emerald-50/60"
+                  className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition-colors duration-200 ease-smooth hover:border-emerald-500/50 hover:bg-emerald-50/60 dark:border-slate-700 dark:bg-[#0D1628] dark:text-slate-100 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15"
                 >
                   Clear filters
                 </button>
@@ -284,7 +282,7 @@ export function HelpPage() {
               </div>
             ) : (
               <div className="fx-card p-6 text-center sm:p-8">
-                <p className="font-display text-base font-semibold text-ink">
+                <p className="font-display text-base font-semibold text-ink dark:text-slate-100">
                   No matching questions found
                 </p>
                 <p className="mt-1.5 body-sm">
@@ -296,7 +294,7 @@ export function HelpPage() {
                     setSearchQuery('');
                     handleSelectTopic('all');
                   }}
-                  className="mt-4 rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800"
+                  className="mt-4 rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
                 >
                   Reset search
                 </button>

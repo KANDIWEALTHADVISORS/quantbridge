@@ -14,9 +14,9 @@ const stressScenarios = [
     id: 'wifi',
     label: 'Home Wi-Fi drops',
     summary: 'Switch instantly to a mobile hotspot during market hours.',
-    product: comparePage.table.rows[4].product,
-    cloud: comparePage.table.rows[4].cloud,
-    isp: comparePage.table.rows[4].isp,
+    product: comparePage.table.rows[6].product,
+    cloud: comparePage.table.rows[6].cloud,
+    isp: comparePage.table.rows[6].isp,
   },
   {
     id: 'setup',
@@ -38,9 +38,9 @@ const stressScenarios = [
     id: 'compliance',
     label: 'SEBI IP rule',
     summary: 'Whether the static IP stays dedicated to you and your broker.',
-    product: comparePage.table.rows[7].product,
-    cloud: comparePage.table.rows[7].cloud,
-    isp: comparePage.table.rows[7].isp,
+    product: comparePage.table.rows[8].product,
+    cloud: comparePage.table.rows[8].cloud,
+    isp: comparePage.table.rows[8].isp,
   },
 ];
 
@@ -67,13 +67,13 @@ export function ComparePage() {
         intro={<p>{comparePage.intro}</p>}
       />
 
-      <section className="bg-fintech-mint border-b border-slate-200 py-8 sm:py-10">
+      <section className="bg-fintech-mint border-b border-slate-200 py-8 dark:border-white/10 sm:py-10">
         <Reveal className="shell">
           <RoutingDiagram variant="light" />
         </Reveal>
       </section>
 
-      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 sm:py-16">
+      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
         <div className="shell">
           <Reveal>
             <h2 className="h2">{comparePage.whichIsRight.title}</h2>
@@ -82,7 +82,7 @@ export function ComparePage() {
             {comparePage.whichIsRight.scenarios.map((scenario, index) => (
               <TiltCard key={scenario.title} maxTilt={3.2}>
                 <article className="group fx-card h-full p-5 sm:p-6">
-                  <span className="mb-3 grid h-8 w-8 place-items-center rounded-lg border border-emerald-200 bg-emerald-50 font-mono text-xs font-semibold text-emerald-700 num transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white">
+                  <span className="mb-3 grid h-8 w-8 place-items-center rounded-lg border border-emerald-200 bg-emerald-50 font-mono text-xs font-semibold text-emerald-700 num transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <h3 className="h4">{scenario.title}</h3>
@@ -93,11 +93,11 @@ export function ComparePage() {
           </Reveal>
 
           {/* Interactive Scenario Stress-Test Bar */}
-          <Reveal delay={80} className="mt-10 rounded-2xl border border-slate-200 bg-gradient-to-br from-[#ECFDF5]/65 via-white to-[#EEF2FF]/65 p-5 shadow-card sm:p-7">
+          <Reveal delay={80} className="mt-10 rounded-2xl border border-slate-200 bg-gradient-to-br from-[#ECFDF5]/65 via-white to-[#EEF2FF]/65 p-5 shadow-card dark:border-white/10 dark:from-emerald-950/35 dark:via-[#0D1628] dark:to-indigo-950/35 sm:p-7">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
               <div>
                 <p className="eyebrow">Interactive check</p>
-                <h3 className="h3 mt-1 text-ink">Compare side by side by situation</h3>
+                <h3 className="h3 mt-1 text-ink dark:text-slate-100">Compare side by side by situation</h3>
               </div>
               <SlidingTabs
                 ariaLabel="Pick comparison scenario"
@@ -122,21 +122,21 @@ export function ComparePage() {
                 </div>
               </TiltCard>
               <TiltCard maxTilt={2.5} className="h-full">
-                <div className="fx-card h-full bg-white p-5">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <div className="fx-card h-full bg-white p-5 dark:bg-[#0D1628]">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {comparePage.table.columns.cloud}
                   </p>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-slate-700 num">
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-200 num">
                     {activeStress.cloud}
                   </p>
                 </div>
               </TiltCard>
               <TiltCard maxTilt={2.5} className="h-full">
-                <div className="fx-card h-full bg-white p-5">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <div className="fx-card h-full bg-white p-5 dark:bg-[#0D1628]">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {comparePage.table.columns.isp}
                   </p>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-slate-700 num">
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-200 num">
                     {activeStress.isp}
                   </p>
                 </div>
@@ -146,7 +146,7 @@ export function ComparePage() {
         </div>
       </section>
 
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-14 sm:py-16">
+      <section className="bg-fintech-indigo border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
         <div className="shell">
           <Reveal>
             <h2 className="h2">{comparePage.table.title}</h2>
@@ -156,33 +156,33 @@ export function ComparePage() {
             <ScrollableRail
               ariaLabel="Full comparison table"
               hint="Scroll table horizontally"
-              controlsClassName="mb-0 border-b border-slate-200 bg-slate-50 px-4 py-2"
+              controlsClassName="mb-0 border-b border-slate-200 bg-slate-50 px-4 py-2 dark:border-white/10 dark:bg-white/[0.04]"
             >
               <table className="doc-table min-w-[900px]">
                 <thead>
                   <tr>
                     <th scope="col" className="w-[190px]" />
-                    <th scope="col" className="border-t-2 border-t-emerald-600 bg-emerald-50/50 text-emerald-800">
-                      <span className="block font-display text-sm font-semibold normal-case tracking-normal text-emerald-800">
+                    <th scope="col" className="border-t-2 border-t-emerald-600 bg-emerald-50/50 text-emerald-800 dark:border-t-emerald-400 dark:bg-emerald-950/35 dark:text-emerald-300">
+                      <span className="block font-display text-sm font-semibold normal-case tracking-normal text-emerald-800 dark:text-emerald-300">
                         {comparePage.table.columns.product}
                       </span>
-                      <span className="mt-1 block text-[11px] font-medium normal-case tracking-normal text-emerald-700">
+                      <span className="mt-1 block text-[11px] font-medium normal-case tracking-normal text-emerald-700 dark:text-emerald-400">
                         Dedicated
                       </span>
                     </th>
                     <th scope="col">
-                      <span className="block font-display text-sm font-semibold normal-case tracking-normal text-ink">
+                      <span className="block font-display text-sm font-semibold normal-case tracking-normal text-ink dark:text-slate-100">
                         {comparePage.table.columns.cloud}
                       </span>
-                      <span className="mt-1 block text-[11px] font-medium normal-case tracking-normal text-slate-500">
+                      <span className="mt-1 block text-[11px] font-medium normal-case tracking-normal text-slate-500 dark:text-slate-400">
                         Self-managed
                       </span>
                     </th>
                     <th scope="col">
-                      <span className="block font-display text-sm font-semibold normal-case tracking-normal text-ink">
+                      <span className="block font-display text-sm font-semibold normal-case tracking-normal text-ink dark:text-slate-100">
                         {comparePage.table.columns.isp}
                       </span>
-                      <span className="mt-1 block text-[11px] font-medium normal-case tracking-normal text-slate-500">
+                      <span className="mt-1 block text-[11px] font-medium normal-case tracking-normal text-slate-500 dark:text-slate-400">
                         Router dependent
                       </span>
                     </th>
@@ -191,10 +191,10 @@ export function ComparePage() {
                 <tbody>
                   {comparePage.table.rows.map((row) => (
                     <tr key={row.label}>
-                      <th scope="row" className="text-sm font-semibold text-slate-700 sm:text-[15px]">
+                      <th scope="row" className="text-sm font-semibold text-slate-700 dark:text-slate-200 sm:text-[15px]">
                         {row.label}
                       </th>
-                      <td className="bg-emerald-50/30 font-medium text-ink num">{row.product}</td>
+                      <td className="bg-emerald-50/30 font-medium text-ink dark:bg-emerald-950/20 dark:text-slate-100 num">{row.product}</td>
                       <td className="num">{row.cloud}</td>
                       <td className="num">{row.isp}</td>
                     </tr>
@@ -204,13 +204,13 @@ export function ComparePage() {
             </ScrollableRail>
           </Reveal>
 
-          <p className="mt-6 w-full max-w-full rounded-xl border border-indigo-200 bg-[#EEF2FF]/90 px-4 py-3.5 text-base leading-relaxed text-indigo-950 sm:max-w-4xl">
+          <p className="mt-6 w-full max-w-full rounded-xl border border-indigo-200 bg-[#EEF2FF]/90 px-4 py-3.5 text-base leading-relaxed text-indigo-950 dark:border-indigo-400/30 dark:bg-indigo-950/45 dark:text-indigo-200 sm:max-w-4xl">
             {comparePage.costNote}
           </p>
         </div>
       </section>
 
-      <section className="bg-fintech-sky border-b border-slate-200/80 py-14 sm:py-16">
+      <section className="bg-fintech-sky border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
         <div className="shell">
           <Reveal>
             <h2 className="h2">{comparePage.whatEachInvolves.title}</h2>
@@ -218,20 +218,20 @@ export function ComparePage() {
           <Reveal className="reveal-stagger mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">
             {comparePage.whatEachInvolves.options.map((option, optIdx) => {
               const isFlipped = Boolean(flippedOptions[option.title]);
-              const colKey = optIdx === 0 ? 'product' : optIdx === 1 ? 'cloud' : 'isp';
+              const colKey = optIdx === 0 ? 'cloud' : optIdx === 1 ? 'isp' : 'product';
               return (
                 <TiltCard key={option.title} maxTilt={3.2} className="h-full w-full min-w-0">
                   <FlipCard3D
                     flipped={isFlipped}
                     front={
-                      <div className="fx-card flex h-full w-full min-w-0 flex-col justify-between bg-white p-5 sm:p-6">
+                      <div className="fx-card flex h-full w-full min-w-0 flex-col justify-between bg-white p-5 dark:bg-[#0D1628] sm:p-6">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-start justify-between gap-2">
                             <h3 className="h4">{option.title}</h3>
                             <button
                               type="button"
                               onClick={() => toggleOptionFlip(option.title, true)}
-                              className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-800"
+                              className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300"
                             >
                               Summary ↻
                             </button>
@@ -239,7 +239,7 @@ export function ComparePage() {
                           <ol className="mt-4 space-y-2.5">
                             {option.steps.map((step, index) => (
                               <li key={step} className="flex gap-2.5 body-sm">
-                                <span className="mt-[3px] grid h-5 w-5 shrink-0 place-items-center rounded bg-slate-100 font-mono text-[11px] font-semibold text-slate-600 num">
+                                <span className="mt-[3px] grid h-5 w-5 shrink-0 place-items-center rounded bg-slate-100 font-mono text-[11px] font-semibold text-slate-600 dark:bg-white/10 dark:text-slate-300 num">
                                   {index + 1}
                                 </span>
                                 <span>{step}</span>
@@ -276,14 +276,14 @@ export function ComparePage() {
                               </dd>
                             </div>
                             <div className="flex items-baseline justify-between gap-3">
-                              <dt className="text-slate-400">Router restart</dt>
+                              <dt className="text-slate-400">Home outage</dt>
                               <dd className="text-right text-slate-200">
-                                {comparePage.table.rows[4][colKey]}
+                                {comparePage.table.rows[6][colKey]}
                               </dd>
                             </div>
                           </dl>
                         </div>
-                        {optIdx === 0 ? (
+                        {optIdx === 2 ? (
                           <ButtonLink to={comparePage.cta.to} variant="accent" size="sm" full className="mt-5">
                             {comparePage.cta.label}
                           </ButtonLink>
@@ -300,7 +300,7 @@ export function ComparePage() {
             })}
           </Reveal>
 
-          <div className="mt-9 flex flex-col gap-4 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-9 flex flex-col gap-4 border-t border-slate-200 pt-5 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-2xl footnote">
               {withPlaceholder.compareFootnote()}
             </p>

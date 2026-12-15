@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { checkoutCopy, dashboardCopy, postClickCopy, routes, seo } from '@/config/siteConfig';
+import { brand, checkoutCopy, dashboardCopy, postClickCopy, routes, seo } from '@/config/siteConfig';
+import { Logo } from '@/components/layout/Logo';
 import { SmartLink } from '@/components/ui/SmartLink';
 import { brokerName, brokers } from '@/config/brokers';
-import { terms } from '@/config/pricing';
+import { pricingConfig, terms } from '@/config/pricing';
 import { useAuth } from '@/context/AuthContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { ipService } from '@/services/api/ipService';
@@ -16,9 +17,10 @@ import { Badge, Dot } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Reveal } from '@/components/ui/Reveal';
 import { SelectField } from '@/components/ui/Field';
+import { SlidingTabs } from '@/components/ui/SlidingTabs';
 import { useToast } from '@/components/ui/Toast';
 import { cn } from '@/lib/cn';
-import { ApiError, type Subscription, type TermMonths } from '@/types';
+import { ApiError, type Subscription, type SubscriptionStatus, type TermMonths } from '@/types';
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -66,11 +68,15 @@ function Expiry({ subscription }: { subscription: Subscription }) {
   const days = daysLeft(subscription.expiresAt);
   return (
     <div>
-      <p className="text-sm text-slate-700 num">{formatDate(subscription.expiresAt)}</p>
+      <p className="text-sm text-slate-700 num dark:text-slate-200">{formatDate(subscription.expiresAt)}</p>
       <p
         className={cn(
           'mt-0.5 text-sm num',
-          days < 0 ? 'text-red-700' : days <= 7 ? 'text-amber-700' : 'text-slate-600',
+          days < 0
+            ? 'text-red-700 dark:text-rose-400'
+            : days <= 7
+              ? 'text-amber-700 dark:text-amber-300'
+              : 'text-slate-600 dark:text-slate-400',
         )}
       >
         {days < 0 ? `${Math.abs(days)} days ago` : `${days} days left`}
@@ -144,6 +150,7 @@ export function DashboardPage() {
   const { notify } = useToast();
 
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
+  const [statusFilter, setStatusFilter] = useState<'all' | SubscriptionStatus>('all');
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<string[]>([]);
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
@@ -173,6 +180,19 @@ export function DashboardPage() {
     if (status === 'authenticated') void load();
     if (status === 'anonymous') setLoading(false);
   }, [status, load]);
+
+  const filteredSubscriptions = useMemo(
+    () =>
+      statusFilter === 'all'
+        ? subscriptions
+        : subscriptions.filter((sub) => sub.status === statusFilter),
+    [subscriptions, statusFilter],
+  );
+
+  const pastLeases = useMemo(
+    () => subscriptions.filter((sub) => sub.status === 'expired'),
+    [subscriptions],
+  );
 
   const needsAttention = useMemo(
     () => subscriptions.filter((s) => s.status === 'expiring' || s.status === 'grace').length,
@@ -286,8 +306,8 @@ export function DashboardPage() {
     return (
       <section className="bg-fintech-indigo bg-fintech-grid-light relative overflow-hidden py-16">
         <div className="shell relative">
-          <div className="h-8 w-56 animate-pulse rounded bg-ink/10" />
-          <div className="mt-6 h-40 animate-pulse rounded-xl bg-ink/5" />
+          <div className="h-8 w-56 animate-pulse rounded bg-ink/10 dark:bg-white/10" />
+          <div className="mt-6 h-40 animate-pulse rounded-xl bg-ink/5 dark:bg-white/5" />
         </div>
       </section>
     );
@@ -339,8 +359,8 @@ export function DashboardPage() {
         </Reveal>
 
         {needsAttention > 0 ? (
-          <div className="mt-6 flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[14.5px] text-amber-900">
+          <div className="mt-6 flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-500/30 dark:bg-amber-500/15 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[14.5px] text-amber-900 dark:text-amber-200">
               {needsAttention} IP{needsAttention > 1 ? 's need' : ' needs'} attention. Renewing early
               never costs you days.
             </p>
@@ -362,18 +382,39 @@ export function DashboardPage() {
         ) : null}
 
         <Reveal delay={70} className="fx-card mt-6 overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
-            <label className="flex items-center gap-2 text-[14px] text-ink-700">
-              <input
-                type="checkbox"
-                checked={selected.length === subscriptions.length && subscriptions.length > 0}
-                onChange={(event) =>
-                  setSelected(event.target.checked ? subscriptions.map((s) => s.id) : [])
-                }
-                className="h-4 w-4 rounded border-line text-green-700 focus:ring-green/20"
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 dark:border-slate-800">
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="flex items-center gap-2 text-[14px] text-ink-700 dark:text-slate-200">
+                <input
+                  type="checkbox"
+                  checked={selected.length === filteredSubscriptions.length && filteredSubscriptions.length > 0}
+                  onChange={(event) =>
+                    setSelected(
+                      event.target.checked ? filteredSubscriptions.map((s) => s.id) : [],
+                    )
+                  }
+                  className="h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#0B1324]"
+                />
+                {selected.length > 0 ? `${selected.length} selected` : 'Select all'}
+              </label>
+              <SlidingTabs
+                ariaLabel="Filter IPs by status"
+                size="sm"
+                tone="soft"
+                value={statusFilter}
+                onChange={(next) => {
+                  setStatusFilter(next);
+                  setSelected([]);
+                }}
+                options={[
+                  { id: 'all', label: `All (${subscriptions.length})` },
+                  { id: 'active', label: dashboardCopy.badges.active },
+                  { id: 'expiring', label: dashboardCopy.badges.expiring },
+                  { id: 'grace', label: dashboardCopy.badges.grace },
+                  { id: 'expired', label: dashboardCopy.badges.expired },
+                ]}
               />
-              {selected.length > 0 ? `${selected.length} selected` : 'Select all'}
-            </label>
+            </div>
             <Button size="sm" disabled={selected.length === 0} onClick={() => setRenewOpen(true)}>
               {dashboardCopy.actions.renewSelected}
             </Button>
@@ -382,7 +423,7 @@ export function DashboardPage() {
           {loading ? (
             <div className="space-y-2 p-4">
               {[0, 1, 2].map((key) => (
-                <div key={key} className="h-14 animate-pulse rounded-lg bg-ink/5" />
+                <div key={key} className="h-14 animate-pulse rounded-lg bg-ink/5 dark:bg-white/5" />
               ))}
             </div>
           ) : subscriptions.length === 0 ? (
@@ -399,7 +440,7 @@ export function DashboardPage() {
               <div className="hidden lg:block">
                 <table className="w-full text-left text-[14.5px]">
                   <thead>
-                    <tr className="border-b border-line bg-paper/70">
+                    <tr className="border-b border-line bg-paper/70 dark:border-slate-800 dark:bg-[#0B1324]/80">
                       <th className="w-10 px-4 py-2.5" />
                       {[
                         dashboardCopy.columns.ip,
@@ -410,21 +451,21 @@ export function DashboardPage() {
                       ].map((column) => (
                         <th
                           key={column}
-                          className="px-3 py-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-muted"
+                          className="px-3 py-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-muted dark:text-slate-400"
                         >
                           {column}
                         </th>
                       ))}
-                      <th className="px-3 py-3 text-right text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">
+                      <th className="px-3 py-3 text-right text-[12px] font-semibold uppercase tracking-[0.08em] text-muted dark:text-slate-400">
                         {dashboardCopy.columns.actions}
                       </th>
                     </tr>
                   </thead>
                   <tbody>
-                    {subscriptions.map((subscription) => (
+                    {filteredSubscriptions.map((subscription) => (
                       <tr
                         key={subscription.id}
-                        className="border-b border-line transition-colors duration-200 ease-smooth last:border-b-0 hover:bg-mint/30"
+                        className="border-b border-line transition-colors duration-200 ease-smooth last:border-b-0 hover:bg-mint/30 dark:border-slate-800 dark:hover:bg-emerald-500/[0.06]"
                       >
                         <td className="px-4 py-3 align-top">
                           <input
@@ -438,12 +479,12 @@ export function DashboardPage() {
                               )
                             }
                             aria-label={`Select ${subscription.ip}`}
-                            className="h-4 w-4 rounded border-line text-green-700 focus:ring-green/20"
+                            className="h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#0B1324]"
                           />
                         </td>
                         <td className="px-3 py-3 align-top">
                           <div className="flex items-start gap-1">
-                            <p className="break-anywhere font-mono text-[14px] text-ink num">{subscription.ip}</p>
+                            <p className="break-anywhere font-mono text-[14px] text-ink num dark:text-slate-100">{subscription.ip}</p>
                             <IconButton
                               label={copied[subscription.id] === 'ip' ? dashboardCopy.actions.copied : dashboardCopy.actions.copyIp}
                               className="h-6 w-6 shrink-0"
@@ -452,7 +493,7 @@ export function DashboardPage() {
                               {copied[subscription.id] === 'ip' ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
                             </IconButton>
                           </div>
-                          <p className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-slate-600">
+                          <p className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-slate-600 dark:text-slate-400">
                             <span className="font-mono">{subscription.credential.username}</span>
                             <span aria-hidden="true">·</span>
                             <span className="font-mono">
@@ -460,8 +501,8 @@ export function DashboardPage() {
                             </span>
                           </p>
                         </td>
-                        <td className="px-3 py-3 align-top text-sm text-slate-700">{subscription.planName}</td>
-                        <td className="px-3 py-3 align-top text-sm text-slate-700">
+                        <td className="px-3 py-3 align-top text-sm text-slate-700 dark:text-slate-200">{subscription.planName}</td>
+                        <td className="px-3 py-3 align-top text-sm text-slate-700 dark:text-slate-200">
                           {subscription.brokerIds.map((id) => brokerName(id)).join(', ')}
                         </td>
                         <td className="px-3 py-3 align-top">
@@ -485,8 +526,8 @@ export function DashboardPage() {
               </div>
 
               {/* Mobile / tablet cards */}
-              <ul className="divide-y divide-line lg:hidden">
-                {subscriptions.map((subscription) => (
+              <ul className="divide-y divide-line dark:divide-slate-800 lg:hidden">
+                {filteredSubscriptions.map((subscription) => (
                   <li key={subscription.id} className="p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-start gap-2.5">
@@ -501,11 +542,11 @@ export function DashboardPage() {
                             )
                           }
                           aria-label={`Select ${subscription.ip}`}
-                          className="mt-1 h-4 w-4 rounded border-line text-green-700 focus:ring-green/20"
+                          className="mt-1 h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#0B1324]"
                         />
                         <div>
                           <div className="flex items-center gap-1">
-                            <p className="break-anywhere font-mono text-[14.5px] text-ink num">{subscription.ip}</p>
+                            <p className="break-anywhere font-mono text-[14.5px] text-ink num dark:text-slate-100">{subscription.ip}</p>
                             <IconButton
                               label={copied[subscription.id] === 'ip' ? dashboardCopy.actions.copied : dashboardCopy.actions.copyIp}
                               className="h-6 w-6 shrink-0"
@@ -514,7 +555,7 @@ export function DashboardPage() {
                               {copied[subscription.id] === 'ip' ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
                             </IconButton>
                           </div>
-                          <p className="mt-1 text-[13px] text-subtle">
+                          <p className="mt-1 text-[13px] text-subtle dark:text-slate-400">
                             {subscription.planName} · {subscription.brokerIds.map((id) => brokerName(id)).join(', ')}
                           </p>
                         </div>
@@ -522,18 +563,18 @@ export function DashboardPage() {
                       <StatusBadge status={subscription.status} />
                     </div>
 
-                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-3">
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-3 dark:border-slate-800">
                       <div>
-                        <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-subtle">
+                        <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-subtle dark:text-slate-400">
                           {dashboardCopy.columns.expires}
                         </p>
                         <Expiry subscription={subscription} />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-subtle">
+                        <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-subtle dark:text-slate-400">
                           {checkoutCopy.reveal.labels.password}
                         </p>
-                        <p className="break-anywhere font-mono text-[13.5px] text-body">
+                        <p className="break-anywhere font-mono text-[13.5px] text-body dark:text-slate-200">
                           {revealed[subscription.id] ? subscription.credential.password : '••••••••••••'}
                         </p>
                       </div>
@@ -569,7 +610,7 @@ export function DashboardPage() {
         </div>
 
         {!termsBannerDismissed ? (
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200">
             <span>{postClickCopy.updatedTermsNotice}</span>
             <div className="flex items-center gap-3">
               <SmartLink to={routes.terms} className="font-semibold underline">
@@ -582,21 +623,63 @@ export function DashboardPage() {
           </div>
         ) : null}
 
+        {pastLeases.length > 0 ? (
+          <Reveal delay={90} className="fx-card mt-6 p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3 dark:border-slate-800">
+              <div>
+                <h2 className="h4 text-ink dark:text-slate-100">Lease history of past IPs</h2>
+                <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+                  Expired IPs have their Access Credentials disabled and are released after the 3-day grace window.
+                </p>
+              </div>
+              <span className="font-mono text-xs text-slate-500 num dark:text-slate-400">{pastLeases.length} past</span>
+            </div>
+            <ul className="mt-3 divide-y divide-line text-sm dark:divide-slate-800">
+              {pastLeases.map((lease) => (
+                <li key={lease.id} className="flex flex-wrap items-center justify-between gap-3 py-2.5">
+                  <div>
+                    <span className="font-mono font-medium text-ink num dark:text-slate-100">{lease.ip}</span>
+                    <span className="ml-2 text-xs text-slate-600 dark:text-slate-400">
+                      {lease.planName} · {lease.brokerIds.map((id) => brokerName(id)).join(', ')}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-400">
+                    <span>Ended {formatDate(lease.expiresAt)}</span>
+                    <button
+                      type="button"
+                      onClick={() => void handleInvoice(lease)}
+                      className="font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300"
+                    >
+                      {dashboardCopy.actions.invoice}
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        ) : null}
+
         {invoicePreview ? (
-          <div className="fx-card mt-5 p-5 fade-in">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
-              <p className="font-mono text-xs font-semibold text-ink">
-                Tax Invoice {invoicePreview.number} · Total ₹{invoicePreview.totalInr} (GST ₹{invoicePreview.gstInr})
-              </p>
+          <div className="invoice-paper mt-5 rounded-2xl border border-slate-200 p-5 shadow-md fade-in">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3.5">
+              <div className="flex items-center gap-3">
+                <Logo tone="dark" size="sm" decorative />
+                <span className="hidden font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700 sm:inline">
+                  {brand.tagline}
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={() => setInvoicePreview(null)}
-                className="text-xs font-medium text-slate-500 hover:text-ink"
+                className="text-xs font-medium text-slate-500 hover:text-slate-900"
               >
                 Close
               </button>
             </div>
-            <p className="mt-3 font-mono text-xs text-slate-600">{postClickCopy.invoiceFooter}</p>
+            <p className="mt-3 font-mono text-xs font-semibold text-[#090d16]">
+              Tax Invoice {invoicePreview.number} · Total ₹{invoicePreview.totalInr} (GST ₹{invoicePreview.gstInr})
+            </p>
+            <p className="mt-2 font-mono text-xs text-slate-600">{postClickCopy.invoiceFooter}</p>
           </div>
         ) : null}
       </div>
@@ -662,7 +745,7 @@ export function DashboardPage() {
         }
       >
         <div className="space-y-4">
-          <div className="inline-flex rounded-lg border border-line bg-paper p-1">
+          <div className="inline-flex rounded-lg border border-line bg-paper p-1 dark:border-slate-700 dark:bg-[#0B1324]">
             {(['add', 'switch'] as const).map((mode) => (
               <button
                 key={mode}
@@ -671,7 +754,9 @@ export function DashboardPage() {
                 aria-pressed={brokerTarget?.mode === mode}
                 className={cn(
                   'rounded-md px-3 py-1.5 text-[14px] font-medium transition-colors duration-200 ease-smooth',
-                  brokerTarget?.mode === mode ? 'bg-white text-ink shadow-sm' : 'text-muted',
+                  brokerTarget?.mode === mode
+                    ? 'bg-white text-ink shadow-sm dark:bg-emerald-500 dark:text-slate-950'
+                    : 'text-muted dark:text-slate-400',
                 )}
               >
                 {mode === 'add' ? dashboardCopy.broker.addLabel : dashboardCopy.broker.switchLabel}
@@ -696,10 +781,32 @@ export function DashboardPage() {
               const sub = subscriptions.find((s) => s.id === brokerTarget.id);
               const fromName = sub ? brokerName(sub.brokerIds[0]) : 'Upstox';
               const toName = brokerName(brokerChoice);
+              const remainingDays = sub ? Math.max(1, daysLeft(sub.expiresAt)) : 30;
+              const proratedAmount = Math.max(
+                1,
+                Math.round((pricingConfig.extraBrokerMonthlyInr * remainingDays) / 30),
+              );
+              const switchedToday = Boolean(
+                sub?.lastBrokerChangedAt &&
+                  new Date(sub.lastBrokerChangedAt).toDateString() === new Date().toDateString(),
+              );
               return (
-                <p className="rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-950">
-                  {dashboardCopy.broker.confirmSwitch(fromName, toName, sub?.ip ?? '103.x.x.x')}
-                </p>
+                <div className="space-y-2.5">
+                  <p className="rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-950 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200">
+                    {dashboardCopy.broker.confirmSwitch(
+                      fromName,
+                      toName,
+                      sub?.ip ?? '103.x.x.x',
+                      proratedAmount,
+                      remainingDays,
+                    )}
+                  </p>
+                  {switchedToday ? (
+                    <p className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2 text-xs text-red-800 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-200">
+                      You&apos;ve already changed a broker on this IP today. You can change it again tomorrow.
+                    </p>
+                  ) : null}
+                </div>
               );
             })()
           ) : (

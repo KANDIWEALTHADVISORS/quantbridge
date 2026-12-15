@@ -24,11 +24,11 @@ export function useHelpBot() {
 }
 
 const quickPrompts = [
-  'Do I need a static IP?',
-  'What does it cost?',
+  'Do I really need a static IP?',
+  'How much will I pay?',
   'Can I use one IP with more than one broker?',
-  'What happens if I miss a renewal?',
-  'What if my internet or power goes down?',
+  'What if I forget to renew on time?',
+  'What happens if my home internet or power goes out?',
 ];
 
 function matchFaq(query: string) {
@@ -100,7 +100,7 @@ export function HelpBotProvider({ children }: { children: ReactNode }) {
       {children}
       {isOpen ? (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-end bg-ink/40 p-4 backdrop-blur-[2px] sm:p-6"
+          className="fixed inset-0 z-50 flex items-end justify-end bg-ink/40 p-4 backdrop-blur-[2px] dark:bg-black/65 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label="QuantBridge Help Bot"
@@ -108,7 +108,7 @@ export function HelpBotProvider({ children }: { children: ReactNode }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="animate-slide-panel flex max-h-[85vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lift"
+            className="animate-slide-panel flex max-h-[85vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lift dark:border-white/15 dark:bg-[#0D1628]"
           >
             <div className="surface-dark flex items-center justify-between gap-3 px-5 py-4 text-white">
               <div className="flex items-center gap-2.5">
@@ -138,13 +138,13 @@ export function HelpBotProvider({ children }: { children: ReactNode }) {
             </div>
 
             <div className="flex-1 space-y-4 overflow-y-auto p-5 text-sm">
-              <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-3.5 text-slate-800">
+              <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-3.5 text-slate-800 dark:border-emerald-400/25 dark:bg-emerald-500/10 dark:text-slate-100">
                 {helpBotCopy.greeting}
               </div>
 
               {stage === 'questions' ? (
                 <div className="space-y-2">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     Popular questions
                   </p>
                   {quickPrompts.map((prompt) => (
@@ -152,10 +152,10 @@ export function HelpBotProvider({ children }: { children: ReactNode }) {
                       key={prompt}
                       type="button"
                       onClick={() => submitQuestion(prompt)}
-                      className="flex w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 text-left font-medium text-ink transition-colors hover:border-emerald-500/50 hover:bg-emerald-50/60"
+                      className="flex w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 text-left font-medium text-ink transition-colors hover:border-emerald-500/50 hover:bg-emerald-50/60 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-100 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/10"
                     >
                       <span>{prompt}</span>
-                      <span aria-hidden="true" className="text-emerald-700">→</span>
+                      <span aria-hidden="true" className="text-emerald-700 dark:text-emerald-400">→</span>
                     </button>
                   ))}
                 </div>
@@ -163,11 +163,11 @@ export function HelpBotProvider({ children }: { children: ReactNode }) {
 
               {stage === 'answer' && matched ? (
                 <div className="space-y-3 fade-in">
-                  <div className="rounded-xl bg-slate-100 px-3.5 py-2.5 font-medium text-ink">
+                  <div className="rounded-xl bg-slate-100 px-3.5 py-2.5 font-medium text-ink dark:bg-white/[0.06] dark:text-slate-100">
                     {selectedQuestion}
                   </div>
-                  <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-                    <p className="font-display font-semibold text-ink">{matched.question}</p>
+                  <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-4 text-slate-700 dark:border-white/12 dark:bg-[#0A1222] dark:text-slate-300">
+                    <p className="font-display font-semibold text-ink dark:text-slate-100">{matched.question}</p>
                     {matched.answer.map((line) => (
                       <p key={line}>{line}</p>
                     ))}
@@ -176,14 +176,14 @@ export function HelpBotProvider({ children }: { children: ReactNode }) {
                     <button
                       type="button"
                       onClick={() => setStage('questions')}
-                      className="text-xs font-semibold text-emerald-700 hover:text-emerald-900"
+                      className="text-xs font-semibold text-emerald-700 hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300"
                     >
                       ← {helpBotCopy.backToQuestionsCta}
                     </button>
                     <button
                       type="button"
                       onClick={() => setStage('fallback')}
-                      className="text-xs font-medium text-slate-500 hover:text-ink"
+                      className="text-xs font-medium text-slate-500 hover:text-ink dark:text-slate-400 dark:hover:text-white"
                     >
                       {helpBotCopy.raiseQueryCta}
                     </button>
@@ -194,15 +194,15 @@ export function HelpBotProvider({ children }: { children: ReactNode }) {
               {stage === 'fallback' ? (
                 <form onSubmit={raiseQuery} className="space-y-3 fade-in">
                   {selectedQuestion ? (
-                    <div className="rounded-xl bg-slate-100 px-3.5 py-2.5 font-medium text-ink">
+                    <div className="rounded-xl bg-slate-100 px-3.5 py-2.5 font-medium text-ink dark:bg-white/[0.06] dark:text-slate-100">
                       {selectedQuestion}
                     </div>
                   ) : null}
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-slate-700">
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-slate-700 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-300">
                     {helpBotCopy.fallback(email.trim() || '[email]')}
                   </div>
                   <div>
-                    <label htmlFor="help-bot-email" className="mb-1 block text-xs font-semibold text-slate-700">
+                    <label htmlFor="help-bot-email" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
                       Your email
                     </label>
                     <input
@@ -212,20 +212,20 @@ export function HelpBotProvider({ children }: { children: ReactNode }) {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-ink focus:border-emerald-600 focus:outline-none"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-ink focus:border-emerald-600 focus:outline-none dark:border-slate-700 dark:bg-[#0A1324] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-400"
                     />
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="submit"
-                      className="rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800"
+                      className="rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
                     >
                       {helpBotCopy.raiseQueryCta}
                     </button>
                     <button
                       type="button"
                       onClick={() => setStage('questions')}
-                      className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                      className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/10"
                     >
                       {helpBotCopy.backToQuestionsCta}
                     </button>
@@ -235,13 +235,13 @@ export function HelpBotProvider({ children }: { children: ReactNode }) {
 
               {stage === 'raised' ? (
                 <div className="space-y-3 fade-in">
-                  <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950">
+                  <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-200">
                     {helpBotCopy.ticketRaised(ticketId, email.trim() || '[email]')}
                   </div>
                   <button
                     type="button"
                     onClick={() => setStage('questions')}
-                    className="text-xs font-semibold text-emerald-700 hover:text-emerald-900"
+                    className="text-xs font-semibold text-emerald-700 hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300"
                   >
                     ← {helpBotCopy.backToQuestionsCta}
                   </button>
@@ -254,7 +254,7 @@ export function HelpBotProvider({ children }: { children: ReactNode }) {
                 e.preventDefault();
                 submitQuestion(input);
               }}
-              className="border-t border-slate-200 bg-slate-50 p-3"
+              className="border-t border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-[#09111F]"
             >
               <div className="flex items-center gap-2">
                 <input
@@ -263,20 +263,20 @@ export function HelpBotProvider({ children }: { children: ReactNode }) {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Type your question…"
                   className={cn(
-                    'flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-ink placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none',
+                    'flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-ink placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none dark:border-slate-700 dark:bg-[#0A1324] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-400',
                   )}
                 />
                 <button
                   type="submit"
-                  className="rounded-lg bg-emerald-600 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+                  className="rounded-lg bg-emerald-600 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
                 >
                   Ask
                 </button>
               </div>
-              <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500">
+              <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
                 <span>Support email: {operationalCopy.supportEmail}</span>
                 <span onClick={close}>
-                  <SmartLink to={routes.help} className="font-medium text-emerald-700 hover:underline">
+                  <SmartLink to={routes.help} className="font-medium text-emerald-700 hover:underline dark:text-emerald-400">
                     Full Help page →
                   </SmartLink>
                 </span>

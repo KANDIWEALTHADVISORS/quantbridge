@@ -9,7 +9,7 @@ export function FinalCta() {
   const helpBot = useHelpBot();
 
   return (
-    <section className="bg-fintech-sky border-b border-slate-200/80 py-16 sm:py-20">
+    <section className="bg-fintech-sky border-b border-slate-200/80 py-16 dark:border-white/10 sm:py-20">
       <div className="shell">
         <Reveal>
           <TiltCard maxTilt={2.5} float tone="dark">

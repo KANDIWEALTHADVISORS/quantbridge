@@ -14,7 +14,7 @@ export function ComparePreview() {
   const [view, setView] = useState<CompareView>('table');
 
   return (
-    <section id="compare" className="bg-fintech-mint scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-24">
+    <section id="compare" className="bg-fintech-mint scroll-mt-[84px] border-b border-slate-200/80 py-16 dark:border-white/10 sm:py-24">
       <div className="shell">
         <Reveal className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
@@ -37,41 +37,41 @@ export function ComparePreview() {
         {view === 'table' ? (
           <div
             key="compare-table"
-            className="fade-in mt-10 max-w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)]"
+            className="fade-in mt-10 max-w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] dark:border-white/10 dark:bg-[#0D1628] dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.45)]"
           >
             <ScrollableRail
               ariaLabel="Compare options table"
               hint="Scroll table horizontally"
-              controlsClassName="mb-0 border-b border-slate-200 bg-slate-50 px-4 py-2"
+              controlsClassName="mb-0 border-b border-slate-200 bg-slate-50 px-4 py-2 dark:border-white/10 dark:bg-white/[0.04]"
             >
               <table className="compare-table w-full min-w-[720px] border-collapse text-left text-[15px]">
                 <thead>
-                  <tr className="bg-slate-50/90">
+                  <tr className="bg-slate-50/90 dark:bg-white/[0.03]">
                     <th scope="col" className="w-[180px] px-5 py-4" />
                     <th
                       scope="col"
-                      className="border-l border-t-2 border-l-slate-200 border-t-emerald-600 bg-emerald-50/40 px-5 py-4"
+                      className="border-l border-t-2 border-l-slate-200 border-t-emerald-600 bg-emerald-50/40 px-5 py-4 dark:border-l-white/10 dark:border-t-emerald-400 dark:bg-emerald-950/35"
                     >
-                      <span className="block font-display text-[15px] font-semibold text-emerald-800">
+                      <span className="block font-display text-[15px] font-semibold text-emerald-800 dark:text-emerald-300">
                         {comparePreview.columns.product}
                       </span>
-                      <span className="mt-1 block text-xs font-medium text-emerald-700">
+                      <span className="mt-1 block text-xs font-medium text-emerald-700 dark:text-emerald-400">
                         Dedicated
                       </span>
                     </th>
-                    <th scope="col" className="border-l border-slate-200 px-5 py-4">
-                      <span className="block font-display text-[15px] font-semibold text-ink">
+                    <th scope="col" className="border-l border-slate-200 px-5 py-4 dark:border-white/10">
+                      <span className="block font-display text-[15px] font-semibold text-ink dark:text-slate-100">
                         {comparePreview.columns.cloud}
                       </span>
-                      <span className="mt-1 block text-xs font-medium text-slate-500">
+                      <span className="mt-1 block text-xs font-medium text-slate-500 dark:text-slate-400">
                         Self-managed
                       </span>
                     </th>
-                    <th scope="col" className="border-l border-slate-200 px-5 py-4">
-                      <span className="block font-display text-[15px] font-semibold text-ink">
+                    <th scope="col" className="border-l border-slate-200 px-5 py-4 dark:border-white/10">
+                      <span className="block font-display text-[15px] font-semibold text-ink dark:text-slate-100">
                         {comparePreview.columns.isp}
                       </span>
-                      <span className="mt-1 block text-xs font-medium text-slate-500">
+                      <span className="mt-1 block text-xs font-medium text-slate-500 dark:text-slate-400">
                         Router dependent
                       </span>
                     </th>
@@ -81,21 +81,21 @@ export function ComparePreview() {
                   {comparePreview.rows.map((row) => (
                     <tr
                       key={row.label}
-                      className="border-t border-slate-200 transition-colors duration-150 ease-smooth hover:bg-slate-50/70"
+                      className="border-t border-slate-200 transition-colors duration-150 ease-smooth hover:bg-slate-50/70 dark:border-white/10 dark:hover:bg-white/[0.03]"
                     >
                       <th
                         scope="row"
-                        className="bg-slate-50/40 px-5 py-4 align-top font-display text-sm font-semibold text-slate-700"
+                        className="bg-slate-50/40 px-5 py-4 align-top font-display text-sm font-semibold text-slate-700 dark:bg-white/[0.02] dark:text-slate-200"
                       >
                         {row.label}
                       </th>
-                      <td className="border-l border-slate-200 bg-emerald-50/25 px-5 py-4 align-top font-medium text-ink num">
+                      <td className="border-l border-slate-200 bg-emerald-50/25 px-5 py-4 align-top font-medium text-ink dark:border-white/10 dark:bg-emerald-950/20 dark:text-slate-100 num">
                         {row.product}
                       </td>
-                      <td className="border-l border-slate-200 px-5 py-4 align-top text-slate-600 num">
+                      <td className="border-l border-slate-200 px-5 py-4 align-top text-slate-600 dark:border-white/10 dark:text-slate-300 num">
                         {row.cloud}
                       </td>
-                      <td className="border-l border-slate-200 px-5 py-4 align-top text-slate-600 num">
+                      <td className="border-l border-slate-200 px-5 py-4 align-top text-slate-600 dark:border-white/10 dark:text-slate-300 num">
                         {row.isp}
                       </td>
                     </tr>
@@ -133,52 +133,52 @@ export function ComparePreview() {
             </TiltCard>
 
             <TiltCard maxTilt={2.5} className="h-full">
-              <article className="fx-card flex h-full flex-col justify-between bg-white p-6">
+              <article className="fx-card flex h-full flex-col justify-between bg-white p-6 dark:bg-[#0D1628]">
                 <div>
-                  <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
-                    <span className="font-display text-base font-semibold text-ink">
+                  <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3.5 dark:border-white/10">
+                    <span className="font-display text-base font-semibold text-ink dark:text-slate-100">
                       {comparePreview.columns.cloud}
                     </span>
-                    <span className="font-mono text-xs text-slate-500">Self-managed</span>
+                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400">Self-managed</span>
                   </div>
                   <dl className="mt-4 space-y-3.5 text-sm">
                     {comparePreview.rows.map((row) => (
                       <div key={row.label}>
-                        <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                           {row.label}
                         </dt>
-                        <dd className="mt-1 text-slate-700 num">{row.cloud}</dd>
+                        <dd className="mt-1 text-slate-700 dark:text-slate-200 num">{row.cloud}</dd>
                       </div>
                     ))}
                   </dl>
                 </div>
-                <p className="mt-5 border-t border-slate-100 pt-3.5 font-mono text-xs text-slate-500">
+                <p className="mt-5 border-t border-slate-100 pt-3.5 font-mono text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
                   Requires server setup &amp; upkeep
                 </p>
               </article>
             </TiltCard>
 
             <TiltCard maxTilt={2.5} className="h-full">
-              <article className="fx-card flex h-full flex-col justify-between bg-white p-6">
+              <article className="fx-card flex h-full flex-col justify-between bg-white p-6 dark:bg-[#0D1628]">
                 <div>
-                  <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
-                    <span className="font-display text-base font-semibold text-ink">
+                  <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3.5 dark:border-white/10">
+                    <span className="font-display text-base font-semibold text-ink dark:text-slate-100">
                       {comparePreview.columns.isp}
                     </span>
-                    <span className="font-mono text-xs text-slate-500">Router dependent</span>
+                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400">Router dependent</span>
                   </div>
                   <dl className="mt-4 space-y-3.5 text-sm">
                     {comparePreview.rows.map((row) => (
                       <div key={row.label}>
-                        <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                           {row.label}
                         </dt>
-                        <dd className="mt-1 text-slate-700 num">{row.isp}</dd>
+                        <dd className="mt-1 text-slate-700 dark:text-slate-200 num">{row.isp}</dd>
                       </div>
                     ))}
                   </dl>
                 </div>
-                <p className="mt-5 border-t border-slate-100 pt-3.5 font-mono text-xs text-slate-500">
+                <p className="mt-5 border-t border-slate-100 pt-3.5 font-mono text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
                   Tied to one router / broadband line
                 </p>
               </article>
@@ -193,7 +193,7 @@ export function ComparePreview() {
           </ButtonLink>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-5">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-5 dark:border-white/10">
           <p className="footnote">{withPlaceholder.priceFootnote()}</p>
           <SmartLink to={comparePreview.link.to} className="link-underline text-[14.5px]">
             {comparePreview.link.label}

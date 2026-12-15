@@ -24,7 +24,7 @@ export function RoutingDiagram({
           'relative w-full min-w-0 overflow-hidden rounded-2xl p-4 sm:p-7',
           isDark
             ? 'surface-dark bg-fintech-grid-dark text-white'
-            : 'fx-card bg-white',
+            : 'fx-card bg-white dark:bg-[#0D1628]',
         )}
       >
         <div
@@ -35,7 +35,7 @@ export function RoutingDiagram({
           <span
             className={cn(
               'eyebrow',
-              isDark ? 'text-emerald-400' : 'text-slate-600',
+              isDark ? 'text-emerald-400' : 'text-slate-600 dark:text-emerald-400',
             )}
           >
             How orders reach your broker
@@ -45,7 +45,7 @@ export function RoutingDiagram({
               'inline-flex items-center rounded-full px-3 py-1 font-mono text-xs font-semibold',
               isDark
                 ? 'border border-emerald-400/25 bg-emerald-500/10 text-emerald-300'
-                : 'border border-emerald-200 bg-emerald-50 text-emerald-700',
+                : 'border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-500/10 dark:text-emerald-300',
             )}
           >
             One fixed source IP · Dedicated exit
@@ -67,8 +67,8 @@ export function RoutingDiagram({
                   ? 'border-emerald-400/60 bg-white/[0.08] ring-1 ring-emerald-400/25'
                   : 'border-white/12 bg-white/[0.035] hover:border-white/25 hover:bg-white/[0.06]'
                 : activeNode === 0
-                  ? 'border-emerald-500/70 bg-white shadow-[0_12px_28px_-12px_rgba(5,150,105,0.22)] ring-1 ring-emerald-500/20'
-                  : 'border-slate-200/90 bg-white shadow-xs hover:border-slate-300',
+                  ? 'border-emerald-500/70 bg-white shadow-[0_12px_28px_-12px_rgba(5,150,105,0.22)] ring-1 ring-emerald-500/20 dark:border-emerald-400/60 dark:bg-white/[0.07] dark:ring-emerald-400/25'
+                  : 'border-slate-200/90 bg-white shadow-xs hover:border-slate-300 dark:border-white/12 dark:bg-white/[0.035] dark:hover:border-white/25',
             )}
           >
             <div className="flex items-center gap-3">
@@ -80,8 +80,8 @@ export function RoutingDiagram({
                       ? 'border-emerald-400 bg-emerald-500/20 text-emerald-300'
                       : 'border-white/15 bg-white/[0.06] text-slate-200'
                     : activeNode === 0
-                      ? 'border-emerald-500 bg-emerald-600 text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-700',
+                      ? 'border-emerald-500 bg-emerald-600 text-white dark:border-emerald-400 dark:bg-emerald-500/20 dark:text-emerald-300'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200',
                 )}
               >
                 <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -90,10 +90,10 @@ export function RoutingDiagram({
                 </svg>
               </span>
               <div className="min-w-0">
-                <p className={cn('font-display text-[15px] font-semibold', isDark ? 'text-white' : 'text-ink')}>
+                <p className={cn('font-display text-[15px] font-semibold', isDark ? 'text-white' : 'text-ink dark:text-white')}>
                   Your trading setup
                 </p>
-                <p className={cn('text-[13px]', isDark ? 'text-slate-300' : 'text-slate-500')}>
+                <p className={cn('text-[13px]', isDark ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400')}>
                   Python script or algo tool
                 </p>
               </div>
@@ -101,7 +101,7 @@ export function RoutingDiagram({
             <p
               className={cn(
                 'mt-3.5 truncate border-t pt-3 font-mono text-xs',
-                isDark ? 'border-white/10 text-slate-300' : 'border-slate-100 text-slate-600',
+                isDark ? 'border-white/10 text-slate-300' : 'border-slate-100 text-slate-600 dark:border-white/10 dark:text-slate-300',
               )}
             >
               Home Wi-Fi · Laptop · VPS
@@ -110,7 +110,7 @@ export function RoutingDiagram({
 
           {/* Connector 1 */}
           <div className="flex flex-col items-center justify-center gap-1.5 text-center" aria-hidden="true">
-            <span className={cn('font-mono text-xs font-medium', isDark ? 'text-slate-300' : 'text-slate-600')}>
+            <span className={cn('font-mono text-xs font-medium', isDark ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300')}>
               HTTP / HTTPS Proxy
             </span>
             <svg
@@ -175,7 +175,7 @@ export function RoutingDiagram({
 
           {/* Connector 2 */}
           <div className="flex flex-col items-center justify-center gap-1.5 text-center" aria-hidden="true">
-            <span className={cn('font-mono text-xs font-semibold', isDark ? 'text-emerald-300' : 'text-emerald-700')}>
+            <span className={cn('font-mono text-xs font-semibold', isDark ? 'text-emerald-300' : 'text-emerald-700 dark:text-emerald-300')}>
               Whitelisted IP
             </span>
             <svg
@@ -183,7 +183,7 @@ export function RoutingDiagram({
               height="16"
               viewBox="0 0 58 16"
               fill="none"
-              className={cn('hidden md:block', isDark ? 'text-emerald-400' : 'text-emerald-600')}
+              className={cn('hidden md:block', isDark ? 'text-emerald-400' : 'text-emerald-600 dark:text-emerald-400')}
             >
               <path d="M2 8h48" stroke={isDark ? 'rgba(52,211,153,0.35)' : '#A7F3D0'} strokeWidth="1.6" strokeLinecap="round" />
               <path d="M2 8h48" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
@@ -195,7 +195,7 @@ export function RoutingDiagram({
               height="26"
               viewBox="0 0 16 26"
               fill="none"
-              className={cn('md:hidden', isDark ? 'text-emerald-400' : 'text-emerald-600')}
+              className={cn('md:hidden', isDark ? 'text-emerald-400' : 'text-emerald-600 dark:text-emerald-400')}
             >
               <path d="M8 2v19" stroke={isDark ? 'rgba(52,211,153,0.35)' : '#A7F3D0'} strokeWidth="1.6" strokeLinecap="round" />
               <path d="M8 2v19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
@@ -217,8 +217,8 @@ export function RoutingDiagram({
                   ? 'border-emerald-400/60 bg-white/[0.08] ring-1 ring-emerald-400/25'
                   : 'border-white/12 bg-white/[0.035] hover:border-white/25 hover:bg-white/[0.06]'
                 : activeNode === 2
-                  ? 'border-emerald-500/70 bg-white shadow-[0_12px_28px_-12px_rgba(5,150,105,0.22)] ring-1 ring-emerald-500/20'
-                  : 'border-slate-200/90 bg-white shadow-xs hover:border-slate-300',
+                  ? 'border-emerald-500/70 bg-white shadow-[0_12px_28px_-12px_rgba(5,150,105,0.22)] ring-1 ring-emerald-500/20 dark:border-emerald-400/60 dark:bg-white/[0.07] dark:ring-emerald-400/25'
+                  : 'border-slate-200/90 bg-white shadow-xs hover:border-slate-300 dark:border-white/12 dark:bg-white/[0.035] dark:hover:border-white/25',
             )}
           >
             <div className="flex items-center gap-3">
@@ -230,8 +230,8 @@ export function RoutingDiagram({
                       ? 'border-emerald-400 bg-emerald-500/20 text-emerald-300'
                       : 'border-emerald-400/25 bg-emerald-500/10 text-emerald-300'
                     : activeNode === 2
-                      ? 'border-emerald-500 bg-emerald-600 text-white'
-                      : 'border-emerald-200 bg-emerald-50 text-emerald-700',
+                      ? 'border-emerald-500 bg-emerald-600 text-white dark:border-emerald-400 dark:bg-emerald-500/20 dark:text-emerald-300'
+                      : 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-500/10 dark:text-emerald-300',
                 )}
               >
                 <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -240,10 +240,10 @@ export function RoutingDiagram({
                 </svg>
               </span>
               <div className="min-w-0">
-                <p className={cn('font-display text-[15px] font-semibold', isDark ? 'text-white' : 'text-ink')}>
+                <p className={cn('font-display text-[15px] font-semibold', isDark ? 'text-white' : 'text-ink dark:text-white')}>
                   Broker order API
                 </p>
-                <p className={cn('text-[13px]', isDark ? 'text-slate-300' : 'text-slate-500')}>
+                <p className={cn('text-[13px]', isDark ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400')}>
                   Zerodha, Upstox, Dhan &amp; more
                 </p>
               </div>
@@ -251,7 +251,7 @@ export function RoutingDiagram({
             <p
               className={cn(
                 'mt-3.5 truncate border-t pt-3 font-mono text-xs font-semibold',
-                isDark ? 'border-white/10 text-emerald-300' : 'border-slate-100 text-emerald-700',
+                isDark ? 'border-white/10 text-emerald-300' : 'border-slate-100 text-emerald-700 dark:border-white/10 dark:text-emerald-300',
               )}
             >
               IP check passed ✓

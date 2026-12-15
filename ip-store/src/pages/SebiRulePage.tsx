@@ -290,7 +290,7 @@ export function SebiRulePage() {
       />
 
       {/* Chapter 2: Mint-emerald compliance canvas — 3D stacked deck + hairline numbered list + connected timeline */}
-      <section className="bg-fintech-mint border-b border-slate-200/80 py-14 sm:py-20">
+      <section className="bg-fintech-mint border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-20">
         <div className="shell">
           <Reveal>
             <div className="max-w-2xl">
@@ -327,7 +327,7 @@ export function SebiRulePage() {
             </div>
 
             {/* Open hairline-divided selector rows — equal-height aligned to deck */}
-            <div className="flex h-full flex-col justify-between divide-y divide-emerald-900/12 border-y border-emerald-900/12">
+            <div className="flex h-full flex-col justify-between divide-y divide-emerald-900/12 border-y border-emerald-900/12 dark:divide-white/10 dark:border-white/10">
               {whyItMattersCards.map((card, idx) => {
                 const selected = activeWhyCard === idx;
                 return (
@@ -339,7 +339,9 @@ export function SebiRulePage() {
                     aria-pressed={selected}
                     className={cn(
                       'group relative flex flex-1 min-h-[82px] w-full items-center gap-4 px-4 py-4 text-left transition-all duration-[240ms] ease-smooth sm:px-5',
-                      selected ? 'bg-white/95' : 'hover:bg-white/60',
+                      selected
+                        ? 'bg-white/95 dark:bg-white/[0.08]'
+                        : 'hover:bg-white/60 dark:hover:bg-white/[0.04]',
                     )}
                   >
                     <span
@@ -352,19 +354,21 @@ export function SebiRulePage() {
                     <span
                       className={cn(
                         'grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors duration-[240ms] ease-smooth',
-                        selected ? 'bg-emerald-600 text-white' : 'bg-emerald-100/90 text-emerald-800',
+                        selected
+                          ? 'bg-emerald-600 text-white'
+                          : 'bg-emerald-100/90 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
                       )}
                     >
                       {card.icon}
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-800">
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
                           {card.tag}
                         </span>
-                        <span className="font-mono text-xs font-medium text-slate-600 num">0{idx + 1}</span>
+                        <span className="font-mono text-xs font-medium text-slate-600 dark:text-slate-400 num">0{idx + 1}</span>
                       </div>
-                      <h3 className="mt-1 font-display text-[15.5px] font-semibold leading-snug text-ink">
+                      <h3 className="mt-1 font-display text-[15.5px] font-semibold leading-snug text-ink dark:text-slate-100">
                         {card.title}
                       </h3>
                     </div>
@@ -375,12 +379,12 @@ export function SebiRulePage() {
           </Reveal>
 
           {/* True Horizontal Connected Regulatory Timeline (shaped nodes, not square boxes) */}
-          <Reveal delay={80} className="mt-12 border-t border-emerald-900/10 pt-8">
+          <Reveal delay={80} className="mt-12 border-t border-emerald-900/10 pt-8 dark:border-white/10">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-              <span className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-slate-600">
+              <span className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-slate-600 dark:text-slate-300">
                 Regulatory timeline · Select any milestone
               </span>
-              <span className="font-mono text-xs font-medium text-emerald-700">
+              <span className="font-mono text-xs font-medium text-emerald-700 dark:text-emerald-400">
                 {sebiPage.sources.rows[selectedCircularIndex]?.date} · {sebiPage.sources.rows[selectedCircularIndex]?.issuer}
               </span>
             </div>
@@ -389,7 +393,7 @@ export function SebiRulePage() {
               {/* Connecting horizontal rail on desktop */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-6 right-6 top-[15px] hidden h-[2px] bg-emerald-900/15 lg:block"
+                className="pointer-events-none absolute left-6 right-6 top-[15px] hidden h-[2px] bg-emerald-900/15 dark:bg-white/15 lg:block"
               />
               {sebiPage.sources.rows.map((row, idx) => {
                 const selected = selectedCircularIndex === idx;
@@ -410,20 +414,22 @@ export function SebiRulePage() {
                           'grid h-8 w-8 place-items-center rounded-full border-2 font-mono text-xs font-bold transition-all duration-200 num',
                           selected
                             ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm ring-4 ring-emerald-500/20'
-                            : 'border-emerald-700/30 bg-white text-emerald-800 group-hover:border-emerald-600',
+                            : 'border-emerald-700/30 bg-white text-emerald-800 group-hover:border-emerald-600 dark:border-emerald-400/30 dark:bg-[#0D1628] dark:text-emerald-300 dark:group-hover:border-emerald-400',
                         )}
                       >
                         {idx + 1}
                       </span>
-                      <span className="font-mono text-xs font-semibold text-emerald-800 num">
+                      <span className="font-mono text-xs font-semibold text-emerald-800 dark:text-emerald-300 num">
                         {row.date}
                       </span>
-                      <span className="font-mono text-[11px] text-slate-500">· {row.issuer}</span>
+                      <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">· {row.issuer}</span>
                     </div>
                     <p
                       className={cn(
                         'mt-3 line-clamp-2 font-display text-sm font-semibold leading-snug transition-colors',
-                        selected ? 'text-ink' : 'text-slate-700 group-hover:text-ink',
+                        selected
+                          ? 'text-ink dark:text-white'
+                          : 'text-slate-700 group-hover:text-ink dark:text-slate-300 dark:group-hover:text-white',
                       )}
                     >
                       {row.document}
@@ -437,7 +443,7 @@ export function SebiRulePage() {
       </section>
 
       {/* Chapter 3: Indigo-slate Band — Live Network Routing Pipeline & Official Circulars */}
-      <section id="official-circulars" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-14 sm:py-20">
+      <section id="official-circulars" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-20">
         <div className="shell space-y-12">
           <Reveal>
             <RoutingDiagram variant="light" />
@@ -454,7 +460,7 @@ export function SebiRulePage() {
               <ScrollableRail
                 ariaLabel="SEBI and NSE source documents table"
                 hint="Scroll table horizontally"
-                controlsClassName="mb-0 border-b border-slate-200 bg-slate-50 px-4 py-2"
+                controlsClassName="mb-0 border-b border-slate-200 bg-slate-50 px-4 py-2 dark:border-white/10 dark:bg-white/[0.04]"
               >
                 <table className="doc-table">
                   <thead>
@@ -473,10 +479,10 @@ export function SebiRulePage() {
                         onClick={() => setSelectedCircularIndex(idx)}
                         className={cn(
                           'cursor-pointer transition-colors duration-150',
-                          selectedCircularIndex === idx && 'bg-emerald-50/70',
+                          selectedCircularIndex === idx && 'bg-emerald-50/70 dark:bg-emerald-950/35',
                         )}
                       >
-                        <td className="break-anywhere font-medium text-ink">
+                        <td className="break-anywhere font-medium text-ink dark:text-slate-100">
                           {row.url ? (
                             <a
                               href={row.url}
@@ -490,10 +496,10 @@ export function SebiRulePage() {
                             row.document
                           )}
                         </td>
-                        <td className="whitespace-nowrap font-mono text-xs font-medium text-slate-700">
+                        <td className="whitespace-nowrap font-mono text-xs font-medium text-slate-700 dark:text-slate-200">
                           {row.issuer}
                         </td>
-                        <td className="whitespace-nowrap font-mono text-xs text-slate-600 num">
+                        <td className="whitespace-nowrap font-mono text-xs text-slate-600 dark:text-slate-400 num">
                           {row.date}
                         </td>
                         <td>{row.summary}</td>
@@ -672,28 +678,28 @@ export function SebiRulePage() {
                             ? 'sebi-panel-lock'
                             : 'sebi-panel-float';
                     return (
-                      <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 text-ink shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] lg:h-[480px] lg:min-h-[480px] lg:max-h-[480px]">
+                      <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 text-ink shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] dark:border-emerald-400/25 dark:bg-[#0D1628] dark:text-slate-100 lg:h-[480px] lg:min-h-[480px] lg:max-h-[480px]">
                         <div
                           key={activePoint.originalIndex}
                           className={cn(panelAnimClass, 'flex h-full w-full flex-col justify-between overflow-hidden')}
                         >
                           {/* Top section: fixed header, fixed 2-line title slot, fixed graphic slot, and fixed 2-column explanation */}
                           <div className="flex w-full flex-col overflow-hidden">
-                            <div className="flex h-9 shrink-0 items-center justify-between gap-3 border-b border-slate-200/90 pb-2.5">
+                            <div className="flex h-9 shrink-0 items-center justify-between gap-3 border-b border-slate-200/90 pb-2.5 dark:border-white/10">
                               <div className="flex min-w-0 items-center gap-2">
                                 <span
                                   className={cn(
-                                    'grid h-6 w-6 shrink-0 place-items-center border border-emerald-200 bg-emerald-50 text-emerald-800',
+                                    'grid h-6 w-6 shrink-0 place-items-center border border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300',
                                     activeMeta.badgeShape,
                                   )}
                                 >
                                   <RuleGlyph index={activePoint.originalIndex} />
                                 </span>
-                                <span className="shrink-0 whitespace-nowrap font-mono text-xs font-bold text-emerald-800 num">
+                                <span className="shrink-0 whitespace-nowrap font-mono text-xs font-bold text-emerald-800 dark:text-emerald-300 num">
                                   Rule {String(activePoint.originalIndex + 1).padStart(2, '0')} / 10
                                 </span>
-                                <span className="shrink-0 text-slate-300">·</span>
-                                <span className="truncate whitespace-nowrap font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700">
+                                <span className="shrink-0 text-slate-300 dark:text-slate-600">·</span>
+                                <span className="truncate whitespace-nowrap font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                   {groupByIndex[activePoint.originalIndex] === 'access'
                                     ? 'API & IP access'
                                     : groupByIndex[activePoint.originalIndex] === 'safety'
@@ -711,7 +717,7 @@ export function SebiRulePage() {
                                       (activePointPosition - 1 + indexedPoints.length) % indexedPoints.length;
                                     setActiveRuleIndex(indexedPoints[prevIdx].originalIndex);
                                   }}
-                                  className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-800 transition-colors duration-[240ms] ease-smooth hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800"
+                                  className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-800 transition-colors duration-[240ms] ease-smooth hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300"
                                 >
                                   ←
                                 </button>
@@ -722,7 +728,7 @@ export function SebiRulePage() {
                                     const nextIdx = (activePointPosition + 1) % indexedPoints.length;
                                     setActiveRuleIndex(indexedPoints[nextIdx].originalIndex);
                                   }}
-                                  className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-800 transition-colors duration-[240ms] ease-smooth hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800"
+                                  className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-800 transition-colors duration-[240ms] ease-smooth hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300"
                                 >
                                   →
                                 </button>
@@ -731,7 +737,7 @@ export function SebiRulePage() {
 
                             {/* Fixed-height title slot so graphic & text align identically across all 10 rules */}
                             <div className="mt-3 flex h-[48px] shrink-0 items-center">
-                              <h3 className="line-clamp-2 font-display text-[19px] font-bold leading-[1.25] tracking-[-0.02em] text-ink">
+                              <h3 className="line-clamp-2 font-display text-[19px] font-bold leading-[1.25] tracking-[-0.02em] text-ink dark:text-white">
                                 {activePoint.item.title}
                               </h3>
                             </div>
@@ -742,14 +748,14 @@ export function SebiRulePage() {
                             </div>
 
                             {/* Fixed 2-column non-scrollable explanation fitted cleanly inside 500-540px × 480px */}
-                            <div className="mt-3.5 grid grid-cols-2 items-start gap-5 border-t border-slate-200/85 pt-3">
+                            <div className="mt-3.5 grid grid-cols-2 items-start gap-5 border-t border-slate-200/85 pt-3 dark:border-white/10">
                               <div className="min-w-0">
-                                <p className="font-display text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-600">
+                                <p className="font-display text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-600 dark:text-slate-400">
                                   Rule summary
                                 </p>
                                 <ul className="mt-1.5 space-y-1">
                                   {toBullets(activePoint.item.what).map((line) => (
-                                    <li key={line} className="text-[13.5px] leading-[1.48] text-slate-800">
+                                    <li key={line} className="text-[13.5px] leading-[1.48] text-slate-800 dark:text-slate-200">
                                       {line}
                                     </li>
                                   ))}
@@ -757,12 +763,12 @@ export function SebiRulePage() {
                               </div>
 
                               <div className="min-w-0">
-                                <p className="font-display text-[10.5px] font-semibold uppercase tracking-[0.08em] text-emerald-800">
+                                <p className="font-display text-[10.5px] font-semibold uppercase tracking-[0.08em] text-emerald-800 dark:text-emerald-300">
                                   What it means for you
                                 </p>
                                 <ul className="mt-1.5 space-y-1">
                                   {toBullets(activePoint.item.forYou).map((line) => (
-                                    <li key={line} className="text-[13.5px] font-medium leading-[1.48] text-ink">
+                                    <li key={line} className="text-[13.5px] font-medium leading-[1.48] text-ink dark:text-white">
                                       {line}
                                     </li>
                                   ))}
@@ -772,7 +778,7 @@ export function SebiRulePage() {
                           </div>
 
                           {/* Fixed bottom source footer */}
-                          <p className="shrink-0 truncate border-t border-slate-200/90 pt-2.5 font-mono text-[11.5px] font-medium text-slate-700">
+                          <p className="shrink-0 truncate border-t border-slate-200/90 pt-2.5 font-mono text-[11.5px] font-medium text-slate-700 dark:border-white/10 dark:text-slate-300">
                             Source: {activePoint.item.source}
                           </p>
                         </div>
@@ -787,7 +793,7 @@ export function SebiRulePage() {
       </section>
 
       {/* Chapter 5: Warm Slate — Morph-Expanding Decision Matrix (no checklist card grid) */}
-      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 sm:py-20">
+      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-20">
         <div className="shell">
           <Reveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -812,7 +818,7 @@ export function SebiRulePage() {
           </Reveal>
 
           {/* Hairline-separated decision rows with smooth morph-expand detail */}
-          <ul key={checklistFilter} className="fx-card fade-in mt-8 divide-y divide-slate-200/80 overflow-hidden">
+          <ul key={checklistFilter} className="fx-card fade-in mt-8 divide-y divide-slate-200/80 overflow-hidden dark:divide-white/10">
             {filteredChecklist.map((item) => {
               const isRequired = item.verdict === 'yes';
               const isOpen = expandedCheck === item.condition;
@@ -822,25 +828,25 @@ export function SebiRulePage() {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setExpandedCheck(isOpen ? null : item.condition)}
-                    className="group flex w-full items-start justify-between gap-4 px-5 py-5 text-left transition-colors duration-150 hover:bg-white sm:items-center sm:px-7"
+                    className="group flex w-full items-start justify-between gap-4 px-5 py-5 text-left transition-colors duration-150 hover:bg-white dark:hover:bg-white/[0.04] sm:items-center sm:px-7"
                   >
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
                       <span
                         className={cn(
                           'inline-flex w-fit shrink-0 items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider',
-                          isRequired ? 'text-emerald-800' : 'text-slate-600',
+                          isRequired ? 'text-emerald-800 dark:text-emerald-300' : 'text-slate-600 dark:text-slate-400',
                         )}
                       >
                         <span
                           aria-hidden="true"
                           className={cn(
                             'h-2 w-2 rounded-full',
-                            isRequired ? 'bg-emerald-600' : 'bg-slate-500',
+                            isRequired ? 'bg-emerald-600 dark:bg-emerald-400' : 'bg-slate-500 dark:bg-slate-400',
                           )}
                         />
                         {isRequired ? 'Static IP needed' : 'Not needed'}
                       </span>
-                      <span className="font-display text-[16px] font-semibold leading-snug text-ink">
+                      <span className="font-display text-[16px] font-semibold leading-snug text-ink dark:text-slate-100">
                         {item.condition}
                       </span>
                     </div>
@@ -851,7 +857,7 @@ export function SebiRulePage() {
                         'grid h-8 w-8 shrink-0 place-items-center rounded-lg border text-sm font-semibold transition-all duration-[240ms] ease-smooth',
                         isOpen
                           ? 'border-emerald-600 bg-emerald-600 text-white'
-                          : 'border-slate-200 bg-white text-slate-600 group-hover:border-slate-300',
+                          : 'border-slate-200 bg-white text-slate-600 group-hover:border-slate-300 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-300 dark:group-hover:border-white/30',
                       )}
                     >
                       {isOpen ? '−' : '+'}
@@ -860,8 +866,8 @@ export function SebiRulePage() {
 
                   <div data-open={isOpen} className="morph-expand">
                     <div>
-                      <div className="flex flex-col justify-between gap-4 border-t border-slate-100 bg-white px-5 py-5 sm:flex-row sm:items-center sm:px-7">
-                        <p className="max-w-2xl text-[15px] leading-relaxed text-slate-700">
+                      <div className="flex flex-col justify-between gap-4 border-t border-slate-100 bg-white px-5 py-5 dark:border-white/10 dark:bg-white/[0.03] sm:flex-row sm:items-center sm:px-7">
+                        <p className="max-w-2xl text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
                           {item.answer}
                         </p>
                         {isRequired ? (
@@ -869,7 +875,7 @@ export function SebiRulePage() {
                             Get your static IP →
                           </ButtonLink>
                         ) : (
-                          <span className="shrink-0 font-mono text-xs text-slate-600">
+                          <span className="shrink-0 font-mono text-xs text-slate-600 dark:text-slate-400">
                             Applies only if placing orders through broker APIs.
                           </span>
                         )}
@@ -884,7 +890,7 @@ export function SebiRulePage() {
       </section>
 
       {/* Chapter 6: Sky Blue Compliance Mapping & Open Architectural Boundaries (no box-in-box) */}
-      <section className="bg-fintech-sky border-b border-slate-200/80 py-14 sm:py-20">
+      <section className="bg-fintech-sky border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-20">
         <div className="shell space-y-16">
           <div>
             <Reveal>
@@ -896,7 +902,7 @@ export function SebiRulePage() {
                 <ScrollableRail
                   ariaLabel="SEBI rule to setup mapping table"
                   hint="Scroll table horizontally"
-                  controlsClassName="mb-0 border-b border-slate-200 bg-slate-50 px-4 py-2"
+                  controlsClassName="mb-0 border-b border-slate-200 bg-slate-50 px-4 py-2 dark:border-white/10 dark:bg-white/[0.04]"
                 >
                   <table className="doc-table">
                     <thead>
@@ -913,7 +919,7 @@ export function SebiRulePage() {
                         <tr key={row.asks}>
                           <th scope="row">{row.asks}</th>
                           <td>{row.meets}</td>
-                          <td className="whitespace-nowrap font-mono text-xs text-slate-600">
+                          <td className="whitespace-nowrap font-mono text-xs text-slate-600 dark:text-slate-400">
                             {row.reference}
                           </td>
                         </tr>
@@ -926,7 +932,7 @@ export function SebiRulePage() {
           </div>
 
           {/* Open Editorial Boundaries Split — zero boxed wrapper */}
-          <Reveal delay={80} className="border-t border-slate-200/90 pt-14">
+          <Reveal delay={80} className="border-t border-slate-200/90 pt-14 dark:border-white/10">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-start">
               <div>
                 <p className="eyebrow">Scope &amp; boundaries</p>
@@ -938,13 +944,13 @@ export function SebiRulePage() {
                 </ButtonLink>
               </div>
 
-              <ol className="divide-y divide-slate-200 border-y border-slate-200">
+              <ol className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-white/10 dark:border-white/10">
                 {sebiPage.disclaimer.paragraphs.map((paragraph, idx) => (
                   <li key={paragraph} className="flex items-start gap-4 py-5">
-                    <span className="mt-0.5 font-mono text-xs font-semibold text-emerald-700 num">
+                    <span className="mt-0.5 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 num">
                       0{idx + 1}
                     </span>
-                    <p className="text-[15.5px] leading-relaxed text-slate-700">{paragraph}</p>
+                    <p className="text-[15.5px] leading-relaxed text-slate-700 dark:text-slate-300">{paragraph}</p>
                   </li>
                 ))}
               </ol>

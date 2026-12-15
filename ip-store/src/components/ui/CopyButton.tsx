@@ -62,9 +62,9 @@ export function CopyButton({
       className={cn(
         'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-all duration-200 ease-out active:scale-[0.97]',
         variant === 'quiet'
-          ? 'border border-line bg-white/85 text-slate-700 hover:border-ink/30 hover:bg-white hover:text-slate-900 hover:shadow-sm'
-          : 'bg-ink text-white hover:bg-ink-700 hover:shadow-sm',
-        copied && variant === 'quiet' && 'border-emerald-500/50 bg-mint text-green-700',
+          ? 'border border-line bg-white/85 text-slate-700 hover:border-ink/30 hover:bg-white hover:text-slate-900 hover:shadow-sm dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-white/30 dark:hover:bg-white/10 dark:hover:text-white'
+          : 'bg-ink text-white hover:bg-ink-700 hover:shadow-sm dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400',
+        copied && variant === 'quiet' && 'border-emerald-500/50 bg-mint text-green-700 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-300',
         className,
       )}
     >

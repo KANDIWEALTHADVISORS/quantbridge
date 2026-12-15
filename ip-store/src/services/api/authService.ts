@@ -23,7 +23,7 @@ export const authService = {
     return session;
   },
 
-  async signInWithEmail(input: { name: string; email: string; referralCode?: string }): Promise<Session> {
+  async signInWithEmail(input: { name?: string; email: string; referralCode?: string }): Promise<Session> {
     const session = await apiClient.request<Session>({
       method: 'POST',
       path: '/auth/session',

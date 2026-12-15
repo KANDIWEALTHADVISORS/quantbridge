@@ -48,7 +48,7 @@ export function BrokerDetailPage() {
         aside={
           <TiltCard maxTilt={3.2} float>
             <div className="fx-card p-5">
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
+              <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
                 Protocols
               </p>
               <div className="mt-3 flex flex-wrap gap-1.5">
@@ -66,7 +66,7 @@ export function BrokerDetailPage() {
                 Get your static IP
               </ButtonLink>
               {broker.note ? (
-                <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-950">
+                <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-950 dark:border-amber-400/30 dark:bg-amber-950/45 dark:text-amber-200">
                   {broker.note}
                 </p>
               ) : null}
@@ -75,13 +75,13 @@ export function BrokerDetailPage() {
         }
       />
 
-      <section className="bg-fintech-mint border-b border-slate-200 py-8 sm:py-10">
+      <section className="bg-fintech-mint border-b border-slate-200 py-8 dark:border-white/10 sm:py-10">
         <div className="shell">
           <RoutingDiagram variant="light" />
         </div>
       </section>
 
-      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 sm:py-16">
+      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
         <div className="shell grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
           <div className="min-w-0">
             <Reveal>
@@ -94,7 +94,7 @@ export function BrokerDetailPage() {
                 <li key={step.title}>
                   <TiltCard maxTilt={2.6}>
                     <div className="group fx-card flex gap-3.5 p-4">
-                      <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-emerald-200 bg-emerald-50 font-mono text-xs font-semibold text-emerald-700 num transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white">
+                      <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-emerald-200 bg-emerald-50 font-mono text-xs font-semibold text-emerald-700 num transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <div>
@@ -107,7 +107,7 @@ export function BrokerDetailPage() {
               ))}
             </Reveal>
 
-            <p className="body-sm mt-6 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+            <p className="body-sm mt-6 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 dark:border-white/10 dark:bg-white/[0.04]">
               {pickSetup.personas[0].title}: {pickSetup.personas[0].body}
             </p>
           </div>
@@ -146,11 +146,11 @@ export function BrokerDetailPage() {
                 <li key={item.id}>
                   <Link
                     to={`${routes.brokers}/${item.id}`}
-                    className="fx-card inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-[14px] font-medium text-slate-700 hover:text-emerald-800"
+                    className="fx-card inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-[14px] font-medium text-slate-700 hover:text-emerald-800 dark:text-slate-200 dark:hover:text-emerald-300"
                   >
                     <span>{item.name}</span>
                     {item.protocols ? (
-                      <span className="font-mono text-[11px] text-emerald-700">
+                      <span className="font-mono text-[11px] text-emerald-700 dark:text-emerald-400">
                         {item.protocols.map((p) => (p === 'ipv4' ? 'IPv4' : 'IPv6')).join('/')}
                       </span>
                     ) : null}

@@ -20,7 +20,7 @@ export const operationalCopy = {
   statusNote: 'Service health and incident updates are shown in your dashboard.',
   familyUseTerms:
     'For you and your family (yourself, spouse, dependent children and dependent parents), in line with SEBI’s definition.',
-  backupIpNote: 'Register a second static IP as your backup directly from your dashboard.',
+  backupIpNote: 'Coming soon: a backup IP on a separate server.',
   toolCompatibilityNote:
     'Works with desktop algo software that supports HTTP or HTTPS proxy settings.',
 } as const;
@@ -28,7 +28,7 @@ export const operationalCopy = {
 /** Text builders for sentences used across multiple pages. */
 export const withPlaceholder = {
   supportHours: () =>
-    `Stuck? Ask our help bot. We’re available ${operationalCopy.supportHoursWindow}.`,
+    `Stuck? Ask our help bot. If it can’t answer, it raises a query and our team replies by email (${operationalCopy.supportHoursWindow}).`,
   lastUpdated: () => `Last updated: ${operationalCopy.lastUpdatedDate}.`,
   lastChecked: () => `Last checked: ${operationalCopy.lastUpdatedDate}.`,
   priceFootnote: () =>
@@ -329,7 +329,10 @@ export const howItWorks = {
   eyebrow: 'How it works',
   h2: 'From sign-up to your first order in four steps',
   steps: [
-    { title: 'Sign up', body: 'With Google or email. It takes a minute.' },
+    {
+      title: 'Sign up',
+      body: 'With Google, or with your email and a one-time code. It takes a minute.',
+    },
     { title: 'Choose your IP', body: 'IPv4 or IPv6, your broker, how many months and Qty' },
     {
       title: 'Pay',
@@ -462,6 +465,7 @@ export const dashboardPreview = {
     'Renew several at once',
     'Add or change a broker',
     'Download GST invoices',
+    'Lease history of past IPs',
   ],
   cta: { label: 'Create your account', to: routes.getIp },
 };
@@ -470,93 +474,226 @@ export const dashboardPreview = {
 /* 11. Help (FAQ)                                                     */
 /* ------------------------------------------------------------------ */
 
+export type FaqCategory =
+  | 'Getting started'
+  | 'Safety and speed'
+  | 'Changing things later'
+  | 'Paying and renewing';
+
 export interface Faq {
   id: string;
+  category: FaqCategory;
+  onHomepage?: boolean;
   question: string;
   answer: string[];
-  /** Which part of the copy deck the answer is quoted from. */
-  source?: string;
 }
 
-/**
- * The copy deck points at "the 8 questions marked Homepage in the FAQ below"
- * but the FAQ list itself is not in the document yet. Until it arrives, each
- * answer below is quoted from copy that IS in the document, with the section
- * noted in `source`. Replace this array when the FAQ section is written.
- */
 export const faqs: Faq[] = [
+  // Getting started (7)
   {
-    id: 'need-one',
-    question: 'Do I need a static IP?',
-    source: 'SEBI rule page, “Do I need a static IP?”',
+    id: 'need-static-ip',
+    category: 'Getting started',
+    onHomepage: true,
+    question: 'Do I really need a static IP?',
     answer: [
-      'You send orders through your broker’s API with your own code (Python, Node or any language): yes.',
-      'You use a desktop algo tool that places orders through your own API key from your computer: yes, in most cases. Check with the tool’s maker.',
-      'You use an algo platform that runs on your broker’s servers: no. The broker’s server IP is the one that counts (NSE FAQ 10).',
-      'You only trade by hand in your broker’s app or website: no.',
+      'If you place orders through your broker’s API using your own code or a desktop algo tool that uses your API key, yes. Since 1 April 2026, SEBI’s rule requires brokers to accept API orders only from a registered static IP.',
+      'If you trade manually on your broker’s app or website, or run your algo on a platform hosted on your broker’s own servers, you don’t need one.',
     ],
   },
   {
-    id: 'why',
-    question: 'Why is my broker asking for one?',
-    source: 'Homepage, section 4',
+    id: 'home-internet-isp',
+    category: 'Getting started',
+    onHomepage: true,
+    question: 'I have Jio or Airtel at home. Can’t I use that?',
     answer: [
-      'Since 1 April 2026, API orders must come from a static IP your broker has registered.',
-      'It’s SEBI’s rule for retail algo trading: every API order has to be traceable to the investor who sent it.',
+      'Most home broadband and mobile connections are given a different IP address when your router restarts. Your broker will then reject your API orders.',
+      'Even if your provider sells a static IP add-on, it works only on that one home connection — if the broadband or power goes out, your algo can’t place orders. With QuantBridge, your static IP lives in our data centre, so you can trade from any connection and still show your broker the exact same IP.',
     ],
   },
   {
-    id: 'brokers',
-    question: 'Which brokers are supported?',
-    source: 'Homepage, section 3',
+    id: 'broker-supported',
+    category: 'Getting started',
+    onHomepage: true,
+    question: 'Does it work with my broker?',
     answer: [
-      'Works with Zerodha, Upstox, Angel One, Dhan, Fyers, Kotak Neo, Groww and more.',
-      'Search your broker’s name to see whether it is supported, and follow the guide to register your IP with it.',
+      'It works with Zerodha, Upstox, Angel One, Dhan, Fyers, Kotak Neo, Groww and other Indian brokers that support API static IP whitelisting.',
+      'Check the supported brokers list before ordering. Every IPv4 address works across every listed broker; IPv6 works only with brokers that accept IPv6 API connections.',
     ],
   },
   {
-    id: 'price',
-    question: 'What does it cost?',
-    source: 'Homepage, section 8',
+    id: 'no-code-tool-user',
+    category: 'Getting started',
+    onHomepage: true,
+    question: 'I don’t write code. Can I still use this?',
     answer: [
-      'IPv4 is ₹350/month + GST and IPv6 is ₹150/month + GST. One broker is included with every IP.',
-      'Prices are before 18% GST. One IPv4 used with 3 brokers is ₹450/month + GST.',
+      'Yes. If your algo tool or desktop software has an HTTP or HTTPS proxy setting, you paste the four details we give you (host, port, username and password) and your orders travel through your static IP.',
+      'If you use code in Python, Node or another language, it takes two lines — and our setup guides show every step.',
     ],
   },
   {
-    id: 'setup',
-    question: 'How long does setup take?',
-    source: 'Homepage, section 7',
+    id: 'exclusive-to-me',
+    category: 'Getting started',
+    onHomepage: true,
+    question: 'Can anyone else use my IP?',
     answer: [
-      'Four steps: sign up, choose your IP, pay, then register and connect.',
-      'Pay, and your IP and login details appear on screen straight away. Add the IP in your broker’s API settings, then add your login details to your code or tool. Our guide for your broker shows every click.',
+      'No. Each static IP you lease is dedicated strictly to your account while your plan is active, behind your own username and password, and is restricted to the brokers you designate.',
     ],
   },
   {
-    id: 'several-brokers',
+    id: 'allotment-speed',
+    category: 'Getting started',
+    question: 'How fast do I get my IP after I pay?',
+    answer: [
+      'Ordinarily straight away — your assigned static IP and broker credentials appear on screen and arrive by email as soon as payment completes.',
+      'If provisioning is delayed for technical reasons, allotment is completed within 48 hours at most (otherwise a replacement or refund applies under our Terms).',
+    ],
+  },
+  {
+    id: 'broker-rejects-ipv6',
+    category: 'Getting started',
+    question: 'What happens if my broker rejects IPv6?',
+    answer: [
+      'Not every Indian broker accepts IPv6 static IPs yet. Before ordering IPv6, verify in our Brokers list or with your broker that your broker supports IPv6 API whitelisting.',
+      'Under our Terms, fees are not refundable once an IP is allotted if a chosen broker does not support or later stops accepting IPv6 — use IPv4 if you want universal broker compatibility.',
+    ],
+  },
+
+  // Safety and speed (4)
+  {
+    id: 'privacy-api-keys',
+    category: 'Safety and speed',
+    onHomepage: true,
+    question: 'Can you see my API keys or orders?',
+    answer: [
+      'No. Your connection to your broker is end-to-end encrypted (HTTPS/TLS). We pass the encrypted stream along without opening or inspecting it, so we never see your API keys, access tokens or orders.',
+      'We only log connection metadata (timestamps, source and destination broker service) for billing, security and abuse compliance.',
+    ],
+  },
+  {
+    id: 'order-latency',
+    category: 'Safety and speed',
+    question: 'Does it add delay to my orders?',
+    answer: [
+      'Our exit nodes sit in Mumbai near major Indian exchange and broker endpoints, adding minimal network hop time compared to an unrouted broadband path.',
+      'We route traffic directly to the broker you designated without opening TLS payloads.',
+    ],
+  },
+  {
+    id: 'internet-power-outage',
+    category: 'Safety and speed',
+    question: 'What happens if my home internet or power goes out?',
+    answer: [
+      'Because your static IP sits in our data centre rather than on your router, you can switch straight to a phone hotspot, a second broadband line or a cloud server.',
+      'Your broker still sees the exact same static IP, with nothing to re-register.',
+    ],
+  },
+  {
+    id: 'website-outage',
+    category: 'Safety and speed',
+    question: 'What happens if your website goes down?',
+    answer: [
+      'The proxy system that carries your broker traffic runs separately from our website and billing.',
+      'If our website or billing goes down, existing active IPs continue routing for up to 6 hours from their local copy of your settings, and services restart automatically after a fault.',
+    ],
+  },
+
+  // Changing things later (4)
+  {
+    id: 'multiple-brokers',
+    category: 'Changing things later',
+    onHomepage: true,
     question: 'Can I use one IP with more than one broker?',
-    source: 'Homepage, section 8',
     answer: [
-      'Yes. Your first broker is included. Add each extra broker to the same IP for ₹50/month (mid-term, you pay only for the days left).',
-      'Switching brokers is ₹50/month, prorated (charged only for the days left in your term), once a day per IP.',
+      'Yes. Your first broker is included with every IP. You can add each extra broker to the same IP from your dashboard for ₹50/month + GST (mid-term, you pay only a prorated amount for the days left in your term).',
+      'Extra brokers share that IP’s validity period and carry into its next renewal.',
     ],
   },
   {
-    id: 'renewal',
-    question: 'What happens if I miss a renewal?',
-    source: 'Reliability and security page',
+    id: 'switch-brokers',
+    category: 'Changing things later',
+    question: 'Can I switch brokers without losing my IP?',
     answer: [
-      'We email you 7, 3 and 1 day before expiry.',
-      'Miss it, and you still have 3 days to renew and keep the same IP. Renewing early never costs you days.',
+      'Yes. Your static IP stays the same when you switch your primary broker in the dashboard. Switching costs ₹50/month + GST, prorated for the remaining days in your term, up to once a day per IP.',
+      'Once switched, credentials for the replaced broker stop working immediately — register the IP with your new broker before your next order.',
     ],
   },
   {
-    id: 'internet-down',
-    question: 'What if my internet or power goes down?',
-    source: 'Reliability and security page',
+    id: 'family-accounts',
+    category: 'Changing things later',
+    question: 'Can I manage IPs for my family’s accounts too?',
     answer: [
-      'Your IP lives in our data centre, not on your internet connection, so a restart, a power cut or a switch to your phone’s hotspot doesn’t change what your broker sees.',
-      'You can switch to a phone hotspot, another computer or a cloud server and keep trading from the same registered IP, with nothing to re-register at your broker.',
+      'Yes, within SEBI’s family boundary: yourself, your spouse, dependent children and dependent parents. You can manage their designated IPs, brokers and renewals from one dashboard.',
+    ],
+  },
+  {
+    id: 'business-multiple-ips',
+    category: 'Changing things later',
+    question: 'Can a business or trading desk buy more than one IP?',
+    answer: [
+      'Yes. Order as many IPs as you need, subject to available stock and per-order capacity, add an optional GSTIN for input tax credit, and renew multiple IPs together in your dashboard.',
+    ],
+  },
+
+  // Paying and renewing (7)
+  {
+    id: 'pricing-cost',
+    category: 'Paying and renewing',
+    onHomepage: true,
+    question: 'How much will I pay?',
+    answer: [
+      'IPv4 starts at ₹350/month + 18% GST and IPv6 starts at ₹150/month + 18% GST, with one broker included on every IP.',
+      'Each extra broker on an IP is ₹50/month + GST. Longer terms carry upfront discounts.',
+    ],
+  },
+  {
+    id: 'multi-month-discounts',
+    category: 'Paying and renewing',
+    question: 'Are there discounts for 3, 6 or 12 months?',
+    answer: [
+      'Yes — 3-month, 6-month and 12-month upfront terms include multi-month discounts shown clearly on the Pricing page and checkout estimator before GST.',
+    ],
+  },
+  {
+    id: 'no-auto-renew',
+    category: 'Paying and renewing',
+    question: 'Do you auto-renew or auto-charge my card?',
+    answer: [
+      'No. We never auto-renew or automatically charge your card or UPI. You renew only when you initiate and complete payment.',
+      'We email courtesy reminders 7, 3 and 1 day before expiry, and renewing early never costs you days.',
+    ],
+  },
+  {
+    id: 'missed-renewal-grace',
+    category: 'Paying and renewing',
+    question: 'What if I forget to renew on time?',
+    answer: [
+      'After expiry, your Access Credentials stop working immediately, and you have a 3-day Grace Period during which you can renew and keep the exact same IP.',
+      'If renewed during the Grace Period, the renewed Lease Period starts on the date of payment (not the previous expiry date). After 3 days, the IP is released and may be quarantined.',
+    ],
+  },
+  {
+    id: 'refund-policy',
+    category: 'Paying and renewing',
+    question: 'What if I need a refund?',
+    answer: [
+      'Once an IP address is allotted, fees are non-refundable (including if you no longer need it or a broker does not accept IPv6).',
+      'Refunds or replacements apply only if we cannot allot an IP within 48 hours of payment confirmation due to causes within our reasonable control, if an upstream provider discontinues your IP and no comparable replacement exists, or for duplicate/erroneous charges.',
+    ],
+  },
+  {
+    id: 'gst-invoice',
+    category: 'Paying and renewing',
+    question: 'Do I get a GST invoice?',
+    answer: [
+      'Yes. A GST tax invoice is generated for every paid order and can be downloaded from your dashboard at any time. Add your business name and GSTIN at checkout to claim input tax credit.',
+    ],
+  },
+  {
+    id: 'pan-required',
+    category: 'Paying and renewing',
+    question: 'Do I need to enter my PAN?',
+    answer: [
+      'Only if a single invoice exceeds ₹2,00,000 (including GST), or where otherwise required by applicable tax or KYC rules under our Terms.',
     ],
   },
 ];
@@ -602,6 +739,7 @@ export const footer = {
         { label: 'SEBI rules', to: routes.sebiRule },
         { label: 'Compare', to: routes.compare },
         { label: 'Reliability and security', to: routes.reliability },
+        { label: 'Status', to: routes.status },
         { label: 'Help', to: routes.help },
       ] as NavItem[],
     },
@@ -610,7 +748,6 @@ export const footer = {
       items: [
         { label: 'About', to: routes.about },
         { label: 'Contact', to: routes.contact },
-        { label: 'Status', to: routes.status },
         { label: 'Referral', to: routes.referral },
       ] as NavItem[],
     },
@@ -621,7 +758,6 @@ export const footer = {
         { label: 'Privacy', to: routes.privacy },
         { label: 'Refunds', to: routes.refunds },
         { label: 'Acceptable use', to: routes.acceptableUse },
-        { label: 'Grace & suspension', to: routes.graceSuspension },
       ] as NavItem[],
     },
   ],
@@ -1263,8 +1399,16 @@ export const dashboardCopy = {
     switchLabel: 'Switch your primary broker',
     feeNote: 'Switching brokers is ₹50/month, prorated (charged only for the days left in your term), once a day per IP.',
     addNote: 'Your first broker is included. Add each extra broker for ₹50/month. Mid-term, you pay only for the days left.',
-    confirmSwitch: (fromName: string, toName: string, ip: string) =>
-      `Change ${fromName} to ${toName} on ${ip}? ₹[x] + GST (₹50/month for the [n] days left). Register this IP with ${toName} before your next order there.`,
+    confirmSwitch: (
+      fromName: string,
+      toName: string,
+      ip: string,
+      amountInr?: number,
+      daysRemaining?: number,
+    ) =>
+      `Change ${fromName} to ${toName} on ${ip}? ${
+        amountInr !== undefined ? `₹${amountInr}` : '₹[x]'
+      } + GST (₹50/month for the ${daysRemaining ?? '[n]'} days left). Register this IP with ${toName} before your next order there.`,
     confirmAdd: 'Add broker',
     confirmSwitchCta: 'Change broker',
     keepCta: (currentName: string) => `Keep ${currentName}`,

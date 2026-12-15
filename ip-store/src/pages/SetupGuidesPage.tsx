@@ -230,7 +230,7 @@ export function SetupGuidesPage() {
           broker ? (
             <TiltCard maxTilt={3.2} float>
               <div className="fx-card p-5">
-                <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
+                <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
                   Protocols
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
@@ -252,7 +252,7 @@ export function SetupGuidesPage() {
                   Get your static IP
                 </ButtonLink>
                 {broker.note ? (
-                  <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-950">
+                  <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-950 dark:border-amber-400/30 dark:bg-amber-950/45 dark:text-amber-200">
                     {broker.note}
                   </p>
                 ) : null}
@@ -263,7 +263,7 @@ export function SetupGuidesPage() {
       />
 
       {/* Visual 4-step timeline with synchronized stacked deck & live console preview */}
-      <section className="bg-fintech-mint border-b border-slate-200 py-14 sm:py-16">
+      <section className="bg-fintech-mint border-b border-slate-200 py-14 dark:border-white/10 sm:py-16">
         <div className="shell">
           <Reveal>
             <div className="mb-8 max-w-2xl">
@@ -276,7 +276,7 @@ export function SetupGuidesPage() {
             {/* Illuminated horizontal track connecting the 4 step cards on desktop */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-11 hidden h-1 overflow-hidden rounded-full bg-slate-200/90 lg:block"
+              className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-11 hidden h-1 overflow-hidden rounded-full bg-slate-200/90 dark:bg-white/15 lg:block"
             >
               <div
                 className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 shadow-[0_0_12px_rgba(16,185,129,0.5)] transition-all duration-300 ease-spring"
@@ -300,12 +300,12 @@ export function SetupGuidesPage() {
                       onClick={() => setActiveStepIndex(index)}
                       aria-pressed={selected}
                       className={cn(
-                        'group fx-card relative flex h-full w-full flex-col justify-between bg-white p-6 text-left transition-all duration-200 ease-smooth',
+                        'group fx-card relative flex h-full w-full flex-col justify-between bg-white p-6 text-left transition-all duration-200 ease-smooth dark:bg-[#0D1628]',
                         selected
-                          ? 'border-emerald-600 bg-gradient-to-br from-[#ECFDF5] via-[#EEF2FF]/45 to-white ring-2 ring-emerald-500/35'
+                          ? 'border-emerald-600 bg-gradient-to-br from-[#ECFDF5] via-[#EEF2FF]/45 to-white ring-2 ring-emerald-500/35 dark:border-emerald-400 dark:from-emerald-950/60 dark:via-[#0D1628] dark:to-[#0D1628] dark:ring-emerald-400/35'
                           : passed
-                            ? 'border-emerald-300/80 bg-white hover:border-emerald-500/50'
-                            : 'bg-white hover:border-emerald-500/40',
+                            ? 'border-emerald-300/80 bg-white hover:border-emerald-500/50 dark:border-emerald-400/35 dark:bg-[#0D1628] dark:hover:border-emerald-400/60'
+                            : 'bg-white hover:border-emerald-500/40 dark:bg-[#0D1628] dark:hover:border-emerald-400/45',
                       )}
                     >
                       <div>
@@ -316,14 +316,14 @@ export function SetupGuidesPage() {
                               selected
                                 ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-600/25'
                                 : passed
-                                  ? 'border-emerald-300 bg-[#ECFDF5] text-emerald-700'
-                                  : 'border-emerald-200 bg-[#ECFDF5] text-emerald-700 group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white',
+                                  ? 'border-emerald-300 bg-[#ECFDF5] text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                  : 'border-emerald-200 bg-[#ECFDF5] text-emerald-700 group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300',
                             )}
                           >
                             <TimelineIcon index={index} />
                           </span>
                           <div className="flex items-center gap-1.5 font-mono text-xs font-semibold num">
-                            <span className={cn(selected || passed ? 'text-emerald-700' : 'text-slate-400')}>
+                            <span className={cn(selected || passed ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-400 dark:text-slate-500')}>
                               {String(index + 1).padStart(2, '0')}
                             </span>
                             {index < howItWorks.steps.length - 1 ? (
@@ -331,7 +331,7 @@ export function SetupGuidesPage() {
                                 aria-hidden="true"
                                 className={cn(
                                   'hidden lg:inline',
-                                  passed || selected ? 'text-emerald-600' : 'text-slate-300',
+                                  passed || selected ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-300 dark:text-slate-600',
                                 )}
                               >
                                 →
@@ -343,11 +343,11 @@ export function SetupGuidesPage() {
                         <p className="body-sm mt-2">{step.body}</p>
                       </div>
 
-                      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-[11px]">
-                        <span className={cn(selected ? 'font-semibold text-emerald-700' : 'text-slate-400')}>
+                      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-[11px] dark:border-white/10">
+                        <span className={cn(selected ? 'font-semibold text-emerald-700 dark:text-emerald-300' : 'text-slate-400 dark:text-slate-500')}>
                           {selected ? 'Active step' : passed ? 'Completed' : `Step ${index + 1}`}
                         </span>
-                        <span aria-hidden="true" className={cn(selected ? 'text-emerald-700' : 'text-slate-300')}>
+                        <span aria-hidden="true" className={cn(selected ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-300 dark:text-slate-600')}>
                           {selected ? '●' : passed ? '✓' : '○'}
                         </span>
                       </div>
@@ -361,7 +361,7 @@ export function SetupGuidesPage() {
           {/* Split Visual-Left (Interactive Stacked Cards) / Live Dynamic Dark Console Preview Right */}
           <Reveal
             delay={90}
-            className="fx-card mt-10 grid grid-cols-1 items-center gap-8 bg-white p-4 sm:p-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]"
+            className="fx-card mt-10 grid grid-cols-1 items-center gap-8 bg-white p-4 dark:bg-[#0D1628] sm:p-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]"
           >
             <div className="min-w-0">
               <StackedCardDeck
@@ -391,7 +391,7 @@ export function SetupGuidesPage() {
 
             <div key={activeStepIndex} className="min-w-0 fade-in">
               <p className="eyebrow">{activePreview.eyebrow}</p>
-              <h3 className="h3 mt-2 text-ink">{activePreview.heading}</h3>
+              <h3 className="h3 mt-2 text-ink dark:text-slate-100">{activePreview.heading}</h3>
               <p className="body-sm mt-2.5">{activePreview.description}</p>
 
               <TiltCard maxTilt={2.8} className="mt-5">
@@ -438,21 +438,21 @@ export function SetupGuidesPage() {
         </div>
       </section>
 
-      <section id="code" className="bg-fintech-indigo scroll-mt-[88px] border-b border-slate-200 py-14 sm:py-16">
+      <section id="code" className="bg-fintech-indigo scroll-mt-[88px] border-b border-slate-200 py-14 dark:border-white/10 sm:py-16">
         <Reveal className="shell grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           <div className="min-w-0 lg:col-span-5">
             <TiltCard maxTilt={2.2}>
               <FlipCard3D
                 flipped={toolModeFlipped}
                 front={
-                  <div className="fx-card flex h-full w-full min-w-0 flex-col justify-between bg-white p-5 sm:p-6">
+                  <div className="fx-card flex h-full w-full min-w-0 flex-col justify-between bg-white p-5 dark:bg-[#0D1628] sm:p-6">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-start justify-between gap-2.5">
                         <p className="eyebrow">Code &amp; tools</p>
                         <button
                           type="button"
                           onClick={() => setToolModeFlipped(true)}
-                          className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-800"
+                          className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300"
                         >
                           Using an algo tool? ↻
                         </button>
@@ -460,7 +460,7 @@ export function SetupGuidesPage() {
                       <h2 className="h2 mt-2">{selfCoder.title}</h2>
                       <p className="body mt-3">{selfCoder.body}</p>
                     </div>
-                    <p className="mt-5 border-t border-slate-200/80 pt-3.5 text-xs font-medium text-emerald-800">
+                    <p className="mt-5 border-t border-slate-200/80 pt-3.5 text-xs font-medium text-emerald-800 dark:border-white/10 dark:text-emerald-300">
                       {selfCoder.note}
                     </p>
                   </div>
@@ -502,7 +502,7 @@ export function SetupGuidesPage() {
                     'rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition-colors',
                     activeCodeId === snippet.id
                       ? 'border-emerald-600 bg-emerald-600 text-white'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300',
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-white/15 dark:bg-[#0D1628] dark:text-slate-200 dark:hover:border-white/30',
                   )}
                 >
                   {snippet.label}
@@ -517,35 +517,35 @@ export function SetupGuidesPage() {
             />
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="fx-card bg-white p-5">
-                <p className="eyebrow text-emerald-700">Test your setup</p>
-                <p className="mt-1.5 text-sm font-medium text-ink">
+              <div className="fx-card bg-white p-5 dark:bg-[#0D1628]">
+                <p className="eyebrow text-emerald-700 dark:text-emerald-400">Test your setup</p>
+                <p className="mt-1.5 text-sm font-medium text-ink dark:text-slate-100">
                   Confirm traffic exits through your static IP before placing a live order:
                 </p>
-                <p className="mt-2 rounded-lg bg-slate-900 px-3 py-2 font-mono text-xs text-emerald-300">
+                <p className="mt-2 rounded-lg bg-slate-900 px-3 py-2 font-mono text-xs text-emerald-300 dark:border dark:border-white/10 dark:bg-[#060C18]">
                   curl -x http://USERNAME:PASSWORD@HOST:PORT https://api.ipify.org
                 </p>
-                <p className="mt-2 text-xs text-slate-600">
-                  The response should print <span className="font-mono font-semibold text-ink">103.x.x.x</span> (your QuantBridge static IP).
+                <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
+                  The response should print <span className="font-mono font-semibold text-ink dark:text-white">103.x.x.x</span> (your QuantBridge static IP).
                 </p>
               </div>
 
-              <div className="fx-card bg-white p-5">
-                <p className="eyebrow text-slate-600">Troubleshooting</p>
+              <div className="fx-card bg-white p-5 dark:bg-[#0D1628]">
+                <p className="eyebrow text-slate-600 dark:text-slate-400">Troubleshooting</p>
                 <table className="mt-2 w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-200 text-slate-500">
+                    <tr className="border-b border-slate-200 text-slate-500 dark:border-white/10 dark:text-slate-400">
                       <th className="py-1.5 pr-3 font-mono">Code</th>
                       <th className="py-1.5 font-medium">What it means</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                  <tbody className="divide-y divide-slate-100 text-slate-700 dark:divide-white/10 dark:text-slate-200">
                     <tr>
-                      <td className="py-2 pr-3 font-mono font-semibold text-amber-700">407</td>
+                      <td className="py-2 pr-3 font-mono font-semibold text-amber-700 dark:text-amber-300">407</td>
                       <td className="py-2">Wrong proxy username or password. Check credentials in your dashboard.</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-3 font-mono font-semibold text-rose-700">403</td>
+                      <td className="py-2 pr-3 font-mono font-semibold text-rose-700 dark:text-rose-300">403</td>
                       <td className="py-2">Broker not attached to this IP yet, or your IP plan is inactive / expired.</td>
                     </tr>
                   </tbody>
@@ -610,10 +610,10 @@ export function SetupGuidesPage() {
                             isHovered
                               ? 'z-10 -translate-y-1.5 scale-[1.03] border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
                               : hasHover
-                                ? 'scale-[0.97] border-slate-200/60 bg-white/60 opacity-40 grayscale-[35%] shadow-none'
+                                ? 'scale-[0.97] border-slate-200/60 bg-white/60 opacity-40 grayscale-[35%] shadow-none dark:border-white/10 dark:bg-[#0D1628]/50'
                                 : active
-                                  ? 'border-emerald-500/60 bg-white/90 opacity-95 shadow-sm ring-2 ring-emerald-500/20'
-                                  : 'border-slate-200/75 bg-white/75 opacity-80 shadow-xs',
+                                  ? 'border-emerald-500/60 bg-white/90 opacity-95 shadow-sm ring-2 ring-emerald-500/20 dark:border-emerald-400/60 dark:bg-[#0D1628]'
+                                  : 'border-slate-200/75 bg-white/75 opacity-80 shadow-xs dark:border-white/10 dark:bg-[#0D1628]/85',
                           )}
                         >
                           <div>
@@ -630,7 +630,7 @@ export function SetupGuidesPage() {
                                 <h3
                                   className={cn(
                                     'truncate font-display text-[17px] font-semibold transition-colors duration-300',
-                                    isHovered ? 'text-white' : 'text-ink',
+                                    isHovered ? 'text-white' : 'text-ink dark:text-slate-100',
                                   )}
                                 >
                                   {item.name}
@@ -642,8 +642,8 @@ export function SetupGuidesPage() {
                                   isHovered
                                     ? 'text-emerald-300'
                                     : item.protocols
-                                      ? 'text-emerald-700'
-                                      : 'text-slate-500',
+                                      ? 'text-emerald-700 dark:text-emerald-400'
+                                      : 'text-slate-500 dark:text-slate-400',
                                 )}
                               >
                                 {item.protocols
@@ -654,7 +654,7 @@ export function SetupGuidesPage() {
                             <p
                               className={cn(
                                 'mt-3.5 text-[14.5px] leading-relaxed transition-colors duration-300',
-                                isHovered ? 'text-slate-300' : 'text-slate-600',
+                                isHovered ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300',
                               )}
                             >
                               {item.note ??
@@ -664,7 +664,7 @@ export function SetupGuidesPage() {
                           <div
                             className={cn(
                               'mt-5 border-t pt-3.5 transition-colors duration-300',
-                              isHovered ? 'border-white/10' : 'border-slate-100',
+                              isHovered ? 'border-white/10' : 'border-slate-100 dark:border-white/10',
                             )}
                           >
                             <SmartLink
@@ -674,7 +674,7 @@ export function SetupGuidesPage() {
                                 'inline-flex items-center gap-1.5 text-[14.5px] font-medium underline underline-offset-4 transition-colors duration-300',
                                 isHovered
                                   ? 'text-emerald-400 decoration-emerald-400/40 hover:text-emerald-300'
-                                  : 'text-green-700 decoration-emerald-500/35 hover:text-emerald-800',
+                                  : 'text-green-700 decoration-emerald-500/35 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300',
                               )}
                             >
                               {`See how to register your IP with ${item.name} →`}
@@ -701,33 +701,33 @@ export function SetupGuidesPage() {
                       'group flex flex-col justify-between rounded-2xl border p-6 text-left transition-all duration-300 ease-smooth',
                       isHovered
                         ? '-translate-y-1.5 scale-[1.02] border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
-                        : 'border-slate-200/80 bg-white/80 opacity-85 shadow-xs',
+                        : 'border-slate-200/80 bg-white/80 opacity-85 shadow-xs dark:border-white/10 dark:bg-[#0D1628]/85',
                     )}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
                           <BrokerLogo id={item.id} size="md" />
-                          <h3 className={cn('font-display text-[17px] font-semibold', isHovered ? 'text-white' : 'text-ink')}>
+                          <h3 className={cn('font-display text-[17px] font-semibold', isHovered ? 'text-white' : 'text-ink dark:text-slate-100')}>
                             {item.name}
                           </h3>
                         </div>
-                        <span className={cn('font-mono text-xs font-medium', isHovered ? 'text-emerald-300' : 'text-emerald-700')}>
+                        <span className={cn('font-mono text-xs font-medium', isHovered ? 'text-emerald-300' : 'text-emerald-700 dark:text-emerald-400')}>
                           {item.protocols
                             ? item.protocols.map((p) => (p === 'ipv4' ? 'IPv4' : 'IPv6')).join(' · ')
                             : 'Check broker'}
                         </span>
                       </div>
-                      <p className={cn('mt-3.5 text-[14.5px] leading-relaxed', isHovered ? 'text-slate-300' : 'text-slate-600')}>
+                      <p className={cn('mt-3.5 text-[14.5px] leading-relaxed', isHovered ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300')}>
                         Add the IP in your broker’s API settings, then add your login details to your code or tool.
                       </p>
                     </div>
-                    <div className={cn('mt-5 border-t pt-3.5', isHovered ? 'border-white/10' : 'border-slate-100')}>
+                    <div className={cn('mt-5 border-t pt-3.5', isHovered ? 'border-white/10' : 'border-slate-100 dark:border-white/10')}>
                       <SmartLink
                         to={`${routes.setupGuides}/${item.id}`}
                         className={cn(
                           'inline-flex items-center gap-1.5 text-[14.5px] font-medium underline underline-offset-4',
-                          isHovered ? 'text-emerald-400 decoration-emerald-400/40' : 'text-green-700 decoration-emerald-500/35',
+                          isHovered ? 'text-emerald-400 decoration-emerald-400/40' : 'text-green-700 decoration-emerald-500/35 dark:text-emerald-400',
                         )}
                       >
                         {`See how to register your IP with ${item.name} →`}
@@ -744,7 +744,7 @@ export function SetupGuidesPage() {
             <button
               type="button"
               onClick={() => helpBot.open()}
-              className="text-sm font-semibold text-emerald-700 underline decoration-emerald-400 underline-offset-4 hover:text-emerald-900"
+              className="text-sm font-semibold text-emerald-700 underline decoration-emerald-400 underline-offset-4 hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300"
             >
               Ask Help Bot →
             </button>

@@ -160,13 +160,13 @@ export function ReliabilityPage() {
         intro={<p>{reliabilityPage.intro}</p>}
       />
 
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-8 sm:py-10">
+      <section className="bg-fintech-indigo border-b border-slate-200/80 py-8 dark:border-white/10 sm:py-10">
         <Reveal className="shell">
           <RoutingDiagram variant="light" />
         </Reveal>
       </section>
 
-      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 sm:py-16">
+      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
         <div className="shell">
           <Reveal>
             <p className="eyebrow">Failure safeguards</p>
@@ -192,10 +192,10 @@ export function ReliabilityPage() {
                     aria-selected={selected}
                     onClick={() => setActiveSafeguard(index)}
                     className={cn(
-                      'group fx-card flex items-center justify-between gap-4 bg-white p-5 text-left transition-all duration-200 ease-spring',
+                      'group fx-card flex items-center justify-between gap-4 bg-white p-5 text-left transition-all duration-200 ease-spring dark:bg-[#0D1628]',
                       selected
-                        ? 'border-emerald-600 bg-gradient-to-r from-[#ECFDF5] via-[#EEF2FF]/45 to-white ring-2 ring-emerald-500/35'
-                        : 'hover:border-emerald-500/40',
+                        ? 'border-emerald-600 bg-gradient-to-r from-[#ECFDF5] via-[#EEF2FF]/45 to-white ring-2 ring-emerald-500/35 dark:border-emerald-400 dark:from-emerald-950/60 dark:via-[#0D1628] dark:to-[#0D1628] dark:ring-emerald-400/35'
+                        : 'hover:border-emerald-500/40 dark:hover:border-emerald-400/40',
                     )}
                   >
                     <div className="flex min-w-0 items-center gap-3.5">
@@ -204,7 +204,7 @@ export function ReliabilityPage() {
                           'grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition-colors duration-200 ease-smooth',
                           selected
                             ? 'border-emerald-600 bg-emerald-600 text-white'
-                            : 'border-emerald-200 bg-[#ECFDF5] text-emerald-700 group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white',
+                            : 'border-emerald-200 bg-[#ECFDF5] text-emerald-700 group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300',
                         )}
                       >
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -217,14 +217,14 @@ export function ReliabilityPage() {
                           />
                         </svg>
                       </span>
-                      <span className="font-display text-[15.5px] font-semibold leading-snug text-ink">
+                      <span className="font-display text-[15.5px] font-semibold leading-snug text-ink dark:text-slate-100">
                         {item.title}
                       </span>
                     </div>
                     <span
                       className={cn(
                         'shrink-0 font-mono text-xs font-semibold num',
-                        selected ? 'text-emerald-700' : 'text-slate-400',
+                        selected ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-400 dark:text-slate-500',
                       )}
                     >
                       {String(index + 1).padStart(2, '0')}
@@ -319,7 +319,7 @@ export function ReliabilityPage() {
                 <article className="group fx-card flex h-full flex-col justify-between p-6">
                   <div>
                     <div className="flex items-center gap-3">
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-emerald-200 bg-[#ECFDF5] text-emerald-700 transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-emerald-200 bg-[#ECFDF5] text-emerald-700 transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300">
                         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                           <path
                             d="M8 1.8 13.2 4v4.1c0 3-2.2 5.1-5.2 6.1-3-1-5.2-3.1-5.2-6.1V4L8 1.8Z"
@@ -333,7 +333,7 @@ export function ReliabilityPage() {
                     </div>
                     <p className="mt-3 body-sm">{item.body}</p>
                   </div>
-                  <span className="mt-4 block border-t border-slate-100 pt-3 font-mono text-xs text-slate-500 num">
+                  <span className="mt-4 block border-t border-slate-100 pt-3 font-mono text-xs text-slate-500 dark:border-white/10 dark:text-slate-400 num">
                     {String(index + 1).padStart(2, '0')} / 07
                   </span>
                 </article>

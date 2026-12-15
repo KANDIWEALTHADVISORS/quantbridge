@@ -9,11 +9,12 @@ const base =
   'inline-flex max-w-full items-center justify-center gap-2 whitespace-normal text-center sm:whitespace-nowrap shrink-0 rounded-lg font-medium transition-all duration-150 ease-smooth active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-ink text-white shadow-sm hover:bg-slate-800',
-  accent: 'bg-green text-white shadow-sm hover:bg-green-700',
-  outline: 'border border-slate-300 bg-white text-ink hover:border-slate-400 hover:bg-slate-50',
-  ghost: 'text-slate-700 hover:bg-slate-100 hover:text-ink',
-  mint: 'bg-mint text-green-700 border border-mint-300 hover:bg-mint-200',
+  primary: 'bg-ink text-white shadow-sm hover:bg-slate-800 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400',
+  accent: 'bg-green text-white shadow-sm hover:bg-green-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400',
+  outline:
+    'border border-slate-300 bg-white text-ink hover:border-slate-400 hover:bg-slate-50 dark:border-white/20 dark:bg-white/[0.04] dark:text-slate-100 dark:hover:border-white/35 dark:hover:bg-white/[0.09]',
+  ghost: 'text-slate-700 hover:bg-slate-100 hover:text-ink dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white',
+  mint: 'bg-mint text-green-700 border border-mint-300 hover:bg-mint-200 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25',
   inverse: 'bg-white/10 text-white border border-white/20 hover:bg-white/15',
 };
 

@@ -7,7 +7,7 @@ interface AuthContextValue {
   session: Session | null;
   status: 'loading' | 'authenticated' | 'anonymous';
   signInWithGoogle: (referralCode?: string) => Promise<void>;
-  signInWithEmail: (input: { name: string; email: string; referralCode?: string }) => Promise<void>;
+  signInWithEmail: (input: { name?: string; email: string; referralCode?: string }) => Promise<void>;
   completeProfile: (input: { mobile: string; gstin?: string; termsAccepted: boolean }) => Promise<void>;
   signOut: () => Promise<void>;
 }
@@ -41,7 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setStatus('authenticated');
   }, []);
 
-  const signInWithEmail = useCallback(async (input: { name: string; email: string; referralCode?: string }) => {
+  const signInWithEmail = useCallback(async (input: { name?: string; email: string; referralCode?: string }) => {
     const next = await authService.signInWithEmail(input);
     setSession(next);
     setStatus('authenticated');

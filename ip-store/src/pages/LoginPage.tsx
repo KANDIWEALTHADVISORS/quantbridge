@@ -22,14 +22,13 @@ export function LoginPage() {
   const referralCode = params.get('ref') ?? '';
   const inviterName = params.get('from') ?? '[Name]';
 
-  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [otpSent, setOtpSent] = useState(false);
   const [otp, setOtp] = useState('');
   const [mobile, setMobile] = useState('');
   const [gstin, setGstin] = useState('');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
-  const [errors, setErrors] = useState<{ name?: string; email?: string; otp?: string; mobile?: string; terms?: string }>({});
+  const [errors, setErrors] = useState<{ email?: string; otp?: string; mobile?: string; terms?: string }>({});
   const [busy, setBusy] = useState(false);
 
   const needsProfileCompletion = status === 'authenticated' && user && !user.profileComplete;
@@ -42,9 +41,8 @@ export function LoginPage() {
 
   const handleSendOtp = (event: React.FormEvent) => {
     event.preventDefault();
-    const nextErrors: { name?: string; email?: string } = {};
-    if (name.trim().length < 2) nextErrors.name = checkoutCopy.auth.errors.name;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = checkoutCopy.auth.errors.email;
+    const nextErrors: { email?: string } = {};
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) nextErrors.email = checkoutCopy.auth.errors.email;
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
     setOtpSent(true);
@@ -59,7 +57,7 @@ export function LoginPage() {
     setErrors({});
     setBusy(true);
     try {
-      await signInWithEmail({ name: name.trim(), email: email.trim(), referralCode: referralCode || undefined });
+      await signInWithEmail({ email: email.trim(), referralCode: referralCode || undefined });
     } catch (error) {
       setErrors({ email: error instanceof ApiError ? error.message : 'Could not sign in.' });
     } finally {
@@ -105,10 +103,10 @@ export function LoginPage() {
       />
       <div className="shell relative">
         <Reveal className="w-full max-w-[540px] text-left">
-          <Logo tone="dark" variant="app" size="md" className="mb-5" />
+          <Logo variant="app" size="md" className="mb-5" />
 
           {referralCode ? (
-            <div className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-950">
+            <div className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200">
               {postClickCopy.referralArrival(inviterName)}
             </div>
           ) : null}
@@ -138,12 +136,12 @@ export function LoginPage() {
                     placeholder="29ABCDE1234F1Z5"
                     maxLength={15}
                   />
-                  <label className="flex cursor-pointer items-start gap-2.5 text-sm text-slate-700">
+                  <label className="flex cursor-pointer items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
                     <input
                       type="checkbox"
                       checked={acceptedTerms}
                       onChange={(e) => setAcceptedTerms(e.target.checked)}
-                      className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25"
+                      className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25 dark:border-slate-600 dark:bg-[#0B1324]"
                     />
                     <span>
                       I accept the{' '}
@@ -153,46 +151,43 @@ export function LoginPage() {
                       .
                     </span>
                   </label>
-                  {errors.terms ? <p className="text-xs text-red-700">{errors.terms}</p> : null}
+                  {errors.terms ? <p className="text-xs text-red-700 dark:text-rose-400">{errors.terms}</p> : null}
                   <Button type="submit" full size="lg" disabled={busy}>
                     Continue
                   </Button>
                 </form>
               ) : (
                 <>
-                  <Button
-                    variant="outline"
-                    full
-                    size="lg"
-                    disabled={busy}
-                    onClick={async () => {
-                      setBusy(true);
-                      try {
-                        await signInWithGoogle(referralCode || undefined);
-                      } finally {
-                        setBusy(false);
-                      }
-                    }}
-                  >
-                    <GoogleMark />
-                    {checkoutCopy.auth.googleCta}
-                  </Button>
+                  {!referralCode ? (
+                    <>
+                      <Button
+                        variant="outline"
+                        full
+                        size="lg"
+                        disabled={busy}
+                        onClick={async () => {
+                          setBusy(true);
+                          try {
+                            await signInWithGoogle();
+                          } finally {
+                            setBusy(false);
+                          }
+                        }}
+                      >
+                        <GoogleMark />
+                        {checkoutCopy.auth.googleCta}
+                      </Button>
 
-                  <div className="my-5 flex items-center gap-3">
-                    <span className="h-px flex-1 bg-line" />
-                    <span className="text-sm font-medium uppercase tracking-[0.08em] text-slate-600">or</span>
-                    <span className="h-px flex-1 bg-line" />
-                  </div>
+                      <div className="my-5 flex items-center gap-3">
+                        <span className="h-px flex-1 bg-line dark:bg-slate-700" />
+                        <span className="text-sm font-medium uppercase tracking-[0.08em] text-slate-600 dark:text-slate-400">or</span>
+                        <span className="h-px flex-1 bg-line dark:bg-slate-700" />
+                      </div>
+                    </>
+                  ) : null}
 
                   {!otpSent ? (
                     <form onSubmit={handleSendOtp} className="space-y-4">
-                      <Field
-                        label={checkoutCopy.auth.nameLabel}
-                        value={name}
-                        onChange={(event) => setName(event.target.value)}
-                        error={errors.name}
-                        autoComplete="name"
-                      />
                       <Field
                         label={checkoutCopy.auth.emailLabel}
                         type="email"
@@ -210,7 +205,7 @@ export function LoginPage() {
                     </form>
                   ) : (
                     <form onSubmit={handleVerifyOtp} className="space-y-4 fade-in">
-                      <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-950">
+                      <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200">
                         One-time code sent to <strong className="font-mono">{email}</strong>. Enter any 6 digits in demo mode.
                       </p>
                       <Field

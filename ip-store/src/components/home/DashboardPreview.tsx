@@ -11,6 +11,7 @@ const calloutIcons = [
   'M2.5 4.5h7v7h-7zM12.5 4.5h1v7h-1',
   'M8 3v10M3 8h10',
   'M8 2.5v7m0 0 2.5-2.5M8 9.5 5.5 7M3 12.5h10',
+  'M3 4.5h10M3 8h10M3 11.5h6',
 ];
 
 type ConsoleFilter = 'all' | 'active' | 'expiring' | 'grace';

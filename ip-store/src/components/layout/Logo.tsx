@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/cn';
 import { brand, routes } from '@/config/siteConfig';
+import { useTheme } from '@/context/ThemeContext';
 
 interface LogoProps {
-  /** 'dark' means dark logo artwork for light surfaces; 'light' means white artwork for dark surfaces. */
-  tone?: 'dark' | 'light';
+  /** 'auto' matches the active theme; 'dark' means dark artwork for light surfaces; 'light' means white artwork for dark surfaces. */
+  tone?: 'auto' | 'dark' | 'light';
   variant?: 'primary' | 'app';
   size?: 'sm' | 'md' | 'lg';
   showTagline?: boolean;
@@ -14,16 +15,20 @@ interface LogoProps {
 
 /**
  * Official QuantBridge SVG brand lockup (289 x 58 aspect ratio).
- * Uses `quantbridge-light` on light (#F8FAFC / white) surfaces and `quantbridge-dark` on dark (#111322) surfaces.
+ * Uses `quantbridge-light` on light (#F8FAFC / white) surfaces and `quantbridge-dark` on dark (#0A0F1E) surfaces.
  */
 export function Logo({
-  tone = 'dark',
+  tone = 'auto',
   variant = 'primary',
   size = 'md',
   showTagline = false,
   decorative = false,
   className,
 }: LogoProps) {
+  const { isDark } = useTheme();
+  const resolvedTone: 'dark' | 'light' =
+    tone === 'auto' ? (isDark ? 'light' : 'dark') : tone;
+
   const handleClick = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
@@ -31,10 +36,10 @@ export function Logo({
 
   const src =
     variant === 'app'
-      ? tone === 'dark'
+      ? resolvedTone === 'dark'
         ? '/assets/logos/quantbridge-app-light.svg'
         : '/assets/logos/quantbridge-app-dark.svg'
-      : tone === 'dark'
+      : resolvedTone === 'dark'
         ? '/assets/logos/quantbridge-light.svg'
         : '/assets/logos/quantbridge-dark.svg';
 
@@ -62,7 +67,7 @@ export function Logo({
         <span
           className={cn(
             'mt-1.5 whitespace-nowrap font-display text-[8.5px] font-semibold uppercase tracking-[0.08em] leading-none sm:text-[9px]',
-            tone === 'dark' ? 'text-slate-600' : 'text-slate-400',
+            resolvedTone === 'dark' ? 'text-slate-600' : 'text-slate-400',
           )}
         >
           {brand.tagline}

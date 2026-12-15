@@ -34,24 +34,24 @@ function Stepper({ step }: { step: Step }) {
             <span
               className={cn(
                 'flex items-center gap-2 text-sm font-medium transition-colors duration-200 ease-smooth',
-                state === 'current' && 'text-slate-900',
-                state === 'done' && 'text-green-700',
-                state === 'todo' && 'text-slate-600',
+                state === 'current' && 'text-slate-900 dark:text-slate-50',
+                state === 'done' && 'text-green-700 dark:text-emerald-400',
+                state === 'todo' && 'text-slate-600 dark:text-slate-400',
               )}
             >
               <span
                 className={cn(
                   'grid h-7 w-7 place-items-center rounded-full border text-sm transition-colors duration-200 ease-smooth',
-                  state === 'current' && 'border-ink bg-ink text-white',
-                  state === 'done' && 'border-mint-300 bg-mint text-green-700',
-                  state === 'todo' && 'border-line bg-white text-slate-600',
+                  state === 'current' && 'border-ink bg-ink text-white dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950',
+                  state === 'done' && 'border-mint-300 bg-mint text-green-700 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300',
+                  state === 'todo' && 'border-line bg-white text-slate-600 dark:border-slate-700 dark:bg-[#0D1628] dark:text-slate-400',
                 )}
               >
                 {state === 'done' ? '✓' : number}
               </span>
               {title}
             </span>
-            {index < STEP_TITLES.length - 1 ? <span aria-hidden="true" className="h-px w-6 bg-line" /> : null}
+            {index < STEP_TITLES.length - 1 ? <span aria-hidden="true" className="h-px w-6 bg-line dark:bg-slate-700" /> : null}
           </li>
         );
       })}
@@ -73,14 +73,12 @@ export function GetIpPage() {
   const inviterName = params.get('from') ?? '[Name]';
 
   const [step, setStep] = useState<Step>(1);
-  const [authName, setAuthName] = useState('');
   const [authEmail, setAuthEmail] = useState('');
   const [otpSent, setOtpSent] = useState(false);
   const [otp, setOtp] = useState('');
   const [mobile, setMobile] = useState('');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [authErrors, setAuthErrors] = useState<{
-    name?: string;
     email?: string;
     otp?: string;
     mobile?: string;
@@ -171,9 +169,8 @@ export function GetIpPage() {
 
   const handleSendOtp = (event: React.FormEvent) => {
     event.preventDefault();
-    const errors: { name?: string; email?: string } = {};
-    if (authName.trim().length < 2) errors.name = checkoutCopy.auth.errors.name;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(authEmail)) errors.email = checkoutCopy.auth.errors.email;
+    const errors: { email?: string } = {};
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(authEmail.trim())) errors.email = checkoutCopy.auth.errors.email;
     setAuthErrors(errors);
     if (Object.keys(errors).length > 0) return;
     setOtpSent(true);
@@ -189,7 +186,6 @@ export function GetIpPage() {
     setAuthBusy(true);
     try {
       await signInWithEmail({
-        name: authName.trim(),
         email: authEmail.trim(),
         referralCode: referralCode || undefined,
       });
@@ -345,7 +341,7 @@ export function GetIpPage() {
             {step === 1 ? (
               <div className="fade-in">
                 {referralCode ? (
-                  <p className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-950">
+                  <p className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200">
                     {postClickCopy.referralArrival(inviterName)}
                   </p>
                 ) : null}
@@ -371,12 +367,12 @@ export function GetIpPage() {
                         placeholder="29ABCDE1234F1Z5"
                         maxLength={15}
                       />
-                      <label className="flex cursor-pointer items-start gap-2.5 text-sm text-slate-700">
+                      <label className="flex cursor-pointer items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
                         <input
                           type="checkbox"
                           checked={acceptedTerms}
                           onChange={(e) => setAcceptedTerms(e.target.checked)}
-                          className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25"
+                          className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25 dark:border-slate-600 dark:bg-[#0B1324]"
                         />
                         <span>
                           I accept the{' '}
@@ -386,7 +382,7 @@ export function GetIpPage() {
                           .
                         </span>
                       </label>
-                      {authErrors.terms ? <p className="text-xs text-red-700">{authErrors.terms}</p> : null}
+                      {authErrors.terms ? <p className="text-xs text-red-700 dark:text-rose-400">{authErrors.terms}</p> : null}
                       <Button type="submit" full size="lg" disabled={authBusy}>
                         Continue
                       </Button>
@@ -397,26 +393,23 @@ export function GetIpPage() {
                     <h2 className="h3">{checkoutCopy.auth.title}</h2>
                     <p className="mt-1.5 small">{checkoutCopy.auth.body}</p>
 
-                    <Button variant="outline" full size="lg" className="mt-5" onClick={handleGoogleAuth} disabled={authBusy}>
-                      <GoogleMark />
-                      {checkoutCopy.auth.googleCta}
-                    </Button>
+                    {!referralCode ? (
+                      <>
+                        <Button variant="outline" full size="lg" className="mt-5" onClick={handleGoogleAuth} disabled={authBusy}>
+                          <GoogleMark />
+                          {checkoutCopy.auth.googleCta}
+                        </Button>
 
-                    <div className="my-5 flex items-center gap-3">
-                      <span className="h-px flex-1 bg-line" />
-                      <span className="text-[12px] uppercase tracking-[0.08em] text-subtle">or</span>
-                      <span className="h-px flex-1 bg-line" />
-                    </div>
+                        <div className="my-5 flex items-center gap-3">
+                          <span className="h-px flex-1 bg-line dark:bg-slate-700" />
+                          <span className="text-[12px] uppercase tracking-[0.08em] text-subtle dark:text-slate-400">or</span>
+                          <span className="h-px flex-1 bg-line dark:bg-slate-700" />
+                        </div>
+                      </>
+                    ) : null}
 
                     {!otpSent ? (
-                      <form onSubmit={handleSendOtp} className="space-y-4">
-                        <Field
-                          label={checkoutCopy.auth.nameLabel}
-                          value={authName}
-                          onChange={(event) => setAuthName(event.target.value)}
-                          error={authErrors.name}
-                          autoComplete="name"
-                        />
+                      <form onSubmit={handleSendOtp} className={cn('space-y-4', referralCode && 'mt-5')}>
                         <Field
                           label={checkoutCopy.auth.emailLabel}
                           type="email"
@@ -425,13 +418,16 @@ export function GetIpPage() {
                           error={authErrors.email}
                           autoComplete="email"
                         />
+                        {referralCode ? (
+                          <Field label="Referral code" value={referralCode} readOnly />
+                        ) : null}
                         <Button type="submit" full size="lg" disabled={authBusy}>
                           {checkoutCopy.auth.submitEmail}
                         </Button>
                       </form>
                     ) : (
                       <form onSubmit={handleVerifyOtp} className="space-y-4 fade-in">
-                        <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-950">
+                        <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200">
                           One-time code sent to <strong className="font-mono">{authEmail}</strong>. Enter any 6 digits in demo mode.
                         </p>
                         <Field
@@ -462,7 +458,7 @@ export function GetIpPage() {
                 <h2 className="h3">{checkoutCopy.config.title}</h2>
 
                 <div className="mt-5">
-                  <p className="mb-2 text-[14px] font-medium text-ink-700">
+                  <p className="mb-2 text-[14px] font-medium text-ink-700 dark:text-slate-200">
                     {checkoutCopy.config.protocolLabel}
                   </p>
                   <div className="grid gap-2.5 sm:grid-cols-2">
@@ -475,15 +471,15 @@ export function GetIpPage() {
                         className={cn(
                           'rounded-xl border p-4 text-left transition-all duration-200 ease-out',
                           protocol === plan.id
-                            ? 'border-emerald-500/60 bg-mint/60 ring-1 ring-emerald-600/20'
-                            : 'border-line bg-white hover:border-emerald-500/40',
+                            ? 'border-emerald-500/60 bg-mint/60 ring-1 ring-emerald-600/20 dark:border-emerald-400 dark:bg-emerald-500/15 dark:ring-emerald-400/30'
+                            : 'border-line bg-white hover:border-emerald-500/40 dark:border-slate-700 dark:bg-[#0B1324] dark:hover:border-emerald-400/50',
                         )}
                       >
                         <span className="flex items-baseline justify-between gap-2">
-                          <span className="text-[15px] font-semibold text-slate-900">{plan.name}</span>
-                          <span className="text-sm font-medium text-slate-900 num">{formatInr(plan.monthlyInr)}/mo</span>
+                          <span className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">{plan.name}</span>
+                          <span className="text-sm font-medium text-slate-900 num dark:text-slate-100">{formatInr(plan.monthlyInr)}/mo</span>
                         </span>
-                        <span className="mt-1 block text-sm leading-snug text-slate-600">{plan.tagline}</span>
+                        <span className="mt-1 block text-sm leading-snug text-slate-600 dark:text-slate-300">{plan.tagline}</span>
                       </button>
                     ))}
                   </div>
@@ -520,10 +516,10 @@ export function GetIpPage() {
                 </div>
 
                 <div className="mt-5">
-                  <p className="mb-1.5 text-sm font-semibold text-slate-800">
+                  <p className="mb-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200">
                     {checkoutCopy.config.extraBrokersLabel}
                   </p>
-                  <p className="mb-2.5 text-sm text-slate-600">{checkoutCopy.config.extraBrokersHelp}</p>
+                  <p className="mb-2.5 text-sm text-slate-600 dark:text-slate-400">{checkoutCopy.config.extraBrokersHelp}</p>
                   <div className="flex flex-wrap gap-2">
                     {brokers
                       .filter((broker) => broker.id !== primaryBrokerId)
@@ -538,8 +534,8 @@ export function GetIpPage() {
                             className={cn(
                               'rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-all duration-200 ease-smooth active:scale-[0.98]',
                               active
-                                ? 'border-emerald-600/40 bg-emerald-50 text-emerald-800'
-                                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300',
+                                ? 'border-emerald-600/40 bg-emerald-50 text-emerald-800 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-200'
+                                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-[#0B1324] dark:text-slate-300 dark:hover:border-slate-500',
                             )}
                           >
                             {active ? '✓ ' : '+ '}
@@ -563,12 +559,12 @@ export function GetIpPage() {
                     }}
                     hint={checkoutCopy.config.businessHelp}
                   />
-                  <label className="mt-6 flex cursor-pointer items-start gap-2.5 text-[14px] text-ink-700">
+                  <label className="mt-6 flex cursor-pointer items-start gap-2.5 text-[14px] text-ink-700 dark:text-slate-200">
                     <input
                       type="checkbox"
                       checked={gstOptionalOpen}
                       onChange={(event) => setGstOptionalOpen(event.target.checked)}
-                      className="mt-1 h-4 w-4 rounded border-line text-green-700 focus:ring-green/20"
+                      className="mt-1 h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#0B1324]"
                     />
                     {checkoutCopy.config.businessTitle}
                   </label>
@@ -593,8 +589,8 @@ export function GetIpPage() {
                 ) : null}
 
                 {requiresPan ? (
-                  <div className="mt-4 rounded-xl border border-sky-200 bg-sky-50/75 p-4 fade-in">
-                    <p className="mb-3 text-sm font-medium text-sky-950">{checkoutCopy.config.panHelp}</p>
+                  <div className="mt-4 rounded-xl border border-sky-200 bg-sky-50/75 p-4 fade-in dark:border-sky-500/30 dark:bg-sky-500/15">
+                    <p className="mb-3 text-sm font-medium text-sky-950 dark:text-sky-100">{checkoutCopy.config.panHelp}</p>
                     <Field
                       label={checkoutCopy.config.panLabel}
                       value={pan}
@@ -606,7 +602,7 @@ export function GetIpPage() {
                 ) : null}
 
                 {overOrderCap ? (
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200">
                     <span>{checkoutCopy.config.errors.perOrderCap(pricingConfig.perOrderMaxIps)}</span>
                     <div className="flex items-center gap-2">
                       <Button
@@ -628,13 +624,13 @@ export function GetIpPage() {
                     </div>
                   </div>
                 ) : overStock ? (
-                  <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+                  <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200">
                     {checkoutCopy.config.errors.lowStock(availableStock, protocol)}
                   </div>
                 ) : null}
 
                 {configError ? (
-                  <p className="mt-4 rounded-lg bg-red-50 px-3.5 py-2.5 text-[14px] text-red-700">
+                  <p className="mt-4 rounded-lg bg-red-50 px-3.5 py-2.5 text-[14px] text-red-700 dark:bg-rose-500/15 dark:text-rose-300">
                     {configError}
                   </p>
                 ) : null}
@@ -654,36 +650,36 @@ export function GetIpPage() {
               <div className="fade-in">
                 <h2 className="h3">{checkoutCopy.payment.title}</h2>
 
-                <div className="mt-5 rounded-xl border border-line bg-paper/50 p-4">
+                <div className="mt-5 rounded-xl border border-line bg-paper/50 p-4 dark:border-slate-700 dark:bg-[#0B1324]/80">
                   <dl className="space-y-2.5 text-[14.5px]">
                     <div className="flex items-center justify-between gap-4">
-                      <dt className="text-muted">{checkoutCopy.payment.lines.plan}</dt>
-                      <dd className="text-right font-medium">
+                      <dt className="text-muted dark:text-slate-400">{checkoutCopy.payment.lines.plan}</dt>
+                      <dd className="text-right font-medium text-ink dark:text-slate-100">
                         {displayedQuote.planName} · {displayedQuote.months} month
                         {displayedQuote.months > 1 ? 's' : ''}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between gap-4">
-                      <dt className="text-muted">{checkoutCopy.payment.lines.brokers}</dt>
-                      <dd className="num">
+                      <dt className="text-muted dark:text-slate-400">{checkoutCopy.payment.lines.brokers}</dt>
+                      <dd className="num text-ink dark:text-slate-100">
                         {extraBrokerIds.length === 0
                           ? '1'
                           : `${1 + extraBrokerIds.length} (${extraBrokerIds.length} extra)`}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between gap-4">
-                      <dt className="text-muted">{checkoutCopy.payment.lines.quantity}</dt>
-                      <dd className="num">{displayedQuote.quantity}</dd>
+                      <dt className="text-muted dark:text-slate-400">{checkoutCopy.payment.lines.quantity}</dt>
+                      <dd className="num text-ink dark:text-slate-100">{displayedQuote.quantity}</dd>
                     </div>
-                    <div className="flex items-center justify-between gap-4 border-t border-line pt-2.5">
-                      <dt className="text-muted">{checkoutCopy.payment.lines.subtotal}</dt>
-                      <dd className="num">{formatInr(displayedQuote.subtotalInr)}</dd>
+                    <div className="flex items-center justify-between gap-4 border-t border-line pt-2.5 dark:border-slate-700">
+                      <dt className="text-muted dark:text-slate-400">{checkoutCopy.payment.lines.subtotal}</dt>
+                      <dd className="num text-ink dark:text-slate-100">{formatInr(displayedQuote.subtotalInr)}</dd>
                     </div>
                     <div className="flex items-center justify-between gap-4">
-                      <dt className="text-muted">{checkoutCopy.payment.lines.gst}</dt>
-                      <dd className="num">{formatInr(displayedQuote.gstInr)}</dd>
+                      <dt className="text-muted dark:text-slate-400">{checkoutCopy.payment.lines.gst}</dt>
+                      <dd className="num text-ink dark:text-slate-100">{formatInr(displayedQuote.gstInr)}</dd>
                     </div>
-                    <div className="flex items-center justify-between gap-4 border-t border-line pt-2.5 h4">
+                    <div className="flex items-center justify-between gap-4 border-t border-line pt-2.5 h4 dark:border-slate-700">
                       <dt>{checkoutCopy.payment.lines.total}</dt>
                       <dd className="num">{formatInr(displayedQuote.totalInr)}</dd>
                     </div>
@@ -691,7 +687,7 @@ export function GetIpPage() {
                 </div>
 
                 <div className="mt-5">
-                  <p className="mb-2 text-[14px] font-medium text-ink-700">
+                  <p className="mb-2 text-[14px] font-medium text-ink-700 dark:text-slate-200">
                     {checkoutCopy.payment.methodLabel}
                   </p>
                   <div className="grid gap-2.5 sm:grid-cols-3">
@@ -704,8 +700,8 @@ export function GetIpPage() {
                         className={cn(
                           'rounded-lg border px-3 py-3 text-[14.5px] font-medium transition-all duration-200 ease-smooth',
                           paymentMethod === method.id
-                            ? 'border-green-700/40 bg-mint/60 text-green-700'
-                            : 'border-line bg-white text-body hover:border-ink/25',
+                            ? 'border-green-700/40 bg-mint/60 text-green-700 dark:border-emerald-400/50 dark:bg-emerald-500/15 dark:text-emerald-300'
+                            : 'border-line bg-white text-body hover:border-ink/25 dark:border-slate-700 dark:bg-[#0B1324] dark:text-slate-200 dark:hover:border-slate-500',
                         )}
                       >
                         {method.label}
@@ -714,8 +710,8 @@ export function GetIpPage() {
                   </div>
                 </div>
 
-                <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
-                  <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-700/80 dark:bg-[#0B1324]/70">
+                  <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     Demo checkout outcome preview
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -733,8 +729,8 @@ export function GetIpPage() {
                         className={cn(
                           'rounded-lg border px-3 py-1 text-xs font-medium transition-colors',
                           fulfillmentMode === mode
-                            ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
-                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300',
+                            ? 'border-emerald-600 bg-emerald-50 text-emerald-800 dark:border-emerald-400 dark:bg-emerald-500/20 dark:text-emerald-200'
+                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:bg-[#0D1628] dark:text-slate-300 dark:hover:border-slate-500',
                         )}
                       >
                         {label}
@@ -744,7 +740,7 @@ export function GetIpPage() {
                 </div>
 
                 {payError ? (
-                  <p className="mt-4 rounded-lg bg-red-50 px-3.5 py-2.5 text-[14px] text-red-700">{payError}</p>
+                  <p className="mt-4 rounded-lg bg-red-50 px-3.5 py-2.5 text-[14px] text-red-700 dark:bg-rose-500/15 dark:text-rose-300">{payError}</p>
                 ) : null}
 
                 <div className="mt-6 flex items-center justify-between gap-3">
@@ -763,7 +759,7 @@ export function GetIpPage() {
                 {fulfillmentMode === 'pending' ? (
                   <div className="space-y-4">
                     <h2 className="h3">Payment pending confirmation</h2>
-                    <div className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm leading-relaxed text-amber-950">
+                    <div className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm leading-relaxed text-amber-950 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200">
                       {postClickCopy.paymentPending}
                     </div>
                     <div className="flex flex-wrap gap-3">
@@ -778,7 +774,7 @@ export function GetIpPage() {
                 ) : fulfillmentMode === 'delayed' ? (
                   <div className="space-y-4">
                     <h2 className="h3">Allotment queued</h2>
-                    <div className="rounded-xl border border-sky-200 bg-sky-50 p-5 text-sm leading-relaxed text-sky-950">
+                    <div className="rounded-xl border border-sky-200 bg-sky-50 p-5 text-sm leading-relaxed text-sky-950 dark:border-sky-500/30 dark:bg-sky-500/15 dark:text-sky-200">
                       {postClickCopy.allotmentDelayed}
                     </div>
                     <div className="flex flex-wrap gap-3">

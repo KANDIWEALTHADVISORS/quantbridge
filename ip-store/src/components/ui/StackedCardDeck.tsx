@@ -16,28 +16,28 @@ export interface StackedCardItem {
 
 const cardToneStyles: Record<DeckTone, { bg: string; backShell: string; badge: string; iconBox: string }> = {
   mint: {
-    bg: 'border-emerald-200 bg-[#F4FBF8]',
-    backShell: 'border-emerald-200 bg-[#ECFDF5]',
-    badge: 'text-emerald-800',
-    iconBox: 'border-emerald-200 bg-white text-emerald-700',
+    bg: 'border-emerald-200 bg-[#F4FBF8] dark:border-emerald-400/35 dark:bg-[#0B2220]',
+    backShell: 'border-emerald-200 bg-[#ECFDF5] dark:border-emerald-400/20 dark:bg-[#081A19]',
+    badge: 'text-emerald-800 dark:text-emerald-300',
+    iconBox: 'border-emerald-200 bg-white text-emerald-700 dark:border-emerald-400/30 dark:bg-[#071516] dark:text-emerald-300',
   },
   indigo: {
-    bg: 'border-indigo-200 bg-[#F5F7FF]',
-    backShell: 'border-indigo-200 bg-[#EEF2FF]',
-    badge: 'text-indigo-800',
-    iconBox: 'border-indigo-200 bg-white text-indigo-700',
+    bg: 'border-indigo-200 bg-[#F5F7FF] dark:border-indigo-400/35 dark:bg-[#131936]',
+    backShell: 'border-indigo-200 bg-[#EEF2FF] dark:border-indigo-400/20 dark:bg-[#0E1329]',
+    badge: 'text-indigo-800 dark:text-indigo-300',
+    iconBox: 'border-indigo-200 bg-white text-indigo-700 dark:border-indigo-400/30 dark:bg-[#0D1126] dark:text-indigo-300',
   },
   sky: {
-    bg: 'border-sky-200 bg-[#F0F9FF]',
-    backShell: 'border-sky-200 bg-[#E0F2FE]',
-    badge: 'text-sky-800',
-    iconBox: 'border-sky-200 bg-white text-sky-700',
+    bg: 'border-sky-200 bg-[#F0F9FF] dark:border-sky-400/35 dark:bg-[#0B2034]',
+    backShell: 'border-sky-200 bg-[#E0F2FE] dark:border-sky-400/20 dark:bg-[#081828]',
+    badge: 'text-sky-800 dark:text-sky-300',
+    iconBox: 'border-sky-200 bg-white text-sky-700 dark:border-sky-400/30 dark:bg-[#081523] dark:text-sky-300',
   },
   teal: {
-    bg: 'border-teal-200 bg-[#F2FBF9]',
-    backShell: 'border-teal-200 bg-[#E6F7F4]',
-    badge: 'text-teal-900',
-    iconBox: 'border-teal-200 bg-white text-teal-800',
+    bg: 'border-teal-200 bg-[#F2FBF9] dark:border-teal-400/35 dark:bg-[#0A2221]',
+    backShell: 'border-teal-200 bg-[#E6F7F4] dark:border-teal-400/20 dark:bg-[#071A19]',
+    badge: 'text-teal-900 dark:text-teal-300',
+    iconBox: 'border-teal-200 bg-white text-teal-800 dark:border-teal-400/30 dark:bg-[#071515] dark:text-teal-300',
   },
 };
 
@@ -126,27 +126,27 @@ export function StackedCardDeck({
                   </span>
                   <div className="flex items-center gap-2 font-mono text-xs font-semibold num">
                     <span className={styles.badge}>{item.tag}</span>
-                    <span aria-hidden="true" className="text-slate-300">·</span>
-                    <span className="text-slate-500">{item.step}</span>
+                    <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
+                    <span className="text-slate-500 dark:text-slate-400">{item.step}</span>
                   </div>
                 </div>
 
-                <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-ink sm:text-[19px]">
+                <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-ink dark:text-slate-100 sm:text-[19px]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-slate-700">{item.summary}</p>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-slate-700 dark:text-slate-300">{item.summary}</p>
               </div>
 
               <div
                 className={cn(
-                  'mt-4 flex items-center justify-between gap-3 border-t border-slate-200/75 pt-3 text-xs transition-opacity duration-150',
+                  'mt-4 flex items-center justify-between gap-3 border-t border-slate-200/75 pt-3 text-xs transition-opacity duration-150 dark:border-white/10',
                   isFront ? 'opacity-100' : 'pointer-events-none select-none opacity-0',
                 )}
               >
                 <span className={cn('font-medium', styles.badge)}>
                   {item.highlight ?? 'Click card for next →'}
                 </span>
-                <span className="font-mono text-slate-500">
+                <span className="font-mono text-slate-500 dark:text-slate-400">
                   {isFront ? 'Next →' : ''}
                 </span>
               </div>
@@ -170,8 +170,8 @@ export function StackedCardDeck({
                 className={cn(
                   'whitespace-nowrap rounded-lg px-2.5 py-1 font-mono text-xs font-medium transition-all duration-200 ease-smooth num',
                   selected
-                    ? 'bg-ink text-white shadow-xs'
-                    : 'bg-white/90 text-slate-600 ring-1 ring-slate-200 hover:text-ink',
+                    ? 'bg-ink text-white shadow-xs dark:bg-emerald-500 dark:text-slate-950'
+                    : 'bg-white/90 text-slate-600 ring-1 ring-slate-200 hover:text-ink dark:bg-white/[0.06] dark:text-slate-300 dark:ring-white/15 dark:hover:text-white',
                 )}
               >
                 {item.step}
@@ -183,7 +183,7 @@ export function StackedCardDeck({
         <button
           type="button"
           onClick={() => setActive(active + 1)}
-          className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition-colors duration-200 ease-smooth hover:border-emerald-500 hover:bg-emerald-50"
+          className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition-colors duration-200 ease-smooth hover:border-emerald-500 hover:bg-emerald-50 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-100 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-500/15"
         >
           Next card →
         </button>
