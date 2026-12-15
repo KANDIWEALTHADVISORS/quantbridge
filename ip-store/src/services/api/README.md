@@ -43,7 +43,7 @@ All request and response types live in `src/types/index.ts`.
    only, which is why the dashboard re-reveals through `auditService`.
 3. **Every reveal is logged.** `POST /audit/events` with `credential.reveal`
    must be written before the password leaves the server.
-4. **The 5-IP cap is enforced server-side** for accounts without GST details or
+4. **Stock and per-order limits apply** for accounts without GST details or
    a business name (`pricingConfig.personalIpLimit`).
 
 ## Payments

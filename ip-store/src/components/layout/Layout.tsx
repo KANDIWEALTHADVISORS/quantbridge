@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingHomeButton } from '@/components/layout/FloatingHomeButton';
+import { HelpBotProvider } from '@/components/ui/HelpBot';
 
 /** Scrolls to top on navigation, or to the anchor when the URL carries one. */
 function ScrollManager() {
@@ -27,23 +28,25 @@ export function Layout() {
   const location = useLocation();
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
-      >
-        Skip to content
-      </a>
-      <Header />
-      <main id="main" className="min-w-0 w-full flex-1 overflow-x-clip">
-        {/* Keyed by path: each route mounts with a short rise-in transition. */}
-        <div key={location.pathname} className="route-enter min-w-0 w-full">
-          <Outlet />
-        </div>
-      </main>
-      <FloatingHomeButton />
-      <Footer />
-      <ScrollManager />
-    </div>
+    <HelpBotProvider>
+      <div className="flex min-h-screen flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+        >
+          Skip to content
+        </a>
+        <Header />
+        <main id="main" className="min-w-0 w-full flex-1 overflow-x-clip">
+          {/* Keyed by path: each route mounts with a short rise-in transition. */}
+          <div key={location.pathname} className="route-enter min-w-0 w-full">
+            <Outlet />
+          </div>
+        </main>
+        <FloatingHomeButton />
+        <Footer />
+        <ScrollManager />
+      </div>
+    </HelpBotProvider>
   );
 }

@@ -14,6 +14,22 @@ import { HelpPage } from '@/pages/HelpPage';
 import { GetIpPage } from '@/pages/GetIpPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { DashboardPage } from '@/pages/DashboardPage';
+import {
+  AboutPage,
+  BusinessAccountsPage,
+  CheckMyIpPage,
+  ContactPage,
+  Ipv6GuidePage,
+  ReferralPage,
+  StatusPage,
+} from '@/pages/SupportingPages';
+import {
+  AcceptableUsePage,
+  GraceSuspensionPage,
+  PrivacyPage,
+  RefundsPage,
+  TermsPage,
+} from '@/pages/LegalPages';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
 /**
@@ -46,6 +62,18 @@ export function App() {
               <Route path="/get-ip/:protocol" element={<GetIpPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/check-my-ip" element={<CheckMyIpPage />} />
+              <Route path="/ipv6-guide" element={<Ipv6GuidePage />} />
+              <Route path="/business-accounts" element={<BusinessAccountsPage />} />
+              <Route path="/status" element={<StatusPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/referral" element={<ReferralPage />} />
+              <Route path="/terms" element={<TermsPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/refunds" element={<RefundsPage />} />
+              <Route path="/acceptable-use" element={<AcceptableUsePage />} />
+              <Route path="/grace-and-suspension" element={<GraceSuspensionPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

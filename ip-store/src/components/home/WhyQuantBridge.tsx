@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { whyIpStore } from '@/config/siteConfig';
+import { whyQuantBridge } from '@/config/siteConfig';
 import { SmartLink } from '@/components/ui/SmartLink';
 import { Reveal } from '@/components/ui/Reveal';
 import { ScrollableRail } from '@/components/ui/ScrollableRail';
 import { cn } from '@/lib/cn';
 
-const cardIds = new Set(whyIpStore.cards.map((card) => card.id));
+const cardIds = new Set(whyQuantBridge.cards.map((card) => card.id));
 
 function PillarSvg({ id }: { id: string }) {
   if (id === 'why-compliant') {
@@ -49,17 +49,15 @@ function PillarSvg({ id }: { id: string }) {
         className="mt-5 rounded-lg border border-slate-200/80 bg-slate-50/80 p-3"
       >
         <svg viewBox="0 0 260 66" className="h-auto w-full" fill="none">
-          <rect x="2" y="4" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
-          <text x="38" y="19" textAnchor="middle" fill="#090D16" fontSize="9" fontWeight="600" fontFamily="DM Sans, sans-serif">
-            Route A · Live
+          <rect x="2" y="13" width="82" height="40" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+          <text x="43" y="30" textAnchor="middle" fill="#090D16" fontSize="9.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
+            Hotspot / Fiber
           </text>
-          <rect x="2" y="38" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
-          <text x="38" y="53" textAnchor="middle" fill="#64748B" fontSize="9" fontWeight="500" fontFamily="DM Sans, sans-serif">
-            Route B · Standby
+          <text x="43" y="43" textAnchor="middle" fill="#64748B" fontSize="8.5" fontFamily="DM Sans, sans-serif">
+            Any network
           </text>
-          <path d="M74 16c18 0 18 17 36 17" stroke="#A7F3D0" strokeWidth="1.6" />
-          <path d="M74 16c18 0 18 17 36 17" stroke="#059669" strokeWidth="1.8" className="packet-flow" />
-          <path d="M74 50c18 0 18-17 36-17" stroke="#94A3B8" strokeWidth="1.4" strokeDasharray="3 2" />
+          <path d="M88 33h20" stroke="#A7F3D0" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M88 33h20" stroke="#059669" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
           <rect x="112" y="13" width="146" height="40" rx="6" fill="#ECFDF5" stroke="#A7F3D0" />
           <text x="124" y="30" fill="#047857" fontSize="9.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
             Data centre static IP
@@ -141,9 +139,9 @@ function PillarSvg({ id }: { id: string }) {
 
 /**
  * Section 6: the tagline unpacked. Each card carries an `id` so the hero
- * eyebrow links (#why-compliant …) land on it and trigger a brief highlight.
+ * eyebrow links land on #why-quantbridge and trigger a brief highlight.
  */
-export function WhyIpStore() {
+export function WhyQuantBridge() {
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const timerRef = useRef<number | undefined>();
   const { hash } = useLocation();
@@ -170,31 +168,31 @@ export function WhyIpStore() {
       if (id) triggerHighlight(id);
     };
 
-    window.addEventListener('ipstore:highlight', onCustomHighlight);
+    window.addEventListener('quantbridge:highlight', onCustomHighlight);
     window.addEventListener('hashchange', onHashChange);
     return () => {
       window.clearTimeout(timerRef.current);
-      window.removeEventListener('ipstore:highlight', onCustomHighlight);
+      window.removeEventListener('quantbridge:highlight', onCustomHighlight);
       window.removeEventListener('hashchange', onHashChange);
     };
   }, [triggerHighlight]);
 
   return (
-    <section id="why-ip-store" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-24">
+    <section id="why-quantbridge" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-24">
       <div className="shell">
         <Reveal className="max-w-2xl">
-          <p className="eyebrow">{whyIpStore.eyebrow}</p>
-          <h2 className="mt-3 h2">{whyIpStore.h2}</h2>
-          <p className="mt-4 body-lg">{whyIpStore.sub}</p>
+          <p className="eyebrow">{whyQuantBridge.eyebrow}</p>
+          <h2 className="mt-3 h2">{whyQuantBridge.h2}</h2>
+          <p className="mt-4 body-lg">{whyQuantBridge.sub}</p>
         </Reveal>
 
         <ScrollableRail
           className="mt-12 pb-1 sm:overflow-visible"
-          ariaLabel="Why IP Store pillars"
+          ariaLabel="Why QuantBridge pillars"
           hint="Swipe pillars"
         >
           <Reveal className="reveal-stagger flex items-stretch snap-x snap-mandatory gap-8 border-y border-slate-300/75 py-8 sm:grid sm:grid-cols-2 sm:gap-0 sm:py-0">
-            {whyIpStore.cards.map((card, index) => {
+            {whyQuantBridge.cards.map((card, index) => {
               const isHighlighted = highlightedId === card.id;
               const isRightCol = index % 2 === 1;
               const isBottomRow = index >= 2;

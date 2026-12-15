@@ -4,7 +4,7 @@ import { Hero } from '@/components/home/Hero';
 import { BrokerCheck } from '@/components/home/BrokerCheck';
 import { WhyYouNeed } from '@/components/home/WhyYouNeed';
 import { PickSetup } from '@/components/home/PickSetup';
-import { WhyIpStore } from '@/components/home/WhyIpStore';
+import { WhyQuantBridge } from '@/components/home/WhyQuantBridge';
 import { HowItWorks } from '@/components/home/HowItWorks';
 import { PricingSection } from '@/components/home/PricingSection';
 import { ComparePreview } from '@/components/home/ComparePreview';
@@ -22,7 +22,7 @@ export function HomePage() {
       <BrokerCheck />
       <WhyYouNeed />
       <PickSetup />
-      <WhyIpStore />
+      <WhyQuantBridge />
       <HowItWorks />
       <PricingSection />
       <ComparePreview />

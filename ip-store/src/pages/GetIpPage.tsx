@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { checkoutCopy, pricingCopy, routes , seo} from '@/config/siteConfig';
-import { brokers } from '@/config/brokers';
+import { checkoutCopy, postClickCopy, pricingCopy, routes, seo } from '@/config/siteConfig';
+import { brokerName, brokers } from '@/config/brokers';
 import { pricingConfig, plans, terms } from '@/config/pricing';
 import { formatInr } from '@/lib/pricing';
 import { useAuth } from '@/context/AuthContext';
@@ -10,13 +10,16 @@ import { pricingService } from '@/services/api/pricingService';
 import { orderService } from '@/services/api/orderService';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { Field, SelectField } from '@/components/ui/Field';
-import { CopyButton } from '@/components/ui/CopyButton';
+import { CopyButton, copyText } from '@/components/ui/CopyButton';
+import { useHelpBot } from '@/components/ui/HelpBot';
 import { Reveal } from '@/components/ui/Reveal';
+import { SmartLink } from '@/components/ui/SmartLink';
 import { useToast } from '@/components/ui/Toast';
 import { cn } from '@/lib/cn';
 import { ApiError, type IpProtocol, type Order, type PaymentMethod, type Quote, type TermMonths } from '@/types';
 
 type Step = 1 | 2 | 3 | 4;
+type FulfillmentMode = 'instant' | 'pending' | 'delayed';
 
 const STEP_TITLES = checkoutCopy.steps;
 
@@ -63,12 +66,26 @@ export function GetIpPage() {
   const { protocol: protocolParam } = useParams();
   const navigate = useNavigate();
   const { notify } = useToast();
-  const { status, user, signInWithGoogle, signInWithEmail } = useAuth();
+  const helpBot = useHelpBot();
+  const { status, user, signInWithGoogle, signInWithEmail, completeProfile } = useAuth();
+
+  const referralCode = params.get('ref') ?? '';
+  const inviterName = params.get('from') ?? '[Name]';
 
   const [step, setStep] = useState<Step>(1);
   const [authName, setAuthName] = useState('');
   const [authEmail, setAuthEmail] = useState('');
-  const [authErrors, setAuthErrors] = useState<{ name?: string; email?: string }>({});
+  const [otpSent, setOtpSent] = useState(false);
+  const [otp, setOtp] = useState('');
+  const [mobile, setMobile] = useState('');
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [authErrors, setAuthErrors] = useState<{
+    name?: string;
+    email?: string;
+    otp?: string;
+    mobile?: string;
+    terms?: string;
+  }>({});
   const [authBusy, setAuthBusy] = useState(false);
 
   const [protocol, setProtocol] = useState<IpProtocol>(() =>
@@ -95,22 +112,30 @@ export function GetIpPage() {
     const requested = Math.max(1, Math.min(brokers.length, Math.trunc(Number(params.get('brokers') ?? 1)) || 1));
     return requested > 1 ? brokers.slice(1, requested).map((b) => b.id) : [];
   });
-  const [business, setBusiness] = useState(params.get('business') === '1');
+  const [gstOptionalOpen, setGstOptionalOpen] = useState(
+    params.get('business') === '1' || Boolean(params.get('gstin')),
+  );
   const [businessName, setBusinessName] = useState('');
-  const [gstin, setGstin] = useState('');
+  const [gstin, setGstin] = useState(params.get('gstin') ?? '');
+  const [pan, setPan] = useState('');
   const [configError, setConfigError] = useState<string | undefined>();
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('upi');
+  const [fulfillmentMode, setFulfillmentMode] = useState<FulfillmentMode>('instant');
   const [serverQuote, setServerQuote] = useState<Quote | null>(null);
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState<string | undefined>();
   const [order, setOrder] = useState<Order | null>(null);
+  const [allCopied, setAllCopied] = useState(false);
 
-  const maxQuantity = business ? 20 : pricingConfig.personalIpLimit;
+  const availableStock = pricingConfig.availableStockIps[protocol];
+  const needsProfileCompletion = status === 'authenticated' && user && !user.profileComplete;
 
   useEffect(() => {
-    if (status === 'authenticated' && step === 1) setStep(2);
-  }, [status, step]);
+    if (status === 'authenticated' && user?.profileComplete && step === 1) {
+      setStep(2);
+    }
+  }, [status, user?.profileComplete, step]);
 
   const quote = useMemo(
     () =>
@@ -140,18 +165,34 @@ export function GetIpPage() {
   }, [step, protocol, months, quantity, extraBrokerIds]);
 
   const displayedQuote = serverQuote ?? quote;
+  const requiresPan = displayedQuote.totalInr > pricingConfig.panThresholdInr;
+  const overOrderCap = quantity > pricingConfig.perOrderMaxIps;
+  const overStock = !overOrderCap && quantity > availableStock;
 
-  const handleEmailAuth = async (event: React.FormEvent) => {
+  const handleSendOtp = (event: React.FormEvent) => {
     event.preventDefault();
     const errors: { name?: string; email?: string } = {};
     if (authName.trim().length < 2) errors.name = checkoutCopy.auth.errors.name;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(authEmail)) errors.email = checkoutCopy.auth.errors.email;
     setAuthErrors(errors);
     if (Object.keys(errors).length > 0) return;
+    setOtpSent(true);
+  };
 
+  const handleVerifyOtp = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!/^\d{6}$/.test(otp.trim())) {
+      setAuthErrors({ otp: checkoutCopy.auth.errors.otp });
+      return;
+    }
+    setAuthErrors({});
     setAuthBusy(true);
     try {
-      await signInWithEmail({ name: authName.trim(), email: authEmail.trim() });
+      await signInWithEmail({
+        name: authName.trim(),
+        email: authEmail.trim(),
+        referralCode: referralCode || undefined,
+      });
       setStep(2);
     } catch (error) {
       setAuthErrors({ email: error instanceof ApiError ? error.message : 'Could not sign in.' });
@@ -163,10 +204,34 @@ export function GetIpPage() {
   const handleGoogleAuth = async () => {
     setAuthBusy(true);
     try {
-      await signInWithGoogle();
-      setStep(2);
+      await signInWithGoogle(referralCode || undefined);
     } catch (error) {
       setAuthErrors({ email: error instanceof ApiError ? error.message : 'Could not sign in.' });
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const handleCompleteProfile = async (event: React.FormEvent) => {
+    event.preventDefault();
+    const errors: { mobile?: string; terms?: string } = {};
+    if (!/^[+\d\s-]{10,15}$/.test(mobile.trim())) {
+      errors.mobile = 'Enter a valid 10-digit mobile number.';
+    }
+    if (!acceptedTerms) {
+      errors.terms = 'Accept the Terms to continue.';
+    }
+    setAuthErrors(errors);
+    if (Object.keys(errors).length > 0) return;
+
+    setAuthBusy(true);
+    try {
+      await completeProfile({
+        mobile: mobile.trim(),
+        gstin: gstin.trim() || undefined,
+        termsAccepted: acceptedTerms,
+      });
+      setStep(2);
     } finally {
       setAuthBusy(false);
     }
@@ -177,12 +242,24 @@ export function GetIpPage() {
       setConfigError(checkoutCopy.config.errors.broker);
       return;
     }
-    if (quantity > maxQuantity) {
-      setConfigError(checkoutCopy.config.errors.limit);
+    if (quantity < 1) {
+      setConfigError(checkoutCopy.config.errors.quantity);
       return;
     }
-    if (business && gstin && gstin.length !== 15) {
+    if (overOrderCap) {
+      setConfigError(checkoutCopy.config.errors.perOrderCap(pricingConfig.perOrderMaxIps));
+      return;
+    }
+    if (overStock) {
+      setConfigError(checkoutCopy.config.errors.lowStock(availableStock, protocol));
+      return;
+    }
+    if (gstin && gstin.length !== 15) {
       setConfigError(checkoutCopy.config.errors.gstin);
+      return;
+    }
+    if (requiresPan && !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan.trim())) {
+      setConfigError(checkoutCopy.config.errors.pan);
       return;
     }
     setConfigError(undefined);
@@ -200,15 +277,23 @@ export function GetIpPage() {
           quantity,
           primaryBrokerId,
           extraBrokerIds,
-          businessName: business ? businessName : undefined,
-          gstin: business ? gstin : undefined,
+          businessName: businessName.trim() || undefined,
+          gstin: gstin.trim() || undefined,
+          pan: requiresPan ? pan.trim() : undefined,
         },
         quote: displayedQuote,
         paymentMethod,
       });
       setOrder(created);
       setStep(4);
-      notify('Payment complete. Your IP is ready.', 'success');
+      notify(
+        fulfillmentMode === 'instant'
+          ? 'Payment complete. Your IP is ready.'
+          : fulfillmentMode === 'pending'
+            ? 'Checking bank confirmation…'
+            : 'Payment received. Allotment queued.',
+        'success',
+      );
     } catch (error) {
       setPayError(error instanceof ApiError ? error.message : checkoutCopy.payment.error);
     } finally {
@@ -221,6 +306,20 @@ export function GetIpPage() {
       current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
     );
   };
+
+  const copyAllDetails = async () => {
+    if (!order) return;
+    const sub = order.subscriptions[0];
+    const text = `IP: ${sub.ip}\nHOST: ${sub.credential.host}\nPORT: ${sub.credential.port}\nUSERNAME: ${sub.credential.username}\nPASSWORD: ${sub.credential.password}`;
+    const ok = await copyText(text);
+    if (ok) {
+      setAllCopied(true);
+      notify('All details copied. This reveal has been logged.', 'success');
+      window.setTimeout(() => setAllCopied(false), 1800);
+    }
+  };
+
+  const selectedBrokerName = brokerName(primaryBrokerId);
 
   return (
     <section className="bg-fintech-hero bg-fintech-grid-light relative overflow-hidden py-12 sm:py-16">
@@ -245,40 +344,116 @@ export function GetIpPage() {
           <div className="fx-card mt-6 p-5 sm:p-7">
             {step === 1 ? (
               <div className="fade-in">
-                <h2 className="h3">{checkoutCopy.auth.title}</h2>
-                <p className="mt-1.5 small">{checkoutCopy.auth.body}</p>
+                {referralCode ? (
+                  <p className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-950">
+                    {postClickCopy.referralArrival(inviterName)}
+                  </p>
+                ) : null}
 
-                <Button variant="outline" full size="lg" className="mt-5" onClick={handleGoogleAuth} disabled={authBusy}>
-                  <GoogleMark />
-                  {checkoutCopy.auth.googleCta}
-                </Button>
+                {needsProfileCompletion ? (
+                  <>
+                    <h2 className="h3">One more step</h2>
+                    <p className="mt-1.5 small">{postClickCopy.googleProfileStep}</p>
+                    <form onSubmit={handleCompleteProfile} className="mt-5 space-y-4">
+                      <Field
+                        label="Mobile number"
+                        type="tel"
+                        value={mobile}
+                        onChange={(event) => setMobile(event.target.value)}
+                        placeholder="+91 98XXXXXXXX"
+                        error={authErrors.mobile}
+                        autoComplete="tel"
+                      />
+                      <Field
+                        label={checkoutCopy.config.gstinLabel}
+                        value={gstin}
+                        onChange={(event) => setGstin(event.target.value.toUpperCase())}
+                        placeholder="29ABCDE1234F1Z5"
+                        maxLength={15}
+                      />
+                      <label className="flex cursor-pointer items-start gap-2.5 text-sm text-slate-700">
+                        <input
+                          type="checkbox"
+                          checked={acceptedTerms}
+                          onChange={(e) => setAcceptedTerms(e.target.checked)}
+                          className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25"
+                        />
+                        <span>
+                          I accept the{' '}
+                          <SmartLink to={routes.terms} className="link-underline text-sm">
+                            Master IP Address Leasing Agreement (Terms)
+                          </SmartLink>
+                          .
+                        </span>
+                      </label>
+                      {authErrors.terms ? <p className="text-xs text-red-700">{authErrors.terms}</p> : null}
+                      <Button type="submit" full size="lg" disabled={authBusy}>
+                        Continue
+                      </Button>
+                    </form>
+                  </>
+                ) : (
+                  <>
+                    <h2 className="h3">{checkoutCopy.auth.title}</h2>
+                    <p className="mt-1.5 small">{checkoutCopy.auth.body}</p>
 
-                <div className="my-5 flex items-center gap-3">
-                  <span className="h-px flex-1 bg-line" />
-                  <span className="text-[12px] uppercase tracking-[0.08em] text-subtle">or</span>
-                  <span className="h-px flex-1 bg-line" />
-                </div>
+                    <Button variant="outline" full size="lg" className="mt-5" onClick={handleGoogleAuth} disabled={authBusy}>
+                      <GoogleMark />
+                      {checkoutCopy.auth.googleCta}
+                    </Button>
 
-                <form onSubmit={handleEmailAuth} className="space-y-4">
-                  <Field
-                    label={checkoutCopy.auth.nameLabel}
-                    value={authName}
-                    onChange={(event) => setAuthName(event.target.value)}
-                    error={authErrors.name}
-                    autoComplete="name"
-                  />
-                  <Field
-                    label={checkoutCopy.auth.emailLabel}
-                    type="email"
-                    value={authEmail}
-                    onChange={(event) => setAuthEmail(event.target.value)}
-                    error={authErrors.email}
-                    autoComplete="email"
-                  />
-                  <Button type="submit" full size="lg" disabled={authBusy}>
-                    {checkoutCopy.auth.submitEmail}
-                  </Button>
-                </form>
+                    <div className="my-5 flex items-center gap-3">
+                      <span className="h-px flex-1 bg-line" />
+                      <span className="text-[12px] uppercase tracking-[0.08em] text-subtle">or</span>
+                      <span className="h-px flex-1 bg-line" />
+                    </div>
+
+                    {!otpSent ? (
+                      <form onSubmit={handleSendOtp} className="space-y-4">
+                        <Field
+                          label={checkoutCopy.auth.nameLabel}
+                          value={authName}
+                          onChange={(event) => setAuthName(event.target.value)}
+                          error={authErrors.name}
+                          autoComplete="name"
+                        />
+                        <Field
+                          label={checkoutCopy.auth.emailLabel}
+                          type="email"
+                          value={authEmail}
+                          onChange={(event) => setAuthEmail(event.target.value)}
+                          error={authErrors.email}
+                          autoComplete="email"
+                        />
+                        <Button type="submit" full size="lg" disabled={authBusy}>
+                          {checkoutCopy.auth.submitEmail}
+                        </Button>
+                      </form>
+                    ) : (
+                      <form onSubmit={handleVerifyOtp} className="space-y-4 fade-in">
+                        <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-950">
+                          One-time code sent to <strong className="font-mono">{authEmail}</strong>. Enter any 6 digits in demo mode.
+                        </p>
+                        <Field
+                          label={checkoutCopy.auth.otpLabel}
+                          value={otp}
+                          onChange={(event) => setOtp(event.target.value)}
+                          placeholder="123456"
+                          maxLength={6}
+                          error={authErrors.otp}
+                        />
+                        <div className="flex items-center gap-3">
+                          <Button type="button" variant="ghost" onClick={() => setOtpSent(false)}>
+                            Edit email
+                          </Button>
+                          <Button type="submit" full size="lg" disabled={authBusy}>
+                            {checkoutCopy.auth.verifyOtpCta}
+                          </Button>
+                        </div>
+                      </form>
+                    )}
+                  </>
+                )}
               </div>
             ) : null}
 
@@ -380,38 +555,81 @@ export function GetIpPage() {
                     label={checkoutCopy.config.quantityLabel}
                     type="number"
                     min={1}
-                    max={maxQuantity}
                     value={quantity}
-                    onChange={(event) => setQuantity(Math.max(1, Number(event.target.value)))}
+                    onChange={(event) => {
+                      const next = Math.max(1, Number(event.target.value));
+                      setQuantity(next);
+                      setConfigError(undefined);
+                    }}
                     hint={checkoutCopy.config.businessHelp}
                   />
                   <label className="mt-6 flex cursor-pointer items-start gap-2.5 text-[14px] text-ink-700">
                     <input
                       type="checkbox"
-                      checked={business}
-                      onChange={(event) => {
-                        setBusiness(event.target.checked);
-                        if (!event.target.checked) setQuantity((q) => Math.min(q, pricingConfig.personalIpLimit));
-                      }}
+                      checked={gstOptionalOpen}
+                      onChange={(event) => setGstOptionalOpen(event.target.checked)}
                       className="mt-1 h-4 w-4 rounded border-line text-green-700 focus:ring-green/20"
                     />
                     {checkoutCopy.config.businessTitle}
                   </label>
                 </div>
 
-                {business ? (
+                {gstOptionalOpen ? (
                   <div className="mt-3 grid gap-3 sm:grid-cols-2 fade-in">
                     <Field
                       label={checkoutCopy.config.businessNameLabel}
                       value={businessName}
                       onChange={(event) => setBusinessName(event.target.value)}
+                      placeholder="Optional"
                     />
                     <Field
                       label={checkoutCopy.config.gstinLabel}
                       value={gstin}
                       onChange={(event) => setGstin(event.target.value.toUpperCase())}
+                      placeholder="29ABCDE1234F1Z5"
                       maxLength={15}
                     />
+                  </div>
+                ) : null}
+
+                {requiresPan ? (
+                  <div className="mt-4 rounded-xl border border-sky-200 bg-sky-50/75 p-4 fade-in">
+                    <p className="mb-3 text-sm font-medium text-sky-950">{checkoutCopy.config.panHelp}</p>
+                    <Field
+                      label={checkoutCopy.config.panLabel}
+                      value={pan}
+                      onChange={(event) => setPan(event.target.value.toUpperCase())}
+                      placeholder="ABCDE1234F"
+                      maxLength={10}
+                    />
+                  </div>
+                ) : null}
+
+                {overOrderCap ? (
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+                    <span>{checkoutCopy.config.errors.perOrderCap(pricingConfig.perOrderMaxIps)}</span>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setQuantity(pricingConfig.perOrderMaxIps)}
+                      >
+                        {checkoutCopy.payment.backToCart}
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => helpBot.open('Large bulk order')}
+                      >
+                        Contact support
+                      </Button>
+                    </div>
+                  </div>
+                ) : overStock ? (
+                  <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+                    {checkoutCopy.config.errors.lowStock(availableStock, protocol)}
                   </div>
                 ) : null}
 
@@ -496,6 +714,35 @@ export function GetIpPage() {
                   </div>
                 </div>
 
+                <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+                  <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    Demo checkout outcome preview
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {(
+                      [
+                        ['instant', 'Instant IP allotment'],
+                        ['pending', 'Payment pending (30m)'],
+                        ['delayed', 'Allotment delayed (48h SLA)'],
+                      ] as const
+                    ).map(([mode, label]) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        onClick={() => setFulfillmentMode(mode)}
+                        className={cn(
+                          'rounded-lg border px-3 py-1 text-xs font-medium transition-colors',
+                          fulfillmentMode === mode
+                            ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
+                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300',
+                        )}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 {payError ? (
                   <p className="mt-4 rounded-lg bg-red-50 px-3.5 py-2.5 text-[14px] text-red-700">{payError}</p>
                 ) : null}
@@ -513,71 +760,112 @@ export function GetIpPage() {
 
             {step === 4 && order ? (
               <div className="fade-in">
-                <h2 className="h3">{checkoutCopy.reveal.title}</h2>
-                <p className="mt-1.5 small">{checkoutCopy.reveal.body}</p>
-
-                <div className="surface-dark mt-5 overflow-hidden rounded-xl p-5 text-white">
-                  <div className="flex items-center justify-between gap-3">
-                    <div>
-                      <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-white/75">
-                        {checkoutCopy.reveal.labels.ip}
-                      </p>
-                      <p className="mt-1 font-mono text-[20px] num">{order.subscriptions[0].ip}</p>
+                {fulfillmentMode === 'pending' ? (
+                  <div className="space-y-4">
+                    <h2 className="h3">Payment pending confirmation</h2>
+                    <div className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm leading-relaxed text-amber-950">
+                      {postClickCopy.paymentPending}
                     </div>
-                    <CopyButton
-                      value={order.subscriptions[0].ip}
-                      label={checkoutCopy.reveal.copyCta}
-                      copiedLabel={checkoutCopy.reveal.copiedCta}
-                      className="border-white/20 bg-white/10 text-white/90 hover:bg-white/15 hover:text-white"
-                    />
+                    <div className="flex flex-wrap gap-3">
+                      <Button type="button" onClick={() => setFulfillmentMode('instant')}>
+                        Refresh status (show IP ready)
+                      </Button>
+                      <ButtonLink to={routes.dashboard} variant="outline">
+                        {checkoutCopy.reveal.dashboardCta}
+                      </ButtonLink>
+                    </div>
                   </div>
+                ) : fulfillmentMode === 'delayed' ? (
+                  <div className="space-y-4">
+                    <h2 className="h3">Allotment queued</h2>
+                    <div className="rounded-xl border border-sky-200 bg-sky-50 p-5 text-sm leading-relaxed text-sky-950">
+                      {postClickCopy.allotmentDelayed}
+                    </div>
+                    <div className="flex flex-wrap gap-3">
+                      <Button type="button" onClick={() => setFulfillmentMode('instant')}>
+                        Preview IP ready state
+                      </Button>
+                      <ButtonLink to={routes.dashboard} variant="outline">
+                        {checkoutCopy.reveal.dashboardCta}
+                      </ButtonLink>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <h2 className="h3">{checkoutCopy.reveal.title}</h2>
+                    <p className="mt-1.5 small">
+                      {postClickCopy.ipReadyTemplate(order.subscriptions[0].ip, selectedBrokerName)}
+                    </p>
 
-                  <dl className="mt-5 grid gap-3 border-t border-white/15 pt-4 sm:grid-cols-2">
-                    {(
-                      [
-                        ['host', order.subscriptions[0].credential.host],
-                        ['port', String(order.subscriptions[0].credential.port)],
-                        ['username', order.subscriptions[0].credential.username],
-                        ['password', order.subscriptions[0].credential.password],
-                      ] as const
-                    ).map(([label, value]) => (
-                      <div key={label} className="flex items-center justify-between gap-2">
-                        <div className="min-w-0">
-                          <dt className="text-[12px] uppercase tracking-[0.08em] text-white/75">
-                            {checkoutCopy.reveal.labels[label]}
-                          </dt>
-                          <dd className="truncate font-mono text-[14px] text-white/95">{value}</dd>
+                    <div className="surface-dark mt-5 overflow-hidden rounded-xl p-5 text-white">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                          <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-white/75">
+                            {checkoutCopy.reveal.labels.ip}
+                          </p>
+                          <p className="mt-1 font-mono text-[20px] num">{order.subscriptions[0].ip}</p>
                         </div>
-                        <CopyButton
-                          value={value}
-                          label={checkoutCopy.reveal.copyCta}
-                          copiedLabel={checkoutCopy.reveal.copiedCta}
-                          className="border-white/20 bg-white/10 text-white/90 hover:bg-white/15 hover:text-white"
-                        />
+                        <div className="flex flex-wrap gap-2">
+                          <CopyButton
+                            value={order.subscriptions[0].ip}
+                            label={checkoutCopy.reveal.copyCta}
+                            copiedLabel={checkoutCopy.reveal.copiedCta}
+                            className="border-white/20 bg-white/10 text-white/90 hover:bg-white/15 hover:text-white"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => void copyAllDetails()}
+                            className="rounded-md border border-emerald-400/40 bg-emerald-500/20 px-3 py-1.5 font-mono text-xs font-medium text-emerald-200 transition-colors hover:bg-emerald-500/30"
+                          >
+                            {allCopied ? checkoutCopy.reveal.copiedCta : checkoutCopy.reveal.copyAllCta}
+                          </button>
+                        </div>
                       </div>
-                    ))}
-                  </dl>
 
-                  <p className="mt-4 border-t border-white/15 pt-3 text-sm text-amber-200">
-                    {checkoutCopy.reveal.revealWarning}
-                  </p>
-                </div>
+                      <dl className="mt-5 grid gap-3 border-t border-white/15 pt-4 sm:grid-cols-2">
+                        {(
+                          [
+                            ['host', order.subscriptions[0].credential.host],
+                            ['port', String(order.subscriptions[0].credential.port)],
+                            ['username', order.subscriptions[0].credential.username],
+                            ['password', order.subscriptions[0].credential.password],
+                          ] as const
+                        ).map(([label, value]) => (
+                          <div key={label} className="flex items-center justify-between gap-2">
+                            <div className="min-w-0">
+                              <dt className="text-[12px] uppercase tracking-[0.08em] text-white/75">
+                                {checkoutCopy.reveal.labels[label]}
+                              </dt>
+                              <dd className="truncate font-mono text-[14px] text-white/95">{value}</dd>
+                            </div>
+                            <CopyButton
+                              value={value}
+                              label={checkoutCopy.reveal.copyCta}
+                              copiedLabel={checkoutCopy.reveal.copiedCta}
+                              className="border-white/20 bg-white/10 text-white/90 hover:bg-white/15 hover:text-white"
+                            />
+                          </div>
+                        ))}
+                      </dl>
 
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <ButtonLink to={routes.dashboard} size="lg">
-                    {checkoutCopy.reveal.dashboardCta}
-                  </ButtonLink>
-                  <ButtonLink to={routes.getIp} variant="outline" size="lg">
-                    {checkoutCopy.reveal.anotherCta}
-                  </ButtonLink>
-                  <ButtonLink
-                    to={`${routes.setupGuides}/${primaryBrokerId}`}
-                    variant="ghost"
-                    size="lg"
-                  >
-                    {checkoutCopy.reveal.guideCta} →
-                  </ButtonLink>
-                </div>
+                      <p className="mt-4 border-t border-white/15 pt-3 text-sm text-amber-200">
+                        {checkoutCopy.reveal.revealWarning} · {checkoutCopy.reveal.emailedNote}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap items-center gap-3">
+                      <ButtonLink to={`${routes.setupGuides}/${primaryBrokerId}`} size="lg">
+                        {checkoutCopy.reveal.guideCta(selectedBrokerName)} →
+                      </ButtonLink>
+                      <ButtonLink to={routes.dashboard} variant="outline" size="lg">
+                        {checkoutCopy.reveal.dashboardCta}
+                      </ButtonLink>
+                      <ButtonLink to={routes.getIp} variant="ghost" size="lg">
+                        {checkoutCopy.reveal.anotherCta}
+                      </ButtonLink>
+                    </div>
+                  </>
+                )}
 
                 <p className="mt-4 footnote">
                   {user ? user.email : ''} · {order.reference}

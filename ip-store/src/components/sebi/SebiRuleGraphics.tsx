@@ -86,7 +86,7 @@ function RuleSvg({ index }: { index: number }) {
             2. STATIC IP
           </text>
           <text x="20" y="97" fill="#065F46" fontSize="10.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
-            103.87.14.22
+            103.x.x.x
           </text>
 
           <path d="M124 32c22 0 22 27 44 27" stroke="#CBD5E1" strokeWidth="1.6" />
@@ -142,7 +142,7 @@ function RuleSvg({ index }: { index: number }) {
           <path d="M104 32h46" stroke="#059669" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
           <rect x="154" y="12" width="102" height="40" rx="8" fill="#ECFDF5" stroke="#A7F3D0" />
           <text x="205" y="30" textAnchor="middle" fill="#065F46" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace">
-            103.87.14.22
+            103.x.x.x
           </text>
           <text x="205" y="43" textAnchor="middle" fill="#047857" fontSize="8.5" fontFamily="DM Sans, sans-serif">
             Dedicated IP
@@ -337,7 +337,7 @@ function RuleSvg({ index }: { index: number }) {
             PRIMARY IP · LIVE
           </text>
           <text x="22" y="44" fill="#065F46" fontSize="10.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
-            103.87.14.22
+            103.x.x.x
           </text>
 
           <rect x="8" y="64" width="146" height="42" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
@@ -345,7 +345,7 @@ function RuleSvg({ index }: { index: number }) {
             BACKUP IP · STANDBY
           </text>
           <text x="22" y="96" fill="#0F172A" fontSize="10.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
-            103.87.14.98
+            103.x.x.x (backup)
           </text>
 
           <path d="M154 33c32 0 32 26 64 26" stroke="#059669" strokeWidth="1.8" className="packet-flow" />
@@ -422,7 +422,7 @@ function RuleSvg({ index }: { index: number }) {
           })}
 
           <text x="180" y="106" textAnchor="middle" fill="#475569" fontSize="9.5" fontWeight="500" fontFamily="DM Sans, sans-serif">
-            With IP Store your IP never rotates, so you never burn this change.
+            With QuantBridge your IP never rotates, so you never burn this change.
           </text>
         </svg>
       );

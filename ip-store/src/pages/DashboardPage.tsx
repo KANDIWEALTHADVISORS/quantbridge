@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { checkoutCopy, dashboardCopy, routes, seo } from '@/config/siteConfig';
+import { checkoutCopy, dashboardCopy, postClickCopy, routes, seo } from '@/config/siteConfig';
 import { SmartLink } from '@/components/ui/SmartLink';
 import { brokerName, brokers } from '@/config/brokers';
 import { terms } from '@/config/pricing';
@@ -152,6 +152,8 @@ export function DashboardPage() {
   const [renewMonths, setRenewMonths] = useState<TermMonths>(1);
   const [brokerTarget, setBrokerTarget] = useState<{ id: string; mode: 'add' | 'switch' } | null>(null);
   const [brokerChoice, setBrokerChoice] = useState(brokers[0].id);
+  const [invoicePreview, setInvoicePreview] = useState<{ number: string; totalInr: number; gstInr: number } | null>(null);
+  const [termsBannerDismissed, setTermsBannerDismissed] = useState(true);
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(async () => {
@@ -253,7 +255,8 @@ export function DashboardPage() {
 
   const handleInvoice = async (subscription: Subscription) => {
     try {
-      await invoiceService.download(subscription.id);
+      const inv = await invoiceService.download(subscription.id);
+      setInvoicePreview({ number: inv.number, totalInr: inv.totalInr, gstInr: inv.gstInr });
       notify(dashboardCopy.invoice.success, 'success');
     } catch {
       notify(dashboardCopy.invoice.error);
@@ -551,10 +554,47 @@ export function DashboardPage() {
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <p className="small">{dashboardCopy.broker.feeNote}</p>
-          <SmartLink to={routes.setupGuides} className="link-underline text-sm">
-            {`${dashboardCopy.actions.guide} →`}
-          </SmartLink>
+          <div className="flex flex-wrap items-center gap-4">
+            <SmartLink to={routes.referral} className="link-underline text-sm">
+              Referral link →
+            </SmartLink>
+            <SmartLink to={routes.setupGuides} className="link-underline text-sm">
+              {`${dashboardCopy.actions.guide} →`}
+            </SmartLink>
+          </div>
         </div>
+
+        {!termsBannerDismissed ? (
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+            <span>{postClickCopy.updatedTermsNotice}</span>
+            <div className="flex items-center gap-3">
+              <SmartLink to={routes.terms} className="font-semibold underline">
+                Read what changed
+              </SmartLink>
+              <Button size="sm" onClick={() => setTermsBannerDismissed(true)}>
+                Accept
+              </Button>
+            </div>
+          </div>
+        ) : null}
+
+        {invoicePreview ? (
+          <div className="fx-card mt-5 p-5 fade-in">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+              <p className="font-mono text-xs font-semibold text-ink">
+                Tax Invoice {invoicePreview.number} · Total ₹{invoicePreview.totalInr} (GST ₹{invoicePreview.gstInr})
+              </p>
+              <button
+                type="button"
+                onClick={() => setInvoicePreview(null)}
+                className="text-xs font-medium text-slate-500 hover:text-ink"
+              >
+                Close
+              </button>
+            </div>
+            <p className="mt-3 font-mono text-xs text-slate-600">{postClickCopy.invoiceFooter}</p>
+          </div>
+        ) : null}
       </div>
 
       <Modal
@@ -592,17 +632,29 @@ export function DashboardPage() {
       <Modal
         open={brokerTarget !== null}
         title={dashboardCopy.broker.title}
-        description={dashboardCopy.broker.addNote}
+        description={
+          brokerTarget?.mode === 'switch' ? dashboardCopy.broker.feeNote : dashboardCopy.broker.addNote
+        }
         onClose={() => setBrokerTarget(null)}
         footer={
-          <>
-            <Button variant="ghost" onClick={() => setBrokerTarget(null)}>
-              {dashboardCopy.broker.cancel}
-            </Button>
-            <Button onClick={() => void handleBrokerChange()} disabled={busy}>
-              {dashboardCopy.broker.confirm}
-            </Button>
-          </>
+          (() => {
+            const sub = subscriptions.find((s) => s.id === brokerTarget?.id);
+            const currentBroker = sub ? brokerName(sub.brokerIds[0]) : 'current broker';
+            return (
+              <>
+                <Button variant="ghost" onClick={() => setBrokerTarget(null)}>
+                  {brokerTarget?.mode === 'switch'
+                    ? dashboardCopy.broker.keepCta(currentBroker)
+                    : dashboardCopy.broker.cancel}
+                </Button>
+                <Button onClick={() => void handleBrokerChange()} disabled={busy}>
+                  {brokerTarget?.mode === 'switch'
+                    ? dashboardCopy.broker.confirmSwitchCta
+                    : dashboardCopy.broker.confirmAdd}
+                </Button>
+              </>
+            );
+          })()
         }
       >
         <div className="space-y-4">
@@ -624,7 +676,7 @@ export function DashboardPage() {
           </div>
 
           <SelectField
-            label={dashboardCopy.broker.addLabel}
+            label={brokerTarget?.mode === 'switch' ? dashboardCopy.broker.switchLabel : dashboardCopy.broker.addLabel}
             value={brokerChoice}
             onChange={(event) => setBrokerChoice(event.target.value)}
           >
@@ -635,7 +687,20 @@ export function DashboardPage() {
             ))}
           </SelectField>
 
-          <p className="small">{dashboardCopy.broker.feeNote}</p>
+          {brokerTarget?.mode === 'switch' ? (
+            (() => {
+              const sub = subscriptions.find((s) => s.id === brokerTarget.id);
+              const fromName = sub ? brokerName(sub.brokerIds[0]) : 'Upstox';
+              const toName = brokerName(brokerChoice);
+              return (
+                <p className="rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-950">
+                  {dashboardCopy.broker.confirmSwitch(fromName, toName, sub?.ip ?? '103.x.x.x')}
+                </p>
+              );
+            })()
+          ) : (
+            <p className="small">{dashboardCopy.broker.addNote}</p>
+          )}
         </div>
       </Modal>
     </section>

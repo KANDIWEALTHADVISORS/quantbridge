@@ -21,7 +21,7 @@ export function BrokerDetailPage() {
   const broker = brokerId ? findBrokerById(brokerId) : undefined;
 
   useDocumentMeta({
-    title: broker ? `${broker.name} static IP setup | IP Store` : seo.brokers.title,
+    title: broker ? `${broker.name} static IP setup | QuantBridge` : seo.brokers.title,
     description: seo.home.description,
   });
 
@@ -65,6 +65,11 @@ export function BrokerDetailPage() {
               <ButtonLink to={`${routes.getIp}/${broker.protocols?.includes('ipv6') ? 'ipv6' : 'ipv4'}`} full className="mt-5">
                 Get your static IP
               </ButtonLink>
+              {broker.note ? (
+                <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-950">
+                  {broker.note}
+                </p>
+              ) : null}
             </div>
           </TiltCard>
         }

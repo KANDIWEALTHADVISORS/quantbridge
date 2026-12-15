@@ -1,11 +1,14 @@
 import { howItWorks, withPlaceholder } from '@/config/siteConfig';
 import { DeveloperTab } from '@/components/ui/CodeBlock';
+import { useHelpBot } from '@/components/ui/HelpBot';
 import { Reveal } from '@/components/ui/Reveal';
 import { RoutingDiagram } from '@/components/ui/RoutingDiagram';
 import { ScrollableRail } from '@/components/ui/ScrollableRail';
 
 /** Section 7: open connected step track with oversized numerals, dark routing console, developer tab, and support hours. */
 export function HowItWorks() {
+  const helpBot = useHelpBot();
+
   return (
     <section id="how-it-works" className="bg-fintech-mint scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-24">
       <div className="shell">
@@ -68,7 +71,16 @@ export function HowItWorks() {
           />
         </Reveal>
 
-        <p className="mt-6 small">{withPlaceholder.supportHours()}</p>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <p className="small">{withPlaceholder.supportHours()}</p>
+          <button
+            type="button"
+            onClick={() => helpBot.open()}
+            className="text-sm font-medium text-green-700 underline decoration-green-300 underline-offset-4 transition-colors hover:text-emerald-900"
+          >
+            Open Help Bot →
+          </button>
+        </div>
       </div>
     </section>
   );

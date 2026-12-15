@@ -12,7 +12,7 @@ import { sessionStore } from '@/services/sessionStore';
  * Services never branch on the mode; they always call `apiClient`.
  */
 const mode = import.meta.env.VITE_API_MODE ?? 'mock';
-const baseUrl = import.meta.env.VITE_API_BASE_URL ?? 'https://api.ipstore.example/v1';
+const baseUrl = import.meta.env.VITE_API_BASE_URL ?? 'https://api.quantbridge.example/v1';
 
 const mockAdapter: ApiAdapter = {
   request: <T>(req: Parameters<ApiAdapter['request']>[0]) => handleMockRequest<T>(req),

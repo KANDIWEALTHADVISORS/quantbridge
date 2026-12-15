@@ -78,7 +78,7 @@ function StageFrame({
   const [proxyEnabled, setProxyEnabled] = useState(true);
   const [selectedFamily, setSelectedFamily] = useState(0);
 
-  const codeSnippet = `PROXY_URL = "http://USERNAME:PASSWORD@103.87.14.22:443"\nsession.proxies = {"http": PROXY_URL, "https": PROXY_URL}`;
+  const codeSnippet = `PROXY_URL = "http://USERNAME:PASSWORD@103.x.x.x:443"\nsession.proxies = {"http": PROXY_URL, "https": PROXY_URL}`;
 
   const handleCopy = async () => {
     onUserInteract();
@@ -108,7 +108,7 @@ function StageFrame({
         <div className="overflow-x-auto rounded-lg border border-white/10 bg-[#050810] p-4 font-mono text-xs leading-relaxed text-slate-200 sm:text-[13px]">
           <div className="text-slate-500"># Send every order through your static IP</div>
           <div className="mt-1 text-emerald-300">
-            PROXY_URL = &quot;http://USER:PASS@103.87.14.22:443&quot;
+            PROXY_URL = &quot;http://USER:PASS@103.x.x.x:443&quot;
           </div>
           <div className="text-sky-200">
             session.proxies = &#123;&quot;http&quot;: PROXY_URL, &quot;https&quot;: PROXY_URL&#125;
@@ -119,7 +119,7 @@ function StageFrame({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-200">
-          <span className="font-mono num">Source IP: 103.87.14.22</span>
+          <span className="font-mono num">Source IP: 103.x.x.x</span>
           <span className="font-medium">Python · Node · Any HTTP client</span>
         </div>
       </div>
@@ -154,7 +154,7 @@ function StageFrame({
           <div className="grid grid-cols-1 gap-3 font-mono text-xs num min-[380px]:grid-cols-2">
             <div className="rounded-lg border border-white/10 bg-[#050810] px-3 py-2.5">
               <span className="block text-[10px] uppercase text-slate-500">Proxy Host</span>
-              <span className="mt-0.5 block text-white">103.87.14.22</span>
+              <span className="mt-0.5 block text-white">103.x.x.x</span>
             </div>
             <div className="rounded-lg border border-white/10 bg-[#050810] px-3 py-2.5">
               <span className="block text-[10px] uppercase text-slate-500">Port</span>
@@ -189,9 +189,9 @@ function StageFrame({
 
   if (activeIndex === 2) {
     const familyRows = [
-      { who: 'Self', broker: 'Zerodha', ip: '103.87.14.22', note: 'Renews 31 Dec' },
-      { who: 'Spouse', broker: 'Upstox', ip: '103.87.14.23', note: 'Renews 31 Dec' },
-      { who: 'Dependent parent', broker: 'Dhan', ip: '103.87.14.29', note: 'Expiring soon' },
+      { who: 'Self', broker: 'Zerodha', ip: '103.x.x.x', note: 'Active' },
+      { who: 'Spouse', broker: 'Upstox', ip: '103.x.x.x', note: 'Same IP OK' },
+      { who: 'Dependent parent', broker: 'Dhan', ip: '103.x.x.x', note: 'Expiring soon' },
     ];
 
     return (
@@ -269,7 +269,7 @@ function StageFrame({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs text-slate-300">
-        <span>More than 5 IPs · Renewals in bulk</span>
+        <span>As many IPs as you need · Renewals in bulk</span>
         <span className="font-mono text-emerald-400">GST invoice</span>
       </div>
     </div>

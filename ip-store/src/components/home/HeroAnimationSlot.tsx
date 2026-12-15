@@ -23,7 +23,7 @@ export const heroAnimationConfig: HeroAnimationSlotConfig = {
   gifSrc: '',
   gifAlt: 'Static IP routing animation',
   htmlSrc: '',
-  htmlTitle: 'IP Store routing animation',
+  htmlTitle: 'QuantBridge routing animation',
 };
 
 interface HeroAnimationSlotProps {
@@ -46,7 +46,7 @@ export function HeroAnimationSlot({
   gifSrc = heroAnimationConfig.gifSrc,
   gifAlt = heroAnimationConfig.gifAlt ?? 'Static IP routing animation',
   htmlSrc = heroAnimationConfig.htmlSrc,
-  htmlTitle = heroAnimationConfig.htmlTitle ?? 'IP Store routing animation',
+  htmlTitle = heroAnimationConfig.htmlTitle ?? 'QuantBridge routing animation',
   children,
   className,
 }: HeroAnimationSlotProps) {

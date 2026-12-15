@@ -3,61 +3,65 @@ import { cn } from '@/lib/cn';
 import { brand, routes } from '@/config/siteConfig';
 
 interface LogoProps {
+  /** 'dark' means dark logo artwork for light surfaces; 'light' means white artwork for dark surfaces. */
   tone?: 'dark' | 'light';
-  size?: 'sm' | 'md';
+  variant?: 'primary' | 'app';
+  size?: 'sm' | 'md' | 'lg';
   showTagline?: boolean;
+  decorative?: boolean;
   className?: string;
 }
 
 /**
- * Geometric fintech wordmark for IP Store. Clicking navigates to `/` and scrolls to top.
+ * Official QuantBridge SVG brand lockup (289 x 58 aspect ratio).
+ * Uses `quantbridge-light` on light (#F8FAFC / white) surfaces and `quantbridge-dark` on dark (#111322) surfaces.
  */
-export function Logo({ tone = 'dark', size = 'md', showTagline = false, className }: LogoProps) {
+export function Logo({
+  tone = 'dark',
+  variant = 'primary',
+  size = 'md',
+  showTagline = false,
+  decorative = false,
+  className,
+}: LogoProps) {
   const handleClick = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   };
+
+  const src =
+    variant === 'app'
+      ? tone === 'dark'
+        ? '/assets/logos/quantbridge-app-light.svg'
+        : '/assets/logos/quantbridge-app-dark.svg'
+      : tone === 'dark'
+        ? '/assets/logos/quantbridge-light.svg'
+        : '/assets/logos/quantbridge-dark.svg';
+
+  const widthClass =
+    size === 'sm' ? 'w-[132px] sm:w-[144px]' : size === 'lg' ? 'w-[176px] sm:w-[196px]' : 'w-[144px] sm:w-[164px]';
 
   return (
     <Link
       to={routes.home}
       onClick={handleClick}
       className={cn(
-        'group inline-flex shrink-0 cursor-pointer flex-col rounded-lg leading-none focus-visible:outline-none',
+        'group inline-flex shrink-0 cursor-pointer flex-col rounded-lg px-1 py-1 leading-none focus-visible:outline-none',
         className,
       )}
       aria-label={`${brand.name} — ${brand.tagline}`}
     >
-      <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
-        <span
-          aria-hidden="true"
-          className={cn(
-            'grid h-7 w-7 shrink-0 place-items-center rounded-lg border transition-all duration-200 ease-smooth group-hover:scale-105',
-            tone === 'dark'
-              ? 'border-slate-900 bg-ink text-emerald-400 group-hover:bg-slate-800'
-              : 'border-white/20 bg-white/10 text-emerald-300',
-          )}
-        >
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-            <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.6" />
-            <rect x="9" y="9" width="5" height="5" rx="1" fill="currentColor" />
-            <path d="M7 4.5h3.5a1 1 0 0 1 1 1V9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
-        </span>
-        <span
-          className={cn(
-            'font-display font-bold tracking-[-0.025em] whitespace-nowrap',
-            size === 'md' ? 'text-[18px]' : 'text-[16px]',
-            tone === 'dark' ? 'text-ink' : 'text-white',
-          )}
-        >
-          {brand.name}
-        </span>
-      </span>
+      <img
+        src={src}
+        alt={decorative ? '' : brand.name}
+        width={289}
+        height={58}
+        className={cn(widthClass, 'min-w-[120px] h-auto transition-transform duration-200 ease-smooth group-hover:scale-[1.01]')}
+      />
       {showTagline ? (
         <span
           className={cn(
-            'mt-1 whitespace-nowrap font-display text-[9px] font-semibold uppercase tracking-[0.07em] leading-none sm:text-[9.5px]',
+            'mt-1.5 whitespace-nowrap font-display text-[8.5px] font-semibold uppercase tracking-[0.08em] leading-none sm:text-[9px]',
             tone === 'dark' ? 'text-slate-600' : 'text-slate-400',
           )}
         >

@@ -2,34 +2,35 @@ import type { IpProtocol, PricingPlan, TermMonths, TermOption } from '@/types';
 
 /**
  * Every commercial number the site shows lives here.
- *
- * Source: "IP Site content.docx", section 8 (Pricing) and section 9 (Compare).
  * Nothing in a component may hard-code a rupee figure.
  */
 export const pricingConfig = {
   currency: 'INR',
   currencySymbol: '₹',
   gstPercent: 18,
-  /** Personal accounts can hold up to 5 IPs; more needs GST / business details. */
-  personalIpLimit: 5,
+  /** Maximum IPs allowed in a single checkout order (no 5-IP account cap). */
+  perOrderMaxIps: 20,
+  /** Illustrative stock per protocol shown when handling low-stock checks cleanly. */
+  availableStockIps: {
+    ipv4: 18,
+    ipv6: 40,
+  },
+  /** Single-invoice PAN threshold (including 18% GST). */
+  panThresholdInr: 200_000,
   /** One broker is included with every IP. */
   includedBrokers: 1,
-  /** Each additional broker on the same IP. */
+  /** Each additional broker on the same IP (₹50/month + GST, prorated mid-term). */
   extraBrokerMonthlyInr: 50,
-  /** Switching brokers. */
+  /** Switching a broker on an existing IP (₹50/month prorated, once a day per IP). */
   brokerSwitchFeeInr: 50,
   /** Days before expiry that the dashboard shows the "Expiring soon" badge. */
   expiringSoonDays: 7,
   /** Grace window after expiry in which the same IP can still be renewed. */
   graceDays: 3,
-  /** Reminder schedule from the reliability page: 7, 3 and 1 day before expiry. */
+  /** Reminder schedule: 7, 3 and 1 day before expiry. */
   reminderDaysBeforeExpiry: [7, 3, 1],
 } as const;
 
-/**
- * Term selector. `discountPercent: 0` means no discount is set yet, so the
- * "[Save x%]" badge from the copy deck stays hidden (see `SaveBadge`).
- */
 export const terms: TermOption[] = [
   { months: 1, label: '1 month', discountPercent: 0 },
   { months: 3, label: '3 months', discountPercent: 0 },

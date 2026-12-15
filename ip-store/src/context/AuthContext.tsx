@@ -6,8 +6,9 @@ interface AuthContextValue {
   user: User | null;
   session: Session | null;
   status: 'loading' | 'authenticated' | 'anonymous';
-  signInWithGoogle: () => Promise<void>;
-  signInWithEmail: (input: { name: string; email: string }) => Promise<void>;
+  signInWithGoogle: (referralCode?: string) => Promise<void>;
+  signInWithEmail: (input: { name: string; email: string; referralCode?: string }) => Promise<void>;
+  completeProfile: (input: { mobile: string; gstin?: string; termsAccepted: boolean }) => Promise<void>;
   signOut: () => Promise<void>;
 }
 
@@ -34,17 +35,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const signInWithGoogle = useCallback(async () => {
-    const next = await authService.signInWithGoogle();
+  const signInWithGoogle = useCallback(async (referralCode?: string) => {
+    const next = await authService.signInWithGoogle(referralCode);
     setSession(next);
     setStatus('authenticated');
   }, []);
 
-  const signInWithEmail = useCallback(async (input: { name: string; email: string }) => {
+  const signInWithEmail = useCallback(async (input: { name: string; email: string; referralCode?: string }) => {
     const next = await authService.signInWithEmail(input);
     setSession(next);
     setStatus('authenticated');
   }, []);
+
+  const completeProfile = useCallback(
+    async (input: { mobile: string; gstin?: string; termsAccepted: boolean }) => {
+      const next = await authService.completeProfile(input);
+      setSession(next);
+    },
+    [],
+  );
 
   const signOut = useCallback(async () => {
     try {
@@ -57,8 +66,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user: session?.user ?? null, session, status, signInWithGoogle, signInWithEmail, signOut }),
-    [session, status, signInWithGoogle, signInWithEmail, signOut],
+    () => ({ user: session?.user ?? null, session, status, signInWithGoogle, signInWithEmail, completeProfile, signOut }),
+    [session, status, signInWithGoogle, signInWithEmail, completeProfile, signOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

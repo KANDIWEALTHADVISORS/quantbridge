@@ -31,7 +31,7 @@ export interface MockState {
   brokerRequests: BrokerRequest[];
 }
 
-const STORAGE_KEY = 'ipstore.mock.v1';
+const STORAGE_KEY = 'quantbridge.mock.v1';
 
 const emptyState: MockState = {
   session: null,
@@ -134,7 +134,7 @@ export function randomIpv4(): string {
 
 export function randomIpv6(): string {
   const block = () => Math.random().toString(16).slice(2, 6).padEnd(4, '0');
-  return `2401:4900:${block()}:${block()}::${rand(10, 99)}`;
+  return `2001:db8::${block()}:${block()}::${rand(10, 99)}`;
 }
 
 function rand(min: number, max: number): number {
@@ -165,18 +165,18 @@ export function seedSubscriptions(userEmail: string): Subscription[] {
       graceEndsAt: toIso(addDays(expires, pricingConfig.graceDays)),
       status: 'active',
       credential: {
-        host: 'proxy.ipstore.example',
+        host: 'proxy.quantbridge.example',
         port: protocol === 'ipv4' ? 8080 : 8081,
-        username: `ipstore_${userEmail.split('@')[0].slice(0, 8)}`,
+        username: `qb_${userEmail.split('@')[0].slice(0, 8)}`,
         password: randomPassword(),
       },
     };
   };
 
   return [
-    make('sub_demo_1', '103.87.14.22', 'ipv4', 'IPv4 static IP', ['zerodha', 'upstox'], 2, 363),
-    make('sub_demo_2', '103.87.14.23', 'ipv4', 'IPv4 static IP', ['zerodha'], 45, 320),
-    make('sub_demo_3', '2401:4900:1a2b:9f01::42', 'ipv6', 'IPv6 static IP', ['zerodha'], -1, 29),
-    make('sub_demo_4', '103.87.14.24', 'ipv4', 'IPv4 static IP', ['dhan'], -6, 24),
+    make('sub_demo_1', '103.x.x.x', 'ipv4', 'IPv4 static IP', ['zerodha', 'upstox'], 2, 363),
+    make('sub_demo_2', '103.x.x.x', 'ipv4', 'IPv4 static IP', ['zerodha'], 45, 320),
+    make('sub_demo_3', '2001:db8::x', 'ipv6', 'IPv6 static IP', ['zerodha'], -1, 29),
+    make('sub_demo_4', '103.x.x.x', 'ipv4', 'IPv4 static IP', ['dhan'], -6, 24),
   ].map(withDerivedStatus);
 }

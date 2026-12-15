@@ -29,7 +29,7 @@ const routeModes: {
   {
     id: 'ipv4',
     label: 'Static IPv4 · ₹350/mo',
-    ip: '103.87.14.22',
+    ip: '103.x.x.x',
     brokerOutcome: 'Whitelisted · Works everywhere',
     statusNote: 'Static · Fixed exit',
     detail: 'Works with every listed broker even if your home Wi-Fi or hotspot changes mid-session.',
@@ -38,7 +38,7 @@ const routeModes: {
   {
     id: 'ipv6',
     label: 'Static IPv6 · ₹150/mo',
-    ip: '2401:4900::42',
+    ip: '2001:db8::x',
     brokerOutcome: 'Whitelisted · Supported brokers',
     statusNote: 'Static · Fixed exit',
     detail: 'Accepted on modern IPv6-ready brokers including Zerodha.',
@@ -132,7 +132,7 @@ export function BrokersPage() {
               {
                 num: '03',
                 title: 'Whitelist once in API settings',
-                body: 'Paste the IP in your broker portal. Switch or add brokers for ₹50.',
+                body: 'Paste the IP in your broker portal. Extra brokers are ₹50/mo; switch once a day per IP (₹50/mo, prorated).',
               },
             ].map((step) => (
               <TiltCard key={step.num} maxTilt={3} className="h-full">
@@ -154,7 +154,7 @@ export function BrokersPage() {
                 <p className="eyebrow">Interactive route simulator</p>
                 <h2 className="h3 mt-2 text-ink">Compare how brokers see each route</h2>
                 <p className="body-sm mt-2">
-                  Switch between a dedicated IP Store address and a standard home internet connection.
+                  Switch between a dedicated QuantBridge address and a standard home internet connection.
                 </p>
 
                 <div

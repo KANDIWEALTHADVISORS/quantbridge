@@ -1,5 +1,5 @@
 /**
- * Domain types for the IP Store frontend.
+ * Domain types for the QuantBridge frontend.
  *
  * These interfaces are the contract between UI components and the service
  * layer. Nothing in `components/` or `pages/` should import mock data or
@@ -25,6 +25,8 @@ export interface Broker {
   protocols: IpProtocol[] | null;
   /** Path to the broker's registration guide on this site. */
   guidePath: string;
+  /** Optional exchange/broker-specific registration note. */
+  note?: string;
 }
 
 export type BrokerLookupResult =
@@ -90,8 +92,13 @@ export interface User {
   name: string;
   email: string;
   provider: AuthProvider;
+  mobile?: string;
   businessName?: string;
   gstin?: string;
+  pan?: string;
+  profileComplete?: boolean;
+  termsAccepted?: boolean;
+  referralCode?: string;
 }
 
 export interface Session {
@@ -112,9 +119,10 @@ export interface OrderConfig {
   quantity: number;
   primaryBrokerId: string;
   extraBrokerIds: string[];
-  /** Business / GST details lift the 5-IP personal cap. */
+  /** Optional business / GSTIN details for input tax credit, and PAN for orders > ₹2,00,000. */
   businessName?: string;
   gstin?: string;
+  pan?: string;
 }
 
 export interface ProxyCredential {
@@ -137,6 +145,7 @@ export interface Subscription {
   /** Three days after expiry, during which the same IP can still be renewed. */
   graceEndsAt: string;
   status: SubscriptionStatus;
+  lastBrokerChangedAt?: string;
   credential: ProxyCredential;
 }
 

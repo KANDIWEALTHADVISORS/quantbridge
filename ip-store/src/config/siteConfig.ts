@@ -10,11 +10,11 @@
 /* ------------------------------------------------------------------ */
 
 export const operationalCopy = {
-  supportHoursWindow: '9:00 AM to 6:00 PM IST',
-  supportEmail: 'support@ipstore.in',
+  supportHoursWindow: '[support hours]',
+  supportEmail: '[Support email]',
   pricingAsOf: 'December 2026',
   lastUpdatedDate: '1 December 2026',
-  heroCardValidTill: 'Valid till 31 Dec 2026',
+  heroCardValidTill: 'Valid till [date]',
   dataCentreAndCity: 'Hosted in Mumbai, India with dedicated outbound static IPs.',
   latencyNote: 'Routed from Mumbai near major Indian exchange and broker endpoints.',
   statusNote: 'Service health and incident updates are shown in your dashboard.',
@@ -28,7 +28,7 @@ export const operationalCopy = {
 /** Text builders for sentences used across multiple pages. */
 export const withPlaceholder = {
   supportHours: () =>
-    `Stuck? Message us. We’re available from ${operationalCopy.supportHoursWindow} on trading days.`,
+    `Stuck? Ask our help bot. We’re available ${operationalCopy.supportHoursWindow}.`,
   lastUpdated: () => `Last updated: ${operationalCopy.lastUpdatedDate}.`,
   lastChecked: () => `Last checked: ${operationalCopy.lastUpdatedDate}.`,
   priceFootnote: () =>
@@ -42,7 +42,7 @@ export const withPlaceholder = {
 /* ------------------------------------------------------------------ */
 
 export const brand = {
-  name: 'IP Store',
+  name: 'QuantBridge',
   tagline: 'COMPLIANT. RELIABLE. SECURE. FAST.',
   brandLine:
     'Compliant. Reliable. Secure. Fast. Static IPs for broker API trading in India, used only by you.',
@@ -50,31 +50,42 @@ export const brand = {
 
 export const seo = {
   home: {
-    title: 'Static IP for Algo Trading in India | IP Store',
+    title: 'Static IP for Algo Trading in India | QuantBridge',
     description:
       'Compliant. Reliable. Secure. Fast. A static IP used only by you, ready in minutes for Zerodha, Upstox, Angel One and more. From ₹150/month + GST.',
   },
   sebiRule: {
-    title: "SEBI's Static IP Rule for Algo Trading, Explained | IP Store",
+    title: "SEBI's Static IP Rule for Algo Trading, Explained | QuantBridge",
     description:
       "What SEBI's 2025 circular says about static IPs for API trading, in plain English, with links to the official documents.",
   },
   compare: {
-    title: 'Static IP for Algo Trading: IP Store vs AWS vs Your Internet Provider',
+    title: 'Static IP for Algo Trading: QuantBridge vs AWS vs Your Internet Provider | QuantBridge',
     description:
       'Three ways to get a static IP for API trading in India, compared on cost, setup and what happens when something goes wrong.',
   },
-  /** Supporting routes. Titles follow the nav labels; descriptions reuse the
-   *  homepage description because the copy deck does not give separate ones. */
-  pricing: { title: 'Pricing | IP Store' },
-  brokers: { title: 'Brokers | IP Store' },
-  setupGuides: { title: 'Setup guides | IP Store' },
-  help: { title: 'Help | IP Store' },
-  getIp: { title: 'Get your static IP | IP Store' },
-  login: { title: 'Log in | IP Store' },
-  dashboard: { title: 'Your dashboard | IP Store' },
+  /** Supporting routes. All end cleanly in | QuantBridge. */
+  pricing: { title: 'Pricing | QuantBridge' },
+  brokers: { title: 'Brokers | QuantBridge' },
+  setupGuides: { title: 'Setup guides | QuantBridge' },
+  help: { title: 'Help | QuantBridge' },
+  getIp: { title: 'Get your static IP | QuantBridge' },
+  login: { title: 'Log in | QuantBridge' },
+  dashboard: { title: 'Your dashboard | QuantBridge' },
+  checkMyIp: { title: 'Check my IP | QuantBridge' },
+  ipv6Guide: { title: 'IPv6 guide for algo trading | QuantBridge' },
+  businessAccounts: { title: 'Business & trading desk accounts | QuantBridge' },
+  status: { title: 'Service status | QuantBridge' },
+  about: { title: 'About QuantBridge | QuantBridge' },
+  contact: { title: 'Contact & Help Bot | QuantBridge' },
+  referral: { title: 'Refer a friend | QuantBridge' },
+  terms: { title: 'Master IP Address Leasing Agreement | QuantBridge' },
+  privacy: { title: 'Privacy Policy | QuantBridge' },
+  refunds: { title: 'Refund & Cancellation Policy | QuantBridge' },
+  acceptableUse: { title: 'Acceptable Use Policy | QuantBridge' },
+  graceSuspension: { title: 'Grace Period & Suspension Policy | QuantBridge' },
   reliability: {
-    title: 'How IP Store Keeps Your Algo Trading Reliable and Secure',
+    title: 'How QuantBridge Keeps Your Algo Trading Reliable and Secure | QuantBridge',
     description:
       'The five ways an IP can make an API order fail, how we prevent each one, and how we keep your broker keys private.',
   },
@@ -107,6 +118,18 @@ export const routes = {
   getIp: '/get-ip',
   login: '/login',
   dashboard: '/dashboard',
+  checkMyIp: '/check-my-ip',
+  ipv6Guide: '/ipv6-guide',
+  businessAccounts: '/business-accounts',
+  status: '/status',
+  about: '/about',
+  contact: '/contact',
+  referral: '/referral',
+  terms: '/terms',
+  privacy: '/privacy',
+  refunds: '/refunds',
+  acceptableUse: '/acceptable-use',
+  graceSuspension: '/grace-and-suspension',
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -140,15 +163,15 @@ export type HeadlineVariant = 'default' | 'ads' | 'toolUsers';
 
 export const hero = {
   eyebrow: [
-    { label: 'Compliant.', anchor: '#why-compliant' },
-    { label: 'Reliable.', anchor: '#why-reliable' },
-    { label: 'Secure.', anchor: '#why-secure' },
-    { label: 'Fast.', anchor: '#why-fast' },
+    { label: 'Compliant.', anchor: '#why-quantbridge', cardId: 'why-compliant' },
+    { label: 'Reliable.', anchor: '#why-quantbridge', cardId: 'why-reliable' },
+    { label: 'Secure.', anchor: '#why-quantbridge', cardId: 'why-secure' },
+    { label: 'Fast.', anchor: '#why-quantbridge', cardId: 'why-fast' },
   ],
   headline: {
     default: {
-      line1: 'The static IP your broker asks for.',
-      line2: 'Ready in minutes.',
+      line1: 'The bridge between your algo and your broker.',
+      line2: 'One static IP. Ready in minutes.',
     },
     ads: {
       line1: 'Broker rejecting your API orders?',
@@ -161,7 +184,7 @@ export const hero = {
   },
   /** Which variant the page renders. Switch in one place. */
   activeHeadline: 'default' as HeadlineVariant,
-  sub: 'Get an IP address that only you use, register it with your broker once, and keep your algo running from your laptop, home PC or server.',
+  sub: 'QuantBridge gives you an IP address that only you use. Register it with your broker once, and your algo keeps trading from your laptop, home PC or server.',
   primaryCta: { label: 'Get your static IP', to: routes.getIp },
   secondaryCta: { label: 'Check if my broker is supported', to: '#brokers' },
   trustStrip: ['Pay by UPI or card', 'No server needed', 'From ₹150/month + GST'],
@@ -248,19 +271,19 @@ export const pickSetup = {
     },
     {
       title: 'I run a trading desk',
-      body: 'More than 5 IPs, GST invoices with input credit, and renewals in bulk.',
+      body: 'As many IPs as you need, GST invoices with input credit, and renewals in bulk.',
       cta: 'Business accounts',
-      to: `${routes.getIp}?business=1`,
+      to: routes.businessAccounts,
     },
   ],
 };
 
 /* ------------------------------------------------------------------ */
-/* 6. Why IP Store                                                    */
+/* 6. Why QuantBridge                                                 */
 /* ------------------------------------------------------------------ */
 
-export const whyIpStore = {
-  eyebrow: 'Why IP Store',
+export const whyQuantBridge = {
+  eyebrow: 'Why QuantBridge',
   h2: 'Compliant. Reliable. Secure. Fast.',
   sub: 'Built so your algo keeps trading, every market day.',
   cards: [
@@ -320,7 +343,7 @@ export const howItWorks = {
   developerTab: {
     label: 'Developer tab',
     caption: 'Python snippet',
-    code: `# Send your broker API calls through your IP Store IP
+    code: `# Send your broker API calls through your QuantBridge static IP
 proxy = "http://USERNAME:PASSWORD@HOST:PORT"
 session.proxies = {"http": proxy, "https": proxy}`,
     copyLabel: 'Copy',
@@ -339,28 +362,33 @@ export const pricingCopy = {
   termLabel: 'How many months?',
   ipv6SupportLink: { label: 'Check IPv6 support →', to: routes.brokers },
   moreBrokers:
-    'Trade with more than one broker? Add each one to the same IP for ₹50/month. Switching brokers? ₹50 per change.',
+    'Your first broker is included. Add each extra broker for ₹50/month. Mid-term, you pay only for the days left. Switching brokers is ₹50/month, prorated (charged only for the days left in your term), once a day per IP.',
+  cloudBenchmarkNote: 'A cloud server costs about ₹700–1,000 a month.',
   exampleLabel: 'Example',
   example: 'One IPv4 used with 3 brokers: ₹450/month + GST.',
   smallPrint:
-    'Personal accounts can hold up to 5 IPs; add your GST details or business name for more. IPs can’t be refunded once issued.',
+    'Add your GSTIN to claim input tax credit. Each order is limited to the IPs in stock. IPs can’t be refunded once issued.',
   calculator: {
     title: 'Build your order',
     protocolLabel: 'IPv4 or IPv6',
     brokerLabel: 'Brokers on this IP',
-    brokersHelp: 'One broker is included. Each extra broker is ₹50/month.',
+    brokersHelp: 'Your first broker is included. Each extra broker is ₹50/month.',
     quantityLabel: 'Number of IPs',
-    quantityHelp: 'Personal accounts can hold up to 5 IPs.',
+    quantityHelp: 'As many IPs as you need, subject to stock and per-order capacity.',
     subtotalLabel: 'Before GST',
     gstLabel: 'GST 18%',
     totalLabel: 'Total',
     perMonthLabel: 'per month, before GST',
-    businessToggleLabel: 'Add GST details or business name for more than 5 IPs',
+    businessToggleLabel: 'Add optional GSTIN / business name for input tax credit',
     businessNameLabel: 'Business name',
-    gstinLabel: 'GSTIN',
+    gstinLabel: 'GSTIN (optional)',
+    panLabel: 'PAN (required for invoices over ₹2,00,000 incl. GST)',
+    panRequiredMessage: "Add your PAN to continue. It's needed for invoices over ₹2,00,000.",
+    lowStockMessage: (available: number, protocol: string) =>
+      `Only ${available} ${protocol.toUpperCase()} IPs are available right now. Lower the number to continue, or choose IPv6.`,
+    perOrderCapMessage: (cap: number) =>
+      `You can buy up to ${cap} IPs in one order. Place another order for more, or contact us for a large order.`,
     continueCta: 'Continue to checkout',
-    businessLimitMessage:
-      'Personal accounts can hold up to 5 IPs; add your GST details or business name for more.',
   },
 };
 
@@ -373,7 +401,7 @@ export const comparePreview = {
   h2: 'Can’t I just get one from my internet provider, or AWS?',
   sub: 'You can. Here’s how the options compare.',
   columns: {
-    product: 'IP Store',
+    product: 'QuantBridge',
     cloud: 'Cloud server (AWS, Google Cloud, Azure)',
     isp: 'Static IP from your internet provider (Airtel, ACT, BSNL)',
   },
@@ -416,7 +444,7 @@ export const comparePreview = {
     },
   ],
   guidance:
-    'Already run your algo on a cloud server you manage? Its own static IP may be enough. Trade from home or a laptop, or don’t want to manage a server? That’s what IP Store is for.',
+    'Already run your algo on a cloud server you manage? Its own static IP may be enough. Trade from home or a laptop, or don’t want to manage a server? That’s what QuantBridge is for.',
   link: { label: 'See the full comparison, with 12-month costs →', to: routes.compare },
   cta: { label: 'Get your static IP', to: routes.getIp },
 };
@@ -509,8 +537,8 @@ export const faqs: Faq[] = [
     question: 'Can I use one IP with more than one broker?',
     source: 'Homepage, section 8',
     answer: [
-      'Yes. Trade with more than one broker? Add each one to the same IP for ₹50/month.',
-      'Switching brokers? ₹50 per change.',
+      'Yes. Your first broker is included. Add each extra broker to the same IP for ₹50/month (mid-term, you pay only for the days left).',
+      'Switching brokers is ₹50/month, prorated (charged only for the days left in your term), once a day per IP.',
     ],
   },
   {
@@ -548,7 +576,7 @@ export const finalCta = {
   h2: 'Get your static IP before the next market open',
   sub: 'Ready in minutes. From ₹150/month + GST.',
   primary: { label: 'Get your static IP', to: routes.getIp },
-  secondary: { label: 'Talk to us', to: routes.help },
+  secondary: { label: 'Ask a question', to: routes.help },
 };
 
 /* ------------------------------------------------------------------ */
@@ -562,15 +590,15 @@ export const footer = {
       items: [
         { label: 'Pricing', to: routes.pricing },
         { label: 'Brokers', to: routes.brokers },
-        { label: 'IPv6 guide', to: routes.brokers },
-        { label: 'Business accounts', to: `${routes.getIp}?business=1` },
+        { label: 'IPv6 guide', to: routes.ipv6Guide },
+        { label: 'Business accounts', to: routes.businessAccounts },
       ] as NavItem[],
     },
     {
       title: 'Help',
       items: [
         { label: 'Setup guides', to: routes.setupGuides },
-        { label: 'Check my IP', to: routes.dashboard },
+        { label: 'Check my IP', to: routes.checkMyIp },
         { label: 'SEBI rules', to: routes.sebiRule },
         { label: 'Compare', to: routes.compare },
         { label: 'Reliability and security', to: routes.reliability },
@@ -580,25 +608,28 @@ export const footer = {
     {
       title: 'Company',
       items: [
-        { label: 'About', to: null, pending: true },
-        { label: 'Contact', to: routes.help },
+        { label: 'About', to: routes.about },
+        { label: 'Contact', to: routes.contact },
+        { label: 'Status', to: routes.status },
+        { label: 'Referral', to: routes.referral },
       ] as NavItem[],
     },
     {
       title: 'Legal',
       items: [
-        { label: 'Terms', to: null, pending: true },
-        { label: 'Privacy', to: null, pending: true },
-        { label: 'Refunds', to: null, pending: true },
-        { label: 'Acceptable use', to: null, pending: true },
+        { label: 'Terms', to: routes.terms },
+        { label: 'Privacy', to: routes.privacy },
+        { label: 'Refunds', to: routes.refunds },
+        { label: 'Acceptable use', to: routes.acceptableUse },
+        { label: 'Grace & suspension', to: routes.graceSuspension },
       ] as NavItem[],
     },
   ],
   legalLine:
-    'IP Store Technologies Pvt. Ltd. · GSTIN: 29AABCI1234F1Z5 · Bengaluru, Karnataka · support@ipstore.in (Mon–Fri, 9 AM–6 PM IST)',
+    'K&I Wealth Tech Private Limited · GSTIN: [GSTIN] · [Registered address] · [Support email] ([support hours])',
   disclaimer:
-    'IP Store is not affiliated with SEBI, NSE, BSE or any broker. Broker names belong to their owners. A static IP doesn’t guarantee API access; your broker approves access and registration.',
-  pendingNote: 'Copy for this page is still to be written.',
+    'QuantBridge is not affiliated with SEBI, NSE, BSE or any broker. Broker names belong to their owners. A static IP doesn’t guarantee API access; your broker approves access and registration.',
+  pendingNote: '',
 };
 
 /* ------------------------------------------------------------------ */
@@ -752,8 +783,8 @@ export const sebiPage = {
     ],
   },
   mapping: {
-    title: 'How IP Store meets the rule',
-    columns: ['What the rule asks', 'How IP Store meets it', 'Reference'],
+    title: 'How QuantBridge meets the rule',
+    columns: ['What the rule asks', 'How QuantBridge meets it', 'Reference'],
     rows: [
       {
         asks: 'A static IP your broker can register',
@@ -810,13 +841,13 @@ export const sebiPage = {
 export const comparePage = {
   h1: 'Three ways to get a static IP for algo trading',
   intro:
-    'You can get a static IP from your internet provider, from a cloud server, or from IP Store. All three can meet SEBI’s rule. They differ in cost, in setup, and in what happens when something goes wrong. Here’s an honest comparison.',
+    'You can get a static IP from your internet provider, from a cloud server, or from QuantBridge. All three can meet SEBI’s rule. They differ in cost, in setup, and in what happens when something goes wrong. Here’s an honest comparison.',
   whichIsRight: {
     title: 'Which is right for you?',
     scenarios: [
       {
         title: 'Your algo already runs on a cloud server you manage',
-        body: 'That server’s own static IP may be all you need, and you pay only for the IP. IP Store makes sense only if you’d rather not manage it, or want one IP across several machines.',
+        body: 'That server’s own static IP may be all you need, and you pay only for the IP. QuantBridge makes sense only if you’d rather not manage it, or want one IP across several machines.',
       },
       {
         title: 'Your algo runs on a home PC, and your internet plan includes a static IP',
@@ -824,14 +855,14 @@ export const comparePage = {
       },
       {
         title: 'You trade from a laptop or home PC, use more than one machine or broker, or don’t want to manage a server',
-        body: 'This is what IP Store is built for.',
+        body: 'This is what QuantBridge is built for.',
       },
     ],
   },
   table: {
     title: 'The full comparison',
     columns: {
-      product: 'IP Store',
+      product: 'QuantBridge',
       cloud: 'Cloud server with a static IP (AWS, Google Cloud, Azure)',
       isp: 'Static IP from your internet provider (Airtel, ACT, BSNL)',
     },
@@ -919,7 +950,7 @@ export const comparePage = {
     ],
   },
   costNote:
-    'Read the cost row honestly: an internet provider’s add-on costs least if your plan already offers one. What IP Store adds is freedom from a single connection, no setup and no upkeep.',
+    'Read the cost row honestly: an internet provider’s add-on costs least if your plan already offers one. What QuantBridge adds is freedom from a single connection, no setup and no upkeep.',
   whatEachInvolves: {
     title: 'What each option involves',
     options: [
@@ -945,7 +976,7 @@ export const comparePage = {
         ],
       },
       {
-        title: 'IP Store',
+        title: 'QuantBridge',
         steps: [
           'Sign up.',
           'Choose IPv4 or IPv6, your broker and how many months.',
@@ -1009,6 +1040,7 @@ export const reliabilityPage = {
       label: 'Where we run',
       dataCentre: operationalCopy.dataCentreAndCity,
       latency: operationalCopy.latencyNote,
+      uptimeNote: "We'll publish an uptime figure only after measuring it over [3 months].",
     },
   },
   security: {
@@ -1050,21 +1082,65 @@ export const reliabilityPage = {
 /* Checkout and dashboard copy                                        */
 /* ------------------------------------------------------------------ */
 
+export const helpBotCopy = {
+  greeting:
+    'Hi, I can help with setup, brokers, pricing, renewals and your account. Pick a question below or type your own.',
+  fallback: (email = '[email]') =>
+    `I don’t have an answer for that one. Want me to raise a query? Our team will reply to ${email} [within x hours].`,
+  raiseQueryCta: 'Raise a query',
+  backToQuestionsCta: 'Back to questions',
+  ticketRaised: (id: string, email = '[email]') =>
+    `Query ${id} raised. We’ll reply to ${email} [within x hours]. Keep this number if you need to follow up.`,
+  triggerLabel: 'Ask a question',
+} as const;
+
+export const postClickCopy = {
+  signUp:
+    "Create your account. It takes a minute: continue with Google, or enter your email and we'll send you a one-time code. You'll choose your IP next.",
+  signIn:
+    "Log in. Continue with Google, or enter your email and we'll send you a one-time code. No password to remember.",
+  googleProfileStep:
+    'One more step. Add your mobile number to finish setting up. Have a GSTIN? Add it to get invoices you can claim input credit on. Accept the Terms to continue.',
+  paymentPending:
+    "Waiting for your bank to confirm. This can take up to 30 minutes. Please don't pay again; this page will update.",
+  allotmentDelayed:
+    "Payment received. We're setting up your IP and will email you as soon as it's ready, within 48 hours at most.",
+  ipReadyTemplate: (ip: string, brokerName: string) =>
+    `Your static IP is ready. Next, register ${ip} with ${brokerName}, then add these details to your code or tool.`,
+  ipReadyEmailed: "We've also emailed these to you.",
+  referralArrival: (inviter = '[Name]') =>
+    `${inviter} invited you. Sign up with your email to use their referral code; we've filled it in for you.`,
+  updatedTermsNotice: "We've updated our Terms. Please review and accept them to continue.",
+  expirySubjects: [
+    { when: '7 days before', subject: 'Your static IP 103.x.x.x expires on [date]' },
+    { when: '1 day before', subject: 'Renew today to keep 103.x.x.x' },
+    { when: 'Expired (3-day grace)', subject: '103.x.x.x has stopped working. Renew within 3 days to keep it' },
+    { when: 'Released', subject: '103.x.x.x has been released' },
+  ],
+  emailFooter: 'QuantBridge · Compliant. Reliable. Secure. Fast. · [Support email] · Manage your IPs →',
+  invoiceFooter:
+    'Compliant. Reliable. Secure. Fast. · K&I Wealth Tech Private Limited · GSTIN: [GSTIN] · [Registered address]',
+} as const;
+
 export const checkoutCopy = {
   h1: 'Get your static IP',
   intro: 'Four steps. Your IP and login details appear as soon as payment completes.',
   steps: ['Account', 'Configuration', 'Payment', 'Your IP'],
   auth: {
-    title: 'Step 1 · Sign in',
-    body: 'With Google or email. It takes a minute.',
+    title: 'Step 1 · Create your account',
+    body: postClickCopy.signUp,
     googleCta: 'Continue with Google',
     emailCta: 'Continue with email',
     nameLabel: 'Name',
     emailLabel: 'Email',
-    submitEmail: 'Continue',
+    otpLabel: 'One-time code',
+    otpHint: "We'll send a one-time code to verify your email.",
+    submitEmail: 'Send one-time code',
+    verifyOtpCta: 'Verify and continue',
     errors: {
       name: 'Enter your name.',
       email: 'Enter a valid email address.',
+      otp: 'Enter the 6-digit code (any 6 digits in demo).',
     },
   },
   config: {
@@ -1072,19 +1148,24 @@ export const checkoutCopy = {
     protocolLabel: 'IPv4 or IPv6',
     brokerLabel: 'Your broker',
     extraBrokersLabel: 'Extra brokers on the same IP',
-    extraBrokersHelp: '₹50/month each. One broker is included.',
+    extraBrokersHelp: 'Your first broker is included. Add each extra broker for ₹50/month.',
     monthsLabel: 'How many months',
     quantityLabel: 'Quantity',
-    businessTitle: 'Business account',
-    businessHelp:
-      'Personal accounts can hold up to 5 IPs; add your GST details or business name for more.',
-    businessNameLabel: 'Business name',
-    gstinLabel: 'GSTIN',
+    businessTitle: 'Add optional GSTIN for input tax credit',
+    businessHelp: 'As many IPs as you need, subject to available stock and per-order capacity.',
+    businessNameLabel: 'Business name (optional)',
+    gstinLabel: 'GSTIN (optional)',
+    panLabel: 'PAN',
+    panHelp: "Add your PAN to continue. It's needed for invoices over ₹2,00,000.",
     errors: {
       broker: 'Choose your primary broker.',
       quantity: 'Quantity must be at least 1.',
-      limit: 'Personal accounts can hold up to 5 IPs; add your GST details or business name for more.',
       gstin: 'Enter a 15-character GSTIN.',
+      pan: "Add your PAN to continue. It's needed for invoices over ₹2,00,000.",
+      lowStock: (available: number, protocol: string) =>
+        `Only ${available} ${protocol.toUpperCase()} IPs are available right now. Lower the number to continue, or choose IPv6.`,
+      perOrderCap: (cap: number) =>
+        `You can buy up to ${cap} IPs in one order. Place another order for more, or contact us for a large order.`,
     },
     back: 'Back',
     next: 'Review order',
@@ -1110,11 +1191,12 @@ export const checkoutCopy = {
     payCta: 'Pay and get my IP',
     payingCta: 'Completing payment…',
     back: 'Back',
+    backToCart: 'Back to cart',
     error: 'We could not complete the order. Try again.',
   },
   reveal: {
     title: 'Step 4 · Your IP is ready',
-    body: 'Register this IP with your broker, then add these details to your code or tool.',
+    body: 'Your static IP is ready. Next, register 103.x.x.x with your broker, then add these details to your code or tool.',
     labels: {
       ip: 'Assigned IP',
       host: 'HOST',
@@ -1122,12 +1204,14 @@ export const checkoutCopy = {
       username: 'USERNAME',
       password: 'PASSWORD',
     },
-    guideCta: 'Broker setup guide',
+    guideCta: (brokerName: string) => `Open the ${brokerName} guide`,
+    copyAllCta: 'Copy all details',
     copyCta: 'Copy',
     copiedCta: 'Copied',
     dashboardCta: 'Go to your dashboard',
     anotherCta: 'Order another IP',
     revealWarning: 'This password is shown once. Copy it now.',
+    emailedNote: postClickCopy.ipReadyEmailed,
   },
 };
 
@@ -1135,7 +1219,7 @@ export const dashboardCopy = {
   h1: 'Your dashboard',
   intro: 'See what’s expiring, renew in one go, and copy your login details whenever you need them.',
   emptyTitle: 'No IPs yet',
-  emptyBody: 'Order your first static IP and it will appear here.',
+  emptyBody: "No IPs yet. Get a static IP to start placing orders through your broker's API.",
   emptyCta: 'Get your static IP',
   columns: {
     ip: 'IP',
@@ -1177,9 +1261,13 @@ export const dashboardCopy = {
     title: 'Change brokers',
     addLabel: 'Add a broker',
     switchLabel: 'Switch your primary broker',
-    feeNote: '₹50 per change.',
-    addNote: '₹50/month for each extra broker.',
-    confirm: 'Confirm',
+    feeNote: 'Switching brokers is ₹50/month, prorated (charged only for the days left in your term), once a day per IP.',
+    addNote: 'Your first broker is included. Add each extra broker for ₹50/month. Mid-term, you pay only for the days left.',
+    confirmSwitch: (fromName: string, toName: string, ip: string) =>
+      `Change ${fromName} to ${toName} on ${ip}? ₹[x] + GST (₹50/month for the [n] days left). Register this IP with ${toName} before your next order there.`,
+    confirmAdd: 'Add broker',
+    confirmSwitchCta: 'Change broker',
+    keepCta: (currentName: string) => `Keep ${currentName}`,
     cancel: 'Cancel',
     success: 'Broker change applied.',
   },
@@ -1190,5 +1278,4 @@ export const dashboardCopy = {
   revealToast: 'Password shown. This reveal has been logged.',
   copyToast: 'Copied. This has been logged.',
   ipCopyToast: 'IP address copied.',
-  limitToast: 'Personal accounts can hold up to 5 IPs; add your GST details or business name for more.',
 };

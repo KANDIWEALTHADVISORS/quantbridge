@@ -1,10 +1,13 @@
 import { finalCta } from '@/config/siteConfig';
-import { ButtonLink } from '@/components/ui/Button';
+import { Button, ButtonLink } from '@/components/ui/Button';
 import { TiltCard } from '@/components/ui/Card3D';
+import { useHelpBot } from '@/components/ui/HelpBot';
 import { Reveal } from '@/components/ui/Reveal';
 
 /** Section 12: high-contrast obsidian closing call to action, left-aligned. */
 export function FinalCta() {
+  const helpBot = useHelpBot();
+
   return (
     <section className="bg-fintech-sky border-b border-slate-200/80 py-16 sm:py-20">
       <div className="shell">
@@ -34,9 +37,9 @@ export function FinalCta() {
                   <ButtonLink to={finalCta.primary.to} variant="accent" size="lg">
                     {finalCta.primary.label}
                   </ButtonLink>
-                  <ButtonLink to={finalCta.secondary.to} variant="inverse" size="lg">
+                  <Button type="button" onClick={() => helpBot.open()} variant="inverse" size="lg">
                     {finalCta.secondary.label}
-                  </ButtonLink>
+                  </Button>
                 </div>
               </div>
             </div>

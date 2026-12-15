@@ -13,21 +13,36 @@ export const authService = {
     return session;
   },
 
-  async signInWithGoogle(): Promise<Session> {
+  async signInWithGoogle(referralCode?: string): Promise<Session> {
     const session = await apiClient.request<Session>({
       method: 'POST',
       path: '/auth/session',
-      body: { provider: 'google' satisfies AuthProvider },
+      body: { provider: 'google' satisfies AuthProvider, referralCode },
     });
     sessionStore.setToken(session.token);
     return session;
   },
 
-  async signInWithEmail(input: { name: string; email: string }): Promise<Session> {
+  async signInWithEmail(input: { name: string; email: string; referralCode?: string }): Promise<Session> {
     const session = await apiClient.request<Session>({
       method: 'POST',
       path: '/auth/session',
-      body: { provider: 'email' satisfies AuthProvider, name: input.name, email: input.email },
+      body: {
+        provider: 'email' satisfies AuthProvider,
+        name: input.name,
+        email: input.email,
+        referralCode: input.referralCode,
+      },
+    });
+    sessionStore.setToken(session.token);
+    return session;
+  },
+
+  async completeProfile(input: { mobile: string; gstin?: string; termsAccepted: boolean }): Promise<Session> {
+    const session = await apiClient.request<Session>({
+      method: 'PATCH',
+      path: '/auth/session',
+      body: input,
     });
     sessionStore.setToken(session.token);
     return session;

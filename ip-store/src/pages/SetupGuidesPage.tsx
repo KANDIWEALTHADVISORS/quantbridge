@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/Badge';
 import { BrokerLogo } from '@/components/ui/BrokerLogo';
 import { ButtonLink } from '@/components/ui/Button';
 import { FlipCard3D, TiltCard } from '@/components/ui/Card3D';
+import { useHelpBot } from '@/components/ui/HelpBot';
 import { Reveal } from '@/components/ui/Reveal';
 import { SlidingTabs } from '@/components/ui/SlidingTabs';
 import { SmartLink } from '@/components/ui/SmartLink';
@@ -57,25 +58,25 @@ function TimelineIcon({ index }: { index: number }) {
 const stepPreviewPanels = [
   {
     eyebrow: 'Step 1 · Account preview',
-    heading: 'Create your IP Store login',
+    heading: 'Create your QuantBridge login',
     description: 'Sign up with your email and mobile number—no trading passwords or broker credentials shared with us.',
-    panelTitle: 'IP Store Account',
+    panelTitle: 'QuantBridge Account',
     row1Label: 'Account Email',
     row1Value: 'trader@example.com',
     row1Status: 'Verified ✓',
-    row2Label: 'Personal IP Allowance',
-    row2Value: 'Up to 5 static IPs (add GSTIN for more)',
+    row2Label: 'IP Allowance',
+    row2Value: 'As many IPs as you need (add optional GSTIN)',
   },
   {
     eyebrow: 'Step 2 · Selection preview',
     heading: 'Pick IPv4 or IPv6 and term',
-    description: 'Choose IPv4 (₹350/mo + GST) for every broker or IPv6 (₹150/mo + GST) for supported brokers.',
+    description: 'Choose IPv4 (₹350/mo + GST) for every broker on our list or IPv6 (₹150/mo + GST) for supported brokers.',
     panelTitle: 'Order Selection',
     row1Label: 'Protocol & Rate',
     row1Value: 'Static IPv4 · ₹350/mo + 18% GST',
     row1Status: '1 broker included',
     row2Label: 'Extra / Switch Broker',
-    row2Value: '₹50/mo extra or ₹50 per change',
+    row2Value: '₹50/mo extra or ₹50/mo prorated switch (once a day/IP)',
   },
   {
     eyebrow: 'Step 3 · Issuance preview',
@@ -83,10 +84,10 @@ const stepPreviewPanels = [
     description: 'After payment succeeds, your static IP, port, username, and password are shown right away.',
     panelTitle: 'Issued Proxy Details',
     row1Label: 'Static IP & Port',
-    row1Value: '103.87.14.22:8080',
+    row1Value: '103.x.x.x:8080',
     row1Status: 'Ready now ✓',
     row2Label: 'Username & Password',
-    row2Value: 'ip_849102 · •••••••••••• (HTTPS / SOCKS5)',
+    row2Value: 'ip_849102 · •••••••••••• (HTTP / HTTPS Proxy)',
   },
   {
     eyebrow: 'Step 4 · Broker portal preview',
@@ -94,7 +95,7 @@ const stepPreviewPanels = [
     description: 'Log in to your broker API portal, open your API key settings, and paste the dedicated static IP shown on screen.',
     panelTitle: 'Broker API Settings',
     row1Label: 'Registered Static IP',
-    row1Value: '103.87.14.22',
+    row1Value: '103.x.x.x',
     row1Status: 'Whitelisted ✓',
     row2Label: 'Backup Static IP (optional)',
     row2Value: '1 backup IP allowed under NSE rules',
@@ -105,6 +106,77 @@ const stepPreviewPanels = [
  * /setup-guides and /setup-guides/:brokerId — visual 4-step timeline,
  * synchronized interactive stack/console preview, code & tool flip card, and filterable broker guides.
  */
+const codeExamples = [
+  {
+    id: 'python-requests',
+    label: 'Python (requests)',
+    lang: 'python',
+    code: `# Send your broker API calls through your QuantBridge static IP
+import requests
+
+proxy = "http://USERNAME:PASSWORD@HOST:PORT"
+session = requests.Session()
+session.proxies = {"http": proxy, "https": proxy}`,
+  },
+  {
+    id: 'python-aiohttp',
+    label: 'Python (aiohttp)',
+    lang: 'python',
+    code: `import aiohttp
+
+proxy = "http://USERNAME:PASSWORD@HOST:PORT"
+async with aiohttp.ClientSession() as session:
+    async with session.post("https://api.broker.in/orders", proxy=proxy) as resp:
+        data = await resp.json()`,
+  },
+  {
+    id: 'node',
+    label: 'Node',
+    lang: 'javascript',
+    code: `import { ProxyAgent } from "undici";
+
+const dispatcher = new ProxyAgent("http://USERNAME:PASSWORD@HOST:PORT");
+const res = await fetch("https://api.broker.in/orders", { dispatcher });`,
+  },
+  {
+    id: 'curl',
+    label: 'cURL',
+    lang: 'bash',
+    code: `curl -x http://USERNAME:PASSWORD@HOST:PORT \\
+  https://api.ipify.org`,
+  },
+  {
+    id: 'go',
+    label: 'Go',
+    lang: 'go',
+    code: `proxyURL, _ := url.Parse("http://USERNAME:PASSWORD@HOST:PORT")
+client := &http.Client{
+  Transport: &http.Transport{Proxy: http.ProxyURL(proxyURL)},
+}`,
+  },
+  {
+    id: 'java',
+    label: 'Java',
+    lang: 'java',
+    code: `HttpClient client = HttpClient.newBuilder()
+  .proxy(ProxySelector.of(new InetSocketAddress("HOST", PORT)))
+  .authenticator(new Authenticator() { /* USERNAME & PASSWORD */ })
+  .build();`,
+  },
+  {
+    id: 'csharp',
+    label: 'C#',
+    lang: 'csharp',
+    code: `var handler = new HttpClientHandler {
+  Proxy = new WebProxy("http://HOST:PORT") {
+    Credentials = new NetworkCredential("USERNAME", "PASSWORD")
+  },
+  UseProxy = true
+};
+using var client = new HttpClient(handler);`,
+  },
+] as const;
+
 export function SetupGuidesPage() {
   const { brokerId } = useParams();
   const broker = brokerId ? findBrokerById(brokerId) : undefined;
@@ -112,9 +184,13 @@ export function SetupGuidesPage() {
   const [activeStepIndex, setActiveStepIndex] = useState(0);
   const [toolModeFlipped, setToolModeFlipped] = useState(false);
   const [hoveredGuideId, setHoveredGuideId] = useState<string | null>(null);
+  const [activeCodeId, setActiveCodeId] = useState<string>(codeExamples[0].id);
+  const helpBot = useHelpBot();
+
+  const selectedSnippet = codeExamples.find((c) => c.id === activeCodeId) ?? codeExamples[0];
 
   useDocumentMeta({
-    title: broker ? `${broker.name} setup guide | IP Store` : seo.setupGuides.title,
+    title: broker ? `${broker.name} setup guide | QuantBridge` : seo.setupGuides.title,
     description: seo.home.description,
   });
 
@@ -175,6 +251,11 @@ export function SetupGuidesPage() {
                 >
                   Get your static IP
                 </ButtonLink>
+                {broker.note ? (
+                  <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-950">
+                    {broker.note}
+                  </p>
+                ) : null}
               </div>
             </TiltCard>
           ) : null
@@ -410,13 +491,67 @@ export function SetupGuidesPage() {
               />
             </TiltCard>
           </div>
-          <div className="min-w-0 lg:col-span-7">
+          <div className="min-w-0 space-y-4 lg:col-span-7">
+            <div className="flex flex-wrap gap-1.5">
+              {codeExamples.map((snippet) => (
+                <button
+                  key={snippet.id}
+                  type="button"
+                  onClick={() => setActiveCodeId(snippet.id)}
+                  className={cn(
+                    'rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition-colors',
+                    activeCodeId === snippet.id
+                      ? 'border-emerald-600 bg-emerald-600 text-white'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300',
+                  )}
+                >
+                  {snippet.label}
+                </button>
+              ))}
+            </div>
             <CodeBlock
-              code={howItWorks.developerTab.code}
-              label="python"
+              code={selectedSnippet.code}
+              label={selectedSnippet.lang}
               copyLabel={howItWorks.developerTab.copyLabel}
               copiedLabel={howItWorks.developerTab.copiedLabel}
             />
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="fx-card bg-white p-5">
+                <p className="eyebrow text-emerald-700">Test your setup</p>
+                <p className="mt-1.5 text-sm font-medium text-ink">
+                  Confirm traffic exits through your static IP before placing a live order:
+                </p>
+                <p className="mt-2 rounded-lg bg-slate-900 px-3 py-2 font-mono text-xs text-emerald-300">
+                  curl -x http://USERNAME:PASSWORD@HOST:PORT https://api.ipify.org
+                </p>
+                <p className="mt-2 text-xs text-slate-600">
+                  The response should print <span className="font-mono font-semibold text-ink">103.x.x.x</span> (your QuantBridge static IP).
+                </p>
+              </div>
+
+              <div className="fx-card bg-white p-5">
+                <p className="eyebrow text-slate-600">Troubleshooting</p>
+                <table className="mt-2 w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-slate-500">
+                      <th className="py-1.5 pr-3 font-mono">Code</th>
+                      <th className="py-1.5 font-medium">What it means</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                    <tr>
+                      <td className="py-2 pr-3 font-mono font-semibold text-amber-700">407</td>
+                      <td className="py-2">Wrong proxy username or password. Check credentials in your dashboard.</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 pr-3 font-mono font-semibold text-rose-700">403</td>
+                      <td className="py-2">Broker not attached to this IP yet, or your IP plan is inactive / expired.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </Reveal>
       </section>
@@ -522,8 +657,8 @@ export function SetupGuidesPage() {
                                 isHovered ? 'text-slate-300' : 'text-slate-600',
                               )}
                             >
-                              Add the IP in your broker’s API settings, then add your login details to your code or
-                              tool.
+                              {item.note ??
+                                'Add the IP in your broker’s API settings, then add your login details to your code or tool.'}
                             </p>
                           </div>
                           <div
@@ -604,7 +739,16 @@ export function SetupGuidesPage() {
             </ul>
           )}
 
-          <p className="small mt-6">{withPlaceholder.supportHours()}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <p className="small">{withPlaceholder.supportHours()}</p>
+            <button
+              type="button"
+              onClick={() => helpBot.open()}
+              className="text-sm font-semibold text-emerald-700 underline decoration-emerald-400 underline-offset-4 hover:text-emerald-900"
+            >
+              Ask Help Bot →
+            </button>
+          </div>
         </div>
       </section>
     </>

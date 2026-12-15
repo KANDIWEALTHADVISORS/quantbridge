@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { Accordion } from '@/components/ui/Accordion';
 import { ButtonLink } from '@/components/ui/Button';
 import { TiltCard } from '@/components/ui/Card3D';
+import { useHelpBot } from '@/components/ui/HelpBot';
 import { Reveal } from '@/components/ui/Reveal';
 import { cn } from '@/lib/cn';
 
@@ -89,6 +90,7 @@ const helpTopics: {
 /** /help — interactive topic filters, live FAQ search, smooth accordion, and dark CTA panel. */
 export function HelpPage() {
   useDocumentMeta({ title: seo.help.title, description: seo.home.description });
+  const helpBot = useHelpBot();
   const [activeTopic, setActiveTopic] = useState<TopicId>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFaqId, setSelectedFaqId] = useState<string | null>(faqs[0]?.id ?? null);
@@ -326,6 +328,13 @@ export function HelpPage() {
               <ButtonLink to="/get-ip" variant="accent" full className="mt-5">
                 Get your static IP
               </ButtonLink>
+              <button
+                type="button"
+                onClick={() => helpBot.open()}
+                className="mt-2.5 w-full rounded-lg border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/15"
+              >
+                Ask Help Bot
+              </button>
             </aside>
           </TiltCard>
         </div>

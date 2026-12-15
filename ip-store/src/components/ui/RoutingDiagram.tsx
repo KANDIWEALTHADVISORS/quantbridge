@@ -111,7 +111,7 @@ export function RoutingDiagram({
           {/* Connector 1 */}
           <div className="flex flex-col items-center justify-center gap-1.5 text-center" aria-hidden="true">
             <span className={cn('font-mono text-xs font-medium', isDark ? 'text-slate-300' : 'text-slate-600')}>
-              HTTPS / SOCKS5
+              HTTP / HTTPS Proxy
             </span>
             <svg
               width="58"
@@ -139,7 +139,7 @@ export function RoutingDiagram({
             </svg>
           </div>
 
-          {/* Node 2: Dedicated IP Store gateway */}
+          {/* Node 2: Dedicated QuantBridge gateway */}
           <button
             type="button"
             onMouseEnter={() => setActiveNode(1)}
@@ -159,7 +159,7 @@ export function RoutingDiagram({
             />
             <div className="relative flex items-center justify-between gap-2">
               <span className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-emerald-400">
-                IP Store Gateway
+                QuantBridge Gateway
               </span>
               <span className="rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
                 Dedicated

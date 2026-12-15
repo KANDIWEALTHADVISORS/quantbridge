@@ -1,45 +1,92 @@
 import { useEffect, useState } from 'react';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { checkoutCopy, routes , seo} from '@/config/siteConfig';
+import { checkoutCopy, postClickCopy, routes, seo } from '@/config/siteConfig';
 import { useAuth } from '@/context/AuthContext';
+import { Logo } from '@/components/layout/Logo';
 import { Button } from '@/components/ui/Button';
 import { TiltCard } from '@/components/ui/Card3D';
 import { Field } from '@/components/ui/Field';
 import { Reveal } from '@/components/ui/Reveal';
+import { SmartLink } from '@/components/ui/SmartLink';
 import { ApiError } from '@/types';
 
-/** /login — the same auth step as checkout, on its own page. */
+/** /login — Google or one-time-code email sign-in, plus Google profile completion & referral arrival. */
 export function LoginPage() {
   useDocumentMeta({ title: seo.login.title, description: seo.home.description });
 
-  const { status, signInWithEmail, signInWithGoogle } = useAuth();
+  const { status, user, signInWithEmail, signInWithGoogle, completeProfile } = useAuth();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const redirect = params.get('redirect') ?? routes.dashboard;
+  const referralCode = params.get('ref') ?? '';
+  const inviterName = params.get('from') ?? '[Name]';
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
+  const [otpSent, setOtpSent] = useState(false);
+  const [otp, setOtp] = useState('');
+  const [mobile, setMobile] = useState('');
+  const [gstin, setGstin] = useState('');
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [errors, setErrors] = useState<{ name?: string; email?: string; otp?: string; mobile?: string; terms?: string }>({});
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
-    if (status === 'authenticated') navigate(redirect, { replace: true });
-  }, [status, navigate, redirect]);
+  const needsProfileCompletion = status === 'authenticated' && user && !user.profileComplete;
 
-  const handleSubmit = async (event: React.FormEvent) => {
+  useEffect(() => {
+    if (status === 'authenticated' && user?.profileComplete) {
+      navigate(redirect, { replace: true });
+    }
+  }, [status, user?.profileComplete, navigate, redirect]);
+
+  const handleSendOtp = (event: React.FormEvent) => {
     event.preventDefault();
     const nextErrors: { name?: string; email?: string } = {};
     if (name.trim().length < 2) nextErrors.name = checkoutCopy.auth.errors.name;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = checkoutCopy.auth.errors.email;
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
+    setOtpSent(true);
+  };
+
+  const handleVerifyOtp = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!/^\d{6}$/.test(otp.trim())) {
+      setErrors({ otp: checkoutCopy.auth.errors.otp });
+      return;
+    }
+    setErrors({});
+    setBusy(true);
+    try {
+      await signInWithEmail({ name: name.trim(), email: email.trim(), referralCode: referralCode || undefined });
+    } catch (error) {
+      setErrors({ email: error instanceof ApiError ? error.message : 'Could not sign in.' });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleCompleteProfile = async (event: React.FormEvent) => {
+    event.preventDefault();
+    const nextErrors: { mobile?: string; terms?: string } = {};
+    if (!/^[+\d\s-]{10,15}$/.test(mobile.trim())) {
+      nextErrors.mobile = 'Enter a valid 10-digit mobile number.';
+    }
+    if (!acceptedTerms) {
+      nextErrors.terms = 'Accept the Terms to continue.';
+    }
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
 
     setBusy(true);
     try {
-      await signInWithEmail({ name: name.trim(), email: email.trim() });
-    } catch (error) {
-      setErrors({ email: error instanceof ApiError ? error.message : 'Could not sign in.' });
+      await completeProfile({
+        mobile: mobile.trim(),
+        gstin: gstin.trim() || undefined,
+        termsAccepted: acceptedTerms,
+      });
+      navigate(redirect, { replace: true });
     } finally {
       setBusy(false);
     }
@@ -57,56 +104,135 @@ export function LoginPage() {
         style={{ animationDelay: '-10s' }}
       />
       <div className="shell relative">
-        <Reveal className="w-full max-w-[520px] text-left">
-          <h1 className="h1">Log in</h1>
-          <p className="mt-3 body-lg">{checkoutCopy.auth.body}</p>
+        <Reveal className="w-full max-w-[540px] text-left">
+          <Logo tone="dark" variant="app" size="md" className="mb-5" />
+
+          {referralCode ? (
+            <div className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-950">
+              {postClickCopy.referralArrival(inviterName)}
+            </div>
+          ) : null}
+
+          <h1 className="h1">{needsProfileCompletion ? 'One more step' : 'Log in'}</h1>
+          <p className="mt-3 body-lg">
+            {needsProfileCompletion ? postClickCopy.googleProfileStep : postClickCopy.signIn}
+          </p>
 
           <TiltCard maxTilt={2.5} className="mt-7">
             <div className="fx-card p-6 sm:p-7">
-            <Button
-              variant="outline"
-              full
-              size="lg"
-              disabled={busy}
-              onClick={async () => {
-                setBusy(true);
-                try {
-                  await signInWithGoogle();
-                } finally {
-                  setBusy(false);
-                }
-              }}
-            >
-              <GoogleMark />
-              {checkoutCopy.auth.googleCta}
-            </Button>
+              {needsProfileCompletion ? (
+                <form onSubmit={handleCompleteProfile} className="space-y-4">
+                  <Field
+                    label="Mobile number"
+                    type="tel"
+                    value={mobile}
+                    onChange={(event) => setMobile(event.target.value)}
+                    placeholder="+91 98XXXXXXXX"
+                    error={errors.mobile}
+                    autoComplete="tel"
+                  />
+                  <Field
+                    label={checkoutCopy.config.gstinLabel}
+                    value={gstin}
+                    onChange={(event) => setGstin(event.target.value.toUpperCase())}
+                    placeholder="29ABCDE1234F1Z5"
+                    maxLength={15}
+                  />
+                  <label className="flex cursor-pointer items-start gap-2.5 text-sm text-slate-700">
+                    <input
+                      type="checkbox"
+                      checked={acceptedTerms}
+                      onChange={(e) => setAcceptedTerms(e.target.checked)}
+                      className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25"
+                    />
+                    <span>
+                      I accept the{' '}
+                      <SmartLink to={routes.terms} className="link-underline text-sm">
+                        Master IP Address Leasing Agreement (Terms)
+                      </SmartLink>
+                      .
+                    </span>
+                  </label>
+                  {errors.terms ? <p className="text-xs text-red-700">{errors.terms}</p> : null}
+                  <Button type="submit" full size="lg" disabled={busy}>
+                    Continue
+                  </Button>
+                </form>
+              ) : (
+                <>
+                  <Button
+                    variant="outline"
+                    full
+                    size="lg"
+                    disabled={busy}
+                    onClick={async () => {
+                      setBusy(true);
+                      try {
+                        await signInWithGoogle(referralCode || undefined);
+                      } finally {
+                        setBusy(false);
+                      }
+                    }}
+                  >
+                    <GoogleMark />
+                    {checkoutCopy.auth.googleCta}
+                  </Button>
 
-            <div className="my-5 flex items-center gap-3">
-              <span className="h-px flex-1 bg-line" />
-              <span className="text-sm font-medium uppercase tracking-[0.08em] text-slate-600">or</span>
-              <span className="h-px flex-1 bg-line" />
-            </div>
+                  <div className="my-5 flex items-center gap-3">
+                    <span className="h-px flex-1 bg-line" />
+                    <span className="text-sm font-medium uppercase tracking-[0.08em] text-slate-600">or</span>
+                    <span className="h-px flex-1 bg-line" />
+                  </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <Field
-                label={checkoutCopy.auth.nameLabel}
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                error={errors.name}
-                autoComplete="name"
-              />
-              <Field
-                label={checkoutCopy.auth.emailLabel}
-                type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                error={errors.email}
-                autoComplete="email"
-              />
-              <Button type="submit" full size="lg" disabled={busy}>
-                {checkoutCopy.auth.submitEmail}
-              </Button>
-            </form>
+                  {!otpSent ? (
+                    <form onSubmit={handleSendOtp} className="space-y-4">
+                      <Field
+                        label={checkoutCopy.auth.nameLabel}
+                        value={name}
+                        onChange={(event) => setName(event.target.value)}
+                        error={errors.name}
+                        autoComplete="name"
+                      />
+                      <Field
+                        label={checkoutCopy.auth.emailLabel}
+                        type="email"
+                        value={email}
+                        onChange={(event) => setEmail(event.target.value)}
+                        error={errors.email}
+                        autoComplete="email"
+                      />
+                      {referralCode ? (
+                        <Field label="Referral code" value={referralCode} readOnly />
+                      ) : null}
+                      <Button type="submit" full size="lg" disabled={busy}>
+                        {checkoutCopy.auth.submitEmail}
+                      </Button>
+                    </form>
+                  ) : (
+                    <form onSubmit={handleVerifyOtp} className="space-y-4 fade-in">
+                      <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-950">
+                        One-time code sent to <strong className="font-mono">{email}</strong>. Enter any 6 digits in demo mode.
+                      </p>
+                      <Field
+                        label={checkoutCopy.auth.otpLabel}
+                        value={otp}
+                        onChange={(event) => setOtp(event.target.value)}
+                        placeholder="123456"
+                        maxLength={6}
+                        error={errors.otp}
+                      />
+                      <div className="flex items-center gap-3">
+                        <Button type="button" variant="ghost" onClick={() => setOtpSent(false)}>
+                          Edit email
+                        </Button>
+                        <Button type="submit" full size="lg" disabled={busy}>
+                          {checkoutCopy.auth.verifyOtpCta}
+                        </Button>
+                      </div>
+                    </form>
+                  )}
+                </>
+              )}
             </div>
           </TiltCard>
         </Reveal>

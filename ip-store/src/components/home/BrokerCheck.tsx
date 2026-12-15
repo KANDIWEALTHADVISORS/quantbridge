@@ -362,14 +362,14 @@ export function BrokerCheck() {
               <div className="surface-dark flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-white">
                 <div className="min-w-0">
                   <span className="block font-mono text-[10.5px] font-semibold uppercase tracking-wider text-emerald-400">
-                    IP Store Static IP
+                    QuantBridge Static IP
                   </span>
                   <span className="mt-0.5 block font-mono text-base font-semibold tracking-tight text-white num">
                     103.x.x.x
                   </span>
                 </div>
                 <span className="shrink-0 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 font-mono text-[10.5px] text-slate-200">
-                  HTTPS · SOCKS5
+                  HTTP / HTTPS Proxy
                 </span>
               </div>
 

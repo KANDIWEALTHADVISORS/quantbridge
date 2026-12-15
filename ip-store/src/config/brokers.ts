@@ -10,12 +10,24 @@ import type { Broker } from '@/types';
  * that case instead of inventing one.
  */
 export const brokers: Broker[] = [
-  { id: 'zerodha', name: 'Zerodha', protocols: ['ipv4', 'ipv6'], guidePath: '/setup-guides/zerodha' },
+  {
+    id: 'zerodha',
+    name: 'Zerodha',
+    protocols: ['ipv4', 'ipv6'],
+    guidePath: '/setup-guides/zerodha',
+    note: 'Zerodha allows updating your registered static IP at most once per calendar week.',
+  },
   { id: 'upstox', name: 'Upstox', protocols: null, guidePath: '/setup-guides/upstox' },
   { id: 'angel-one', name: 'Angel One', protocols: null, guidePath: '/setup-guides/angel-one' },
   { id: 'dhan', name: 'Dhan', protocols: null, guidePath: '/setup-guides/dhan' },
   { id: 'fyers', name: 'Fyers', protocols: null, guidePath: '/setup-guides/fyers' },
-  { id: 'kotak-neo', name: 'Kotak Neo', protocols: null, guidePath: '/setup-guides/kotak-neo' },
+  {
+    id: 'kotak-neo',
+    name: 'Kotak Neo',
+    protocols: null,
+    guidePath: '/setup-guides/kotak-neo',
+    note: 'Kotak Neo checks your registered static IP on each API session.',
+  },
   { id: 'groww', name: 'Groww', protocols: null, guidePath: '/setup-guides/groww' },
 ];
 

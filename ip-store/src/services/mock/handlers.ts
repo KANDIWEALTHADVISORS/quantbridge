@@ -8,8 +8,6 @@ import {
   isoNow,
   loadState,
   newId,
-  randomIpv4,
-  randomIpv6,
   randomPassword,
   saveState,
   seedSubscriptions,
@@ -47,7 +45,7 @@ function makeInvoice(state: MockState, subscription: Subscription, quote: Quote)
   const issuedAt = isoNow();
   return {
     id: newId('inv'),
-    number: `IPS/GST/${new Date().getFullYear()}/${seq}`,
+    number: `QB/GST/${new Date().getFullYear()}/${seq}`,
     issuedAt,
     subscriptionId: subscription.id,
     periodStart: issuedAt,
@@ -66,7 +64,7 @@ function buildSubscriptions(config: OrderConfig, quote: Quote, count: number): S
     const isV6 = config.protocol === 'ipv6';
     return {
       id: newId('sub'),
-      ip: isV6 ? randomIpv6() : randomIpv4(),
+      ip: isV6 ? '2001:db8::x' : '103.x.x.x',
       protocol: config.protocol,
       planName: quote.planName,
       brokerIds,
@@ -75,9 +73,9 @@ function buildSubscriptions(config: OrderConfig, quote: Quote, count: number): S
       graceEndsAt: toIso(new Date(expires.getTime() + pricingConfig.graceDays * 86_400_000)),
       status: 'active',
       credential: {
-        host: 'proxy.ipstore.example',
+        host: 'proxy.quantbridge.example',
         port: isV6 ? 8081 : 8080,
-        username: `ipstore_${newId('u').slice(2, 8)}`,
+        username: `qb_${newId('u').slice(2, 8)}`,
         password: randomPassword(),
       },
     } satisfies Subscription;
@@ -97,14 +95,22 @@ export async function handleMockRequest<T>(req: ApiRequest): Promise<T> {
 
   if (method === 'POST' && path === '/auth/session') {
     const provider = (payload.provider as 'google' | 'email') ?? 'email';
-    const email = String(payload.email ?? '').trim().toLowerCase();
+    const email = String(payload.email ?? (provider === 'google' ? 'trader@gmail.com' : '')).trim().toLowerCase();
     const name = String(payload.name ?? '').trim() || email.split('@')[0];
     if (!email.includes('@')) throw new ApiError('Enter a valid email address.', 422, 'invalid_email');
 
     const session: Session = {
       token: `mock_${newId('tok')}`,
       issuedAt: isoNow(),
-      user: { id: newId('usr'), name, email, provider },
+      user: {
+        id: newId('usr'),
+        name,
+        email,
+        provider,
+        profileComplete: provider !== 'google',
+        termsAccepted: provider !== 'google',
+        referralCode: payload.referralCode ? String(payload.referralCode) : undefined,
+      },
     };
     const isNewUser = state.subscriptions.length === 0;
     const next: MockState = {
@@ -114,6 +120,20 @@ export async function handleMockRequest<T>(req: ApiRequest): Promise<T> {
     };
     saveState(next);
     return session as unknown as T;
+  }
+
+  if (method === 'PATCH' && path === '/auth/session') {
+    const current = requireSession(state);
+    const nextUser = {
+      ...current.user,
+      mobile: payload.mobile ? String(payload.mobile).trim() : current.user.mobile,
+      gstin: payload.gstin ? String(payload.gstin).trim().toUpperCase() : current.user.gstin,
+      termsAccepted: payload.termsAccepted !== undefined ? Boolean(payload.termsAccepted) : current.user.termsAccepted,
+      profileComplete: true,
+    };
+    const nextSession: Session = { ...current, user: nextUser };
+    saveState({ ...state, session: nextSession });
+    return nextSession as unknown as T;
   }
 
   if (method === 'DELETE' && path === '/auth/session') {
@@ -166,7 +186,7 @@ export async function handleMockRequest<T>(req: ApiRequest): Promise<T> {
     const subscriptions = buildSubscriptions(config, quote, quote.quantity).map(withDerivedStatus);
     const order: Order = {
       id: newId('ord'),
-      reference: `IPS-${new Date().getFullYear()}-${String(state.orders.length + 1).padStart(4, '0')}`,
+      reference: `QB-${new Date().getFullYear()}-${String(state.orders.length + 1).padStart(4, '0')}`,
       createdAt: isoNow(),
       status: 'paid',
       paymentMethod,
@@ -210,6 +230,18 @@ export async function handleMockRequest<T>(req: ApiRequest): Promise<T> {
     const mode = payload.mode === 'switch' ? 'switch' : 'add';
     if (!findBrokerById(brokerId)) throw new ApiError('Choose a broker.', 422, 'invalid_broker');
 
+    if (mode === 'switch' && subscription.lastBrokerChangedAt) {
+      const sameDay =
+        new Date(subscription.lastBrokerChangedAt).toDateString() === new Date().toDateString();
+      if (sameDay) {
+        throw new ApiError(
+          "You've already changed a broker on this IP today. You can change it again after [time].",
+          429,
+          'daily_limit',
+        );
+      }
+    }
+
     const brokerIds =
       mode === 'switch'
         ? [brokerId, ...subscription.brokerIds.slice(1)]
@@ -217,7 +249,11 @@ export async function handleMockRequest<T>(req: ApiRequest): Promise<T> {
           ? subscription.brokerIds
           : [...subscription.brokerIds, brokerId];
 
-    const updated = withDerivedStatus({ ...subscription, brokerIds });
+    const updated = withDerivedStatus({
+      ...subscription,
+      brokerIds,
+      lastBrokerChangedAt: mode === 'switch' ? isoNow() : subscription.lastBrokerChangedAt,
+    });
     saveState({
       ...state,
       subscriptions: state.subscriptions.map((s) => (s.id === id ? updated : s)),
@@ -303,7 +339,7 @@ export async function handleMockRequest<T>(req: ApiRequest): Promise<T> {
         const gst = Math.round(subtotal * pricingConfig.gstPercent) / 100;
         const fresh: Invoice = {
           id: newId('inv'),
-          number: `IPS/GST/${new Date().getFullYear()}/${String(state.invoices.length + 1).padStart(4, '0')}`,
+          number: `QB/GST/${new Date().getFullYear()}/${String(state.invoices.length + 1).padStart(4, '0')}`,
           issuedAt: isoNow(),
           subscriptionId: id,
           periodStart: subscription.createdAt,

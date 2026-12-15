@@ -6,14 +6,18 @@ import { HeroAnimationSlot } from '@/components/home/HeroAnimationSlot';
 export function Hero() {
   const headline = hero.headline[hero.activeHeadline];
 
-  const scrollToAndHighlight = (event: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
-    const target = document.getElementById(targetId);
+  const scrollToAndHighlight = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    targetId: string,
+    cardId?: string,
+  ) => {
+    const target = document.getElementById(cardId ?? targetId) ?? document.getElementById(targetId);
     if (!target) return;
     event.preventDefault();
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     window.history.replaceState(null, '', `#${targetId}`);
-    window.dispatchEvent(new CustomEvent('ipstore:highlight', { detail: targetId }));
+    window.dispatchEvent(new CustomEvent('quantbridge:highlight', { detail: cardId ?? targetId }));
   };
 
   return (
@@ -33,7 +37,7 @@ export function Hero() {
               <span key={word.label} className="inline-flex items-center gap-2">
                 <a
                   href={word.anchor}
-                  onClick={(event) => scrollToAndHighlight(event, word.anchor.slice(1))}
+                  onClick={(event) => scrollToAndHighlight(event, word.anchor.slice(1), word.cardId)}
                   className="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-300/90 transition-colors duration-200 ease-smooth hover:text-emerald-200 sm:text-[11.5px]"
                 >
                   {word.label}
@@ -96,6 +100,20 @@ export function Hero() {
               </span>
             ))}
           </a>
+
+          {/* Live masked static-IP status preview bar */}
+          <div className="mt-5 inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-xl border border-white/15 bg-[#0D1426]/90 px-4 py-2 text-xs text-slate-200 shadow-sm backdrop-blur-md">
+            <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-white num">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              {hero.card.ip}
+            </span>
+            <span aria-hidden="true" className="text-slate-600">·</span>
+            <span>{hero.card.lines[0]}</span>
+            <span aria-hidden="true" className="text-slate-600">·</span>
+            <span className="font-medium text-emerald-300">{hero.card.lines[1]}</span>
+            <span aria-hidden="true" className="text-slate-600">·</span>
+            <span className="font-mono text-slate-400 num">{hero.card.validTill}</span>
+          </div>
         </Reveal>
       </div>
 

@@ -70,7 +70,7 @@ function IsometricProtocolMark({ isMint }: { isMint: boolean }) {
           {isMint ? 'IPv6 · Modern 128-bit' : 'IPv4 · Universal 32-bit'}
         </span>
         <span className="mt-0.5 block truncate font-mono text-[10px] text-slate-500 sm:text-[11px]">
-          {isMint ? '2401:4900::/64 · Select brokers' : '103.x.x.x · Every broker'}
+          {isMint ? '2001:db8::x · Listed IPv6 brokers' : '103.x.x.x · Every broker on our list'}
         </span>
       </div>
     </div>
@@ -121,7 +121,7 @@ function TermSelector({
         />
       </div>
       <p className="font-mono text-[11.5px] text-slate-600 num">
-        Billed upfront for {value} {value === 1 ? 'month' : 'months'} · +{pricingConfig.gstPercent}% GST · Up to {pricingConfig.personalIpLimit} IPs personal
+        Billed upfront for {value} {value === 1 ? 'month' : 'months'} · +{pricingConfig.gstPercent}% GST
       </p>
     </div>
   );
@@ -145,12 +145,6 @@ function PlanCard({
   const monthly = plan.monthlyInr * (1 - discountPercent / 100);
   const quote = calculateQuote({ protocol: plan.id, months, quantity: 1, extraBrokers: 0 });
   const isMint = plan.variant === 'mint';
-  const ipv4Plan = plans.find((item) => item.id === 'ipv4');
-  // Grounded PRD comparison benchmarks: IPv6 vs IPv4 (₹350/mo) and IPv4 vs Cloud VPS lower bound (₹700/mo from Compare).
-  const referenceMonthlyInr = isMint ? (ipv4Plan?.monthlyInr ?? 350) : 700;
-  const referenceTermTotalInr = referenceMonthlyInr * months;
-  const referenceLabel = isMint ? 'vs IPv4' : 'vs cloud server';
-  const savingsPerTermInr = Math.max(0, referenceTermTotalInr - quote.subtotalInr);
 
   const frontFace = (
     <article
@@ -215,7 +209,7 @@ function PlanCard({
               </span>
             </div>
             <span className={cn('font-mono text-[10.5px] font-medium sm:text-[11px]', isMint ? 'text-emerald-700' : 'text-slate-600')}>
-              {isMint ? 'Check broker support' : 'Every broker supported'}
+              {isMint ? 'Check broker support' : 'every broker on our list'}
             </span>
           </div>
           <p className="mt-0.5 max-w-[38ch] text-[13px] leading-snug text-slate-600 sm:mt-1 sm:min-h-[2.6rem] sm:text-[14.5px]">
@@ -223,27 +217,22 @@ function PlanCard({
           </p>
         </div>
 
-        {/* Locked-height price, strikethrough benchmark, sleek Save pill & term calculation block */}
+        {/* Plain, un-inflated price + term calculation block (no struck-out prices or fake savings badges) */}
         <div className="mt-2.5 min-w-0 sm:mt-3.5">
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 sm:gap-x-2">
-              <span
-                className="font-display text-sm font-semibold text-slate-400 line-through decoration-slate-400/90 decoration-[1.6px] num sm:text-xl sm:decoration-[1.8px]"
-                title={`Typical ${referenceLabel} monthly benchmark`}
-              >
-                {formatInr(referenceMonthlyInr)}
-              </span>
               <span className="font-display text-[26px] font-bold leading-none tracking-[-0.035em] text-ink num sm:text-[40px]">
                 {formatInr(monthly)}
               </span>
               <span className="text-xs font-medium text-slate-600 sm:text-sm">/month + GST</span>
             </div>
-
-            {savingsPerTermInr > 0 ? (
-              <span className="inline-flex max-w-full shrink-0 items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 font-display text-[10.5px] font-bold tracking-[0.015em] text-white shadow-[0_6px_18px_-6px_rgba(5,150,105,0.55)] num sm:px-3.5 sm:py-1 sm:text-[11.5px] sm:tracking-[0.02em]">
-                <span>Save {formatInr(savingsPerTermInr)}</span>
-                <span className="font-normal text-emerald-100">{referenceLabel}</span>
-              </span>
+            {!isMint ? (
+              <SmartLink
+                to="/compare"
+                className="text-xs font-medium text-slate-500 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-ink"
+              >
+                {pricingCopy.cloudBenchmarkNote} →
+              </SmartLink>
             ) : null}
           </div>
 
@@ -253,9 +242,6 @@ function PlanCard({
                 Base ({formatInr(monthly)} × {months} {months === 1 ? 'mo' : 'mos'})
               </span>
               <span className="whitespace-nowrap text-right font-semibold text-ink sm:min-w-[11ch]">
-                <span className="mr-1.5 font-normal text-slate-400 line-through">
-                  {formatInr(referenceTermTotalInr)}
-                </span>
                 {formatInr(quote.subtotalInr)}
               </span>
             </div>
@@ -303,7 +289,7 @@ function PlanCard({
               to="/brokers"
               className="link-underline w-fit text-[12px] text-slate-600 hover:text-ink sm:text-[13.5px]"
             >
-              Works with every broker →
+              Works with every broker on our list →
             </SmartLink>
           )}
           <span className="font-mono text-[10.5px] text-slate-400 sm:text-[11px]">
@@ -373,9 +359,9 @@ function PlanCard({
         </dl>
 
         <ul className="mt-2.5 space-y-1 border-t border-white/10 pt-2.5 text-[11.5px] leading-snug text-slate-300 sm:mt-4 sm:space-y-1.5 sm:pt-3.5 sm:text-[13.5px] sm:leading-relaxed">
-          <li>· 1 broker included; extra or switch broker is {formatInr(pricingConfig.extraBrokerMonthlyInr)}/month + GST.</li>
-          <li>· Personal accounts hold up to {pricingConfig.personalIpLimit} static IPs for you and your family.</li>
-          <li>· Business accounts can add GSTIN details for input tax credit.</li>
+          <li>· Your first broker is included; extra or switch broker is {formatInr(pricingConfig.extraBrokerMonthlyInr)}/month + GST, prorated (switch once a day per IP).</li>
+          <li>· Order as many IPs as you need, subject to stock and per-order capacity.</li>
+          <li>· Add optional GSTIN details for input tax credit.</li>
         </ul>
       </div>
 
@@ -484,7 +470,8 @@ function OrderCalculator({
   const [businessName, setBusinessName] = useState('');
   const [gstin, setGstin] = useState('');
 
-  const maxQuantity = business ? 20 : 5;
+  const maxQuantity = pricingConfig.perOrderMaxIps;
+  const availableStock = pricingConfig.availableStockIps[protocol];
 
   const quote = useMemo(
     () =>
@@ -497,8 +484,11 @@ function OrderCalculator({
     [protocol, months, quantity, brokerCount],
   );
 
+  const needsPan = quote.totalInr > pricingConfig.panThresholdInr;
+  const overStock = quantity > availableStock;
+
   const checkoutHref = `/get-ip/${protocol}?months=${months}&quantity=${quantity}&brokers=${brokerCount}${
-    business ? '&business=1' : ''
+    business && gstin ? `&gstin=${encodeURIComponent(gstin)}` : ''
   }`;
 
   return (
@@ -574,6 +564,16 @@ function OrderCalculator({
             onChange={(next) => setQuantity(Math.min(next, maxQuantity))}
             help={pricingCopy.calculator.quantityHelp}
           />
+          {overStock ? (
+            <p className="mt-2.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              {pricingCopy.calculator.lowStockMessage(availableStock, protocol)}
+            </p>
+          ) : null}
+          {needsPan ? (
+            <p className="mt-2.5 rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs text-sky-900">
+              {pricingCopy.calculator.panRequiredMessage}
+            </p>
+          ) : null}
         </div>
 
         <div className="py-5">
@@ -581,10 +581,7 @@ function OrderCalculator({
             <input
               type="checkbox"
               checked={business}
-              onChange={(event) => {
-                setBusiness(event.target.checked);
-                if (!event.target.checked) setQuantity((q) => Math.min(q, 5));
-              }}
+              onChange={(event) => setBusiness(event.target.checked)}
               className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25"
             />
             <span>{pricingCopy.calculator.businessToggleLabel}</span>
@@ -727,11 +724,11 @@ export function PricingSection({
       if (window.location.hash === '#pricing') triggerHighlight();
     };
 
-    window.addEventListener('ipstore:highlight', onCustomHighlight);
+    window.addEventListener('quantbridge:highlight', onCustomHighlight);
     window.addEventListener('hashchange', onHashChange);
     return () => {
       window.clearTimeout(timerRef.current);
-      window.removeEventListener('ipstore:highlight', onCustomHighlight);
+      window.removeEventListener('quantbridge:highlight', onCustomHighlight);
       window.removeEventListener('hashchange', onHashChange);
     };
   }, [triggerHighlight]);
@@ -791,7 +788,7 @@ export function PricingSection({
               <div className="min-w-0">
                 <p className="font-display text-[14.5px] font-semibold text-ink">1 IP = 1 broker included</p>
                 <p className="mt-0.5 text-[13px] leading-relaxed text-slate-600">
-                  Every static IP covers your first registered broker at no extra fee.
+                  Your first broker is included at no extra fee.
                 </p>
               </div>
             </div>
@@ -803,9 +800,9 @@ export function PricingSection({
                 </svg>
               </span>
               <div className="min-w-0">
-                <p className="font-display text-[14.5px] font-semibold text-ink">+₹50 extra or switch broker</p>
+                <p className="font-display text-[14.5px] font-semibold text-ink">₹50/month extra or switch broker</p>
                 <p className="mt-0.5 text-[13px] leading-relaxed text-slate-600">
-                  ₹50/month per extra broker on the same IP, or ₹50 per broker change.
+                  Extra brokers ₹50/month (prorated). Switching is ₹50/month, prorated, once a day per IP.
                 </p>
               </div>
             </div>
@@ -818,9 +815,9 @@ export function PricingSection({
                 </svg>
               </span>
               <div className="min-w-0">
-                <p className="font-display text-[14.5px] font-semibold text-ink">Up to 5 IPs personal · +GST</p>
+                <p className="font-display text-[14.5px] font-semibold text-ink">As many IPs as you need · +GST</p>
                 <p className="mt-0.5 text-[13px] leading-relaxed text-slate-600">
-                  Add GST/business details for more than 5 IPs. Non-refundable once issued.
+                  Add optional GSTIN for input tax credit. Subject to stock. Non-refundable once issued.
                 </p>
               </div>
             </div>

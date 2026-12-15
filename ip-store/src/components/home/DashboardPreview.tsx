@@ -16,9 +16,9 @@ const calloutIcons = [
 type ConsoleFilter = 'all' | 'active' | 'expiring' | 'grace';
 
 const sampleRows = [
-  { id: 'r1', ip: '103.87.14.22', status: 'expiring' as const, badge: dashboardCopy.badges.expiring, tone: 'amber' as const, plan: 'IPv4' },
-  { id: 'r2', ip: '103.87.14.23', status: 'active' as const, badge: dashboardCopy.badges.active, tone: 'green' as const, plan: 'IPv4' },
-  { id: 'r3', ip: '2401:4900:1a2b:9f01::42', status: 'grace' as const, badge: dashboardCopy.badges.grace, tone: 'red' as const, plan: 'IPv6' },
+  { id: 'r1', ip: '103.x.x.x', status: 'expiring' as const, badge: dashboardCopy.badges.expiring, tone: 'amber' as const, plan: 'IPv4' },
+  { id: 'r2', ip: '103.x.x.x', status: 'active' as const, badge: dashboardCopy.badges.active, tone: 'green' as const, plan: 'IPv4' },
+  { id: 'r3', ip: '2001:db8::x', status: 'grace' as const, badge: dashboardCopy.badges.grace, tone: 'red' as const, plan: 'IPv6' },
 ];
 
 /** Section 10: what the dashboard does, illustrated with an interactive IP console preview. */
@@ -115,7 +115,7 @@ export function DashboardPreview() {
                 <div key={filter} className="pop-in mt-4 space-y-2.5">
                   {visibleRows.map((row) => (
                     <div
-                      key={row.ip}
+                      key={row.id}
                       className="flex flex-col gap-2 rounded-lg border border-white/10 bg-[#050810]/70 px-3.5 py-3 transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:border-emerald-400/35 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">

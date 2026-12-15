@@ -46,11 +46,11 @@ function SafeguardGraphic({ index }: { index: number }) {
           <>
             <rect x="4" y="6" width="110" height="28" rx="6" fill="rgba(255,255,255,0.05)" stroke="rgba(226,232,240,0.2)" />
             <text x="59" y="24" textAnchor="middle" fill="#E2E8F0" fontSize="10.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
-              Primary path A
+              Home / Hotspot
             </text>
             <rect x="4" y="40" width="110" height="28" rx="6" fill="rgba(16,185,129,0.16)" stroke="#34D399" />
             <text x="59" y="58" textAnchor="middle" fill="#6EE7B7" fontSize="10.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
-              Secondary route B
+              Data-centre IP
             </text>
             <path d="M118 20c22 0 22 17 44 17" stroke="#64748B" strokeWidth="1.5" strokeDasharray="3 3" />
             <path d="M118 54c22 0 22-17 44-17" stroke="#34D399" strokeWidth="2" className="packet-flow" />
@@ -59,7 +59,7 @@ function SafeguardGraphic({ index }: { index: number }) {
               Same registered IP held
             </text>
             <text x="251" y="50" textAnchor="middle" fill="#6EE7B7" fontSize="10" fontFamily="JetBrains Mono, monospace">
-              Automatic failover
+              Headers stripped · No leak
             </text>
           </>
         ) : index === 2 ? (
@@ -289,7 +289,7 @@ export function ReliabilityPage() {
           </Reveal>
 
           <TiltCard maxTilt={2.2} className="mt-8">
-            <div className="surface-dark grid grid-cols-1 gap-4 rounded-2xl p-5 text-white sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)] sm:items-center sm:gap-6 sm:p-6">
+            <div className="surface-dark grid grid-cols-1 gap-4 rounded-2xl p-5 text-white sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] sm:items-center sm:gap-6 sm:p-6">
               <span className="font-display text-[12px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
                 {reliabilityPage.reliability.whereWeRun.label}
               </span>
@@ -298,6 +298,9 @@ export function ReliabilityPage() {
               </p>
               <p className="text-sm leading-relaxed text-slate-300">
                 {reliabilityPage.reliability.whereWeRun.latency}
+              </p>
+              <p className="text-sm leading-relaxed text-emerald-300/90">
+                {reliabilityPage.reliability.whereWeRun.uptimeNote}
               </p>
             </div>
           </TiltCard>
