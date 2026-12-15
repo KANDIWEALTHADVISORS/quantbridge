@@ -255,8 +255,12 @@ export function DashboardPage() {
 
   const handleInvoice = async (subscription: Subscription) => {
     try {
-      const inv = await invoiceService.download(subscription.id);
-      setInvoicePreview({ number: inv.number, totalInr: inv.totalInr, gstInr: inv.gstInr });
+      const { invoice } = await invoiceService.download(subscription.id);
+      setInvoicePreview({
+        number: invoice.number,
+        totalInr: invoice.totalInr,
+        gstInr: invoice.gstInr,
+      });
       notify(dashboardCopy.invoice.success, 'success');
     } catch {
       notify(dashboardCopy.invoice.error);

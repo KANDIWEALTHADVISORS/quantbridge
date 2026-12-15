@@ -16,8 +16,8 @@ export function useHelpBot() {
   if (!ctx) {
     return {
       isOpen: false,
-      open: () => {},
-      close: () => {},
+      open: () => { },
+      close: () => { },
     };
   }
   return ctx;
@@ -275,9 +275,11 @@ export function HelpBotProvider({ children }: { children: ReactNode }) {
               </div>
               <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500">
                 <span>Support email: {operationalCopy.supportEmail}</span>
-                <SmartLink to={routes.help} onClick={close} className="font-medium text-emerald-700 hover:underline">
-                  Full Help page →
-                </SmartLink>
+                <span onClick={close}>
+                  <SmartLink to={routes.help} className="font-medium text-emerald-700 hover:underline">
+                    Full Help page →
+                  </SmartLink>
+                </span>
               </div>
             </form>
           </div>
