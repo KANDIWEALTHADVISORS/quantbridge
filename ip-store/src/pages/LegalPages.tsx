@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { operationalCopy, pricingCopy, routes, seo, withPlaceholder } from '@/config/siteConfig';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
@@ -560,6 +560,8 @@ const LEGAL_DOCS = [
   { label: 'Grace & Suspension', to: routes.graceSuspension, tag: 'Clauses 11 & 13' },
 ] as const;
 
+const LegalActiveContext = createContext<string>('');
+
 function SectionLinkButton({ sectionId }: { sectionId: string }) {
   const [copied, setCopied] = useState(false);
   const { notify } = useToast();
@@ -581,8 +583,8 @@ function SectionLinkButton({ sectionId }: { sectionId: string }) {
       className={cn(
         'shrink-0 rounded-md border px-2 py-1 font-mono text-[11px] font-medium transition-all duration-150',
         copied
-          ? 'border-emerald-500/50 bg-emerald-50 text-emerald-800 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-200'
-          : 'border-slate-200/90 bg-slate-50/80 text-slate-500 opacity-90 hover:border-emerald-500/40 hover:text-ink group-hover:opacity-100 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-400 dark:hover:text-white',
+          ? 'border-emerald-500/60 bg-emerald-50 text-emerald-800 dark:border-emerald-400/60 dark:bg-emerald-500/20 dark:text-emerald-200'
+          : 'border-slate-200/90 bg-slate-50/80 text-slate-500 opacity-90 hover:border-emerald-500/50 hover:bg-emerald-50/50 hover:text-emerald-800 group-hover:opacity-100 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-400 dark:hover:border-emerald-400/50 dark:hover:text-emerald-200',
       )}
     >
       {copied ? 'Copied ✓' : '# Link'}
@@ -599,16 +601,34 @@ function LegalCard({
   activeId?: string;
   children: ReactNode;
 }) {
-  const isActive = activeId === id;
+  const observedActiveId = useContext(LegalActiveContext);
+  const isActive = (activeId ? activeId === id : false) || observedActiveId === id;
   return (
     <article
       id={id}
+      data-active={isActive || undefined}
       className={cn(
-        'doc-sheet group scroll-mt-[88px] p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald-500/45 hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.12)] dark:hover:border-emerald-400/40 dark:hover:shadow-[0_16px_34px_-14px_rgba(0,0,0,0.65)]',
+        'doc-sheet group relative scroll-mt-[88px] overflow-hidden p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald-500/75 hover:shadow-[0_0_0_1px_rgba(16,185,129,0.2),0_16px_34px_-14px_rgba(16,185,129,0.18)] dark:hover:border-emerald-400/70 dark:hover:shadow-[0_0_0_1px_rgba(52,211,153,0.28),0_18px_38px_-14px_rgba(16,185,129,0.24)]',
         isActive &&
-          'border-emerald-500/55 ring-1 ring-emerald-500/20 dark:border-emerald-400/50 dark:ring-emerald-400/25',
+          'border-emerald-500/80 bg-emerald-50/20 ring-1 ring-emerald-500/30 shadow-[0_0_0_1px_rgba(16,185,129,0.24),0_18px_36px_-16px_rgba(16,185,129,0.22)] dark:border-emerald-400/75 dark:bg-emerald-500/[0.06] dark:ring-emerald-400/35 dark:shadow-[0_0_0_1px_rgba(52,211,153,0.34),0_18px_40px_-14px_rgba(16,185,129,0.26)]',
       )}
     >
+      {/* Top gradient highlight bar (sweeps on hover or holds when active) */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          'pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left bg-gradient-to-r from-emerald-500 via-teal-400 to-sky-400 transition-transform duration-250 ease-out',
+          isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
+        )}
+      />
+      {/* Subtle left border accent indicator */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          'pointer-events-none absolute inset-y-4 left-0 w-[3px] origin-center rounded-r-full bg-gradient-to-b from-emerald-500 to-teal-400 transition-all duration-200 ease-out',
+          isActive ? 'scale-y-100 opacity-100' : 'scale-y-50 opacity-0 group-hover:scale-y-100 group-hover:opacity-80',
+        )}
+      />
       {children}
     </article>
   );
@@ -640,6 +660,7 @@ function PolicyShell({
   const { pathname, hash } = useLocation();
   const [observedId, setObservedId] = useState<string>(sections[0]?.id ?? '');
   const [scrollProgress, setScrollProgress] = useState(0);
+  const tocListRef = useRef<HTMLUListElement | null>(null);
 
   const currentActiveId = activeSectionId || observedId;
 
@@ -689,6 +710,14 @@ function PolicyShell({
     return () => observer.disconnect();
   }, [sections]);
 
+  useEffect(() => {
+    if (!tocListRef.current || !currentActiveId) return;
+    const activeBtn = tocListRef.current.querySelector<HTMLElement>(`[data-toc-id="${currentActiveId}"]`);
+    if (activeBtn) {
+      activeBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }, [currentActiveId]);
+
   const jumpToSection = (id: string) => {
     const target = document.getElementById(id);
     setObservedId(id);
@@ -712,12 +741,14 @@ function PolicyShell({
     { label: 'Governing law', value: 'India · Mumbai Jurisdiction' },
   ];
 
+  const readPercent = Math.round(scrollProgress * 100);
+
   return (
     <>
       {/* Subtle compositor-only scroll progress indicator */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 right-0 top-[58px] z-30 h-[2px] bg-transparent sm:top-[68px]"
+        className="pointer-events-none fixed left-0 right-0 top-[58px] z-30 h-[2.5px] bg-transparent sm:top-[68px]"
       >
         <div
           className="h-full origin-left bg-gradient-to-r from-emerald-500 via-teal-400 to-sky-400 transition-transform duration-100 ease-out"
@@ -734,7 +765,7 @@ function PolicyShell({
             <div className="surface-dark relative overflow-hidden rounded-2xl p-5 text-white sm:p-6">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400/75 to-transparent"
               />
               <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
                 Document summary
@@ -758,7 +789,7 @@ function PolicyShell({
         }
       />
 
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-12 dark:border-white/10 sm:py-16">
+      <section className="bg-fintech-indigo border-b border-slate-200/80 py-10 dark:border-white/10 sm:py-14">
         <div className="shell">
           {/* Mobile / tablet quick policy switcher */}
           <div className="mb-6 flex gap-2 overflow-x-auto pb-1 lg:hidden">
@@ -768,10 +799,10 @@ function PolicyShell({
                 to={doc.to}
                 className={({ isActive }) =>
                   cn(
-                    'whitespace-nowrap shrink-0 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
+                    'whitespace-nowrap shrink-0 rounded-lg border px-3 py-1.5 text-xs font-medium transition-all duration-150',
                     isActive
-                      ? 'border-emerald-600/50 bg-emerald-50 text-emerald-900 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-200'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-300',
+                      ? 'border-emerald-600/65 bg-emerald-50 text-emerald-900 shadow-sm dark:border-emerald-400/60 dark:bg-emerald-500/20 dark:text-emerald-200'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-500/45 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-300',
                   )
                 }
               >
@@ -780,115 +811,202 @@ function PolicyShell({
             ))}
           </div>
 
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[290px_minmax(0,1fr)] lg:gap-10">
-            {/* Desktop Sticky Legal Sidebar */}
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[308px_minmax(0,1fr)] lg:gap-10">
+            {/* Integrated Desktop Sticky Legal Sidebar */}
             <aside className="hidden lg:sticky lg:top-24 lg:block">
-              <div className="doc-sheet overflow-hidden p-4">
-                <p className="px-2 font-display text-[11px] font-semibold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400">
-                  Legal documents
-                </p>
-                <nav aria-label="Legal documents" className="mt-2 space-y-1">
-                  {LEGAL_DOCS.map((doc) => (
-                    <NavLink
-                      key={doc.to}
-                      to={doc.to}
-                      className={({ isActive }) =>
-                        cn(
-                          'group relative flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors duration-150',
-                          isActive
-                            ? 'bg-emerald-50/90 font-semibold text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-300'
-                            : 'text-slate-600 hover:bg-slate-50 hover:text-ink dark:text-slate-300 dark:hover:bg-white/[0.04] dark:hover:text-white',
-                        )
-                      }
-                    >
-                      <span>{doc.label}</span>
-                      <span className="font-mono text-[10.5px] opacity-75">{doc.tag}</span>
-                    </NavLink>
-                  ))}
-                </nav>
+              <div className="doc-sheet relative overflow-hidden border-slate-200/95 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] dark:border-white/15 dark:shadow-[0_18px_40px_-16px_rgba(0,0,0,0.68)]">
+                {/* Top luminous border accent */}
+                <div
+                  aria-hidden="true"
+                  className="h-[2.5px] w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-sky-400"
+                />
 
-                {onSearchChange ? (
-                  <div className="mt-4 border-t border-slate-200/80 pt-4 dark:border-white/10">
-                    <label
-                      htmlFor="legal-clause-search"
-                      className="block px-1 font-display text-[11px] font-semibold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400"
-                    >
-                      Filter clauses
-                    </label>
-                    <div className="relative mt-2">
-                      <input
-                        id="legal-clause-search"
-                        type="search"
-                        value={searchQuery ?? ''}
-                        onChange={(e) => onSearchChange(e.target.value)}
-                        placeholder="Search e.g. grace, IPv6, PAN..."
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 pr-7 text-xs text-ink placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#111322] dark:text-slate-100 dark:placeholder:text-slate-500"
-                      />
-                      {searchQuery ? (
-                        <button
-                          type="button"
-                          onClick={() => onSearchChange('')}
-                          aria-label="Clear filter"
-                          className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-ink dark:hover:text-white"
-                        >
-                          ×
-                        </button>
-                      ) : null}
-                    </div>
+                {/* Sidebar reading progress header */}
+                <div className="border-b border-slate-200/80 bg-slate-50/70 px-4 py-3 dark:border-white/10 dark:bg-white/[0.025]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-display text-[11px] font-semibold uppercase tracking-[0.09em] text-slate-600 dark:text-slate-300">
+                      Legal navigation
+                    </span>
+                    <span className="rounded border border-emerald-500/35 bg-emerald-50 px-1.5 py-0.5 font-mono text-[10.5px] font-semibold text-emerald-800 num dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-300">
+                      {readPercent}% read
+                    </span>
                   </div>
-                ) : null}
+                  <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-slate-200/85 dark:bg-white/10">
+                    <div
+                      className="h-full origin-left bg-gradient-to-r from-emerald-500 to-teal-400 transition-transform duration-150 ease-out"
+                      style={{ transform: `scaleX(${scrollProgress})` }}
+                    />
+                  </div>
+                </div>
 
-                <div className="mt-4 border-t border-slate-200/80 pt-4 dark:border-white/10">
-                  <p className="px-2 font-display text-[11px] font-semibold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400">
-                    On this page ({sections.length})
+                <div className="p-4">
+                  <p className="px-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400">
+                    Legal documents
                   </p>
-                  <ul className="mt-2 max-h-[42vh] space-y-0.5 overflow-y-auto pr-1">
-                    {sections.map((sec) => {
-                      const active = currentActiveId === sec.id;
-                      return (
-                        <li key={sec.id}>
+                  <nav aria-label="Legal documents" className="mt-2 space-y-1">
+                    {LEGAL_DOCS.map((doc) => (
+                      <NavLink
+                        key={doc.to}
+                        to={doc.to}
+                        className={({ isActive }) =>
+                          cn(
+                            'group relative flex items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-xs font-medium transition-all duration-150',
+                            isActive
+                              ? 'border-emerald-500/55 bg-emerald-50/90 font-semibold text-emerald-950 shadow-sm dark:border-emerald-400/50 dark:bg-emerald-500/15 dark:text-emerald-200'
+                              : 'border-transparent text-slate-600 hover:translate-x-0.5 hover:border-slate-200/80 hover:bg-slate-50 hover:text-ink dark:text-slate-300 dark:hover:border-white/10 dark:hover:bg-white/[0.04] dark:hover:text-white',
+                          )
+                        }
+                      >
+                        {({ isActive }) => (
+                          <>
+                            <span className="flex items-center gap-2 truncate">
+                              <span
+                                aria-hidden="true"
+                                className={cn(
+                                  'h-1.5 w-1.5 shrink-0 rounded-full transition-all duration-150',
+                                  isActive
+                                    ? 'bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.75)]'
+                                    : 'bg-slate-300 group-hover:bg-emerald-400 dark:bg-slate-600',
+                                )}
+                              />
+                              <span className="truncate">{doc.label}</span>
+                            </span>
+                            <span className="shrink-0 font-mono text-[10px] opacity-75">{doc.tag}</span>
+                          </>
+                        )}
+                      </NavLink>
+                    ))}
+                  </nav>
+
+                  {onSearchChange ? (
+                    <div className="mt-4 border-t border-slate-200/80 pt-3.5 dark:border-white/10">
+                      <div className="flex items-center justify-between px-1">
+                        <label
+                          htmlFor="legal-clause-search"
+                          className="font-display text-[11px] font-semibold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400"
+                        >
+                          Filter clauses
+                        </label>
+                        {searchQuery ? (
                           <button
                             type="button"
-                            onClick={() => jumpToSection(sec.id)}
-                            className={cn(
-                              'relative flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs transition-all duration-150',
-                              active
-                                ? 'bg-slate-900 font-semibold text-white dark:bg-emerald-500/20 dark:text-emerald-200'
-                                : 'text-slate-600 hover:bg-slate-50 hover:text-ink dark:text-slate-400 dark:hover:bg-white/[0.04] dark:hover:text-slate-200',
-                            )}
+                            onClick={() => onSearchChange('')}
+                            className="font-mono text-[10.5px] font-semibold text-emerald-700 hover:underline dark:text-emerald-300"
                           >
-                            <span className="truncate">{sec.label}</span>
+                            Reset
                           </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                        ) : null}
+                      </div>
+                      <div className="relative mt-2">
+                        <input
+                          id="legal-clause-search"
+                          type="search"
+                          value={searchQuery ?? ''}
+                          onChange={(e) => onSearchChange(e.target.value)}
+                          placeholder="Search e.g. grace, IPv6, PAN..."
+                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 pr-7 text-xs text-ink transition-colors placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#111322] dark:text-slate-100 dark:placeholder:text-slate-500"
+                        />
+                        {searchQuery ? (
+                          <button
+                            type="button"
+                            onClick={() => onSearchChange('')}
+                            aria-label="Clear filter"
+                            className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-ink dark:hover:text-white"
+                          >
+                            ×
+                          </button>
+                        ) : null}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  <div className="mt-4 border-t border-slate-200/80 pt-3.5 dark:border-white/10">
+                    <div className="flex items-center justify-between px-1">
+                      <p className="font-display text-[11px] font-semibold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400">
+                        On this page
+                      </p>
+                      <span className="font-mono text-[10.5px] text-slate-400 num">{sections.length}</span>
+                    </div>
+                    <ul
+                      ref={tocListRef}
+                      className="mt-2 max-h-[36vh] space-y-1 overflow-y-auto border-l border-slate-200/90 pl-2.5 pr-1 dark:border-white/10"
+                    >
+                      {sections.map((sec) => {
+                        const active = currentActiveId === sec.id;
+                        return (
+                          <li key={sec.id}>
+                            <button
+                              type="button"
+                              data-toc-id={sec.id}
+                              onClick={() => jumpToSection(sec.id)}
+                              className={cn(
+                                'group relative flex w-full items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition-all duration-150',
+                                active
+                                  ? 'border-emerald-500/50 bg-emerald-50/90 font-semibold text-emerald-950 shadow-sm dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-200'
+                                  : 'border-transparent text-slate-600 hover:translate-x-0.5 hover:border-slate-200/75 hover:bg-slate-50 hover:text-ink dark:text-slate-400 dark:hover:border-white/10 dark:hover:bg-white/[0.04] dark:hover:text-slate-200',
+                              )}
+                            >
+                              <span
+                                aria-hidden="true"
+                                className={cn(
+                                  'h-1.5 w-1.5 shrink-0 rounded-full transition-all duration-150',
+                                  active
+                                    ? 'scale-125 bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.75)]'
+                                    : 'bg-slate-300 group-hover:bg-emerald-400 dark:bg-slate-600',
+                                )}
+                              />
+                              <span className="truncate">{sec.label}</span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+
+                  {/* Integrated quick footer actions */}
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-200/80 pt-3 dark:border-white/10">
+                    <button
+                      type="button"
+                      onClick={scrollToTop}
+                      className="rounded-md border border-slate-200/90 bg-slate-50/80 px-2.5 py-1 text-[11px] font-semibold text-slate-600 transition-colors hover:border-emerald-500/50 hover:text-ink dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-emerald-400/50 dark:hover:text-white"
+                    >
+                      Top ↑
+                    </button>
+                    <Link
+                      to={routes.getIp}
+                      className="font-mono text-[11px] font-semibold text-emerald-700 transition-colors hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300"
+                    >
+                      Get static IP →
+                    </Link>
+                  </div>
                 </div>
               </div>
             </aside>
 
             {/* Right Main Legal Content Column */}
-            <div className="min-w-0">
-              <Reveal className="space-y-4">{children}</Reveal>
-              <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 dark:border-white/10">
-                <p className="small">
-                  K&amp;I Wealth Tech Private Limited · {operationalCopy.supportEmail} ({operationalCopy.supportHoursWindow}) ·{' '}
-                  {withPlaceholder.lastUpdated()}
-                </p>
-                <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={scrollToTop}
-                    className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-500/50 hover:text-ink dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-200 dark:hover:border-emerald-400/50"
-                  >
-                    Back to top ↑
-                  </button>
-                  <ButtonLink to={routes.getIp} size="md">
-                    Get your static IP
-                  </ButtonLink>
+            <LegalActiveContext.Provider value={currentActiveId}>
+              <div className="min-w-0">
+                <Reveal className="space-y-4">{children}</Reveal>
+                <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 dark:border-white/10">
+                  <p className="small">
+                    K&amp;I Wealth Tech Private Limited · {operationalCopy.supportEmail} ({operationalCopy.supportHoursWindow}) ·{' '}
+                    {withPlaceholder.lastUpdated()}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={scrollToTop}
+                      className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-500/50 hover:text-ink dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-200 dark:hover:border-emerald-400/50"
+                    >
+                      Back to top ↑
+                    </button>
+                    <ButtonLink to={routes.getIp} size="md">
+                      Get your static IP
+                    </ButtonLink>
+                  </div>
                 </div>
               </div>
-            </div>
+            </LegalActiveContext.Provider>
           </div>
         </div>
       </section>
@@ -968,7 +1086,11 @@ export function TermsPage() {
         { label: 'Dispute seat & venue', value: 'Mumbai, India' },
       ]}
     >
-      <div className="doc-sheet p-5 sm:p-6">
+      <div className="doc-sheet group relative overflow-hidden p-5 transition-all duration-200 hover:border-emerald-500/65 hover:shadow-[0_14px_30px_-14px_rgba(16,185,129,0.16)] dark:hover:border-emerald-400/55 sm:p-6">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-100 bg-gradient-to-r from-emerald-500 via-teal-400 to-sky-400"
+        />
         <p className="body-sm text-slate-700 dark:text-slate-300">
           By registering for an account, placing an order, accepting these Terms, making payment or using any IP address provided by the Company, the Customer agrees to be legally bound by this Agreement. Where the Customer is an entity, the accepting individual represents and warrants authority to bind that entity.
         </p>
@@ -1003,10 +1125,10 @@ export function TermsPage() {
               type="button"
               onClick={() => handleJump(clause.id)}
               className={cn(
-                'rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors',
+                'rounded-lg border px-2.5 py-1 text-xs font-medium transition-all duration-150 hover:-translate-y-px',
                 selectedJumpId === clause.id
-                  ? 'border-emerald-600/60 bg-emerald-50 text-emerald-900 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-200'
-                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-800 dark:border-slate-700 dark:bg-[#111322] dark:text-slate-300 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-200',
+                  ? 'border-emerald-600/75 bg-emerald-50 text-emerald-950 shadow-sm dark:border-emerald-400/65 dark:bg-emerald-500/20 dark:text-emerald-200'
+                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800 dark:border-slate-700 dark:bg-[#111322] dark:text-slate-300 dark:hover:border-emerald-400/55 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-200',
               )}
             >
               {clause.title}
@@ -1015,21 +1137,21 @@ export function TermsPage() {
           <button
             type="button"
             onClick={() => handleJump('schedule-1')}
-            className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
+            className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 transition-all duration-150 hover:-translate-y-px hover:border-emerald-500/60 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
           >
             Schedule I · AUP
           </button>
           <button
             type="button"
             onClick={() => handleJump('schedule-2')}
-            className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
+            className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 transition-all duration-150 hover:-translate-y-px hover:border-emerald-500/60 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
           >
             Schedule II · Upstream
           </button>
           <button
             type="button"
             onClick={() => handleJump('schedule-3')}
-            className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
+            className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 transition-all duration-150 hover:-translate-y-px hover:border-emerald-500/60 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
           >
             Schedule III · Acceptance
           </button>

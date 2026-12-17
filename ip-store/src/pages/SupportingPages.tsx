@@ -290,6 +290,7 @@ export function CheckMyIpPage() {
 export function Ipv6GuidePage() {
   useDocumentMeta({ title: seo.ipv6Guide.title, description: seo.home.description });
   const [selectedMonths, setSelectedMonths] = useState<TermMonths>(1);
+  const [focusProtocol, setFocusProtocol] = useState<IpProtocol>('ipv6');
 
   const ipv6Quote = useMemo(
     () => pricingService.estimate({ protocol: 'ipv6', months: selectedMonths, quantity: 1, extraBrokers: 0 }),
@@ -304,6 +305,7 @@ export function Ipv6GuidePage() {
   return (
     <>
       <PageHeader
+        compact
         eyebrow="IPv6 guide"
         title="IPv6 (₹150/month) vs IPv4 (₹350/month)"
         intro={
@@ -314,20 +316,25 @@ export function Ipv6GuidePage() {
         }
         aside={
           <TiltCard maxTilt={3.2} float tone="dark">
-            <div className="surface-dark relative overflow-hidden rounded-2xl p-5 text-white sm:p-6">
+            <div className="surface-dark relative overflow-hidden rounded-2xl p-4 text-white sm:p-5">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400/75 to-transparent"
               />
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
-                Protocol selector guide
-              </p>
-              <dl className="mt-4 space-y-2.5 text-sm">
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
+                  Protocol selector guide
+                </p>
+                <span key={`sav-top-${selectedMonths}`} className="qb-digit-roll rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-300 num">
+                  Save {formatInr(savingsInr)}
+                </span>
+              </div>
+              <dl className="mt-3 space-y-2 text-xs sm:text-sm">
+                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
                   <dt className="text-slate-300">IPv6 monthly</dt>
                   <dd className="font-mono font-semibold text-emerald-300 num">₹150/mo + GST</dd>
                 </div>
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2.5">
+                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
                   <dt className="text-slate-300">IPv4 monthly</dt>
                   <dd className="font-mono font-semibold text-white num">₹350/mo + GST</dd>
                 </div>
@@ -341,71 +348,179 @@ export function Ipv6GuidePage() {
         }
       />
 
-      <section className="bg-fintech-mint border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
-        <div className="shell space-y-8">
-          <Reveal className="flex flex-col justify-between gap-4 border-b border-emerald-900/12 pb-6 dark:border-white/10 sm:flex-row sm:items-end">
+      <section className="bg-fintech-mint border-b border-slate-200/80 py-7 dark:border-white/10 sm:py-9">
+        <div className="shell space-y-5">
+          <Reveal className="flex flex-col justify-between gap-3 border-b border-emerald-900/12 pb-4 dark:border-white/10 lg:flex-row lg:items-end">
             <div>
               <p className="eyebrow">Cost comparison</p>
-              <h2 className="mt-1.5 h3">Compare term totals before you choose</h2>
+              <h2 className="mt-1 h3">Compare term totals before you choose</h2>
             </div>
-            <SlidingTabs
-              ariaLabel="Compare billing duration"
-              size="sm"
-              tone="light"
-              value={selectedMonths}
-              onChange={setSelectedMonths}
-              options={terms.map((t) => ({ id: t.months, label: t.label }))}
-            />
+            <div className="flex flex-wrap items-center gap-3">
+              <SlidingTabs
+                ariaLabel="Highlight protocol"
+                size="sm"
+                tone="soft"
+                value={focusProtocol}
+                onChange={setFocusProtocol}
+                options={[
+                  { id: 'ipv6', label: 'IPv6 · ₹150/mo' },
+                  { id: 'ipv4', label: 'IPv4 · ₹350/mo' },
+                ]}
+              />
+              <SlidingTabs
+                ariaLabel="Compare billing duration"
+                size="sm"
+                tone="light"
+                value={selectedMonths}
+                onChange={setSelectedMonths}
+                options={terms.map((t) => ({ id: t.months, label: t.label }))}
+              />
+            </div>
           </Reveal>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            <Reveal className="fx-card flex flex-col justify-between p-6 sm:p-7">
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="eyebrow">When to pick IPv6</span>
-                  <span key={`v6-${selectedMonths}`} className="qb-digit-roll font-mono text-sm font-bold text-emerald-700 num dark:text-emerald-300">
-                    {formatInr(ipv6Quote.subtotalInr)} + GST ({selectedMonths} mo)
-                  </span>
+          <div className="grid gap-5 md:grid-cols-2">
+            {/* IPv6 Card */}
+            <Reveal className="h-full">
+              <article
+                onMouseEnter={() => setFocusProtocol('ipv6')}
+                onClick={() => setFocusProtocol('ipv6')}
+                className={cn(
+                  'fx-card group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden p-5 transition-all duration-200 ease-out',
+                  focusProtocol === 'ipv6'
+                    ? 'border-emerald-500/75 ring-1 ring-emerald-500/30 shadow-[0_14px_34px_-14px_rgba(16,185,129,0.28)] dark:border-emerald-400/70 dark:ring-emerald-400/30'
+                    : 'hover:border-emerald-500/50 dark:hover:border-emerald-400/45',
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-500 transition-transform duration-200 ease-out',
+                    focusProtocol === 'ipv6' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
+                  )}
+                />
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="eyebrow">When to pick IPv6</span>
+                    <span key={`v6-${selectedMonths}`} className="qb-digit-roll font-mono text-sm font-bold text-emerald-700 num dark:text-emerald-300">
+                      {formatInr(ipv6Quote.subtotalInr)} + GST ({selectedMonths} mo)
+                    </span>
+                  </div>
+                  <h3 className="mt-1.5 h3">Zerodha &amp; IPv6-ready brokers</h3>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600 dark:text-slate-300">
+                    Zerodha accepts both IPv4 and IPv6 static IPs (2001:db8::x). If you trade on Zerodha and want the lowest
+                    monthly rate, IPv6 works out of the box and saves{' '}
+                    <span key={`sav-txt-${selectedMonths}`} className="qb-digit-roll inline-block font-semibold text-emerald-700 dark:text-emerald-300">
+                      {formatInr(savingsInr)} + GST
+                    </span>{' '}
+                    over {selectedMonths} month{selectedMonths > 1 ? 's' : ''}.
+                  </p>
+
+                  {/* Compact live packet path strip */}
+                  <div
+                    aria-hidden="true"
+                    className="mt-3.5 rounded-lg border border-slate-200/80 bg-slate-50/85 px-3 py-2.5 transition-colors duration-200 group-hover:border-emerald-400/50 group-hover:bg-emerald-50/40 dark:border-white/10 dark:bg-[#0D1324] dark:group-hover:border-emerald-400/40"
+                  >
+                    <div className="flex items-center justify-between gap-2 font-mono text-[10.5px]">
+                      <span className="rounded border border-slate-200 bg-white px-2 py-0.5 font-semibold text-ink dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-100">
+                        Algo
+                      </span>
+                      <svg viewBox="0 0 42 8" className="h-2 w-8 shrink-0" fill="none">
+                        <path d="M1 4h40" stroke="var(--diagram-mint-border)" strokeOpacity="0.4" strokeWidth="1.4" strokeLinecap="round" />
+                        <path d="M1 4h40" stroke="var(--diagram-emerald)" strokeWidth="1.6" strokeLinecap="round" className="packet-flow" />
+                      </svg>
+                      <span className="rounded border border-emerald-500/45 bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-800 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-300">
+                        2001:db8::x
+                      </span>
+                      <svg viewBox="0 0 42 8" className="h-2 w-8 shrink-0" fill="none">
+                        <path d="M1 4h40" stroke="var(--diagram-mint-border)" strokeOpacity="0.4" strokeWidth="1.4" strokeLinecap="round" />
+                        <path d="M1 4h40" stroke="var(--diagram-emerald)" strokeWidth="1.6" strokeLinecap="round" className="packet-flow" />
+                      </svg>
+                      <span className="rounded border border-emerald-500/35 bg-white px-2 py-0.5 font-semibold text-emerald-700 dark:border-emerald-400/30 dark:bg-white/[0.05] dark:text-emerald-300">
+                        Zerodha ✓
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <h3 className="mt-2 h3">Zerodha &amp; IPv6-ready brokers</h3>
-                <p className="mt-2.5 body-sm">
-                  Zerodha accepts both IPv4 and IPv6 static IPs (2001:db8::x). If you trade on Zerodha and want the lowest
-                  monthly rate, IPv6 works out of the box and saves {formatInr(savingsInr)} + GST over {selectedMonths} month
-                  {selectedMonths > 1 ? 's' : ''}.
-                </p>
-              </div>
-              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-5 dark:border-white/10">
-                <ButtonLink to={`${routes.getIp}/ipv6?months=${selectedMonths}`} size="md">
-                  Get IPv6 (₹150/mo + GST)
-                </ButtonLink>
-                <SmartLink to={routes.brokers} className="link-underline text-sm">
-                  Check broker support →
-                </SmartLink>
-              </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-3.5 dark:border-white/10">
+                  <ButtonLink to={`${routes.getIp}/ipv6?months=${selectedMonths}`} size="md">
+                    Get IPv6 (₹150/mo + GST)
+                  </ButtonLink>
+                  <SmartLink to={routes.brokers} className="link-underline text-sm">
+                    Check broker support →
+                  </SmartLink>
+                </div>
+              </article>
             </Reveal>
 
-            <Reveal delay={80} className="fx-card flex flex-col justify-between p-6 sm:p-7">
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="eyebrow text-slate-600 dark:text-slate-400">When to pick IPv4</span>
-                  <span key={`v4-${selectedMonths}`} className="qb-digit-roll font-mono text-sm font-bold text-ink num dark:text-slate-100">
-                    {formatInr(ipv4Quote.subtotalInr)} + GST ({selectedMonths} mo)
-                  </span>
+            {/* IPv4 Card */}
+            <Reveal delay={70} className="h-full">
+              <article
+                onMouseEnter={() => setFocusProtocol('ipv4')}
+                onClick={() => setFocusProtocol('ipv4')}
+                className={cn(
+                  'fx-card group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden p-5 transition-all duration-200 ease-out',
+                  focusProtocol === 'ipv4'
+                    ? 'border-sky-500/75 ring-1 ring-sky-500/30 shadow-[0_14px_34px_-14px_rgba(14,165,233,0.25)] dark:border-sky-400/70 dark:ring-sky-400/30'
+                    : 'hover:border-sky-500/50 dark:hover:border-sky-400/45',
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left bg-gradient-to-r from-sky-500 via-emerald-400 to-sky-500 transition-transform duration-200 ease-out',
+                    focusProtocol === 'ipv4' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
+                  )}
+                />
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="eyebrow text-slate-600 dark:text-slate-400">When to pick IPv4</span>
+                    <span key={`v4-${selectedMonths}`} className="qb-digit-roll font-mono text-sm font-bold text-ink num dark:text-slate-100">
+                      {formatInr(ipv4Quote.subtotalInr)} + GST ({selectedMonths} mo)
+                    </span>
+                  </div>
+                  <h3 className="mt-1.5 h3">All listed brokers</h3>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600 dark:text-slate-300">
+                    If your broker only accepts IPv4 whitelisting or you aren&apos;t sure yet, choose IPv4 (103.x.x.x). Note that
+                    IPv4 traffic never falls back to IPv6, and under Clause 10.6 fees are non-refundable once allotted.
+                  </p>
+
+                  {/* Compact live packet path strip */}
+                  <div
+                    aria-hidden="true"
+                    className="mt-3.5 rounded-lg border border-slate-200/80 bg-slate-50/85 px-3 py-2.5 transition-colors duration-200 group-hover:border-sky-400/50 group-hover:bg-sky-50/40 dark:border-white/10 dark:bg-[#0D1324] dark:group-hover:border-sky-400/40"
+                  >
+                    <div className="flex items-center justify-between gap-2 font-mono text-[10.5px]">
+                      <span className="rounded border border-slate-200 bg-white px-2 py-0.5 font-semibold text-ink dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-100">
+                        Algo
+                      </span>
+                      <svg viewBox="0 0 42 8" className="h-2 w-8 shrink-0" fill="none">
+                        <path d="M1 4h40" stroke="var(--diagram-sky-border)" strokeOpacity="0.4" strokeWidth="1.4" strokeLinecap="round" />
+                        <path d="M1 4h40" stroke="var(--diagram-sky-border)" strokeWidth="1.6" strokeLinecap="round" className="packet-flow" />
+                      </svg>
+                      <span className="rounded border border-sky-500/45 bg-sky-50 px-2 py-0.5 font-semibold text-sky-900 dark:border-sky-400/40 dark:bg-sky-500/15 dark:text-sky-200">
+                        103.x.x.x
+                      </span>
+                      <svg viewBox="0 0 42 8" className="h-2 w-8 shrink-0" fill="none">
+                        <path d="M1 4h40" stroke="var(--diagram-sky-border)" strokeOpacity="0.4" strokeWidth="1.4" strokeLinecap="round" />
+                        <path d="M1 4h40" stroke="var(--diagram-sky-border)" strokeWidth="1.6" strokeLinecap="round" className="packet-flow" />
+                      </svg>
+                      <span className="rounded border border-sky-500/35 bg-white px-2 py-0.5 font-semibold text-sky-800 dark:border-sky-400/30 dark:bg-white/[0.05] dark:text-sky-200">
+                        All Brokers ✓
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <h3 className="mt-2 h3">All listed brokers</h3>
-                <p className="mt-2.5 body-sm">
-                  If your broker only accepts IPv4 whitelisting or you aren&apos;t sure yet, choose IPv4 (103.x.x.x). Note that
-                  IPv4 traffic never falls back to IPv6, and under Clause 10.6 fees are non-refundable once allotted.
-                </p>
-              </div>
-              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-5 dark:border-white/10">
-                <ButtonLink to={`${routes.getIp}/ipv4?months=${selectedMonths}`} variant="outline" size="md">
-                  Get IPv4 (₹350/mo + GST)
-                </ButtonLink>
-                <SmartLink to={`${routes.terms}#clause-10`} className="link-underline text-sm">
-                  Read Clause 10.6 →
-                </SmartLink>
-              </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-3.5 dark:border-white/10">
+                  <ButtonLink to={`${routes.getIp}/ipv4?months=${selectedMonths}`} variant="outline" size="md">
+                    Get IPv4 (₹350/mo + GST)
+                  </ButtonLink>
+                  <SmartLink to={`${routes.terms}#clause-10`} className="link-underline text-sm">
+                    Read Clause 10.6 →
+                  </SmartLink>
+                </div>
+              </article>
             </Reveal>
           </div>
         </div>
