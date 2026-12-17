@@ -166,7 +166,7 @@ export function ReliabilityPage() {
         </Reveal>
       </section>
 
-      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
+      <section id="reliable" className="bg-fintech-warm scroll-mt-[84px] border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
         <div className="shell">
           <Reveal>
             <p className="eyebrow">Failure safeguards</p>
@@ -175,12 +175,12 @@ export function ReliabilityPage() {
             </h2>
           </Reveal>
 
-          <Reveal className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-            {/* Left interactive 5-safeguard selector */}
+          <Reveal className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+            {/* Left interactive 5-safeguard selector — clean hairline rows with sliding left accent bar */}
             <div
               role="tablist"
               aria-label="Select reliability safeguard"
-              className="grid gap-3"
+              className="divide-y divide-slate-200/90 border-y border-slate-200/90 dark:divide-white/10 dark:border-white/10"
             >
               {reliabilityPage.reliability.items.map((item, index) => {
                 const selected = index === activeSafeguard;
@@ -192,22 +192,31 @@ export function ReliabilityPage() {
                     aria-selected={selected}
                     onClick={() => setActiveSafeguard(index)}
                     className={cn(
-                      'group fx-card flex items-center justify-between gap-4 bg-white p-5 text-left transition-all duration-200 ease-spring dark:bg-[#0D1628]',
+                      'group relative flex w-full items-center justify-between gap-4 px-4 py-4.5 text-left transition-colors duration-100 ease-out sm:px-5',
                       selected
-                        ? 'border-emerald-600 bg-gradient-to-r from-[#ECFDF5] via-[#EEF2FF]/45 to-white ring-2 ring-emerald-500/35 dark:border-emerald-400 dark:from-emerald-950/60 dark:via-[#0D1628] dark:to-[#0D1628] dark:ring-emerald-400/35'
-                        : 'hover:border-emerald-500/40 dark:hover:border-emerald-400/40',
+                        ? 'bg-white/95 dark:bg-[#171A2E]'
+                        : 'hover:bg-white/65 dark:hover:bg-white/[0.03]',
                     )}
                   >
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'absolute inset-y-2.5 left-0 w-[3px] rounded-full transition-[opacity,transform] duration-120 ease-out',
+                        selected
+                          ? 'scale-y-100 bg-emerald-600 opacity-100 dark:bg-emerald-400'
+                          : 'scale-y-75 bg-slate-400/50 opacity-0 group-hover:opacity-60',
+                      )}
+                    />
                     <div className="flex min-w-0 items-center gap-3.5">
                       <span
                         className={cn(
-                          'grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition-colors duration-200 ease-smooth',
+                          'grid h-9 w-9 shrink-0 place-items-center rounded-xl border transition-colors duration-120 ease-out',
                           selected
                             ? 'border-emerald-600 bg-emerald-600 text-white'
-                            : 'border-emerald-200 bg-[#ECFDF5] text-emerald-700 group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300',
+                            : 'border-slate-200 bg-white text-emerald-700 group-hover:border-slate-300 dark:border-white/15 dark:bg-[#171A2E] dark:text-emerald-300',
                         )}
                       >
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                           <path
                             d={reliabilityIcons[index] ?? reliabilityIcons[0]}
                             stroke="currentColor"
@@ -217,7 +226,12 @@ export function ReliabilityPage() {
                           />
                         </svg>
                       </span>
-                      <span className="font-display text-[15.5px] font-semibold leading-snug text-ink dark:text-slate-100">
+                      <span
+                        className={cn(
+                          'font-display text-[15.5px] font-semibold leading-snug transition-colors duration-100',
+                          selected ? 'text-ink dark:text-white' : 'text-slate-700 group-hover:text-ink dark:text-slate-200 dark:group-hover:text-white',
+                        )}
+                      >
                         {item.title}
                       </span>
                     </div>
@@ -307,37 +321,49 @@ export function ReliabilityPage() {
         </div>
       </section>
 
-      <section className="bg-fintech-mint py-14 sm:py-16">
+      <section id="secure" className="bg-fintech-mint scroll-mt-[84px] py-14 sm:py-16">
         <div className="shell">
           <Reveal>
-            <h2 className="max-w-3xl h2">{reliabilityPage.security.title}</h2>
+            <p className="eyebrow">Security controls</p>
+            <h2 className="mt-2 max-w-3xl h2">{reliabilityPage.security.title}</h2>
           </Reveal>
 
-          <Reveal className="reveal-stagger mt-8 grid items-stretch gap-4 md:grid-cols-2">
+          <Reveal className="reveal-stagger mt-8 grid grid-cols-1 border-t border-emerald-900/12 dark:border-white/10 md:grid-cols-2">
             {reliabilityPage.security.items.map((item, index) => (
-              <TiltCard key={item.title} maxTilt={3} className="h-full">
-                <article className="group fx-card flex h-full flex-col justify-between p-6">
-                  <div>
-                    <div className="flex items-center gap-3">
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-emerald-200 bg-[#ECFDF5] text-emerald-700 transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300">
-                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                          <path
-                            d="M8 1.8 13.2 4v4.1c0 3-2.2 5.1-5.2 6.1-3-1-5.2-3.1-5.2-6.1V4L8 1.8Z"
-                            stroke="currentColor"
-                            strokeWidth="1.4"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </span>
-                      <h3 className="h4">{item.title}</h3>
-                    </div>
-                    <p className="mt-3 body-sm">{item.body}</p>
-                  </div>
-                  <span className="mt-4 block border-t border-slate-100 pt-3 font-mono text-xs text-slate-500 dark:border-white/10 dark:text-slate-400 num">
-                    {String(index + 1).padStart(2, '0')} / 07
+              <article
+                key={item.title}
+                className={cn(
+                  'group relative flex flex-col justify-between border-b border-emerald-900/12 px-2 py-6 transition-colors duration-120 ease-out hover:bg-white/60 dark:border-white/10 dark:hover:bg-white/[0.03] sm:px-5',
+                  index % 2 === 0 && 'md:border-r md:pr-8',
+                  index % 2 === 1 && 'md:pl-8',
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-4 left-0 w-[3px] rounded-full bg-emerald-600/75 opacity-0 transition-opacity duration-120 ease-out group-hover:opacity-100 dark:bg-emerald-400/80"
+                />
+                <div className="flex items-start gap-4">
+                  <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-emerald-900/12 bg-white text-emerald-700 transition-colors duration-120 group-hover:border-slate-300 group-hover:text-emerald-800 dark:border-white/15 dark:bg-[#171A2E] dark:text-emerald-300">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M8 1.8 13.2 4v4.1c0 3-2.2 5.1-5.2 6.1-3-1-5.2-3.1-5.2-6.1V4L8 1.8Z"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                   </span>
-                </article>
-              </TiltCard>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h3 className="h4 text-ink dark:text-slate-100">{item.title}</h3>
+                      <span className="shrink-0 font-mono text-xs font-medium text-slate-400 dark:text-slate-500 num">
+                        {String(index + 1).padStart(2, '0')} / 07
+                      </span>
+                    </div>
+                    <p className="mt-2 body-sm">{item.body}</p>
+                  </div>
+                </div>
+              </article>
             ))}
           </Reveal>
         </div>

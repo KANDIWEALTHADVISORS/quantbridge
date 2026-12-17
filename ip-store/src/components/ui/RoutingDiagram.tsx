@@ -24,7 +24,7 @@ export function RoutingDiagram({
           'relative w-full min-w-0 overflow-hidden rounded-2xl p-4 sm:p-7',
           isDark
             ? 'surface-dark bg-fintech-grid-dark text-white'
-            : 'fx-card bg-white dark:bg-[#0D1628]',
+            : 'fx-card bg-white dark:bg-[#171A2E]',
         )}
       >
         <div
@@ -61,7 +61,7 @@ export function RoutingDiagram({
             onClick={() => setActiveNode(0)}
             aria-pressed={activeNode === 0}
             className={cn(
-              'flex min-w-0 flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-300 ease-smooth',
+              'flex min-w-0 flex-col justify-between rounded-2xl border p-5 text-left transition-[background-color,border-color,box-shadow] duration-120 ease-out',
               isDark
                 ? activeNode === 0
                   ? 'border-emerald-400/60 bg-white/[0.08] ring-1 ring-emerald-400/25'
@@ -123,6 +123,7 @@ export function RoutingDiagram({
               <path d="M2 8h48" stroke={isDark ? 'rgba(148,163,184,0.35)' : '#CBD5E1'} strokeWidth="1.6" strokeLinecap="round" />
               <path d="M2 8h48" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
               <circle cx="4" cy="8" r="2.8" fill="#10B981" className="packet-pulse-x" />
+              <circle cx="4" cy="8" r="2.2" fill="#6EE7B7" className="packet-pulse-x packet-pulse-delay" />
               <path d="m47.5 4.5 4.5 3.5-4.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <svg
@@ -146,7 +147,7 @@ export function RoutingDiagram({
             onClick={() => setActiveNode(1)}
             aria-pressed={activeNode === 1}
             className={cn(
-              'relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5 text-left text-white transition-all duration-300 ease-smooth',
+              'relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5 text-left text-white transition-[background-color,border-color,box-shadow] duration-120 ease-out',
               isDark
                 ? 'border border-emerald-400/40 bg-[#05070D]/80'
                 : 'surface-dark',
@@ -187,7 +188,8 @@ export function RoutingDiagram({
             >
               <path d="M2 8h48" stroke={isDark ? 'rgba(52,211,153,0.35)' : '#A7F3D0'} strokeWidth="1.6" strokeLinecap="round" />
               <path d="M2 8h48" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
-              <circle cx="4" cy="8" r="2.8" fill="#10B981" className="packet-pulse-x packet-pulse-delay" />
+              <circle cx="4" cy="8" r="2.8" fill="#10B981" className="packet-pulse-x" />
+              <circle cx="4" cy="8" r="2.2" fill="#6EE7B7" className="packet-pulse-x packet-pulse-delay" />
               <path d="m47.5 4.5 4.5 3.5-4.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <svg
@@ -211,7 +213,7 @@ export function RoutingDiagram({
             onClick={() => setActiveNode(2)}
             aria-pressed={activeNode === 2}
             className={cn(
-              'flex min-w-0 flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-300 ease-smooth',
+              'flex min-w-0 flex-col justify-between rounded-2xl border p-5 text-left transition-[background-color,border-color,box-shadow] duration-120 ease-out',
               isDark
                 ? activeNode === 2
                   ? 'border-emerald-400/60 bg-white/[0.08] ring-1 ring-emerald-400/25'

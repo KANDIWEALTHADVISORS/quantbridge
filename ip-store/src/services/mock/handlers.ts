@@ -235,7 +235,7 @@ export async function handleMockRequest<T>(req: ApiRequest): Promise<T> {
         new Date(subscription.lastBrokerChangedAt).toDateString() === new Date().toDateString();
       if (sameDay) {
         throw new ApiError(
-          "You've already changed a broker on this IP today. You can change it again after [time].",
+          "You've already changed a broker on this IP today. You can change it again after midnight IST.",
           429,
           'daily_limit',
         );

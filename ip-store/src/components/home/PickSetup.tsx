@@ -339,7 +339,7 @@ export function PickSetup() {
                   className={cn(
                     'relative transition-colors duration-200 ease-smooth',
                     active
-                      ? 'bg-white/90 dark:bg-[#0D1628]/95'
+                      ? 'bg-white/90 dark:bg-[#171A2E]/95'
                       : 'hover:bg-white/55 dark:hover:bg-white/[0.04]',
                   )}
                 >
@@ -393,11 +393,11 @@ export function PickSetup() {
           </div>
 
           {/* Right animated UI Stage Frame */}
-          <TiltCard maxTilt={3.2} float tone="dark" className="h-full w-full min-w-0">
+          <TiltCard maxTilt={3.2} float sheen tone="dark" className="h-full w-full min-w-0">
             <div
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
-              className="surface-dark relative h-full min-w-0 overflow-hidden rounded-2xl p-5 text-white sm:p-7"
+              className="surface-dark fx-highlight-glow relative h-full min-w-0 overflow-hidden rounded-2xl p-5 text-white sm:p-7"
             >
               <div
                 aria-hidden="true"

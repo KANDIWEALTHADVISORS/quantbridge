@@ -393,7 +393,7 @@ export function DashboardPage() {
                       event.target.checked ? filteredSubscriptions.map((s) => s.id) : [],
                     )
                   }
-                  className="h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#0B1324]"
+                  className="h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#111322]"
                 />
                 {selected.length > 0 ? `${selected.length} selected` : 'Select all'}
               </label>
@@ -440,7 +440,7 @@ export function DashboardPage() {
               <div className="hidden lg:block">
                 <table className="w-full text-left text-[14.5px]">
                   <thead>
-                    <tr className="border-b border-line bg-paper/70 dark:border-slate-800 dark:bg-[#0B1324]/80">
+                    <tr className="border-b border-line bg-paper/70 dark:border-slate-800 dark:bg-[#111322]/80">
                       <th className="w-10 px-4 py-2.5" />
                       {[
                         dashboardCopy.columns.ip,
@@ -479,7 +479,7 @@ export function DashboardPage() {
                               )
                             }
                             aria-label={`Select ${subscription.ip}`}
-                            className="h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#0B1324]"
+                            className="h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#111322]"
                           />
                         </td>
                         <td className="px-3 py-3 align-top">
@@ -542,7 +542,7 @@ export function DashboardPage() {
                             )
                           }
                           aria-label={`Select ${subscription.ip}`}
-                          className="mt-1 h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#0B1324]"
+                          className="mt-1 h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#111322]"
                         />
                         <div>
                           <div className="flex items-center gap-1">
@@ -663,7 +663,7 @@ export function DashboardPage() {
           <div className="invoice-paper mt-5 rounded-2xl border border-slate-200 p-5 shadow-md fade-in">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3.5">
               <div className="flex items-center gap-3">
-                <Logo tone="dark" size="sm" decorative />
+                <Logo tone="light" size="sm" decorative />
                 <span className="hidden font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700 sm:inline">
                   {brand.tagline}
                 </span>
@@ -745,7 +745,7 @@ export function DashboardPage() {
         }
       >
         <div className="space-y-4">
-          <div className="inline-flex rounded-lg border border-line bg-paper p-1 dark:border-slate-700 dark:bg-[#0B1324]">
+          <div className="inline-flex rounded-lg border border-line bg-paper p-1 dark:border-slate-700 dark:bg-[#111322]">
             {(['add', 'switch'] as const).map((mode) => (
               <button
                 key={mode}

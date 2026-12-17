@@ -185,7 +185,14 @@ export function SetupGuidesPage() {
   const [toolModeFlipped, setToolModeFlipped] = useState(false);
   const [hoveredGuideId, setHoveredGuideId] = useState<string | null>(null);
   const [activeCodeId, setActiveCodeId] = useState<string>(codeExamples[0].id);
+  const [copiedIp, setCopiedIp] = useState(false);
   const helpBot = useHelpBot();
+
+  const handleCopyStaticIp = () => {
+    navigator.clipboard?.writeText('103.x.x.x').catch(() => {});
+    setCopiedIp(true);
+    window.setTimeout(() => setCopiedIp(false), 1800);
+  };
 
   const selectedSnippet = codeExamples.find((c) => c.id === activeCodeId) ?? codeExamples[0];
 
@@ -295,63 +302,180 @@ export function SetupGuidesPage() {
                 const passed = index < activeStepIndex;
                 return (
                   <li key={step.title} className="h-full">
-                    <button
-                      type="button"
-                      onClick={() => setActiveStepIndex(index)}
-                      aria-pressed={selected}
+                    <div
                       className={cn(
-                        'group fx-card relative flex h-full w-full flex-col justify-between bg-white p-6 text-left transition-all duration-200 ease-smooth dark:bg-[#0D1628]',
+                        'group relative flex h-full min-h-[268px] w-full flex-col justify-between overflow-hidden rounded-2xl border p-6 text-left transition-[background-color,border-color,box-shadow] duration-150 ease-out focus-within:ring-2 focus-within:ring-emerald-500/40',
                         selected
-                          ? 'border-emerald-600 bg-gradient-to-br from-[#ECFDF5] via-[#EEF2FF]/45 to-white ring-2 ring-emerald-500/35 dark:border-emerald-400 dark:from-emerald-950/60 dark:via-[#0D1628] dark:to-[#0D1628] dark:ring-emerald-400/35'
+                          ? 'border-emerald-500/75 bg-white shadow-sm ring-2 ring-emerald-500/20 dark:border-emerald-400/65 dark:bg-[#171A2E] dark:ring-emerald-400/25'
                           : passed
-                            ? 'border-emerald-300/80 bg-white hover:border-emerald-500/50 dark:border-emerald-400/35 dark:bg-[#0D1628] dark:hover:border-emerald-400/60'
-                            : 'bg-white hover:border-emerald-500/40 dark:bg-[#0D1628] dark:hover:border-emerald-400/45',
+                            ? 'border-emerald-300/75 bg-white hover:border-emerald-500/50 dark:border-emerald-400/30 dark:bg-[#171A2E] dark:hover:border-emerald-400/45'
+                            : 'border-slate-200/85 bg-white hover:border-emerald-500/50 dark:border-white/10 dark:bg-[#171A2E] dark:hover:border-emerald-400/45',
                       )}
                     >
-                      <div>
-                        <div className="flex items-center justify-between gap-3">
-                          <span
-                            className={cn(
-                              'grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition-colors duration-200 ease-smooth',
-                              selected
-                                ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-600/25'
-                                : passed
-                                  ? 'border-emerald-300 bg-[#ECFDF5] text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300'
-                                  : 'border-emerald-200 bg-[#ECFDF5] text-emerald-700 group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300',
-                            )}
-                          >
-                            <TimelineIcon index={index} />
-                          </span>
-                          <div className="flex items-center gap-1.5 font-mono text-xs font-semibold num">
-                            <span className={cn(selected || passed ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-400 dark:text-slate-500')}>
-                              {String(index + 1).padStart(2, '0')}
+                      <button
+                        type="button"
+                        onClick={() => setActiveStepIndex(index)}
+                        aria-pressed={selected}
+                        className="relative z-10 flex h-full w-full flex-col justify-between text-left focus:outline-none"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-3">
+                            <span
+                              className={cn(
+                                'grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition-colors duration-150 ease-out',
+                                selected
+                                  ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-600/25 dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950'
+                                  : passed
+                                    ? 'border-emerald-300 bg-[#ECFDF5] text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                    : 'border-emerald-200 bg-[#ECFDF5] text-emerald-700 group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300',
+                              )}
+                            >
+                              <TimelineIcon index={index} />
                             </span>
-                            {index < howItWorks.steps.length - 1 ? (
+                            <div className="flex items-center gap-1.5 font-mono text-xs font-semibold num">
                               <span
-                                aria-hidden="true"
                                 className={cn(
-                                  'hidden lg:inline',
-                                  passed || selected ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-300 dark:text-slate-600',
+                                  selected
+                                    ? 'text-emerald-700 dark:text-emerald-300'
+                                    : passed
+                                      ? 'text-emerald-700 dark:text-emerald-300'
+                                      : 'text-slate-400 dark:text-slate-500',
                                 )}
                               >
-                                →
+                                {String(index + 1).padStart(2, '0')}
                               </span>
-                            ) : null}
+                              {index < howItWorks.steps.length - 1 ? (
+                                <span
+                                  aria-hidden="true"
+                                  className={cn(
+                                    'hidden lg:inline',
+                                    selected
+                                      ? 'text-emerald-600 dark:text-emerald-300'
+                                      : passed
+                                        ? 'text-emerald-600 dark:text-emerald-400'
+                                        : 'text-slate-300 dark:text-slate-600',
+                                  )}
+                                >
+                                  →
+                                </span>
+                              ) : null}
+                            </div>
                           </div>
+                          <h3 className="h4 mt-4">{step.title}</h3>
+                          <p className="body-sm mt-2">{step.body}</p>
                         </div>
-                        <h3 className="h4 mt-4">{step.title}</h3>
-                        <p className="body-sm mt-2">{step.body}</p>
-                      </div>
 
-                      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-[11px] dark:border-white/10">
-                        <span className={cn(selected ? 'font-semibold text-emerald-700 dark:text-emerald-300' : 'text-slate-400 dark:text-slate-500')}>
-                          {selected ? 'Active step' : passed ? 'Completed' : `Step ${index + 1}`}
-                        </span>
-                        <span aria-hidden="true" className={cn(selected ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-300 dark:text-slate-600')}>
-                          {selected ? '●' : passed ? '✓' : '○'}
-                        </span>
+                        <div
+                          className={cn(
+                            'mt-4 flex items-center justify-between border-t pt-3 font-mono text-[11px]',
+                            selected ? 'border-emerald-200/80 dark:border-emerald-400/25' : 'border-slate-100 dark:border-white/10',
+                          )}
+                        >
+                          <span
+                            className={cn(
+                              selected
+                                ? 'font-semibold text-emerald-700 dark:text-emerald-300'
+                                : passed
+                                  ? 'text-emerald-700 dark:text-emerald-300'
+                                  : 'text-slate-400 dark:text-slate-500',
+                            )}
+                          >
+                            {selected ? 'Active step' : passed ? 'Completed' : `Step ${index + 1}`}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className={cn(
+                              selected
+                                ? 'text-emerald-600 dark:text-emerald-300'
+                                : passed
+                                  ? 'text-emerald-600 dark:text-emerald-400'
+                                  : 'text-slate-300 dark:text-slate-600',
+                            )}
+                          >
+                            {selected ? '●' : passed ? '✓' : '○'}
+                          </span>
+                        </div>
+                      </button>
+
+                      {/* Contained sliding forest-green / dark overlay panel inside card on hover or focus */}
+                      <div
+                        className={cn(
+                          'pointer-events-none absolute inset-x-0 bottom-0 top-[76px] z-20 flex translate-y-full flex-col justify-between border-t px-5 py-4 text-white opacity-0 transition-[transform,opacity] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100',
+                          selected
+                            ? 'border-emerald-400/45 bg-[#102820]'
+                            : 'border-emerald-400/30 bg-[#111322]',
+                        )}
+                      >
+                        <div>
+                          <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-emerald-300">
+                            {index === 0
+                              ? 'Step 01 · ~45 sec'
+                              : index === 1
+                                ? 'Step 02 · Protocol'
+                                : index === 2
+                                  ? 'Step 03 · Checkout'
+                                  : 'Step 04 · Whitelist'}
+                          </p>
+                          <p className="mt-1.5 font-display text-[15px] font-semibold leading-snug text-white">
+                            {index === 0
+                              ? 'Google or Email OTP'
+                              : index === 1
+                                ? 'IPv4 (₹350/mo) or IPv6 (₹150/mo)'
+                                : index === 2
+                                  ? 'UPI, Card or Net Banking'
+                                  : 'Paste IP in broker API settings'}
+                          </p>
+                          <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-200">
+                            {index === 0
+                              ? 'No broker passwords or trading credentials required.'
+                              : index === 1
+                                ? '1, 3, 6 or 12 months · First broker included.'
+                                : index === 2
+                                  ? 'IP, port, username and password appear immediately.'
+                                  : 'Route orders through your single-user exit IP.'}
+                          </p>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-2 border-t border-white/15 pt-2.5 font-mono text-[11px]">
+                          {index === 0 ? (
+                            <>
+                              <span className="text-slate-300">Email &amp; mobile</span>
+                              <span className="font-semibold text-emerald-300">OTP verified ✓</span>
+                            </>
+                          ) : null}
+
+                          {index === 1 ? (
+                            <>
+                              <span className="text-slate-300">Zerodha · Dhan +</span>
+                              <span className="font-semibold text-emerald-300">1 IP = 1 broker</span>
+                            </>
+                          ) : null}
+
+                          {index === 2 ? (
+                            <>
+                              <span className="text-slate-300">Optional GSTIN</span>
+                              <span className="font-semibold text-emerald-300">GST receipt ✓</span>
+                            </>
+                          ) : null}
+
+                          {index === 3 ? (
+                            <>
+                              <div className="flex items-center gap-2">
+                                <span className="font-semibold text-white">103.x.x.x</span>
+                                <button
+                                  type="button"
+                                  onClick={handleCopyStaticIp}
+                                  className="pointer-events-auto rounded border border-white/25 bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-white transition-colors duration-150 hover:bg-white/20"
+                                >
+                                  {copiedIp ? 'Copied ✓' : 'Copy'}
+                                </button>
+                              </div>
+                              <span className="font-semibold text-emerald-300">Whitelisted</span>
+                            </>
+                          ) : null}
+                        </div>
                       </div>
-                    </button>
+                    </div>
                   </li>
                 );
               })}
@@ -361,7 +485,7 @@ export function SetupGuidesPage() {
           {/* Split Visual-Left (Interactive Stacked Cards) / Live Dynamic Dark Console Preview Right */}
           <Reveal
             delay={90}
-            className="fx-card mt-10 grid grid-cols-1 items-center gap-8 bg-white p-4 dark:bg-[#0D1628] sm:p-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]"
+            className="doc-sheet mt-10 grid grid-cols-1 items-center gap-8 bg-white p-4 dark:bg-[#171A2E] sm:p-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]"
           >
             <div className="min-w-0">
               <StackedCardDeck
@@ -445,7 +569,7 @@ export function SetupGuidesPage() {
               <FlipCard3D
                 flipped={toolModeFlipped}
                 front={
-                  <div className="fx-card flex h-full w-full min-w-0 flex-col justify-between bg-white p-5 dark:bg-[#0D1628] sm:p-6">
+                  <div className="fx-card flex h-full w-full min-w-0 flex-col justify-between bg-white p-5 dark:bg-[#171A2E] sm:p-6">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-start justify-between gap-2.5">
                         <p className="eyebrow">Code &amp; tools</p>
@@ -502,7 +626,7 @@ export function SetupGuidesPage() {
                     'rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition-colors',
                     activeCodeId === snippet.id
                       ? 'border-emerald-600 bg-emerald-600 text-white'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-white/15 dark:bg-[#0D1628] dark:text-slate-200 dark:hover:border-white/30',
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-200 dark:hover:border-white/30',
                   )}
                 >
                   {snippet.label}
@@ -517,7 +641,7 @@ export function SetupGuidesPage() {
             />
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="fx-card bg-white p-5 dark:bg-[#0D1628]">
+              <div className="doc-sheet bg-white p-5 dark:bg-[#171A2E]">
                 <p className="eyebrow text-emerald-700 dark:text-emerald-400">Test your setup</p>
                 <p className="mt-1.5 text-sm font-medium text-ink dark:text-slate-100">
                   Confirm traffic exits through your static IP before placing a live order:
@@ -530,7 +654,7 @@ export function SetupGuidesPage() {
                 </p>
               </div>
 
-              <div className="fx-card bg-white p-5 dark:bg-[#0D1628]">
+              <div className="doc-sheet bg-white p-5 dark:bg-[#171A2E]">
                 <p className="eyebrow text-slate-600 dark:text-slate-400">Troubleshooting</p>
                 <table className="mt-2 w-full text-left text-xs">
                   <thead>
@@ -603,17 +727,18 @@ export function SetupGuidesPage() {
                           key={`${copyIdx}-${item.id}`}
                           id={copyIdx === 0 ? item.id : undefined}
                           onMouseEnter={() => setHoveredGuideId(item.id)}
+                          onMouseLeave={() => setHoveredGuideId(null)}
                           onFocus={() => setHoveredGuideId(item.id)}
                           onBlur={() => setHoveredGuideId(null)}
                           className={cn(
-                            'group flex w-[300px] shrink-0 scroll-mt-[88px] flex-col justify-between rounded-2xl border p-6 text-left transition-all duration-300 ease-smooth sm:w-[335px]',
+                            'group flex w-[300px] shrink-0 scroll-mt-[88px] flex-col justify-between rounded-2xl border p-6 text-left transition-[background-color,border-color,color,opacity,box-shadow,transform] duration-150 ease-out sm:w-[335px]',
                             isHovered
-                              ? 'z-10 -translate-y-1.5 scale-[1.03] border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
+                              ? 'z-10 -translate-y-1 border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
                               : hasHover
-                                ? 'scale-[0.97] border-slate-200/60 bg-white/60 opacity-40 grayscale-[35%] shadow-none dark:border-white/10 dark:bg-[#0D1628]/50'
+                                ? 'border-slate-200/70 bg-white/75 opacity-60 dark:border-white/10 dark:bg-[#171A2E]/65'
                                 : active
-                                  ? 'border-emerald-500/60 bg-white/90 opacity-95 shadow-sm ring-2 ring-emerald-500/20 dark:border-emerald-400/60 dark:bg-[#0D1628]'
-                                  : 'border-slate-200/75 bg-white/75 opacity-80 shadow-xs dark:border-white/10 dark:bg-[#0D1628]/85',
+                                  ? 'border-emerald-500/60 bg-white opacity-100 shadow-sm ring-2 ring-emerald-500/20 dark:border-emerald-400/60 dark:bg-[#171A2E]'
+                                  : 'border-slate-200/80 bg-white shadow-xs dark:border-white/10 dark:bg-[#171A2E]',
                           )}
                         >
                           <div>
@@ -623,13 +748,13 @@ export function SetupGuidesPage() {
                                   id={item.id}
                                   size="md"
                                   className={cn(
-                                    'transition-transform duration-300',
-                                    isHovered && 'scale-105 shadow-md',
+                                    'transition-shadow duration-150',
+                                    isHovered && 'shadow-md',
                                   )}
                                 />
                                 <h3
                                   className={cn(
-                                    'truncate font-display text-[17px] font-semibold transition-colors duration-300',
+                                    'truncate font-display text-[17px] font-semibold transition-colors duration-150',
                                     isHovered ? 'text-white' : 'text-ink dark:text-slate-100',
                                   )}
                                 >
@@ -698,10 +823,10 @@ export function SetupGuidesPage() {
                     onMouseEnter={() => setHoveredGuideId(item.id)}
                     onMouseLeave={() => setHoveredGuideId(null)}
                     className={cn(
-                      'group flex flex-col justify-between rounded-2xl border p-6 text-left transition-all duration-300 ease-smooth',
+                      'group flex flex-col justify-between rounded-2xl border p-6 text-left transition-[background-color,border-color,color,opacity,box-shadow,transform] duration-150 ease-out',
                       isHovered
-                        ? '-translate-y-1.5 scale-[1.02] border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
-                        : 'border-slate-200/80 bg-white/80 opacity-85 shadow-xs dark:border-white/10 dark:bg-[#0D1628]/85',
+                        ? '-translate-y-1 border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
+                        : 'border-slate-200/80 bg-white shadow-xs dark:border-white/10 dark:bg-[#171A2E]',
                     )}
                   >
                     <div>

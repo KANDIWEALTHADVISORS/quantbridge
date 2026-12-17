@@ -13,7 +13,7 @@ export function Footer() {
       <div className="shell relative pb-20 pt-14 sm:pt-16 md:pb-16">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(4,minmax(0,1fr))]">
           <div className="min-w-0 max-w-sm">
-            <Logo tone="light" showTagline />
+            <Logo tone="dark" showTagline />
             <p className="mt-5 text-[15px] leading-relaxed text-slate-300">{brand.brandLine}</p>
             <p className="mt-3 text-xs font-medium text-emerald-300/90">
               Dedicated Static IP Proxy Infrastructure · Mumbai, India

@@ -22,7 +22,7 @@ export function FaqPreview() {
               <button
                 type="button"
                 onClick={() => helpBot.open()}
-                className="rounded-lg border border-emerald-600/30 bg-white px-3.5 py-1.5 text-sm font-semibold text-emerald-800 shadow-xs transition-colors hover:border-emerald-600 hover:bg-emerald-50 dark:border-emerald-400/35 dark:bg-[#0D1628] dark:text-emerald-300 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-500/15"
+                className="rounded-lg border border-emerald-600/30 bg-white px-3.5 py-1.5 text-sm font-semibold text-emerald-800 shadow-xs transition-colors hover:border-emerald-600 hover:bg-emerald-50 dark:border-emerald-400/35 dark:bg-[#171A2E] dark:text-emerald-300 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-500/15"
               >
                 Ask Help Bot
               </button>

@@ -20,7 +20,7 @@ export function LoginPage() {
   const [params] = useSearchParams();
   const redirect = params.get('redirect') ?? routes.dashboard;
   const referralCode = params.get('ref') ?? '';
-  const inviterName = params.get('from') ?? '[Name]';
+  const inviterName = params.get('from') ?? 'A friend';
 
   const [email, setEmail] = useState('');
   const [otpSent, setOtpSent] = useState(false);
@@ -141,7 +141,7 @@ export function LoginPage() {
                       type="checkbox"
                       checked={acceptedTerms}
                       onChange={(e) => setAcceptedTerms(e.target.checked)}
-                      className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25 dark:border-slate-600 dark:bg-[#0B1324]"
+                      className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25 dark:border-slate-600 dark:bg-[#111322]"
                     />
                     <span>
                       I accept the{' '}
@@ -230,6 +230,11 @@ export function LoginPage() {
               )}
             </div>
           </TiltCard>
+
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 pt-5 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
+            <span className="font-mono">K&amp;I Wealth Tech Private Limited</span>
+            <span className="font-display font-semibold uppercase tracking-[0.09em]">COMPLIANT. RELIABLE. SECURE. FAST.</span>
+          </div>
         </Reveal>
       </div>
     </section>

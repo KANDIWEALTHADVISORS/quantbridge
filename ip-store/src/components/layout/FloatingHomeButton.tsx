@@ -26,11 +26,11 @@ export function FloatingHomeButton() {
         onClick={handleClick}
         aria-label="Go to QuantBridge Home page"
         title="QuantBridge Home"
-        className="group fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-1.5 rounded-2xl border border-slate-200/95 bg-white/95 px-2.5 py-3 text-slate-800 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.14)] backdrop-blur-xl transition-all duration-200 ease-smooth hover:-translate-x-0.5 hover:border-emerald-500/60 hover:text-emerald-800 dark:border-white/15 dark:bg-[#0D1628]/95 dark:text-slate-100 dark:shadow-[0_12px_30px_-8px_rgba(0,0,0,0.75)] dark:hover:border-emerald-400/60 dark:hover:text-emerald-300 md:flex"
+        className="group fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-1.5 rounded-2xl border border-slate-200/95 bg-white/95 px-2.5 py-3 text-slate-800 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.14)] backdrop-blur-xl transition-all duration-200 ease-smooth hover:-translate-x-0.5 hover:border-emerald-500/60 hover:text-emerald-800 dark:border-white/15 dark:bg-[#171A2E]/95 dark:text-slate-100 dark:shadow-[0_12px_30px_-8px_rgba(0,0,0,0.75)] dark:hover:border-emerald-400/60 dark:hover:text-emerald-300 md:flex"
       >
         <span
           aria-hidden="true"
-          className="grid h-8 w-8 place-items-center rounded-xl bg-ink text-emerald-400 transition-transform duration-200 ease-spring group-hover:scale-105 dark:bg-emerald-500/20 dark:text-emerald-300"
+          className="grid h-8 w-8 place-items-center rounded-xl bg-ink text-emerald-400 transition-colors duration-150 dark:bg-emerald-500/20 dark:text-emerald-300"
         >
           <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
             <path
@@ -51,7 +51,7 @@ export function FloatingHomeButton() {
         to={routes.home}
         onClick={handleClick}
         aria-label="Go to QuantBridge Home page"
-        className="fixed bottom-3 right-3 z-30 inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200/95 bg-white/92 pl-2 pr-3 text-[11.5px] font-semibold text-ink shadow-[0_8px_22px_-6px_rgba(15,23,42,0.2)] backdrop-blur-md transition-transform duration-200 active:scale-95 dark:border-white/15 dark:bg-[#0D1628]/95 dark:text-slate-100 md:hidden"
+        className="fixed bottom-3 right-3 z-30 inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200/95 bg-white/92 pl-2 pr-3 text-[11.5px] font-semibold text-ink shadow-[0_8px_22px_-6px_rgba(15,23,42,0.2)] backdrop-blur-md transition-transform duration-200 active:scale-95 dark:border-white/15 dark:bg-[#171A2E]/95 dark:text-slate-100 md:hidden"
       >
         <span className="grid h-5 w-5 place-items-center rounded-full bg-ink text-emerald-400 dark:bg-emerald-500/20 dark:text-emerald-300">
           <svg width="10" height="10" viewBox="0 0 20 20" fill="none" aria-hidden="true">

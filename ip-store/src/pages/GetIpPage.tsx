@@ -44,7 +44,7 @@ function Stepper({ step }: { step: Step }) {
                   'grid h-7 w-7 place-items-center rounded-full border text-sm transition-colors duration-200 ease-smooth',
                   state === 'current' && 'border-ink bg-ink text-white dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950',
                   state === 'done' && 'border-mint-300 bg-mint text-green-700 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300',
-                  state === 'todo' && 'border-line bg-white text-slate-600 dark:border-slate-700 dark:bg-[#0D1628] dark:text-slate-400',
+                  state === 'todo' && 'border-line bg-white text-slate-600 dark:border-slate-700 dark:bg-[#171A2E] dark:text-slate-400',
                 )}
               >
                 {state === 'done' ? '✓' : number}
@@ -70,7 +70,7 @@ export function GetIpPage() {
   const { status, user, signInWithGoogle, signInWithEmail, completeProfile } = useAuth();
 
   const referralCode = params.get('ref') ?? '';
-  const inviterName = params.get('from') ?? '[Name]';
+  const inviterName = params.get('from') ?? 'A friend';
 
   const [step, setStep] = useState<Step>(1);
   const [authEmail, setAuthEmail] = useState('');
@@ -92,9 +92,21 @@ export function GetIpPage() {
       : ((params.get('protocol') as IpProtocol) ?? 'ipv4'),
   );
 
-  /** Keeps /get-ip/:protocol in step with the selection, so the URL is shareable. */
+  /** Syncs protocol if URL param changes while component stays mounted. */
+  useEffect(() => {
+    const paramValue = protocolParam === 'ipv6' || protocolParam === 'ipv4'
+      ? protocolParam
+      : (params.get('protocol') as IpProtocol | null);
+    if (paramValue === 'ipv4' || paramValue === 'ipv6') {
+      setProtocol(paramValue);
+    }
+  }, [protocolParam, params]);
+
+  /** Keeps /get-ip/:protocol in step with the selection, without reloading. */
   const chooseProtocol = (next: IpProtocol) => {
+    if (next === protocol) return;
     setProtocol(next);
+    setConfigError(undefined);
     const query = new URLSearchParams(params);
     query.delete('protocol');
     const search = query.toString();
@@ -329,7 +341,7 @@ export function GetIpPage() {
         style={{ animationDelay: '-10s' }}
       />
       <div className="shell relative">
-        <Reveal className="w-full max-w-[920px]">
+        <Reveal className={cn('w-full transition-all duration-200', step === 2 ? 'max-w-[1120px]' : 'max-w-[920px]')}>
           <h1 className="h1">{checkoutCopy.h1}</h1>
           <p className="mt-2.5 body">{checkoutCopy.intro}</p>
 
@@ -372,7 +384,7 @@ export function GetIpPage() {
                           type="checkbox"
                           checked={acceptedTerms}
                           onChange={(e) => setAcceptedTerms(e.target.checked)}
-                          className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25 dark:border-slate-600 dark:bg-[#0B1324]"
+                          className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25 dark:border-slate-600 dark:bg-[#111322]"
                         />
                         <span>
                           I accept the{' '}
@@ -454,36 +466,65 @@ export function GetIpPage() {
             ) : null}
 
             {step === 2 ? (
-              <div className="fade-in">
-                <h2 className="h3">{checkoutCopy.config.title}</h2>
-
-                <div className="mt-5">
-                  <p className="mb-2 text-[14px] font-medium text-ink-700 dark:text-slate-200">
-                    {checkoutCopy.config.protocolLabel}
-                  </p>
-                  <div className="grid gap-2.5 sm:grid-cols-2">
-                    {plans.map((plan) => (
-                      <button
-                        key={plan.id}
-                        type="button"
-                        onClick={() => chooseProtocol(plan.id)}
-                        aria-pressed={protocol === plan.id}
-                        className={cn(
-                          'rounded-xl border p-4 text-left transition-all duration-200 ease-out',
-                          protocol === plan.id
-                            ? 'border-emerald-500/60 bg-mint/60 ring-1 ring-emerald-600/20 dark:border-emerald-400 dark:bg-emerald-500/15 dark:ring-emerald-400/30'
-                            : 'border-line bg-white hover:border-emerald-500/40 dark:border-slate-700 dark:bg-[#0B1324] dark:hover:border-emerald-400/50',
-                        )}
-                      >
-                        <span className="flex items-baseline justify-between gap-2">
-                          <span className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">{plan.name}</span>
-                          <span className="text-sm font-medium text-slate-900 num dark:text-slate-100">{formatInr(plan.monthlyInr)}/mo</span>
-                        </span>
-                        <span className="mt-1 block text-sm leading-snug text-slate-600 dark:text-slate-300">{plan.tagline}</span>
-                      </button>
-                    ))}
+              <div className="fade-in grid gap-7 lg:grid-cols-[minmax(0,1fr)_330px] lg:items-start">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="h3">{checkoutCopy.config.title}</h2>
+                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                      {availableStock} {protocol.toUpperCase()} available
+                    </span>
                   </div>
-                </div>
+
+                  <div className="mt-5">
+                    <p className="mb-2 text-[14px] font-medium text-ink-700 dark:text-slate-200">
+                      {checkoutCopy.config.protocolLabel}
+                    </p>
+                    <div className="grid gap-2.5 sm:grid-cols-2">
+                      {plans.map((plan) => {
+                        const isSelected = protocol === plan.id;
+                        return (
+                          <button
+                            key={plan.id}
+                            type="button"
+                            onClick={() => chooseProtocol(plan.id)}
+                            aria-pressed={isSelected}
+                            className={cn(
+                              'group rounded-xl border p-4 text-left transition-all duration-200 ease-out active:scale-[0.99]',
+                              isSelected
+                                ? 'border-emerald-500/70 bg-mint/65 shadow-sm ring-1 ring-emerald-600/20 dark:border-emerald-400 dark:bg-emerald-500/15 dark:ring-emerald-400/30'
+                                : 'border-line bg-white hover:border-emerald-500/40 dark:border-slate-700 dark:bg-[#111322] dark:hover:border-emerald-400/50',
+                            )}
+                          >
+                            <span className="flex items-baseline justify-between gap-2">
+                              <span className="flex items-center gap-2 text-[15px] font-semibold text-slate-900 dark:text-slate-100">
+                                <span
+                                  aria-hidden="true"
+                                  className={cn(
+                                    'grid h-4 w-4 place-items-center rounded-full border transition-colors',
+                                    isSelected
+                                      ? 'border-emerald-600 bg-emerald-600 text-white dark:border-emerald-400 dark:bg-emerald-400 dark:text-slate-950'
+                                      : 'border-slate-300 dark:border-slate-600',
+                                  )}
+                                >
+                                  {isSelected ? <span className="h-1.5 w-1.5 rounded-full bg-current" /> : null}
+                                </span>
+                                {plan.name}
+                              </span>
+                              <span className="text-sm font-semibold text-slate-900 num dark:text-slate-100">
+                                {formatInr(plan.monthlyInr)}/mo
+                              </span>
+                            </span>
+                            <span className="mt-1.5 block text-sm leading-snug text-slate-600 dark:text-slate-300">
+                              {plan.tagline}
+                            </span>
+                            <span className="mt-2 block font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                              {plan.id === 'ipv4' ? '103.x.x.x · All listed brokers' : '2001:db8::x · IPv6-ready brokers'}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
 
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
                   <SelectField
@@ -535,7 +576,7 @@ export function GetIpPage() {
                               'rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-all duration-200 ease-smooth active:scale-[0.98]',
                               active
                                 ? 'border-emerald-600/40 bg-emerald-50 text-emerald-800 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-200'
-                                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-[#0B1324] dark:text-slate-300 dark:hover:border-slate-500',
+                                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-[#111322] dark:text-slate-300 dark:hover:border-slate-500',
                             )}
                           >
                             {active ? '✓ ' : '+ '}
@@ -564,7 +605,7 @@ export function GetIpPage() {
                       type="checkbox"
                       checked={gstOptionalOpen}
                       onChange={(event) => setGstOptionalOpen(event.target.checked)}
-                      className="mt-1 h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#0B1324]"
+                      className="mt-1 h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#111322]"
                     />
                     {checkoutCopy.config.businessTitle}
                   </label>
@@ -635,14 +676,92 @@ export function GetIpPage() {
                   </p>
                 ) : null}
 
-                <div className="mt-6 flex items-center justify-between gap-3">
-                  <Button variant="ghost" onClick={() => setStep(1)}>
-                    {checkoutCopy.config.back}
-                  </Button>
-                  <Button size="lg" onClick={goToPayment}>
-                    {checkoutCopy.config.next}
-                  </Button>
+                  <div className="mt-6 flex items-center justify-between gap-3">
+                    <Button variant="ghost" onClick={() => setStep(1)}>
+                      {checkoutCopy.config.back}
+                    </Button>
+                    <Button size="lg" onClick={goToPayment}>
+                      {checkoutCopy.config.next}
+                    </Button>
+                  </div>
                 </div>
+
+                {/* Live Obsidian Order Summary updating without page reload */}
+                <aside className="surface-dark relative overflow-hidden rounded-2xl p-5 text-white lg:sticky lg:top-24">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+                  />
+                  <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+                    <span className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
+                      Order summary
+                    </span>
+                    <span
+                      key={protocol}
+                      className="qb-digit-roll font-mono text-xs font-semibold text-white"
+                    >
+                      {protocol === 'ipv4' ? '103.x.x.x' : '2001:db8::x'}
+                    </span>
+                  </div>
+
+                  <dl className="mt-4 space-y-2.5 text-sm">
+                    <div className="flex items-center justify-between gap-3">
+                      <dt className="text-slate-300">Address family</dt>
+                      <dd key={`plan-${protocol}`} className="qb-digit-roll font-medium text-white">
+                        {quote.planName}
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <dt className="text-slate-300">Primary broker</dt>
+                      <dd className="font-medium text-white">{selectedBrokerName}</dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <dt className="text-slate-300">Brokers per IP</dt>
+                      <dd className="font-mono text-slate-200 num">
+                        {1 + extraBrokerIds.length} ({extraBrokerIds.length} extra)
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <dt className="text-slate-300">Duration &amp; qty</dt>
+                      <dd className="font-mono text-slate-200 num">
+                        {months} mo × {quantity} IP{quantity > 1 ? 's' : ''}
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-2.5">
+                      <dt className="text-slate-300">Subtotal</dt>
+                      <dd key={`sub-${quote.subtotalInr}`} className="qb-digit-roll font-mono text-white num">
+                        {formatInr(quote.subtotalInr)}
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <dt className="text-slate-300">GST (18%)</dt>
+                      <dd key={`gst-${quote.gstInr}`} className="qb-digit-roll font-mono text-slate-200 num">
+                        {formatInr(quote.gstInr)}
+                      </dd>
+                    </div>
+                    <div className="flex items-baseline justify-between gap-3 border-t border-white/10 pt-3">
+                      <dt className="font-display font-semibold text-white">Total</dt>
+                      <dd
+                        key={`tot-${quote.totalInr}`}
+                        className="qb-digit-roll font-mono text-xl font-bold text-emerald-300 num"
+                      >
+                        {formatInr(quote.totalInr)}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.04] p-3 text-xs leading-relaxed text-slate-300">
+                    {protocol === 'ipv6' ? (
+                      <>
+                        Confirm <strong className="text-white">{selectedBrokerName}</strong> supports IPv6 whitelisting before paying (fees are non-refundable once allotted).
+                      </>
+                    ) : (
+                      <>
+                        {selectedBrokerName} supports IPv4. Single static IP used only by you, ready in minutes after payment.
+                      </>
+                    )}
+                  </div>
+                </aside>
               </div>
             ) : null}
 
@@ -650,7 +769,7 @@ export function GetIpPage() {
               <div className="fade-in">
                 <h2 className="h3">{checkoutCopy.payment.title}</h2>
 
-                <div className="mt-5 rounded-xl border border-line bg-paper/50 p-4 dark:border-slate-700 dark:bg-[#0B1324]/80">
+                <div className="mt-5 rounded-xl border border-line bg-paper/50 p-4 dark:border-slate-700 dark:bg-[#111322]/80">
                   <dl className="space-y-2.5 text-[14.5px]">
                     <div className="flex items-center justify-between gap-4">
                       <dt className="text-muted dark:text-slate-400">{checkoutCopy.payment.lines.plan}</dt>
@@ -701,7 +820,7 @@ export function GetIpPage() {
                           'rounded-lg border px-3 py-3 text-[14.5px] font-medium transition-all duration-200 ease-smooth',
                           paymentMethod === method.id
                             ? 'border-green-700/40 bg-mint/60 text-green-700 dark:border-emerald-400/50 dark:bg-emerald-500/15 dark:text-emerald-300'
-                            : 'border-line bg-white text-body hover:border-ink/25 dark:border-slate-700 dark:bg-[#0B1324] dark:text-slate-200 dark:hover:border-slate-500',
+                            : 'border-line bg-white text-body hover:border-ink/25 dark:border-slate-700 dark:bg-[#111322] dark:text-slate-200 dark:hover:border-slate-500',
                         )}
                       >
                         {method.label}
@@ -710,7 +829,7 @@ export function GetIpPage() {
                   </div>
                 </div>
 
-                <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-700/80 dark:bg-[#0B1324]/70">
+                <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-700/80 dark:bg-[#111322]/70">
                   <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     Demo checkout outcome preview
                   </p>
@@ -730,7 +849,7 @@ export function GetIpPage() {
                           'rounded-lg border px-3 py-1 text-xs font-medium transition-colors',
                           fulfillmentMode === mode
                             ? 'border-emerald-600 bg-emerald-50 text-emerald-800 dark:border-emerald-400 dark:bg-emerald-500/20 dark:text-emerald-200'
-                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:bg-[#0D1628] dark:text-slate-300 dark:hover:border-slate-500',
+                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:bg-[#171A2E] dark:text-slate-300 dark:hover:border-slate-500',
                         )}
                       >
                         {label}

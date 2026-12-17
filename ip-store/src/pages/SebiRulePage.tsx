@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { sebiPage, seo, withPlaceholder } from '@/config/siteConfig';
+import { sebiPage, seo } from '@/config/siteConfig';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ButtonLink } from '@/components/ui/Button';
@@ -254,7 +254,7 @@ export function SebiRulePage() {
         intro={
           <>
             <p>{sebiPage.intro}</p>
-            <p className="mt-3 small">{withPlaceholder.lastUpdated()}</p>
+            <p className="mt-3 small">{sebiPage.lastUpdated}</p>
           </>
         }
         aside={
@@ -338,7 +338,7 @@ export function SebiRulePage() {
                     onClick={() => setActiveWhyCard(idx)}
                     aria-pressed={selected}
                     className={cn(
-                      'group relative flex flex-1 min-h-[82px] w-full items-center gap-4 px-4 py-4 text-left transition-all duration-[240ms] ease-smooth sm:px-5',
+                      'group relative flex flex-1 min-h-[82px] w-full items-center gap-4 px-4 py-4 text-left transition-colors duration-100 ease-out sm:px-5',
                       selected
                         ? 'bg-white/95 dark:bg-white/[0.08]'
                         : 'hover:bg-white/60 dark:hover:bg-white/[0.04]',
@@ -347,13 +347,13 @@ export function SebiRulePage() {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'absolute inset-y-2.5 left-0 w-[3px] rounded-full transition-all duration-[240ms] ease-smooth',
+                        'absolute inset-y-2.5 left-0 w-[3px] rounded-full transition-opacity duration-100 ease-out',
                         selected ? 'bg-emerald-600 opacity-100' : 'bg-emerald-500/45 opacity-0 group-hover:opacity-65',
                       )}
                     />
                     <span
                       className={cn(
-                        'grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors duration-[240ms] ease-smooth',
+                        'grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors duration-100 ease-out',
                         selected
                           ? 'bg-emerald-600 text-white'
                           : 'bg-emerald-100/90 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
@@ -389,11 +389,11 @@ export function SebiRulePage() {
               </span>
             </div>
 
-            <div className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            <div className="relative grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
               {/* Connecting horizontal rail on desktop */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-6 right-6 top-[15px] hidden h-[2px] bg-emerald-900/15 dark:bg-white/15 lg:block"
+                className="pointer-events-none absolute left-8 right-8 top-[31px] hidden h-[2px] bg-emerald-900/15 dark:bg-white/15 lg:block"
               />
               {sebiPage.sources.rows.map((row, idx) => {
                 const selected = selectedCircularIndex === idx;
@@ -406,15 +406,20 @@ export function SebiRulePage() {
                       document.getElementById('official-circulars')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }}
                     aria-pressed={selected}
-                    className="group relative flex flex-col items-start text-left transition-transform duration-200 ease-smooth hover:-translate-y-0.5"
+                    className={cn(
+                      'group relative flex h-full flex-col items-start justify-start rounded-xl border p-4 text-left transition-colors duration-120 ease-out',
+                      selected
+                        ? 'border-emerald-500/60 bg-white shadow-sm ring-2 ring-emerald-500/20 dark:border-emerald-400/50 dark:bg-[#171A2E]'
+                        : 'border-emerald-900/10 bg-white/80 hover:border-slate-300 dark:border-white/10 dark:bg-[#171A2E]/75 dark:hover:border-white/25',
+                    )}
                   >
                     <div className="relative z-10 flex items-center gap-2.5">
                       <span
                         className={cn(
-                          'grid h-8 w-8 place-items-center rounded-full border-2 font-mono text-xs font-bold transition-all duration-200 num',
+                          'grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 font-mono text-xs font-bold transition-colors duration-120 num',
                           selected
                             ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm ring-4 ring-emerald-500/20'
-                            : 'border-emerald-700/30 bg-white text-emerald-800 group-hover:border-emerald-600 dark:border-emerald-400/30 dark:bg-[#0D1628] dark:text-emerald-300 dark:group-hover:border-emerald-400',
+                            : 'border-emerald-700/30 bg-white text-emerald-800 group-hover:border-emerald-600 dark:border-emerald-400/30 dark:bg-[#171A2E] dark:text-emerald-300 dark:group-hover:border-emerald-400',
                         )}
                       >
                         {idx + 1}
@@ -422,11 +427,11 @@ export function SebiRulePage() {
                       <span className="font-mono text-xs font-semibold text-emerald-800 dark:text-emerald-300 num">
                         {row.date}
                       </span>
-                      <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">· {row.issuer}</span>
+                      <span className="font-mono text-[11px] text-slate-600 dark:text-slate-300">· {row.issuer}</span>
                     </div>
                     <p
                       className={cn(
-                        'mt-3 line-clamp-2 font-display text-sm font-semibold leading-snug transition-colors',
+                        'mt-3 break-anywhere font-display text-sm font-semibold leading-snug transition-colors',
                         selected
                           ? 'text-ink dark:text-white'
                           : 'text-slate-700 group-hover:text-ink dark:text-slate-300 dark:group-hover:text-white',
@@ -584,16 +589,16 @@ export function SebiRulePage() {
                       onClick={() => setActiveRuleIndex(originalIndex)}
                       aria-current={isActive ? 'step' : undefined}
                       className={cn(
-                        'sebi-rule-item group relative flex min-h-[78px] w-full min-w-0 items-center gap-3.5 overflow-hidden rounded-xl border px-3.5 py-3 text-left transition-all duration-[260ms] ease-smooth sm:gap-4 sm:px-5 lg:h-[84px] lg:min-h-[84px]',
+                        'sebi-rule-item group relative flex min-h-[82px] w-full min-w-0 items-center gap-3.5 rounded-xl border px-3.5 py-3 text-left transition-[background-color,border-color,transform,box-shadow] duration-100 ease-out sm:gap-4 sm:px-5',
                         visual.motion === 'float' && 'sebi-motion-float',
                         isActive
                           ? 'border-emerald-400/60 bg-white/[0.095] shadow-[0_12px_28px_-14px_rgba(16,185,129,0.35)]'
-                          : 'border-white/12 bg-white/[0.03] hover:border-emerald-400/35 hover:bg-white/[0.06]',
+                          : 'border-white/12 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06]',
                       )}
                     >
                       <span
                         className={cn(
-                          'grid h-9 w-9 shrink-0 place-items-center border transition-all duration-[260ms] ease-smooth',
+                          'grid h-9 w-9 shrink-0 place-items-center border transition-colors duration-100 ease-out',
                           visual.badgeShape,
                           badgeAnimClass,
                           isActive
@@ -606,10 +611,10 @@ export function SebiRulePage() {
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 sm:flex-nowrap">
-                          <div className="flex min-w-0 items-center gap-2">
+                          <div className="flex min-w-0 items-start gap-2">
                             <span
                               className={cn(
-                                'shrink-0 font-mono text-xs font-semibold transition-colors duration-[240ms] ease-smooth num',
+                                'mt-0.5 shrink-0 font-mono text-xs font-semibold transition-colors duration-100 ease-out num',
                                 isActive ? 'text-emerald-300' : 'text-slate-400 group-hover:text-slate-200',
                               )}
                             >
@@ -617,7 +622,7 @@ export function SebiRulePage() {
                             </span>
                             <h3
                               className={cn(
-                                'line-clamp-2 font-display text-[14.5px] font-semibold leading-snug transition-colors duration-[240ms] ease-smooth sm:truncate sm:text-[15px]',
+                                'font-display text-[14.5px] font-semibold leading-snug transition-colors duration-100 ease-out sm:text-[15px]',
                                 isActive ? 'text-white' : 'text-slate-100 group-hover:text-white',
                               )}
                             >
@@ -626,7 +631,7 @@ export function SebiRulePage() {
                           </div>
                           <span
                             className={cn(
-                              'shrink-0 font-mono text-[10.5px] uppercase tracking-wider transition-all duration-[240ms] ease-smooth',
+                              'shrink-0 font-mono text-[10.5px] uppercase tracking-wider transition-colors duration-100 ease-out',
                               visual.motion === 'slide' && 'sebi-anim-slide',
                               isActive ? 'text-emerald-300' : 'text-slate-400 group-hover:text-emerald-300',
                             )}
@@ -636,7 +641,7 @@ export function SebiRulePage() {
                         </div>
                         <p
                           className={cn(
-                            'mt-1 truncate text-[13px] leading-snug transition-colors duration-[240ms] ease-smooth sm:text-[13.5px]',
+                            'mt-1 text-[13px] leading-snug transition-colors duration-100 ease-out sm:text-[13.5px]',
                             isActive ? 'text-slate-200' : 'text-slate-300/90 group-hover:text-slate-200',
                           )}
                         >
@@ -678,13 +683,13 @@ export function SebiRulePage() {
                             ? 'sebi-panel-lock'
                             : 'sebi-panel-float';
                     return (
-                      <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 text-ink shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] dark:border-emerald-400/25 dark:bg-[#0D1628] dark:text-slate-100 lg:h-[480px] lg:min-h-[480px] lg:max-h-[480px]">
+                      <div className="relative flex w-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 text-ink shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] dark:border-emerald-400/25 dark:bg-[#171A2E] dark:text-slate-100 lg:min-h-[480px]">
                         <div
                           key={activePoint.originalIndex}
-                          className={cn(panelAnimClass, 'flex h-full w-full flex-col justify-between overflow-hidden')}
+                          className={cn(panelAnimClass, 'flex h-full w-full flex-col justify-between gap-4')}
                         >
-                          {/* Top section: fixed header, fixed 2-line title slot, fixed graphic slot, and fixed 2-column explanation */}
-                          <div className="flex w-full flex-col overflow-hidden">
+                          {/* Top section: fixed header, clean title, visual diagram, and 2-column explanation */}
+                          <div className="flex w-full flex-col">
                             <div className="flex h-9 shrink-0 items-center justify-between gap-3 border-b border-slate-200/90 pb-2.5 dark:border-white/10">
                               <div className="flex min-w-0 items-center gap-2">
                                 <span
@@ -735,19 +740,18 @@ export function SebiRulePage() {
                               </div>
                             </div>
 
-                            {/* Fixed-height title slot so graphic & text align identically across all 10 rules */}
-                            <div className="mt-3 flex h-[48px] shrink-0 items-center">
-                              <h3 className="line-clamp-2 font-display text-[19px] font-bold leading-[1.25] tracking-[-0.02em] text-ink dark:text-white">
+                            <div className="mt-3 min-h-[48px] shrink-0">
+                              <h3 className="font-display text-[19px] font-bold leading-[1.25] tracking-[-0.02em] text-ink dark:text-white">
                                 {activePoint.item.title}
                               </h3>
                             </div>
 
-                            {/* Fixed-height visual diagram slot */}
+                            {/* Visual diagram slot */}
                             <div className="mt-2.5 shrink-0">
                               <SebiRuleGraphic index={activePoint.originalIndex} compact />
                             </div>
 
-                            {/* Fixed 2-column non-scrollable explanation fitted cleanly inside 500-540px × 480px */}
+                            {/* 2-column explanation without clipping */}
                             <div className="mt-3.5 grid grid-cols-2 items-start gap-5 border-t border-slate-200/85 pt-3 dark:border-white/10">
                               <div className="min-w-0">
                                 <p className="font-display text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-600 dark:text-slate-400">
@@ -777,8 +781,8 @@ export function SebiRulePage() {
                             </div>
                           </div>
 
-                          {/* Fixed bottom source footer */}
-                          <p className="shrink-0 truncate border-t border-slate-200/90 pt-2.5 font-mono text-[11.5px] font-medium text-slate-700 dark:border-white/10 dark:text-slate-300">
+                          {/* Source footer */}
+                          <p className="shrink-0 border-t border-slate-200/90 pt-2.5 font-mono text-[11.5px] font-medium leading-relaxed text-slate-700 dark:border-white/10 dark:text-slate-300">
                             Source: {activePoint.item.source}
                           </p>
                         </div>
@@ -938,7 +942,7 @@ export function SebiRulePage() {
                 <p className="eyebrow">Scope &amp; boundaries</p>
                 <h2 className="mt-2 h2">{sebiPage.disclaimer.title}</h2>
                 <p className="mt-4 max-w-md body-sm">{sebiPage.closing}</p>
-                <p className="mt-2 footnote">{withPlaceholder.lastChecked()}</p>
+                <p className="mt-2 footnote">{sebiPage.lastChecked}</p>
                 <ButtonLink to={sebiPage.cta.to} size="lg" className="mt-6">
                   {sebiPage.cta.label}
                 </ButtonLink>

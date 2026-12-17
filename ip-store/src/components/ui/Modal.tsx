@@ -42,7 +42,7 @@ export function Modal({ open, title, description, onClose, children, footer, cla
         aria-label={title}
         tabIndex={-1}
         className={cn(
-          'relative z-10 w-full max-w-lg rounded-t-2xl border border-line bg-white p-6 shadow-lift fade-in dark:border-white/15 dark:bg-[#0D1628] sm:rounded-2xl',
+          'relative z-10 w-full max-w-lg rounded-t-2xl border border-line bg-white p-6 shadow-lift fade-in dark:border-white/15 dark:bg-[#171A2E] sm:rounded-2xl',
           className,
         )}
       >

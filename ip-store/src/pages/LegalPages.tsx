@@ -1,10 +1,14 @@
-import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { operationalCopy, pricingCopy, routes, seo, withPlaceholder } from '@/config/siteConfig';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ButtonLink } from '@/components/ui/Button';
+import { TiltCard } from '@/components/ui/Card3D';
+import { copyText } from '@/components/ui/CopyButton';
 import { Reveal } from '@/components/ui/Reveal';
+import { useToast } from '@/components/ui/Toast';
+import { cn } from '@/lib/cn';
 
 interface AgreementClause {
   id: string;
@@ -474,7 +478,7 @@ const masterAgreementClauses: AgreementClause[] = [
     items: [
       {
         code: '22.1–22.7',
-        text: 'Any referral program or Wallet offered on the Platform is governed by published rules: referral attribution happens only at sign-up of a new customer (codes cannot be added retroactively, edited or regenerated); credits accrue only after the referee order is active and paid for and reverse upon refunds/chargebacks; self-referral or circumvention forfeits credits and risks suspension. Promotional credits are non-withdrawable; permissible withdrawals follow RBI/verification rules; Wallet balances are not deposits or e-money and bear no interest.',
+        text: 'If and when offered and active on the Platform, any referral program or Wallet is governed by published rules: referral attribution happens only at sign-up of a new customer (codes cannot be added retroactively, edited or regenerated); credits accrue only after the referee order is active and paid for and reverse upon refunds/chargebacks; self-referral or circumvention forfeits credits and risks suspension. Promotional credits are non-withdrawable; permissible withdrawals follow RBI/verification rules; Wallet balances are not deposits or e-money and bear no interest.',
       },
     ],
   },
@@ -542,31 +546,349 @@ const scheduleOneProhibited = [
   '15. Any use in breach of a designated Broker’s terms (including API terms) or applicable securities laws and regulations.',
 ];
 
+interface LegalSectionMeta {
+  id: string;
+  label: string;
+  keywords?: string;
+}
+
+const LEGAL_DOCS = [
+  { label: 'Master Agreement', to: routes.terms, tag: 'Clauses 1–26' },
+  { label: 'Privacy Policy', to: routes.privacy, tag: 'Clause 20' },
+  { label: 'Refund Policy', to: routes.refunds, tag: 'Clauses 15–16' },
+  { label: 'Acceptable Use', to: routes.acceptableUse, tag: 'Schedule I' },
+  { label: 'Grace & Suspension', to: routes.graceSuspension, tag: 'Clauses 11 & 13' },
+] as const;
+
+function SectionLinkButton({ sectionId }: { sectionId: string }) {
+  const [copied, setCopied] = useState(false);
+  const { notify } = useToast();
+
+  const handleCopy = async () => {
+    const url = `${window.location.origin}${window.location.pathname}#${sectionId}`;
+    const ok = await copyText(url);
+    if (!ok) return;
+    setCopied(true);
+    notify('Section link copied.', 'success');
+    window.setTimeout(() => setCopied(false), 1600);
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={() => void handleCopy()}
+      aria-label={`Copy link to ${sectionId}`}
+      className={cn(
+        'shrink-0 rounded-md border px-2 py-1 font-mono text-[11px] font-medium transition-all duration-150',
+        copied
+          ? 'border-emerald-500/50 bg-emerald-50 text-emerald-800 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-200'
+          : 'border-slate-200/90 bg-slate-50/80 text-slate-500 opacity-90 hover:border-emerald-500/40 hover:text-ink group-hover:opacity-100 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-400 dark:hover:text-white',
+      )}
+    >
+      {copied ? 'Copied ✓' : '# Link'}
+    </button>
+  );
+}
+
+function LegalCard({
+  id,
+  activeId,
+  children,
+}: {
+  id: string;
+  activeId?: string;
+  children: ReactNode;
+}) {
+  const isActive = activeId === id;
+  return (
+    <article
+      id={id}
+      className={cn(
+        'doc-sheet group scroll-mt-[88px] p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald-500/45 hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.12)] dark:hover:border-emerald-400/40 dark:hover:shadow-[0_16px_34px_-14px_rgba(0,0,0,0.65)]',
+        isActive &&
+          'border-emerald-500/55 ring-1 ring-emerald-500/20 dark:border-emerald-400/50 dark:ring-emerald-400/25',
+      )}
+    >
+      {children}
+    </article>
+  );
+}
+
 function PolicyShell({
   eyebrow,
   title,
   intro,
+  sections,
+  asideFacts,
+  searchQuery,
+  onSearchChange,
+  activeSectionId,
+  onSelectSection,
   children,
 }: {
   eyebrow: string;
   title: string;
   intro: string;
+  sections: LegalSectionMeta[];
+  asideFacts?: { label: string; value: string }[];
+  searchQuery?: string;
+  onSearchChange?: (next: string) => void;
+  activeSectionId?: string;
+  onSelectSection?: (id: string) => void;
   children: ReactNode;
 }) {
+  const { pathname, hash } = useLocation();
+  const [observedId, setObservedId] = useState<string>(sections[0]?.id ?? '');
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  const currentActiveId = activeSectionId || observedId;
+
+  useEffect(() => {
+    const cleanHash = hash.replace(/^#/, '');
+    if (cleanHash && sections.some((s) => s.id === cleanHash)) {
+      setObservedId(cleanHash);
+    } else if (sections[0]) {
+      setObservedId(sections[0].id);
+    }
+  }, [hash, pathname, sections]);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      if (total <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / total)));
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined' || sections.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (visible?.target.id) {
+          setObservedId(visible.target.id);
+        }
+      },
+      { rootMargin: '-18% 0px -65% 0px', threshold: 0 },
+    );
+
+    sections.forEach((sec) => {
+      const el = document.getElementById(sec.id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [sections]);
+
+  const jumpToSection = (id: string) => {
+    const target = document.getElementById(id);
+    setObservedId(id);
+    onSelectSection?.(id);
+    if (target) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      window.history.replaceState(null, '', `${pathname}#${id}`);
+    }
+  };
+
+  const scrollToTop = () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  };
+
+  const summaryRows = asideFacts ?? [
+    { label: 'Legal entity', value: 'K&I Wealth Tech Pvt. Ltd.' },
+    { label: 'Effective date', value: operationalCopy.lastUpdatedDate },
+    { label: 'Version', value: '1.0' },
+    { label: 'Governing law', value: 'India · Mumbai Jurisdiction' },
+  ];
+
   return (
     <>
-      <PageHeader eyebrow={eyebrow} title={title} intro={<p>{intro}</p>} />
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
-        <div className="shell max-w-4xl">
-          <Reveal className="space-y-4">{children}</Reveal>
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 dark:border-white/10">
-            <p className="small">
-              K&amp;I Wealth Tech Private Limited · {operationalCopy.supportEmail} ({operationalCopy.supportHoursWindow}) ·{' '}
-              {withPlaceholder.lastUpdated()}
-            </p>
-            <ButtonLink to={routes.getIp} size="md">
-              Get your static IP
-            </ButtonLink>
+      {/* Subtle compositor-only scroll progress indicator */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 right-0 top-[58px] z-30 h-[2px] bg-transparent sm:top-[68px]"
+      >
+        <div
+          className="h-full origin-left bg-gradient-to-r from-emerald-500 via-teal-400 to-sky-400 transition-transform duration-100 ease-out"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
+      </div>
+
+      <PageHeader
+        eyebrow={eyebrow}
+        title={title}
+        intro={<p>{intro}</p>}
+        aside={
+          <TiltCard maxTilt={2.8} float tone="dark">
+            <div className="surface-dark relative overflow-hidden rounded-2xl p-5 text-white sm:p-6">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+              />
+              <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
+                Document summary
+              </p>
+              <dl className="mt-4 space-y-2.5 text-sm">
+                {summaryRows.map((row, idx) => (
+                  <div
+                    key={row.label}
+                    className={cn(
+                      'flex items-center justify-between gap-3',
+                      idx < summaryRows.length - 1 ? 'border-b border-white/10 pb-2.5' : 'pt-0.5',
+                    )}
+                  >
+                    <dt className="text-slate-300">{row.label}</dt>
+                    <dd className="text-right font-mono text-xs font-medium text-white">{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </TiltCard>
+        }
+      />
+
+      <section className="bg-fintech-indigo border-b border-slate-200/80 py-12 dark:border-white/10 sm:py-16">
+        <div className="shell">
+          {/* Mobile / tablet quick policy switcher */}
+          <div className="mb-6 flex gap-2 overflow-x-auto pb-1 lg:hidden">
+            {LEGAL_DOCS.map((doc) => (
+              <NavLink
+                key={doc.to}
+                to={doc.to}
+                className={({ isActive }) =>
+                  cn(
+                    'whitespace-nowrap shrink-0 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
+                    isActive
+                      ? 'border-emerald-600/50 bg-emerald-50 text-emerald-900 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-200'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-300',
+                  )
+                }
+              >
+                {doc.label}
+              </NavLink>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[290px_minmax(0,1fr)] lg:gap-10">
+            {/* Desktop Sticky Legal Sidebar */}
+            <aside className="hidden lg:sticky lg:top-24 lg:block">
+              <div className="doc-sheet overflow-hidden p-4">
+                <p className="px-2 font-display text-[11px] font-semibold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400">
+                  Legal documents
+                </p>
+                <nav aria-label="Legal documents" className="mt-2 space-y-1">
+                  {LEGAL_DOCS.map((doc) => (
+                    <NavLink
+                      key={doc.to}
+                      to={doc.to}
+                      className={({ isActive }) =>
+                        cn(
+                          'group relative flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors duration-150',
+                          isActive
+                            ? 'bg-emerald-50/90 font-semibold text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-300'
+                            : 'text-slate-600 hover:bg-slate-50 hover:text-ink dark:text-slate-300 dark:hover:bg-white/[0.04] dark:hover:text-white',
+                        )
+                      }
+                    >
+                      <span>{doc.label}</span>
+                      <span className="font-mono text-[10.5px] opacity-75">{doc.tag}</span>
+                    </NavLink>
+                  ))}
+                </nav>
+
+                {onSearchChange ? (
+                  <div className="mt-4 border-t border-slate-200/80 pt-4 dark:border-white/10">
+                    <label
+                      htmlFor="legal-clause-search"
+                      className="block px-1 font-display text-[11px] font-semibold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400"
+                    >
+                      Filter clauses
+                    </label>
+                    <div className="relative mt-2">
+                      <input
+                        id="legal-clause-search"
+                        type="search"
+                        value={searchQuery ?? ''}
+                        onChange={(e) => onSearchChange(e.target.value)}
+                        placeholder="Search e.g. grace, IPv6, PAN..."
+                        className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 pr-7 text-xs text-ink placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#111322] dark:text-slate-100 dark:placeholder:text-slate-500"
+                      />
+                      {searchQuery ? (
+                        <button
+                          type="button"
+                          onClick={() => onSearchChange('')}
+                          aria-label="Clear filter"
+                          className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-ink dark:hover:text-white"
+                        >
+                          ×
+                        </button>
+                      ) : null}
+                    </div>
+                  </div>
+                ) : null}
+
+                <div className="mt-4 border-t border-slate-200/80 pt-4 dark:border-white/10">
+                  <p className="px-2 font-display text-[11px] font-semibold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400">
+                    On this page ({sections.length})
+                  </p>
+                  <ul className="mt-2 max-h-[42vh] space-y-0.5 overflow-y-auto pr-1">
+                    {sections.map((sec) => {
+                      const active = currentActiveId === sec.id;
+                      return (
+                        <li key={sec.id}>
+                          <button
+                            type="button"
+                            onClick={() => jumpToSection(sec.id)}
+                            className={cn(
+                              'relative flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs transition-all duration-150',
+                              active
+                                ? 'bg-slate-900 font-semibold text-white dark:bg-emerald-500/20 dark:text-emerald-200'
+                                : 'text-slate-600 hover:bg-slate-50 hover:text-ink dark:text-slate-400 dark:hover:bg-white/[0.04] dark:hover:text-slate-200',
+                            )}
+                          >
+                            <span className="truncate">{sec.label}</span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </div>
+            </aside>
+
+            {/* Right Main Legal Content Column */}
+            <div className="min-w-0">
+              <Reveal className="space-y-4">{children}</Reveal>
+              <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 dark:border-white/10">
+                <p className="small">
+                  K&amp;I Wealth Tech Private Limited · {operationalCopy.supportEmail} ({operationalCopy.supportHoursWindow}) ·{' '}
+                  {withPlaceholder.lastUpdated()}
+                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={scrollToTop}
+                    className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-500/50 hover:text-ink dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-200 dark:hover:border-emerald-400/50"
+                  >
+                    Back to top ↑
+                  </button>
+                  <ButtonLink to={routes.getIp} size="md">
+                    Get your static IP
+                  </ButtonLink>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -576,14 +898,77 @@ function PolicyShell({
 
 export function TermsPage() {
   useDocumentMeta({ title: seo.terms.title, description: seo.home.description });
+  const [clauseQuery, setClauseQuery] = useState('');
+  const [selectedJumpId, setSelectedJumpId] = useState<string>('');
+
+  const sections = useMemo<LegalSectionMeta[]>(
+    () => [
+      ...masterAgreementClauses.map((c) => ({ id: c.id, label: c.title })),
+      { id: 'schedule-1', label: 'Schedule I — Acceptable Use Policy' },
+      { id: 'schedule-2', label: 'Schedule II — Upstream Provider Requirements' },
+      { id: 'schedule-3', label: 'Schedule III — Record of Customer Acceptance' },
+    ],
+    [],
+  );
+
+  const normalizedQuery = clauseQuery.trim().toLowerCase();
+
+  const visibleClauses = useMemo(() => {
+    if (!normalizedQuery) return masterAgreementClauses;
+    return masterAgreementClauses.filter(
+      (clause) =>
+        clause.title.toLowerCase().includes(normalizedQuery) ||
+        clause.items.some(
+          (item) =>
+            (item.code?.toLowerCase().includes(normalizedQuery) ?? false) ||
+            item.text.toLowerCase().includes(normalizedQuery) ||
+            (item.bullets?.some((b) => b.toLowerCase().includes(normalizedQuery)) ?? false),
+        ),
+    );
+  }, [normalizedQuery]);
+
+  const showSchedule1 =
+    !normalizedQuery ||
+    'schedule i acceptable use policy'.includes(normalizedQuery) ||
+    scheduleOneProhibited.some((s) => s.toLowerCase().includes(normalizedQuery));
+  const showSchedule2 =
+    !normalizedQuery ||
+    'schedule ii upstream provider ipxo rir bgp roa rpki'.includes(normalizedQuery);
+  const showSchedule3 =
+    !normalizedQuery ||
+    'schedule iii record of customer acceptance clickwrap electronic'.includes(normalizedQuery);
+
+  const handleJump = (id: string) => {
+    if (normalizedQuery) setClauseQuery('');
+    setSelectedJumpId(id);
+    window.requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (el) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        window.history.replaceState(null, '', `${routes.terms}#${id}`);
+      }
+    });
+  };
 
   return (
     <PolicyShell
-      eyebrow="Version: 1.0 · Effective Date: [●] · Last Updated: [●]"
+      eyebrow="Version: 1.0 · Effective Date: 1 December 2026 · Last Updated: 1 December 2026"
       title="K&I Wealth Tech Private Limited — QuantBridge — Master IP Address Leasing Agreement"
       intro="Terms and Conditions governing the lease and use of Static IP addresses offered by K&I Wealth Tech Private Limited through QuantBridge."
+      sections={sections}
+      searchQuery={clauseQuery}
+      onSearchChange={setClauseQuery}
+      activeSectionId={selectedJumpId}
+      onSelectSection={setSelectedJumpId}
+      asideFacts={[
+        { label: 'Version', value: '1.0' },
+        { label: 'Effective date', value: '1 December 2026' },
+        { label: 'Clauses & schedules', value: '26 Clauses · 3 Schedules' },
+        { label: 'Dispute seat & venue', value: 'Mumbai, India' },
+      ]}
     >
-      <div className="fx-card p-5 sm:p-6">
+      <div className="doc-sheet p-5 sm:p-6">
         <p className="body-sm text-slate-700 dark:text-slate-300">
           By registering for an account, placing an order, accepting these Terms, making payment or using any IP address provided by the Company, the Customer agrees to be legally bound by this Agreement. Where the Customer is an entity, the accepting individual represents and warrants authority to bind that entity.
         </p>
@@ -598,45 +983,78 @@ export function TermsPage() {
             Refund Policy →
           </Link>
         </div>
+
+        {/* Mobile/quick search input inside overview sheet */}
+        <div className="mt-5 lg:hidden">
+          <input
+            type="search"
+            value={clauseQuery}
+            onChange={(e) => setClauseQuery(e.target.value)}
+            placeholder="Filter clauses or keywords (e.g. grace, IPv6, PAN)..."
+            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-ink placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#111322] dark:text-slate-100"
+          />
+        </div>
+
         <p className="eyebrow mt-5 text-slate-600 dark:text-slate-400">Jump to clause or schedule</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {masterAgreementClauses.map((clause) => (
-            <a
+            <button
               key={clause.id}
-              href={`#${clause.id}`}
-              className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-800 dark:border-slate-700 dark:bg-[#0B1324] dark:text-slate-300 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-200"
+              type="button"
+              onClick={() => handleJump(clause.id)}
+              className={cn(
+                'rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors',
+                selectedJumpId === clause.id
+                  ? 'border-emerald-600/60 bg-emerald-50 text-emerald-900 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-200'
+                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-800 dark:border-slate-700 dark:bg-[#111322] dark:text-slate-300 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-200',
+              )}
             >
               {clause.title}
-            </a>
+            </button>
           ))}
-          <a
-            href="#schedule-1"
+          <button
+            type="button"
+            onClick={() => handleJump('schedule-1')}
             className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
           >
             Schedule I · AUP
-          </a>
-          <a
-            href="#schedule-2"
+          </button>
+          <button
+            type="button"
+            onClick={() => handleJump('schedule-2')}
             className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
           >
             Schedule II · Upstream
-          </a>
-          <a
-            href="#schedule-3"
+          </button>
+          <button
+            type="button"
+            onClick={() => handleJump('schedule-3')}
             className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
           >
             Schedule III · Acceptance
-          </a>
+          </button>
         </div>
       </div>
 
-      {masterAgreementClauses.map((clause) => (
-        <article
-          key={clause.id}
-          id={clause.id}
-          className="fx-card scroll-mt-[88px] p-6"
-        >
-          <h2 className="h4 text-ink dark:text-slate-100">{clause.title}</h2>
+      {normalizedQuery && visibleClauses.length === 0 && !showSchedule1 && !showSchedule2 && !showSchedule3 ? (
+        <div className="doc-sheet flex flex-wrap items-center justify-between gap-3 p-6">
+          <p className="body-sm">No clauses match &ldquo;{clauseQuery}&rdquo;.</p>
+          <button
+            type="button"
+            onClick={() => setClauseQuery('')}
+            className="text-xs font-semibold text-emerald-700 underline underline-offset-4 dark:text-emerald-400"
+          >
+            Show all 26 clauses
+          </button>
+        </div>
+      ) : null}
+
+      {visibleClauses.map((clause) => (
+        <LegalCard key={clause.id} id={clause.id} activeId={selectedJumpId}>
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="h4 text-ink dark:text-slate-100">{clause.title}</h2>
+            <SectionLinkButton sectionId={clause.id} />
+          </div>
           <div className="mt-3 space-y-3 body-sm text-slate-700 dark:text-slate-300">
             {clause.items.map((item, idx) => (
               <div key={`${clause.id}-${idx}`} className="space-y-1.5">
@@ -656,207 +1074,295 @@ export function TermsPage() {
               </div>
             ))}
           </div>
-        </article>
+        </LegalCard>
       ))}
 
       {/* Schedule I */}
-      <article id="schedule-1" className="fx-card scroll-mt-[88px] p-6">
-        <h2 className="h4 text-ink dark:text-slate-100">Schedule I — Acceptable Use Policy</h2>
-        <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-          This AUP forms an integral part of the Master IP Address Leasing Agreement.
-        </p>
-        <div className="mt-4 space-y-4 body-sm text-slate-700 dark:text-slate-300">
-          <div>
-            <h3 className="font-display font-semibold text-ink dark:text-slate-100">A. General principles</h3>
-            <p className="mt-1">A.1. All IP addresses must be used in a lawful, responsible and technically appropriate manner.</p>
-            <p className="mt-1">A.2. The Customer shall ensure all activities undertaken through the IP addresses are authorised and compliant with applicable laws and network requirements.</p>
-            <p className="mt-1">A.3. The Customer shall not use the IP addresses in a manner compromising internet or connected network security, stability, availability or reputation.</p>
+      {showSchedule1 ? (
+        <LegalCard id="schedule-1" activeId={selectedJumpId}>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h2 className="h4 text-ink dark:text-slate-100">Schedule I — Acceptable Use Policy</h2>
+              <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+                This AUP forms an integral part of the Master IP Address Leasing Agreement.
+              </p>
+            </div>
+            <SectionLinkButton sectionId="schedule-1" />
           </div>
-          <div>
-            <h3 className="font-display font-semibold text-ink dark:text-slate-100">B. Prohibited activities (items 1–15)</h3>
-            <ul className="mt-1.5 space-y-1">
-              {scheduleOneProhibited.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+          <div className="mt-4 space-y-4 body-sm text-slate-700 dark:text-slate-300">
+            <div>
+              <h3 className="font-display font-semibold text-ink dark:text-slate-100">A. General principles</h3>
+              <p className="mt-1">A.1. All IP addresses must be used in a lawful, responsible and technically appropriate manner.</p>
+              <p className="mt-1">A.2. The Customer shall ensure all activities undertaken through the IP addresses are authorised and compliant with applicable laws and network requirements.</p>
+              <p className="mt-1">A.3. The Customer shall not use the IP addresses in a manner compromising internet or connected network security, stability, availability or reputation.</p>
+            </div>
+            <div>
+              <h3 className="font-display font-semibold text-ink dark:text-slate-100">B. Prohibited activities (items 1–15)</h3>
+              <ul className="mt-1.5 space-y-1">
+                {scheduleOneProhibited.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-display font-semibold text-ink dark:text-slate-100">C. Abuse complaints</h3>
+              <p className="mt-1">C.1–C.4. The Customer must promptly investigate abuse complaints, furnish requested logs/information, immediately stop abusive/unauthorised activity, and cooperate in remediation.</p>
+              <p className="mt-1">C.5. The Customer shall acknowledge abuse-related communications from the Company within twenty-four (24) hours, or any shorter period required by an Upstream Provider or competent authority.</p>
+            </div>
+            <div>
+              <h3 className="font-display font-semibold text-ink dark:text-slate-100">D. Enforcement</h3>
+              <p className="mt-1">D.1–D.3. Any AUP breach constitutes a breach of the Master Agreement. Depending on severity, the Company may warn, restrict ports/protocols, temporarily suspend, immediately terminate without advance cure period where urgent, report to Upstream Providers or authorities, recover reasonable costs, or suspend the account.</p>
+            </div>
           </div>
-          <div>
-            <h3 className="font-display font-semibold text-ink dark:text-slate-100">C. Abuse complaints</h3>
-            <p className="mt-1">C.1–C.4. The Customer must promptly investigate abuse complaints, furnish requested logs/information, immediately stop abusive/unauthorised activity, and cooperate in remediation.</p>
-            <p className="mt-1">C.5. The Customer shall acknowledge abuse-related communications from the Company within twenty-four (24) hours, or any shorter period required by an Upstream Provider or competent authority.</p>
-          </div>
-          <div>
-            <h3 className="font-display font-semibold text-ink dark:text-slate-100">D. Enforcement</h3>
-            <p className="mt-1">D.1–D.3. Any AUP breach constitutes a breach of the Master Agreement. Depending on severity, the Company may warn, restrict ports/protocols, temporarily suspend, immediately terminate without advance cure period where urgent, report to Upstream Providers or authorities, recover reasonable costs, or suspend the account.</p>
-          </div>
-        </div>
-      </article>
+        </LegalCard>
+      ) : null}
 
       {/* Schedule II */}
-      <article id="schedule-2" className="fx-card scroll-mt-[88px] p-6">
-        <h2 className="h4 text-ink dark:text-slate-100">Schedule II — Upstream Provider Requirements</h2>
-        <div className="mt-3 space-y-3 body-sm text-slate-700 dark:text-slate-300">
-          <p>
-            <span className="mr-1.5 font-mono text-xs font-semibold text-ink dark:text-slate-100">1.</span>
-            <strong>Incorporation of upstream requirements.</strong> IP addresses may be obtained from one or more Upstream Providers (as at the Effective Date, including bulk IP address leasing marketplaces/platforms such as IPXO and similar providers across varying subnet sizes including /24, /23, /22 and /21). The Company may add, replace or discontinue providers and block sizes at any time.
-          </p>
-          <div>
+      {showSchedule2 ? (
+        <LegalCard id="schedule-2" activeId={selectedJumpId}>
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="h4 text-ink dark:text-slate-100">Schedule II — Upstream Provider Requirements</h2>
+            <SectionLinkButton sectionId="schedule-2" />
+          </div>
+          <div className="mt-3 space-y-3 body-sm text-slate-700 dark:text-slate-300">
             <p>
-              <span className="mr-1.5 font-mono text-xs font-semibold text-ink dark:text-slate-100">2.</span>
-              <strong>Compliance obligations.</strong> The Customer shall comply with all applicable requirements concerning permitted/prohibited use, abuse reporting and remediation, spam/blocklist management, IP reputation, routing and BGP announcements, ROA and RPKI validation, reverse DNS and registry records, IP registration/reassignment, security/network integrity, suspension/termination/relinquishment, and applicable RIR policies.
+              <span className="mr-1.5 font-mono text-xs font-semibold text-ink dark:text-slate-100">1.</span>
+              <strong>Incorporation of upstream requirements.</strong> IP addresses may be obtained from one or more Upstream Providers (as at the Effective Date, including bulk IP address leasing marketplaces/platforms such as IPXO and similar providers across varying subnet sizes including /24, /23, /22 and /21). The Company may add, replace or discontinue providers and block sizes at any time.
+            </p>
+            <div>
+              <p>
+                <span className="mr-1.5 font-mono text-xs font-semibold text-ink dark:text-slate-100">2.</span>
+                <strong>Compliance obligations.</strong> The Customer shall comply with all applicable requirements concerning permitted/prohibited use, abuse reporting and remediation, spam/blocklist management, IP reputation, routing and BGP announcements, ROA and RPKI validation, reverse DNS and registry records, IP registration/reassignment, security/network integrity, suspension/termination/relinquishment, and applicable RIR policies.
+              </p>
+            </div>
+            <p>
+              <span className="mr-1.5 font-mono text-xs font-semibold text-ink dark:text-slate-100">3–5.</span>
+              <strong>Provider changes, block restrictions &amp; continuing compliance.</strong> The Company may replace Upstream Providers or subnet sizes without separate agreement provided applicable requirements are notified or made accessible. Block-specific restrictions may be stated in the Lease Order, and obligations continue until all IP addresses are relinquished and post-termination duties are fulfilled.
             </p>
           </div>
-          <p>
-            <span className="mr-1.5 font-mono text-xs font-semibold text-ink dark:text-slate-100">3–5.</span>
-            <strong>Provider changes, block restrictions &amp; continuing compliance.</strong> The Company may replace Upstream Providers or subnet sizes without separate agreement provided applicable requirements are notified or made accessible. Block-specific restrictions may be stated in the Lease Order, and obligations continue until all IP addresses are relinquished and post-termination duties are fulfilled.
-          </p>
-        </div>
-      </article>
+        </LegalCard>
+      ) : null}
 
       {/* Schedule III */}
-      <article id="schedule-3" className="fx-card scroll-mt-[88px] p-6">
-        <h2 className="h4 text-ink dark:text-slate-100">Schedule III — Record of Customer Acceptance</h2>
-        <p className="mt-2 body-sm text-slate-700 dark:text-slate-300">
-          This Agreement is accepted electronically at account creation and, where amended, upon re-acceptance at next login (Clause 23.5). Acceptance applies to all Lease Orders placed under the account:
-        </p>
-        <div className="mt-4 overflow-x-auto">
-          <table className="doc-table w-full text-sm">
-            <thead>
-              <tr>
-                <th scope="col">Particular</th>
-                <th scope="col">Details</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ['Customer name', '[●]'],
-                ['Customer ID', '[●]'],
-                ['Registered email', '[●]'],
-                ['Acceptance event', 'Account creation / Re-acceptance at login'],
-                ['Acceptance method', '[Clickwrap checkbox / Electronic confirmation]'],
-                ['Agreement version accepted', '[●]'],
-                ['Acceptance timestamp', '[●]'],
-                ['IP address and device of acceptance', '[●]'],
-              ].map(([label, val]) => (
-                <tr key={label}>
-                  <th scope="row" className="font-medium text-slate-700 dark:text-slate-200">{label}</th>
-                  <td className="font-mono text-slate-600 dark:text-slate-300">{val}</td>
+      {showSchedule3 ? (
+        <LegalCard id="schedule-3" activeId={selectedJumpId}>
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="h4 text-ink dark:text-slate-100">Schedule III — Record of Customer Acceptance</h2>
+            <SectionLinkButton sectionId="schedule-3" />
+          </div>
+          <p className="mt-2 body-sm text-slate-700 dark:text-slate-300">
+            This Agreement is accepted electronically at account creation and, where amended, upon re-acceptance at next login (Clause 23.5). Acceptance applies to all Lease Orders placed under the account:
+          </p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="doc-table w-full text-sm">
+              <thead>
+                <tr>
+                  <th scope="col">Particular</th>
+                  <th scope="col">Details</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 body-sm text-slate-700 dark:text-slate-300">
-          By accepting, the Customer confirms review and acceptance of: (1) The Master IP Address Leasing Agreement; (2) Schedule I — Acceptable Use Policy; (3) Schedule II — Upstream Provider Requirements; and (4) The Privacy Policy published on the Platform. Commercial particulars of each order (IP addresses, subnet, designated Brokers, lease period, fees and taxes) are recorded in the Lease Order and tax invoice (Clause 11.1).
-        </p>
-      </article>
+              </thead>
+              <tbody>
+                {[
+                  ['Customer name', 'Recorded on account creation'],
+                  ['Customer ID', 'Assigned account ID'],
+                  ['Registered email', 'Verified customer email'],
+                  ['Acceptance event', 'Account creation / Re-acceptance at login'],
+                  ['Acceptance method', 'Clickwrap checkbox / Electronic confirmation'],
+                  ['Agreement version accepted', '1.0'],
+                  ['Acceptance timestamp', 'Recorded at electronic acceptance (IST/UTC)'],
+                  ['IP address and device of acceptance', 'Recorded client IP & browser metadata'],
+                ].map(([label, val]) => (
+                  <tr key={label}>
+                    <th scope="row" className="font-medium text-slate-700 dark:text-slate-200">{label}</th>
+                    <td className="font-mono text-slate-600 dark:text-slate-300">{val}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 body-sm text-slate-700 dark:text-slate-300">
+            By accepting, the Customer confirms review and acceptance of: (1) The Master IP Address Leasing Agreement; (2) Schedule I — Acceptable Use Policy; (3) Schedule II — Upstream Provider Requirements; and (4) The Privacy Policy published on the Platform. Commercial particulars of each order (IP addresses, subnet, designated Brokers, lease period, fees and taxes) are recorded in the Lease Order and tax invoice (Clause 11.1).
+          </p>
+        </LegalCard>
+      ) : null}
     </PolicyShell>
   );
 }
 
+const privacyBlocks = [
+  {
+    id: 'privacy-1',
+    title: '1. Account, KYC & tax particulars (Clauses 4.10, 12.8 & 20.1)',
+    body: 'We collect your registered email address, mobile number, and optional GSTIN — plus PAN where required under applicable tax/KYC rules (mandatory before payment on any single invoice exceeding ₹2,00,000 including GST) — to provision services, send renewal notices, run sanctions/KYC screening, and issue GST invoices.',
+  },
+  {
+    id: 'privacy-2',
+    title: '2. Zero payload inspection & connection logging (Clause 20.6)',
+    body: 'Your broker API connections are end-to-end TLS-encrypted; the Company does not access or inspect encrypted payloads, API keys, access tokens, or order contents. We log connections made through leased IP addresses (timestamps, source, and destination Broker service) and dashboard actions (such as revealing or copying Access Credentials) for billing, security, abuse prevention, and reconciliation.',
+  },
+  {
+    id: 'privacy-3',
+    title: '3. Lawful disclosures (Clauses 8.5 & 20.2)',
+    body: 'Relevant subscriber and technical records may be shared with Upstream Providers (such as IPXO or LIRs), network operators, payment processors, RIRs, SEBI/exchanges, law enforcement agencies, or competent authorities only where reasonably necessary to investigate abuse, enforce the Agreement, or comply with applicable law.',
+  },
+  {
+    id: 'privacy-4',
+    title: '4. Retention & account closure (Clause 14.11)',
+    body: 'Customer-initiated account closure is handled through customer support after settling active Lease Orders, outstanding dues, and Wallet/credit balances. Statutory billing and security logs are retained as required by Indian law.',
+  },
+];
+
 export function PrivacyPage() {
   useDocumentMeta({ title: seo.privacy.title, description: seo.home.description });
+  const [selectedId, setSelectedId] = useState<string>('');
+  const sections = useMemo<LegalSectionMeta[]>(
+    () => privacyBlocks.map((b) => ({ id: b.id, label: b.title })),
+    [],
+  );
 
   return (
     <PolicyShell
-      eyebrow="Legal · Version 1.0 · Effective Date: [●]"
+      eyebrow="Legal · Version 1.0 · Effective Date: 1 December 2026"
       title="Privacy Policy"
       intro="How K&I Wealth Tech Private Limited collects, uses, logs, and protects your account, KYC, and connection metadata under Clause 20 and applicable Indian data protection law."
+      sections={sections}
+      activeSectionId={selectedId}
+      onSelectSection={setSelectedId}
+      asideFacts={[
+        { label: 'Policy reference', value: 'Clause 20 · Ver 1.0' },
+        { label: 'Effective date', value: '1 December 2026' },
+        { label: 'Encrypted payloads', value: 'Zero inspection (TLS)' },
+        { label: 'Account closure', value: 'Via support desk' },
+      ]}
     >
-      {[
-        {
-          title: '1. Account, KYC & tax particulars (Clauses 4.10, 12.8 & 20.1)',
-          body: 'We collect your registered email address, mobile number, and optional GSTIN — plus PAN where required under applicable tax/KYC rules (mandatory before payment on any single invoice exceeding ₹2,00,000 including GST) — to provision services, send renewal notices, run sanctions/KYC screening, and issue GST invoices.',
-        },
-        {
-          title: '2. Zero payload inspection & connection logging (Clause 20.6)',
-          body: 'Your broker API connections are end-to-end TLS-encrypted; the Company does not access or inspect encrypted payloads, API keys, access tokens, or order contents. We log connections made through leased IP addresses (timestamps, source, and destination Broker service) and dashboard actions (such as revealing or copying Access Credentials) for billing, security, abuse prevention, and reconciliation.',
-        },
-        {
-          title: '3. Lawful disclosures (Clauses 8.5 & 20.2)',
-          body: 'Relevant subscriber and technical records may be shared with Upstream Providers (such as IPXO or LIRs), network operators, payment processors, RIRs, SEBI/exchanges, law enforcement agencies, or competent authorities only where reasonably necessary to investigate abuse, enforce the Agreement, or comply with applicable law.',
-        },
-        {
-          title: '4. Retention & account closure (Clause 14.11)',
-          body: 'Customer-initiated account closure is handled through customer support after settling active Lease Orders, outstanding dues, and Wallet/credit balances. Statutory billing and security logs are retained as required by Indian law.',
-        },
-      ].map((block) => (
-        <article key={block.title} className="fx-card p-6">
-          <h2 className="h4">{block.title}</h2>
-          <p className="mt-2 body-sm">{block.body}</p>
-        </article>
+      {privacyBlocks.map((block) => (
+        <LegalCard key={block.id} id={block.id} activeId={selectedId}>
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="h4">{block.title}</h2>
+            <SectionLinkButton sectionId={block.id} />
+          </div>
+          <p className="mt-2.5 body-sm">{block.body}</p>
+        </LegalCard>
       ))}
     </PolicyShell>
   );
 }
 
+const refundBlocks = [
+  {
+    id: 'refunds-1',
+    title: 'Non-refundable once allotted (Clauses 15.1–15.2 & 10.6)',
+    body: 'Fees paid for a Lease Period are non-refundable once the relevant IP addresses have been allotted — including where you no longer need them, terminate early without cause, or a designated Broker does not support, accept, or continue accepting the IP addresses (including IPv6). Always check Broker support before ordering.',
+  },
+  {
+    id: 'refunds-2',
+    title: 'Provisioning failure within 48 hours (Clauses 11.3 & 15.3)',
+    body: 'Ordinarily IP addresses are allotted straight away. Where the Company is unable to complete allotment within 48 hours of payment confirmation due to circumstances within its reasonable control, it may offer replacement IP addresses, service credits, or a refund of the affected unutilised portion.',
+  },
+  {
+    id: 'refunds-3',
+    title: 'Upstream discontinuation & duplicate payments (Clauses 15.5–15.7)',
+    body: 'If an Upstream Provider withdraws your IP block and no reasonably acceptable replacement is available, the Company may refund the prepaid unutilised Lease Period (net of amounts due). Verified duplicate or erroneous charges are refunded to the original payment method.',
+  },
+  {
+    id: 'refunds-4',
+    title: '7-day allotment-condition window (Clause 16.5)',
+    body: 'IP addresses are provided "as is" and "as available" as at allotment. Any claim regarding IP condition as at allotment must be raised within seven (7) days of allotment; otherwise the IPs are deemed accepted.',
+  },
+];
+
 export function RefundsPage() {
   useDocumentMeta({ title: seo.refunds.title, description: seo.home.description });
+  const [selectedId, setSelectedId] = useState<string>('');
+  const sections = useMemo<LegalSectionMeta[]>(
+    () => refundBlocks.map((b) => ({ id: b.id, label: b.title })),
+    [],
+  );
 
   return (
     <PolicyShell
       eyebrow="Legal · Clauses 10.6, 11.3, 15 & 16.5"
       title="Refund & Cancellation Policy"
       intro={pricingCopy.smallPrint}
+      sections={sections}
+      activeSectionId={selectedId}
+      onSelectSection={setSelectedId}
+      asideFacts={[
+        { label: 'Policy clauses', value: '10.6, 11.3, 15 & 16.5' },
+        { label: 'Provisioning SLA', value: 'Within 48 hours' },
+        { label: 'Inspection window', value: '7 days from allotment' },
+        { label: 'IPv6 note', value: 'Verify broker support first' },
+      ]}
     >
-      {[
-        {
-          title: 'Non-refundable once allotted (Clauses 15.1–15.2 & 10.6)',
-          body: 'Fees paid for a Lease Period are non-refundable once the relevant IP addresses have been allotted — including where you no longer need them, terminate early without cause, or a designated Broker does not support, accept, or continue accepting the IP addresses (including IPv6). Always check Broker support before ordering.',
-        },
-        {
-          title: 'Provisioning failure within 48 hours (Clauses 11.3 & 15.3)',
-          body: 'Ordinarily IP addresses are allotted straight away. Where the Company is unable to complete allotment within 48 hours of payment confirmation due to circumstances within its reasonable control, it may offer replacement IP addresses, service credits, or a refund of the affected unutilised portion.',
-        },
-        {
-          title: 'Upstream discontinuation & duplicate payments (Clauses 15.5–15.7)',
-          body: 'If an Upstream Provider withdraws your IP block and no reasonably acceptable replacement is available, the Company may refund the prepaid unutilised Lease Period (net of amounts due). Verified duplicate or erroneous charges are refunded to the original payment method.',
-        },
-        {
-          title: '7-day allotment-condition window (Clause 16.5)',
-          body: 'IP addresses are provided "as is" and "as available" as at allotment. Any claim regarding IP condition as at allotment must be raised within seven (7) days of allotment; otherwise the IPs are deemed accepted.',
-        },
-      ].map((block) => (
-        <article key={block.title} className="fx-card p-6">
-          <h2 className="h4">{block.title}</h2>
-          <p className="mt-2 body-sm">{block.body}</p>
-        </article>
+      {refundBlocks.map((block) => (
+        <LegalCard key={block.id} id={block.id} activeId={selectedId}>
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="h4">{block.title}</h2>
+            <SectionLinkButton sectionId={block.id} />
+          </div>
+          <p className="mt-2.5 body-sm">{block.body}</p>
+        </LegalCard>
       ))}
     </PolicyShell>
   );
 }
 
+const acceptableUseSections: LegalSectionMeta[] = [
+  { id: 'aup-boundaries', label: 'Designated broker & family boundaries' },
+  { id: 'aup-prohibited', label: 'Prohibited activities (items 1–15)' },
+  { id: 'aup-sla', label: '24-hour abuse response SLA & enforcement' },
+];
+
 export function AcceptableUsePage() {
   useDocumentMeta({ title: seo.acceptableUse.title, description: seo.home.description });
+  const [selectedId, setSelectedId] = useState<string>('');
 
   return (
     <PolicyShell
       eyebrow="Legal · Clauses 5–9 & Schedule I"
       title="Acceptable Use Policy"
       intro="Schedule I of the Master IP Address Leasing Agreement governing lawful, broker-designated use of QuantBridge dedicated static IPs."
+      sections={acceptableUseSections}
+      activeSectionId={selectedId}
+      onSelectSection={setSelectedId}
+      asideFacts={[
+        { label: 'Schedule ref', value: 'Schedule I · Clauses 5–9' },
+        { label: 'Permitted users', value: 'Account + immediate family' },
+        { label: 'Abuse response SLA', value: 'Within 24 hours' },
+        { label: 'Prohibited list', value: '15 strict items' },
+      ]}
     >
-      <article className="fx-card p-6">
-        <h2 className="h4">Designated broker &amp; family boundaries (Clauses 5.2(m), 6 &amp; 10.2–10.4)</h2>
-        <p className="mt-2 body-sm">
+      <LegalCard id="aup-boundaries" activeId={selectedId}>
+        <div className="flex items-start justify-between gap-3">
+          <h2 className="h4">Designated broker &amp; family boundaries (Clauses 5.2(m), 6 &amp; 10.2–10.4)</h2>
+          <SectionLinkButton sectionId="aup-boundaries" />
+        </div>
+        <p className="mt-2.5 body-sm">
           Leased IP addresses are restricted technically and contractually to the Broker(s) designated on your account for trading by you and your immediate family (self, spouse, dependent children, dependent parents). Using or attempting to use an IP with an undesignated broker or service, or reselling/sub-leasing/sharing with third parties, is a material breach resulting in suspension or termination without refund.
         </p>
-      </article>
+      </LegalCard>
 
-      <article className="fx-card p-6">
-        <h2 className="h4">Prohibited activities (Schedule I, Part B, items 1–15)</h2>
-        <ul className="mt-2.5 space-y-1.5 body-sm text-slate-700 dark:text-slate-300">
+      <LegalCard id="aup-prohibited" activeId={selectedId}>
+        <div className="flex items-start justify-between gap-3">
+          <h2 className="h4">Prohibited activities (Schedule I, Part B, items 1–15)</h2>
+          <SectionLinkButton sectionId="aup-prohibited" />
+        </div>
+        <ul className="mt-3 space-y-1.5 body-sm text-slate-700 dark:text-slate-300">
           {scheduleOneProhibited.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
-      </article>
+      </LegalCard>
 
-      <article className="fx-card p-6">
-        <h2 className="h4">24-hour abuse response SLA &amp; enforcement (Clauses 7.7 &amp; 13, Schedule I Part C–D)</h2>
-        <p className="mt-2 body-sm">
+      <LegalCard id="aup-sla" activeId={selectedId}>
+        <div className="flex items-start justify-between gap-3">
+          <h2 className="h4">24-hour abuse response SLA &amp; enforcement (Clauses 7.7 &amp; 13, Schedule I Part C–D)</h2>
+          <SectionLinkButton sectionId="aup-sla" />
+        </div>
+        <p className="mt-2.5 body-sm">
           Customers must acknowledge and respond to any abuse notice or investigation request from QuantBridge within 24 hours (or sooner if required by an Upstream Provider or competent authority), bear reasonable remediation/delisting costs where attributable, and note that urgent threats may result in immediate suspension without prior notice.
         </p>
-        <div className="mt-3 flex flex-wrap gap-4 text-sm">
+        <div className="mt-4 flex flex-wrap gap-4 border-t border-slate-200/80 pt-3.5 text-sm dark:border-white/10">
           <Link to={routes.graceSuspension} className="link-underline">
             Grace Period &amp; Suspension →
           </Link>
@@ -864,48 +1370,71 @@ export function AcceptableUsePage() {
             Full Master Agreement →
           </Link>
         </div>
-      </article>
+      </LegalCard>
     </PolicyShell>
   );
 }
 
+const graceBlocks = [
+  {
+    id: 'grace-1',
+    title: 'No auto-renewal & courtesy reminders (Clause 11.6)',
+    body: 'QuantBridge never auto-renews or auto-charges your card or UPI. Renewal occurs only when you initiate and complete payment. Reminder emails sent 7, 3, and 1 day before expiry are a courtesy only.',
+  },
+  {
+    id: 'grace-2',
+    title: '3-day Grace Period & credential disabling (Clauses 1.16 & 11.7)',
+    body: 'Between expiry and renewal, your Access Credentials remain disabled so orders cannot route through an expired IP. You have a 3-day Grace Period after expiry to renew and keep the exact same IP address; when renewed during the Grace Period, the renewed Lease Period starts on the date of payment (not the previous expiry date).',
+  },
+  {
+    id: 'grace-3',
+    title: 'Post-grace release, quarantine & broker deregistration (Clauses 11.8 & 14.4)',
+    body: 'If not renewed within the 3-day Grace Period, the IP address is released, may be quarantined for remediation (Clause 14.10), and may thereafter be allotted to another customer. Upon expiry or termination, you must remove the IP address from each designated Broker’s API or static-IP whitelisting settings; any risk from leaving a terminated IP registered with a Broker rests with you (Clause 14.4(g)).',
+  },
+  {
+    id: 'grace-4',
+    title: 'Suspension triggers (Clause 13)',
+    body: 'Access may be suspended or disabled immediately without prior notice upon non-payment, chargeback, AUP/Agreement breach, blacklisting, upstream/RIR/authority direction, failure to assist in an abuse investigation, or attempted access to an undesignated broker.',
+  },
+];
+
 export function GraceSuspensionPage() {
   useDocumentMeta({ title: seo.graceSuspension.title, description: seo.home.description });
+  const [selectedId, setSelectedId] = useState<string>('');
+  const sections = useMemo<LegalSectionMeta[]>(
+    () => graceBlocks.map((b) => ({ id: b.id, label: b.title })),
+    [],
+  );
 
   return (
     <PolicyShell
       eyebrow="Legal · Clauses 11.6–11.9, 13 & 14"
       title="Grace Period & Suspension Policy"
       intro="How renewals, the 3-day Grace Period, disabled credentials, broker deregistration, and IP quarantine work."
+      sections={sections}
+      activeSectionId={selectedId}
+      onSelectSection={setSelectedId}
+      asideFacts={[
+        { label: 'Policy clauses', value: '11.6–11.9, 13 & 14' },
+        { label: 'Auto-renewal', value: 'Never auto-charged' },
+        { label: 'Grace period', value: '3 days after expiry' },
+        { label: 'Reminders', value: '7d, 3d, 1d before expiry' },
+      ]}
     >
-      {[
-        {
-          title: 'No auto-renewal & courtesy reminders (Clause 11.6)',
-          body: 'QuantBridge never auto-renews or auto-charges your card or UPI. Renewal occurs only when you initiate and complete payment. Reminder emails sent 7, 3, and 1 day before expiry are a courtesy only.',
-        },
-        {
-          title: '3-day Grace Period & credential disabling (Clauses 1.16 & 11.7)',
-          body: 'Between expiry and renewal, your Access Credentials remain disabled so orders cannot route through an expired IP. You have a 3-day Grace Period after expiry to renew and keep the exact same IP address; when renewed during the Grace Period, the renewed Lease Period starts on the date of payment (not the previous expiry date).',
-        },
-        {
-          title: 'Post-grace release, quarantine & broker deregistration (Clauses 11.8 & 14.4)',
-          body: 'If not renewed within the 3-day Grace Period, the IP address is released, may be quarantined for remediation (Clause 14.10), and may thereafter be allotted to another customer. Upon expiry or termination, you must remove the IP address from each designated Broker’s API or static-IP whitelisting settings; any risk from leaving a terminated IP registered with a Broker rests with you (Clause 14.4(g)).',
-        },
-        {
-          title: 'Suspension triggers (Clause 13)',
-          body: 'Access may be suspended or disabled immediately without prior notice upon non-payment, chargeback, AUP/Agreement breach, blacklisting, upstream/RIR/authority direction, failure to assist in an abuse investigation, or attempted access to an undesignated broker.',
-        },
-      ].map((block, idx) => (
-        <article key={block.title} className="fx-card p-6">
-          <h2 className="h4">{block.title}</h2>
-          <p className="mt-2 body-sm">{block.body}</p>
+      {graceBlocks.map((block, idx) => (
+        <LegalCard key={block.id} id={block.id} activeId={selectedId}>
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="h4">{block.title}</h2>
+            <SectionLinkButton sectionId={block.id} />
+          </div>
+          <p className="mt-2.5 body-sm">{block.body}</p>
           {idx === 3 ? (
-            <div className="mt-3 flex flex-wrap gap-4 text-sm">
+            <div className="mt-4 flex flex-wrap gap-4 border-t border-slate-200/80 pt-3.5 text-sm dark:border-white/10">
               <Link to={routes.terms} className="link-underline">Read full Master Agreement →</Link>
               <Link to={routes.refunds} className="link-underline">Read Refunds →</Link>
             </div>
           ) : null}
-        </article>
+        </LegalCard>
       ))}
     </PolicyShell>
   );

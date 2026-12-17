@@ -18,7 +18,21 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(options?: { th
       return;
     }
 
+    const hasHashTarget = () => {
+      try {
+        const hash = window.location.hash.slice(1);
+        if (!hash) return false;
+        return node.id === hash || Boolean(node.querySelector(`#${CSS.escape(hash)}`));
+      } catch {
+        return false;
+      }
+    };
+
     const checkVisible = () => {
+      if (hasHashTarget()) {
+        setVisible(true);
+        return true;
+      }
       const r = node.getBoundingClientRect();
       if (r.top <= window.innerHeight * 0.98 && r.bottom >= 0) {
         setVisible(true);

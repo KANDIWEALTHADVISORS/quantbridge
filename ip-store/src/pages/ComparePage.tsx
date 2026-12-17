@@ -93,7 +93,7 @@ export function ComparePage() {
           </Reveal>
 
           {/* Interactive Scenario Stress-Test Bar */}
-          <Reveal delay={80} className="mt-10 rounded-2xl border border-slate-200 bg-gradient-to-br from-[#ECFDF5]/65 via-white to-[#EEF2FF]/65 p-5 shadow-card dark:border-white/10 dark:from-emerald-950/35 dark:via-[#0D1628] dark:to-indigo-950/35 sm:p-7">
+          <Reveal delay={80} className="mt-10 rounded-2xl border border-slate-200 bg-gradient-to-br from-[#ECFDF5]/65 via-white to-[#EEF2FF]/65 p-5 shadow-card dark:border-white/10 dark:from-emerald-950/35 dark:via-[#171A2E] dark:to-indigo-950/35 sm:p-7">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
               <div>
                 <p className="eyebrow">Interactive check</p>
@@ -122,7 +122,7 @@ export function ComparePage() {
                 </div>
               </TiltCard>
               <TiltCard maxTilt={2.5} className="h-full">
-                <div className="fx-card h-full bg-white p-5 dark:bg-[#0D1628]">
+                <div className="fx-card h-full bg-white p-5 dark:bg-[#171A2E]">
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {comparePage.table.columns.cloud}
                   </p>
@@ -132,7 +132,7 @@ export function ComparePage() {
                 </div>
               </TiltCard>
               <TiltCard maxTilt={2.5} className="h-full">
-                <div className="fx-card h-full bg-white p-5 dark:bg-[#0D1628]">
+                <div className="fx-card h-full bg-white p-5 dark:bg-[#171A2E]">
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {comparePage.table.columns.isp}
                   </p>
@@ -224,7 +224,7 @@ export function ComparePage() {
                   <FlipCard3D
                     flipped={isFlipped}
                     front={
-                      <div className="fx-card flex h-full w-full min-w-0 flex-col justify-between bg-white p-5 dark:bg-[#0D1628] sm:p-6">
+                      <div className="fx-card flex h-full w-full min-w-0 flex-col justify-between bg-white p-5 dark:bg-[#171A2E] sm:p-6">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-start justify-between gap-2">
                             <h3 className="h4">{option.title}</h3>

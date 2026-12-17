@@ -148,7 +148,7 @@ export function BrokersPage() {
           </Reveal>
 
           {/* Split Interactive Protocol & Route Simulator */}
-          <Reveal delay={80} className="fx-card bg-white p-5 dark:bg-[#0D1628] sm:p-7">
+          <Reveal delay={80} className="fx-card bg-white p-5 dark:bg-[#171A2E] sm:p-7">
             <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
               <div className="min-w-0">
                 <p className="eyebrow">Interactive route simulator</p>
@@ -343,15 +343,16 @@ export function BrokersPage() {
                             to={`${routes.brokers}/${broker.id}`}
                             tabIndex={copyIdx === 1 ? -1 : undefined}
                             onMouseEnter={() => setHoveredDirectoryId(broker.id)}
+                            onMouseLeave={() => setHoveredDirectoryId(null)}
                             onFocus={() => setHoveredDirectoryId(broker.id)}
                             onBlur={() => setHoveredDirectoryId(null)}
                             className={cn(
-                              'group flex h-full flex-col justify-between rounded-2xl border p-6 text-left transition-all duration-300 ease-smooth',
+                              'group flex h-full flex-col justify-between rounded-2xl border p-6 text-left transition-[background-color,border-color,color,opacity,box-shadow,transform] duration-150 ease-out',
                               isHovered
-                                ? 'z-10 -translate-y-1.5 scale-[1.03] border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
+                                ? 'z-10 -translate-y-1 border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
                                 : hasHover
-                                  ? 'scale-[0.97] border-slate-200/60 bg-white/60 opacity-40 grayscale-[35%] shadow-none dark:border-white/10 dark:bg-[#0D1628]/50'
-                                  : 'border-slate-200/75 bg-white/75 opacity-80 shadow-xs dark:border-white/10 dark:bg-[#0D1628]/85',
+                                  ? 'border-slate-200/70 bg-white/75 opacity-60 dark:border-white/10 dark:bg-[#171A2E]/65'
+                                  : 'border-slate-200/80 bg-white shadow-xs dark:border-white/10 dark:bg-[#171A2E]',
                             )}
                           >
                             <div>
@@ -361,13 +362,13 @@ export function BrokersPage() {
                                     id={broker.id}
                                     size="md"
                                     className={cn(
-                                      'transition-transform duration-300',
-                                      isHovered && 'scale-105 shadow-md',
+                                      'transition-shadow duration-150',
+                                      isHovered && 'shadow-md',
                                     )}
                                   />
                                   <span
                                     className={cn(
-                                      'truncate font-display text-[16px] font-semibold transition-colors duration-300',
+                                      'truncate font-display text-[16px] font-semibold transition-colors duration-150',
                                       isHovered ? 'text-white' : 'text-ink dark:text-slate-100',
                                     )}
                                   >
@@ -453,10 +454,10 @@ export function BrokersPage() {
                       onMouseEnter={() => setHoveredDirectoryId(broker.id)}
                       onMouseLeave={() => setHoveredDirectoryId(null)}
                       className={cn(
-                        'group flex h-full flex-col justify-between rounded-2xl border p-6 text-left transition-all duration-300 ease-smooth',
+                        'group flex h-full flex-col justify-between rounded-2xl border p-6 text-left transition-[background-color,border-color,color,opacity,box-shadow,transform] duration-150 ease-out',
                         isHovered
-                          ? '-translate-y-1.5 scale-[1.02] border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
-                          : 'border-slate-200/80 bg-white/80 opacity-85 shadow-xs dark:border-white/10 dark:bg-[#0D1628]/85',
+                          ? '-translate-y-1 border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
+                          : 'border-slate-200/80 bg-white shadow-xs dark:border-white/10 dark:bg-[#171A2E]',
                       )}
                     >
                       <div>

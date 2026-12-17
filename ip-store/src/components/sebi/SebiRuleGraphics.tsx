@@ -59,7 +59,7 @@ function RuleSvg({ index }: { index: number }) {
           <path d="M138 87h110" stroke="#10B981" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
           <path d="m242 82 6 5-6 5" stroke="#10B981" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
 
-          <rect x="254" y="64" width="100" height="46" rx="8" fill="#0B1324" stroke="rgba(52,211,153,0.35)" />
+          <rect x="254" y="64" width="100" height="46" rx="8" fill="#111322" stroke="rgba(52,211,153,0.35)" />
           <text x="304" y="84" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
             Broker API
           </text>
@@ -94,7 +94,7 @@ function RuleSvg({ index }: { index: number }) {
           <path d="M124 86c22 0 22-27 44-27" stroke="#10B981" strokeWidth="1.8" className="packet-flow" />
 
           {/* Paired checkpoint */}
-          <rect x="170" y="26" width="80" height="66" rx="10" fill="#0B1324" stroke="rgba(52,211,153,0.35)" />
+          <rect x="170" y="26" width="80" height="66" rx="10" fill="#111322" stroke="rgba(52,211,153,0.35)" />
           <rect x="201" y="43" width="18" height="14" rx="3" stroke="#34D399" strokeWidth="1.5" />
           <path d="M205 43v-4a5 5 0 0 1 10 0v4" stroke="#34D399" strokeWidth="1.5" strokeLinecap="round" />
           <text x="210" y="75" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
@@ -148,7 +148,7 @@ function RuleSvg({ index }: { index: number }) {
             Dedicated IP
           </text>
           <path d="M260 32h22" stroke="#10B981" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
-          <rect x="286" y="12" width="68" height="40" rx="8" fill="#0B1324" stroke="rgba(52,211,153,0.35)" />
+          <rect x="286" y="12" width="68" height="40" rx="8" fill="#111322" stroke="rgba(52,211,153,0.35)" />
           <text x="320" y="36" textAnchor="middle" fill="#34D399" fontSize="10" fontWeight="600" fontFamily="DM Sans, sans-serif">
             Traced ✓
           </text>
@@ -202,7 +202,7 @@ function RuleSvg({ index }: { index: number }) {
           <path d="M238 59h24" stroke="#10B981" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
           <path d="m257 54 6 5-6 5" stroke="#10B981" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
 
-          <rect x="266" y="22" width="88" height="74" rx="10" fill="#0B1324" stroke="rgba(52,211,153,0.35)" />
+          <rect x="266" y="22" width="88" height="74" rx="10" fill="#111322" stroke="rgba(52,211,153,0.35)" />
           <path d="M310 38 322 43v6.5c0 6-4.5 10.3-12 12.7-7.5-2.4-12-6.7-12-12.7V43l12-5Z" stroke="#34D399" strokeWidth="1.6" />
           <path d="m305 50 3.5 3.5 6.5-6.5" stroke="#34D399" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           <text x="310" y="79" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
@@ -239,7 +239,7 @@ function RuleSvg({ index }: { index: number }) {
 
           <path d="M246 59h24" stroke="#10B981" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
 
-          <rect x="274" y="26" width="80" height="66" rx="9" fill="#0B1324" stroke="rgba(52,211,153,0.35)" />
+          <rect x="274" y="26" width="80" height="66" rx="9" fill="#111322" stroke="rgba(52,211,153,0.35)" />
           <text x="314" y="52" textAnchor="middle" fill="#34D399" fontSize="10.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
             Audit trail
           </text>
@@ -351,7 +351,7 @@ function RuleSvg({ index }: { index: number }) {
           <path d="M154 33c32 0 32 26 64 26" stroke="#10B981" strokeWidth="1.8" className="packet-flow" />
           <path d="M154 85c32 0 32-26 64-26" stroke="var(--diagram-subtle)" strokeWidth="1.5" strokeDasharray="4 3" />
 
-          <rect x="222" y="26" width="130" height="66" rx="10" fill="#0B1324" stroke="rgba(52,211,153,0.35)" />
+          <rect x="222" y="26" width="130" height="66" rx="10" fill="#111322" stroke="rgba(52,211,153,0.35)" />
           <text x="287" y="54" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
             Broker Whitelist
           </text>
@@ -455,7 +455,7 @@ function RuleSvg({ index }: { index: number }) {
           <circle cx="177" cy="54" r="5" fill="#10B981" />
 
           {/* Stop 3 */}
-          <rect x="242" y="10" width="112" height="36" rx="8" fill="#0B1324" stroke="rgba(52,211,153,0.4)" />
+          <rect x="242" y="10" width="112" height="36" rx="8" fill="#111322" stroke="rgba(52,211,153,0.4)" />
           <text x="298" y="26" textAnchor="middle" fill="#34D399" fontSize="9" fontWeight="700" fontFamily="JetBrains Mono, monospace">
             1 APRIL 2026
           </text>

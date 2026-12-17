@@ -37,7 +37,7 @@ export function CodeBlock({
           'flex items-center justify-between gap-3 border-b px-4 py-2.5',
           tone === 'dark'
             ? 'border-white/10 bg-white/[0.02]'
-            : 'border-slate-200 bg-white dark:border-white/10 dark:bg-[#0D1628]',
+            : 'border-slate-200 bg-white dark:border-white/10 dark:bg-[#171A2E]',
         )}
       >
         <div className="flex items-center gap-2.5">
@@ -89,7 +89,7 @@ export function DeveloperTab({ label, caption, code, copyLabel, copiedLabel }: D
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="mt-8 overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-150 ease-smooth hover:border-slate-300 dark:border-white/15 dark:bg-[#0D1628] dark:hover:border-white/25">
+    <div className="mt-8 overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-150 ease-smooth hover:border-slate-300 dark:border-white/15 dark:bg-[#171A2E] dark:hover:border-white/25">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}

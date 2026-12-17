@@ -137,7 +137,7 @@ export function HelpPage() {
                   handleSelectTopic('all');
                   setSearchQuery('');
                 }}
-                className="whitespace-nowrap shrink-0 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors duration-200 ease-smooth hover:border-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0D1628] dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-slate-800"
+                className="whitespace-nowrap shrink-0 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors duration-200 ease-smooth hover:border-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-slate-800"
               >
                 Show all {faqs.length} questions
               </button>
@@ -155,10 +155,10 @@ export function HelpPage() {
                     aria-pressed={selected}
                     onClick={() => handleSelectTopic(selected ? 'all' : topic.id)}
                     className={cn(
-                      'group fx-card flex h-full w-full flex-col justify-between p-6 text-left transition-all duration-200 ease-smooth',
+                      'group fx-card flex h-full w-full flex-col justify-between p-6 text-left transition-colors duration-150 ease-out',
                       selected
-                        ? 'border-emerald-600 bg-white ring-2 ring-emerald-500 dark:border-emerald-400 dark:bg-[#0D1628] dark:ring-emerald-400/70'
-                        : 'hover:border-emerald-500/40',
+                        ? 'border-emerald-600 bg-white ring-2 ring-emerald-500 dark:border-emerald-400 dark:bg-[#171A2E] dark:ring-emerald-400/70'
+                        : 'hover:border-slate-300 dark:hover:border-white/25',
                     )}
                   >
                   <div>
@@ -230,7 +230,7 @@ export function HelpPage() {
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
                   placeholder="Search e.g. GST, grace period, IPv6, family, refund…"
-                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-[15px] text-ink shadow-xs placeholder:text-slate-400 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-[#0D1628] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-400"
+                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-[15px] text-ink shadow-xs placeholder:text-slate-400 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-[#171A2E] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-400"
                 />
               </div>
             </div>
@@ -249,7 +249,7 @@ export function HelpPage() {
                     handleSelectTopic('all');
                     setSearchQuery('');
                   }}
-                  className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition-colors duration-200 ease-smooth hover:border-emerald-500/50 hover:bg-emerald-50/60 dark:border-slate-700 dark:bg-[#0D1628] dark:text-slate-100 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15"
+                  className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition-colors duration-200 ease-smooth hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-white/5"
                 >
                   Clear filters
                 </button>
@@ -263,7 +263,7 @@ export function HelpPage() {
         <div className="shell grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:gap-10">
           <div key={`${activeTopic}-${searchQuery}-${selectedFaqId ?? ''}`} className="pop-in min-w-0">
             {filteredFaqs.length > 0 ? (
-              <div className="fx-card px-5 py-1 sm:px-7">
+              <div className="doc-sheet px-5 py-1 sm:px-7">
                 <Accordion
                   defaultOpenId={selectedFaqId ?? filteredFaqs[0]?.id ?? null}
                   className="border-y-0"
@@ -281,7 +281,7 @@ export function HelpPage() {
                 />
               </div>
             ) : (
-              <div className="fx-card p-6 text-center sm:p-8">
+              <div className="doc-sheet p-6 text-center sm:p-8">
                 <p className="font-display text-base font-semibold text-ink dark:text-slate-100">
                   No matching questions found
                 </p>

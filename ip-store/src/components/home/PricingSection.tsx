@@ -37,7 +37,7 @@ function IsometricProtocolMark({ isMint }: { isMint: boolean }) {
       <span
         aria-hidden="true"
         className={cn(
-          'grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-transform duration-300 ease-spring group-hover:scale-105 sm:h-10 sm:w-10 sm:rounded-xl',
+          'grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors duration-150 ease-out sm:h-10 sm:w-10 sm:rounded-xl',
           isMint
             ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
             : 'bg-slate-100 text-ink dark:bg-white/10 dark:text-slate-100',
@@ -152,10 +152,10 @@ function PlanCard({
   const frontFace = (
     <article
       className={cn(
-        'group relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl p-3.5 transition-all duration-300 ease-smooth sm:p-5',
+        'fx-highlight-glow group relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl p-4 transition-[border-color,box-shadow] duration-200 ease-out sm:p-6',
         isMint
-          ? 'border border-emerald-200/90 border-t-[3px] border-t-emerald-600 bg-[#EFFCF6] shadow-[0_12px_36px_-14px_rgba(16,185,129,0.14)] hover:border-emerald-500/60 hover:shadow-[0_22px_48px_-16px_rgba(16,185,129,0.2)] dark:border-emerald-400/25 dark:border-t-emerald-400 dark:bg-[#102523] dark:shadow-[0_12px_36px_-14px_rgba(0,0,0,0.55)] dark:hover:border-emerald-400/50'
-          : 'border border-slate-200/90 border-t-[3px] border-t-ink bg-white shadow-[0_12px_36px_-14px_rgba(15,23,42,0.08)] hover:border-emerald-500/45 hover:shadow-[0_22px_48px_-16px_rgba(15,23,42,0.13)] dark:border-white/10 dark:border-t-slate-200 dark:bg-[#171A2E] dark:shadow-[0_12px_36px_-14px_rgba(0,0,0,0.55)] dark:hover:border-emerald-400/45',
+          ? 'border border-emerald-200/90 border-t-[3px] border-t-emerald-600 bg-[#EFFCF6] shadow-[0_12px_36px_-14px_rgba(16,185,129,0.14)] hover:border-emerald-500/80 hover:shadow-[0_28px_56px_-14px_rgba(16,185,129,0.28)] dark:border-emerald-400/25 dark:border-t-emerald-400 dark:bg-[#102523] dark:shadow-[0_12px_36px_-14px_rgba(0,0,0,0.55)] dark:hover:border-emerald-400/75'
+          : 'border border-slate-200/90 border-t-[3px] border-t-ink bg-white shadow-[0_12px_36px_-14px_rgba(15,23,42,0.08)] hover:border-emerald-500/75 hover:shadow-[0_28px_56px_-14px_rgba(16,185,129,0.24)] dark:border-white/10 dark:border-t-slate-200 dark:bg-[#171A2E] dark:shadow-[0_12px_36px_-14px_rgba(0,0,0,0.55)] dark:hover:border-emerald-400/75',
         highlighted && 'ring-2 ring-emerald-600/60 dark:ring-emerald-400/70',
       )}
     >
@@ -188,7 +188,7 @@ function PlanCard({
               type="button"
               onClick={() => setFlipped(true)}
               aria-label={`View ${plan.name} cost and rule breakdown`}
-              className="shrink-0 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 shadow-sm transition-all duration-200 ease-smooth hover:border-emerald-600/50 hover:bg-emerald-50/70 hover:text-emerald-800 active:scale-[0.97] dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300 sm:px-2.5 sm:text-xs"
+              className="shrink-0 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 shadow-sm transition-colors duration-150 ease-out hover:border-emerald-600/50 hover:bg-emerald-50/70 hover:text-emerald-800 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300 sm:px-2.5 sm:text-xs"
             >
               Breakdown ↻
             </button>
@@ -225,7 +225,10 @@ function PlanCard({
         <div className="mt-2.5 min-w-0 sm:mt-3.5">
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 sm:gap-x-2">
-              <span className="font-display text-[26px] font-bold leading-none tracking-[-0.035em] text-ink dark:text-white num sm:text-[40px]">
+              <span
+                key={`monthly-${plan.id}-${months}`}
+                className="qb-digit-roll inline-block font-display text-[26px] font-bold leading-none tracking-[-0.035em] text-ink dark:text-white num sm:text-[40px]"
+              >
                 {formatInr(monthly)}
               </span>
               <span className="text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">/month + GST</span>
@@ -252,15 +255,21 @@ function PlanCard({
               <span className="sm:whitespace-nowrap">
                 Base ({formatInr(monthly)} × {months} {months === 1 ? 'mo' : 'mos'})
               </span>
-              <span className="whitespace-nowrap text-right font-semibold text-ink dark:text-white sm:min-w-[11ch]">
+              <span
+                key={`sub-${plan.id}-${months}`}
+                className="qb-digit-roll inline-block whitespace-nowrap text-right font-semibold text-ink dark:text-white sm:min-w-[11ch]"
+              >
                 {formatInr(quote.subtotalInr)}
               </span>
             </div>
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-slate-600 dark:text-slate-400 sm:min-h-[1.25rem]">
               <span className="sm:whitespace-nowrap">
-                + {pricingConfig.gstPercent}% GST ({formatInr(quote.gstInr)})
+                + {pricingConfig.gstPercent}% GST (<span key={`gst-${plan.id}-${months}`} className="qb-digit-roll inline-block">{formatInr(quote.gstInr)}</span>)
               </span>
-              <span className="whitespace-nowrap text-right font-semibold text-emerald-700 dark:text-emerald-400 sm:min-w-[14ch]">
+              <span
+                key={`tot-${plan.id}-${months}`}
+                className="qb-digit-roll inline-block whitespace-nowrap text-right font-semibold text-emerald-700 dark:text-emerald-400 sm:min-w-[14ch]"
+              >
                 Total {formatInr(quote.totalInr)} incl. GST
               </span>
             </div>
@@ -303,7 +312,7 @@ function PlanCard({
               Works with every broker on our list →
             </SmartLink>
           )}
-          <span className="font-mono text-[10.5px] text-slate-400 dark:text-slate-500 sm:text-[11px]">
+          <span className="font-mono text-[10.5px] text-slate-500 dark:text-slate-400 sm:text-[11px]">
             Click Breakdown for tax view
           </span>
         </div>
@@ -314,7 +323,7 @@ function PlanCard({
   const backFace = (
     <article
       className={cn(
-        'surface-dark relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl p-3.5 text-white sm:p-5',
+        'surface-dark relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl p-4 text-white sm:p-6',
         highlighted && 'ring-2 ring-emerald-400/70',
       )}
     >
@@ -396,7 +405,7 @@ function PlanCard({
   );
 
   return (
-    <TiltCard maxTilt={4} tone={flipped ? 'dark' : 'light'} className="h-full w-full min-w-0">
+    <TiltCard maxTilt={3} sheen tone={flipped ? 'dark' : isMint ? 'light' : 'emerald'} className="pricing-card-lift h-full w-full min-w-0">
       <FlipCard3D flipped={flipped} front={frontFace} back={backFace} />
     </TiltCard>
   );
@@ -435,7 +444,7 @@ function Stepper({
           aria-label={`Decrease ${label}`}
           onClick={() => onChange(Math.max(min, value - 1))}
           disabled={disabled || value <= min}
-          className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 bg-white text-ink transition-all duration-200 ease-smooth hover:border-emerald-500/60 hover:bg-emerald-50/60 active:scale-[0.96] disabled:opacity-40 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-500/15"
+          className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 bg-white text-ink transition-colors duration-150 ease-out hover:border-emerald-500/60 hover:bg-emerald-50/60 disabled:opacity-40 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-500/15"
         >
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M2 6h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
@@ -451,14 +460,14 @@ function Stepper({
             if (Number.isFinite(next)) onChange(Math.min(max, Math.max(min, Math.trunc(next))));
           }}
           aria-label={label}
-          className="h-10 w-14 rounded-lg border border-slate-300 bg-white text-center font-mono text-[15px] font-semibold text-ink transition-colors duration-200 ease-smooth num focus:border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 dark:border-white/15 dark:bg-[#0D1628] dark:text-slate-100 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/20"
+          className="h-10 w-14 rounded-lg border border-slate-300 bg-white text-center font-mono text-[15px] font-semibold text-ink transition-colors duration-150 ease-out num focus:border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/20"
         />
         <button
           type="button"
           aria-label={`Increase ${label}`}
           onClick={() => onChange(Math.min(max, value + 1))}
           disabled={disabled || value >= max}
-          className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 bg-white text-ink transition-all duration-200 ease-smooth hover:border-emerald-500/60 hover:bg-emerald-50/60 active:scale-[0.96] disabled:opacity-40 dark:border-white/15 dark:bg-[#0D1628] dark:text-slate-100 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-500/15"
+          className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 bg-white text-ink transition-colors duration-150 ease-out hover:border-emerald-500/60 hover:bg-emerald-50/60 disabled:opacity-40 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-500/15"
         >
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M6 2v8M2 6h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
@@ -533,7 +542,7 @@ function OrderCalculator({
               <p className="mb-1.5 font-display text-[13.5px] font-semibold text-ink dark:text-slate-100">
                 Selected billing term
               </p>
-              <div className="inline-flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm shadow-sm dark:border-white/10 dark:bg-[#0D1628]">
+              <div className="inline-flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm shadow-sm dark:border-white/10 dark:bg-[#171A2E]">
                 <span className="font-mono font-semibold text-ink dark:text-slate-100 num">
                   {months} {months === 1 ? 'month' : 'months'}
                 </span>
@@ -593,7 +602,7 @@ function OrderCalculator({
               type="checkbox"
               checked={business}
               onChange={(event) => setBusiness(event.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25 dark:border-white/25 dark:bg-[#0D1628]"
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25 dark:border-white/25 dark:bg-[#171A2E]"
             />
             <span>{pricingCopy.calculator.businessToggleLabel}</span>
           </label>
@@ -628,8 +637,8 @@ function OrderCalculator({
       </div>
 
       {/* Right: Height-locked Obsidian Live Tax Invoice Console (zero layout jump on term switch) */}
-      <TiltCard maxTilt={2.5} tone="dark" className="h-full w-full min-w-0">
-        <div className="surface-dark relative flex h-full w-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-4 text-white sm:p-7 lg:h-[404px] lg:min-h-[404px]">
+      <TiltCard maxTilt={2.5} sheen tone="dark" className="h-full w-full min-w-0">
+        <div className="surface-dark fx-highlight-glow relative flex h-full w-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5 text-white sm:p-7 lg:min-h-[416px]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
@@ -646,13 +655,21 @@ function OrderCalculator({
             </div>
 
             <div className="mt-3.5 flex min-h-[46px] flex-wrap items-baseline gap-2.5">
-              <span className="font-mono text-[34px] font-semibold leading-none tracking-[-0.03em] text-white num sm:text-[42px]">
+              <span
+                key={`calc-total-${protocol}-${months}-${quantity}-${brokerCount}`}
+                className="qb-digit-roll inline-block font-mono text-[34px] font-semibold leading-none tracking-[-0.03em] text-white num sm:text-[42px]"
+              >
                 {formatInr(quote.totalInr)}
               </span>
               <span className="text-xs font-medium text-slate-300">incl. GST</span>
             </div>
             <p className="mt-1.5 min-h-[20px] font-mono text-xs text-slate-300 num">
-              {formatInr(quote.monthlyPerIpWithBrokersInr * quote.quantity)}{' '}
+              <span
+                key={`calc-monthly-${protocol}-${months}-${quantity}-${brokerCount}`}
+                className="qb-digit-roll inline-block"
+              >
+                {formatInr(quote.monthlyPerIpWithBrokersInr * quote.quantity)}
+              </span>{' '}
               {pricingCopy.calculator.perMonthLabel}
             </p>
 
@@ -665,19 +682,28 @@ function OrderCalculator({
               </div>
               <div className="flex min-h-[24px] items-center justify-between gap-3">
                 <dt className="text-slate-300">{pricingCopy.calculator.subtotalLabel}</dt>
-                <dd className="whitespace-nowrap text-right font-mono font-medium text-white num sm:min-w-[11ch]">
+                <dd
+                  key={`calc-sub-${protocol}-${months}-${quantity}-${brokerCount}`}
+                  className="qb-digit-roll whitespace-nowrap text-right font-mono font-medium text-white num sm:min-w-[11ch]"
+                >
                   {formatInr(quote.subtotalInr)}
                 </dd>
               </div>
               <div className="flex min-h-[24px] items-center justify-between gap-3">
                 <dt className="text-slate-300">{pricingCopy.calculator.gstLabel}</dt>
-                <dd className="whitespace-nowrap text-right font-mono font-medium text-emerald-400 num sm:min-w-[11ch]">
+                <dd
+                  key={`calc-gst-${protocol}-${months}-${quantity}-${brokerCount}`}
+                  className="qb-digit-roll whitespace-nowrap text-right font-mono font-medium text-emerald-400 num sm:min-w-[11ch]"
+                >
                   + {formatInr(quote.gstInr)}
                 </dd>
               </div>
               <div className="flex min-h-[40px] items-center justify-between gap-3 border-t border-white/10 pt-3 font-semibold text-white">
                 <dt>{pricingCopy.calculator.totalLabel}</dt>
-                <dd className="whitespace-nowrap text-right font-mono text-lg num sm:min-w-[11ch]">
+                <dd
+                  key={`calc-final-${protocol}-${months}-${quantity}-${brokerCount}`}
+                  className="qb-digit-roll whitespace-nowrap text-right font-mono text-lg num sm:min-w-[11ch]"
+                >
                   {formatInr(quote.totalInr)}
                 </dd>
               </div>
@@ -778,7 +804,7 @@ export function PricingSection({
           </div>
 
           {/* Interactive 3D Tilt + Flip Plan Stage (sized to fit cleanly in one viewport) */}
-          <Reveal className="reveal-stagger mt-4 grid grid-cols-1 items-stretch gap-4 sm:mt-5 sm:gap-5 md:grid-cols-2 lg:gap-6">
+          <Reveal className="reveal-stagger mt-2 grid grid-cols-1 items-stretch gap-4 pt-3 sm:mt-3 sm:gap-5 sm:pt-3 md:grid-cols-2 lg:gap-6">
             <PlanCard protocol="ipv4" months={months} highlighted={highlighted} />
             <PlanCard protocol="ipv6" months={months} highlighted={highlighted} />
           </Reveal>

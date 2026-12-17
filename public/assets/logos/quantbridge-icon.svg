@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 58 58" fill="none">
+<defs>
+<linearGradient id="qb_icon_grad" x1="236.693" y1="725.193" x2="305.307" y2="764.807" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1D4ED8"/>
+<stop offset="0.55" stop-color="#0D9488"/>
+<stop offset="1" stop-color="#059669"/>
+</linearGradient>
+<mask id="qb_icon_mask" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="250" y="724" width="42" height="42">
+<path d="M291.106 724.893H250.893V765.106H291.106V724.893Z" fill="white"/>
+</mask>
+</defs>
+<g transform="translate(-242, -716)">
+<path d="M286.853 716H255.147C247.886 716 242 721.886 242 729.147V760.853C242 768.114 247.886 774 255.147 774H286.853C294.114 774 300 768.114 300 760.853V729.147C300 721.886 294.114 716 286.853 716Z" fill="url(#qb_icon_grad)"/>
+<g mask="url(#qb_icon_mask)">
+<path d="M269.324 729.92C260.07 729.92 252.568 737.422 252.568 746.675C252.568 755.929 260.07 763.431 269.324 763.431V754.215H258.433V744.162H264.716L269.324 739.554V729.92Z" fill="#F8FAFC"/>
+<path d="M272.674 760.079C281.928 760.079 289.429 752.578 289.429 743.324C289.429 734.07 281.928 726.568 272.674 726.568V735.784H283.565V745.837H277.282L272.674 750.445V760.079Z" fill="#F8FAFC"/>
+<path d="M260.945 746.675H265.771L274.149 738.297H281.052V743.324H276.226L267.849 751.701H260.945V746.675Z" fill="#F8FAFC"/>
+</g>
+</g>
+</svg>

@@ -37,7 +37,7 @@ export function ComparePreview() {
         {view === 'table' ? (
           <div
             key="compare-table"
-            className="fade-in mt-10 max-w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] dark:border-white/10 dark:bg-[#0D1628] dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.45)]"
+            className="fade-in mt-10 max-w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] dark:border-white/10 dark:bg-[#171A2E] dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.45)]"
           >
             <ScrollableRail
               ariaLabel="Compare options table"
@@ -133,7 +133,7 @@ export function ComparePreview() {
             </TiltCard>
 
             <TiltCard maxTilt={2.5} className="h-full">
-              <article className="fx-card flex h-full flex-col justify-between bg-white p-6 dark:bg-[#0D1628]">
+              <article className="fx-card flex h-full flex-col justify-between bg-white p-6 dark:bg-[#171A2E]">
                 <div>
                   <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3.5 dark:border-white/10">
                     <span className="font-display text-base font-semibold text-ink dark:text-slate-100">
@@ -159,7 +159,7 @@ export function ComparePreview() {
             </TiltCard>
 
             <TiltCard maxTilt={2.5} className="h-full">
-              <article className="fx-card flex h-full flex-col justify-between bg-white p-6 dark:bg-[#0D1628]">
+              <article className="fx-card flex h-full flex-col justify-between bg-white p-6 dark:bg-[#171A2E]">
                 <div>
                   <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3.5 dark:border-white/10">
                     <span className="font-display text-base font-semibold text-ink dark:text-slate-100">

@@ -63,7 +63,7 @@ export function SlidingTabs<T extends string | number>({
       ? 'border-white/15 bg-white/[0.05]'
       : tone === 'soft'
         ? 'border-slate-200 bg-slate-100 dark:border-white/12 dark:bg-slate-900/80'
-        : 'border-slate-200 bg-white shadow-xs dark:border-white/15 dark:bg-[#0D1628]';
+        : 'border-slate-200 bg-white shadow-xs dark:border-white/15 dark:bg-[#171A2E]';
 
   const pillColors =
     tone === 'dark'

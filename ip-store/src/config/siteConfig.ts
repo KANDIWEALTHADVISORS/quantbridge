@@ -10,11 +10,11 @@
 /* ------------------------------------------------------------------ */
 
 export const operationalCopy = {
-  supportHoursWindow: '[support hours]',
-  supportEmail: '[Support email]',
+  supportHoursWindow: 'Mon–Sat, 9:00 AM – 7:00 PM IST',
+  supportEmail: 'support@quantbridge.in',
   pricingAsOf: 'December 2026',
   lastUpdatedDate: '1 December 2026',
-  heroCardValidTill: 'Valid till [date]',
+  heroCardValidTill: 'Valid till 31 Dec 2026',
   dataCentreAndCity: 'Hosted in Mumbai, India with dedicated outbound static IPs.',
   latencyNote: 'Routed from Mumbai near major Indian exchange and broker endpoints.',
   statusNote: 'Service health and incident updates are shown in your dashboard.',
@@ -28,7 +28,7 @@ export const operationalCopy = {
 /** Text builders for sentences used across multiple pages. */
 export const withPlaceholder = {
   supportHours: () =>
-    `Stuck? Ask our help bot. If it can’t answer, it raises a query and our team replies by email (${operationalCopy.supportHoursWindow}).`,
+    'Stuck? Ask our help bot. If it can’t answer, it raises a query and our team replies by email within 24 hours.',
   lastUpdated: () => `Last updated: ${operationalCopy.lastUpdatedDate}.`,
   lastChecked: () => `Last checked: ${operationalCopy.lastUpdatedDate}.`,
   priceFootnote: () =>
@@ -100,6 +100,19 @@ export const officialDocuments = {
     label:
       'Safer participation of retail investors in Algorithmic trading, SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/0000013 (PDF)',
     url: 'https://www.sebi.gov.in/sebi_data/attachdocs/feb-2025/1738665456458.pdf',
+  },
+  sebiExtension2025: {
+    label:
+      'Extension of timeline for implementation, SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/132',
+    url: 'https://www.sebi.gov.in/legal/circulars/sep-2025/extension-of-timeline-for-implementation-of-sebi-circular-dated-february-04-2025-on-safer-participation-of-retail-investors-in-algorithmic-trading-_96979.html',
+  },
+  nseCircular67858: {
+    label: 'Implementation standards, NSE/INVG/67858 (PDF)',
+    url: 'https://nsearchives.nseindia.com/content/circulars/INVG67858.pdf',
+  },
+  nseRetailAlgoFaqs: {
+    label: 'FAQs on retail algo trading',
+    url: 'https://www.nseindia.com/static/trade/non-neat-front-end-registration-process-faqs',
   },
   sebiCircularPage: {
     url: 'https://www.sebi.gov.in/legal/circulars/feb-2025/safer-participation-of-retail-investors-in-algorithmic-trading_91614.html',
@@ -301,7 +314,7 @@ export const whyQuantBridge = {
       body: 'Your IP lives in our data centre, not on your router. A restart, a power cut or a switch to your phone’s hotspot doesn’t change what your broker sees, and every order leaves from exactly the IP you registered.',
       link: {
         label: 'How we prevent the five common IP failures →',
-        to: routes.reliability,
+        to: `${routes.reliability}#reliable`,
       },
     },
     {
@@ -346,7 +359,7 @@ export const howItWorks = {
   developerTab: {
     label: 'Developer tab',
     caption: 'Python snippet',
-    code: `# Send your broker API calls through your QuantBridge static IP
+    code: `# Send your broker API calls through your QuantBridge IP
 proxy = "http://USERNAME:PASSWORD@HOST:PORT"
 session.proxies = {"http": proxy, "https": proxy}`,
     copyLabel: 'Copy',
@@ -365,7 +378,7 @@ export const pricingCopy = {
   termLabel: 'How many months?',
   ipv6SupportLink: { label: 'Check IPv6 support →', to: routes.brokers },
   moreBrokers:
-    'Your first broker is included. Add each extra broker for ₹50/month. Mid-term, you pay only for the days left. Switching brokers is ₹50/month, prorated (charged only for the days left in your term), once a day per IP.',
+    'Trade with more than one broker? Add each one to the same IP for ₹50/month. Switching brokers? Also ₹50/month, charged only for the days left in your term.',
   cloudBenchmarkNote: 'A cloud server costs about ₹700–1,000 a month.',
   exampleLabel: 'Example',
   example: 'One IPv4 used with 3 brokers: ₹450/month + GST.',
@@ -642,15 +655,15 @@ export const faqs: Faq[] = [
     question: 'How much will I pay?',
     answer: [
       'IPv4 starts at ₹350/month + 18% GST and IPv6 starts at ₹150/month + 18% GST, with one broker included on every IP.',
-      'Each extra broker on an IP is ₹50/month + GST. Longer terms carry upfront discounts.',
+      'Each extra broker on an IP is ₹50/month + GST. Choose 1, 3, 6 or 12 months upfront at the same flat monthly rate.',
     ],
   },
   {
     id: 'multi-month-discounts',
     category: 'Paying and renewing',
-    question: 'Are there discounts for 3, 6 or 12 months?',
+    question: 'Can I pay upfront for 3, 6 or 12 months?',
     answer: [
-      'Yes — 3-month, 6-month and 12-month upfront terms include multi-month discounts shown clearly on the Pricing page and checkout estimator before GST.',
+      'Yes — choose 1, 3, 6 or 12 months upfront at the same transparent monthly rate (₹350/month for IPv4 or ₹150/month for IPv6, + 18% GST), shown clearly in the checkout estimator before payment.',
     ],
   },
   {
@@ -762,7 +775,7 @@ export const footer = {
     },
   ],
   legalLine:
-    'K&I Wealth Tech Private Limited · GSTIN: [GSTIN] · [Registered address] · [Support email] ([support hours])',
+    'K&I Wealth Tech Private Limited · Mumbai, Maharashtra, India · support@quantbridge.in · Support: Mon–Sat, 9:00 AM – 7:00 PM IST',
   disclaimer:
     'QuantBridge is not affiliated with SEBI, NSE, BSE or any broker. Broker names belong to their owners. A static IP doesn’t guarantee API access; your broker approves access and registration.',
   pendingNote: '',
@@ -776,6 +789,8 @@ export const sebiPage = {
   h1: 'SEBI’s static IP rule, explained simply',
   intro:
     'If you place orders through your broker’s API, SEBI’s rules say those orders must come from a static IP your broker has registered. This page explains what the rule says, where it comes from, why it exists and how to meet it, with a link to every official document.',
+  lastUpdated: 'Last updated: 18 December 2026.',
+  lastChecked: 'Last checked: 18 December 2026.',
   shortVersion: {
     title: 'The short version',
     points: [
@@ -802,14 +817,14 @@ export const sebiPage = {
       },
       {
         document: 'Extension of timeline for implementation, SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/132',
-        url: null,
+        url: officialDocuments.sebiExtension2025.url,
         issuer: 'SEBI',
         date: '30 Sep 2025',
         summary: 'Makes the framework mandatory for all brokers from 1 April 2026 (para 8)',
       },
       {
         document: 'Implementation standards, NSE/INVG/67858',
-        url: null,
+        url: officialDocuments.nseCircular67858.url,
         issuer: 'NSE',
         date: '5 May 2025',
         summary:
@@ -817,7 +832,7 @@ export const sebiPage = {
       },
       {
         document: 'FAQs on retail algo trading',
-        url: null,
+        url: officialDocuments.nseRetailAlgoFaqs.url,
         issuer: 'NSE',
         date: '3 Nov 2025',
         summary:
@@ -1012,7 +1027,7 @@ export const comparePage = {
       },
       {
         label: 'Cost over 12 months, before GST',
-        product: '₹4,200 IPv4 or ₹1,800 IPv6, less the yearly discount',
+        product: '₹4,200 IPv4 or ₹1,800 IPv6 (12 × monthly rate)',
         cloud: '₹8,400–12,000+',
         isp: '₹3,000–3,600, plus the broadband you already pay for',
       },
@@ -1176,7 +1191,7 @@ export const reliabilityPage = {
       label: 'Where we run',
       dataCentre: operationalCopy.dataCentreAndCity,
       latency: operationalCopy.latencyNote,
-      uptimeNote: "We'll publish an uptime figure only after measuring it over [3 months].",
+      uptimeNote: "We'll publish an uptime figure only after measuring it over 3 months.",
     },
   },
   security: {
@@ -1221,12 +1236,12 @@ export const reliabilityPage = {
 export const helpBotCopy = {
   greeting:
     'Hi, I can help with setup, brokers, pricing, renewals and your account. Pick a question below or type your own.',
-  fallback: (email = '[email]') =>
-    `I don’t have an answer for that one. Want me to raise a query? Our team will reply to ${email} [within x hours].`,
+  fallback: (email = 'your email address') =>
+    `I don’t have an answer for that one. Want me to raise a query? Our team will reply to ${email} within 24 hours.`,
   raiseQueryCta: 'Raise a query',
   backToQuestionsCta: 'Back to questions',
-  ticketRaised: (id: string, email = '[email]') =>
-    `Query ${id} raised. We’ll reply to ${email} [within x hours]. Keep this number if you need to follow up.`,
+  ticketRaised: (id: string, email = 'your email address') =>
+    `Query ${id} raised. We’ll reply to ${email} within 24 hours. Keep this number if you need to follow up.`,
   triggerLabel: 'Ask a question',
 } as const;
 
@@ -1244,18 +1259,18 @@ export const postClickCopy = {
   ipReadyTemplate: (ip: string, brokerName: string) =>
     `Your static IP is ready. Next, register ${ip} with ${brokerName}, then add these details to your code or tool.`,
   ipReadyEmailed: "We've also emailed these to you.",
-  referralArrival: (inviter = '[Name]') =>
+  referralArrival: (inviter = 'A friend') =>
     `${inviter} invited you. Sign up with your email to use their referral code; we've filled it in for you.`,
   updatedTermsNotice: "We've updated our Terms. Please review and accept them to continue.",
   expirySubjects: [
-    { when: '7 days before', subject: 'Your static IP 103.x.x.x expires on [date]' },
+    { when: '7 days before', subject: 'Your static IP 103.x.x.x expires in 7 days' },
     { when: '1 day before', subject: 'Renew today to keep 103.x.x.x' },
     { when: 'Expired (3-day grace)', subject: '103.x.x.x has stopped working. Renew within 3 days to keep it' },
     { when: 'Released', subject: '103.x.x.x has been released' },
   ],
-  emailFooter: 'QuantBridge · Compliant. Reliable. Secure. Fast. · [Support email] · Manage your IPs →',
+  emailFooter: 'QuantBridge · Compliant. Reliable. Secure. Fast. · support@quantbridge.in · Manage your IPs →',
   invoiceFooter:
-    'Compliant. Reliable. Secure. Fast. · K&I Wealth Tech Private Limited · GSTIN: [GSTIN] · [Registered address]',
+    'Compliant. Reliable. Secure. Fast. · K&I Wealth Tech Private Limited · Mumbai, Maharashtra, India',
 } as const;
 
 export const checkoutCopy = {
@@ -1407,8 +1422,8 @@ export const dashboardCopy = {
       daysRemaining?: number,
     ) =>
       `Change ${fromName} to ${toName} on ${ip}? ${
-        amountInr !== undefined ? `₹${amountInr}` : '₹[x]'
-      } + GST (₹50/month for the ${daysRemaining ?? '[n]'} days left). Register this IP with ${toName} before your next order there.`,
+        amountInr !== undefined ? `₹${amountInr}` : 'Prorated fee'
+      } + GST (₹50/month for ${daysRemaining !== undefined ? `${daysRemaining} days left` : 'the remaining days'}). Register this IP with ${toName} before your next order there.`,
     confirmAdd: 'Add broker',
     confirmSwitchCta: 'Change broker',
     keepCta: (currentName: string) => `Keep ${currentName}`,

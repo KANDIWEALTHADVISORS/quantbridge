@@ -1,5 +1,10 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
+
+type TiltSurfaceStyle = CSSProperties & {
+  '--qb-px': number;
+  '--qb-py': number;
+};
 
 interface TiltCardProps {
   children: ReactNode;
@@ -7,31 +12,32 @@ interface TiltCardProps {
   maxTilt?: number;
   disabled?: boolean;
   float?: boolean;
-  tone?: 'light' | 'dark';
+  sheen?: boolean;
+  tone?: 'light' | 'dark' | 'emerald';
 }
 
 /**
  * Cursor-reactive 3D tilt container using GPU-only transforms and a subtle
- * pointer-tracked specular sheen. Clamped to ±4deg, springs cleanly back
- * to 0deg on mouse leave, never shifts inner text on click, keeps overlay
- * opacity low so text stays crisp, and disables on coarse pointers or
- * prefers-reduced-motion.
+ * pointer-tracked specular sheen. Clamped cleanly, exposes --qb-px/--qb-py
+ * CSS vars for internal Z-depth parallax nodes, springs back to 0deg on
+ * mouse leave, never scales cards, and honors prefers-reduced-motion.
  */
 export function TiltCard({
   children,
   className,
-  maxTilt = 3.5,
+  maxTilt = 3,
   disabled = false,
   float = false,
+  sheen = false,
   tone = 'light',
 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const frameRef = useRef<number | null>(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, px: 0, py: 0, active: false });
   const [lifted, setLifted] = useState(false);
   const [canTilt, setCanTilt] = useState(false);
 
-  const clampedMaxTilt = Math.min(4, Math.max(0, maxTilt));
+  const clampedMaxTilt = Math.min(3.5, Math.max(0, maxTilt));
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -45,7 +51,11 @@ export function TiltCard({
       frameRef.current = null;
     }
     setLifted(false);
-    setTilt((prev) => (prev.active || prev.rx !== 0 || prev.ry !== 0 ? { ...prev, rx: 0, ry: 0, active: false } : prev));
+    setTilt((prev) =>
+      prev.active || prev.rx !== 0 || prev.ry !== 0
+        ? { ...prev, rx: 0, ry: 0, px: 0, py: 0, active: false }
+        : prev,
+    );
   }, []);
 
   useEffect(() => {
@@ -90,7 +100,15 @@ export function TiltCard({
 
       if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
       frameRef.current = requestAnimationFrame(() => {
-        setTilt({ rx: nextRx, ry: nextRy, gx, gy, active: true });
+        setTilt({
+          rx: nextRx,
+          ry: nextRy,
+          gx,
+          gy,
+          px: Number(px.toFixed(3)),
+          py: Number(py.toFixed(3)),
+          active: true,
+        });
       });
     },
     [canTilt, clampedMaxTilt],
@@ -98,8 +116,26 @@ export function TiltCard({
 
   const sheenBackground =
     tone === 'dark'
-      ? `radial-gradient(360px circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.075), rgba(16,185,129,0.055) 44%, transparent 74%)`
-      : `radial-gradient(360px circle at ${tilt.gx}% ${tilt.gy}%, rgba(16,185,129,0.055), rgba(15,23,42,0.02) 44%, transparent 74%)`;
+      ? `radial-gradient(360px circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.085), rgba(16,185,129,0.065) 44%, transparent 74%)`
+      : tone === 'emerald'
+        ? `radial-gradient(340px circle at ${tilt.gx}% ${tilt.gy}%, rgba(16,185,129,0.14), rgba(20,184,166,0.05) 44%, transparent 74%)`
+        : `radial-gradient(340px circle at ${tilt.gx}% ${tilt.gy}%, rgba(16,185,129,0.08), rgba(15,23,42,0.025) 44%, transparent 74%)`;
+
+  const surfaceStyle: CSSProperties = {
+    '--qb-px': canTilt && tilt.active ? tilt.px : 0,
+    '--qb-py': canTilt && tilt.active ? tilt.py : 0,
+    ...(canTilt && tilt.active
+      ? {
+          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translate3d(0, 0, 0)`,
+          transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          transitionDuration: '140ms',
+        }
+      : {
+          transform: 'rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)',
+          transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          transitionDuration: '240ms',
+        }),
+  } as TiltSurfaceStyle;
 
   return (
     <div
@@ -114,27 +150,12 @@ export function TiltCard({
       onMouseLeave={resetPosition}
       className={cn('perspective-1200 w-full min-w-0 max-w-full', !disabled && 'tilt-hover-float', float && 'float-subtle', className)}
     >
-      <div
-        className="tilt-surface relative h-full w-full min-w-0 max-w-full"
-        style={
-          canTilt && tilt.active
-            ? {
-                transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translate3d(0, 0, 0)`,
-                transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                transitionDuration: '160ms',
-              }
-            : {
-                transform: 'rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)',
-                transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                transitionDuration: '340ms',
-              }
-        }
-      >
+      <div className="tilt-surface relative h-full w-full min-w-0 max-w-full" style={surfaceStyle}>
         {children}
-        {canTilt ? (
+        {canTilt && sheen ? (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 rounded-2xl transition-opacity duration-300"
+            className="pointer-events-none absolute inset-0 z-10 rounded-2xl transition-opacity duration-150"
             style={{
               opacity: tilt.active ? 1 : 0,
               background: sheenBackground,

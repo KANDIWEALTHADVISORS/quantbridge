@@ -108,7 +108,7 @@ export function HelpBotProvider({ children }: { children: ReactNode }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="animate-slide-panel flex max-h-[85vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lift dark:border-white/15 dark:bg-[#0D1628]"
+            className="animate-slide-panel flex max-h-[85vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lift dark:border-white/15 dark:bg-[#171A2E]"
           >
             <div className="surface-dark flex items-center justify-between gap-3 px-5 py-4 text-white">
               <div className="flex items-center gap-2.5">
@@ -199,7 +199,7 @@ export function HelpBotProvider({ children }: { children: ReactNode }) {
                     </div>
                   ) : null}
                   <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-slate-700 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-300">
-                    {helpBotCopy.fallback(email.trim() || '[email]')}
+                    {helpBotCopy.fallback(email.trim() || 'your email address')}
                   </div>
                   <div>
                     <label htmlFor="help-bot-email" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -236,7 +236,7 @@ export function HelpBotProvider({ children }: { children: ReactNode }) {
               {stage === 'raised' ? (
                 <div className="space-y-3 fade-in">
                   <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-200">
-                    {helpBotCopy.ticketRaised(ticketId, email.trim() || '[email]')}
+                    {helpBotCopy.ticketRaised(ticketId, email.trim() || 'your email address')}
                   </div>
                   <button
                     type="button"

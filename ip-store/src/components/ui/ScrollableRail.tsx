@@ -77,7 +77,7 @@ export function ScrollableRail({
               onClick={() => scrollByStep(-1)}
               disabled={!canScrollLeft}
               aria-label={`Scroll ${ariaLabel} left`}
-              className="grid h-7 w-7 place-items-center rounded-md border border-line bg-white text-ink transition-all duration-200 ease-out hover:border-slate-300 hover:bg-paper disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-[#0D1628] dark:text-slate-100 dark:hover:border-white/30 dark:hover:bg-slate-800"
+              className="grid h-7 w-7 place-items-center rounded-md border border-line bg-white text-ink transition-all duration-200 ease-out hover:border-slate-300 hover:bg-paper disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-white/30 dark:hover:bg-slate-800"
             >
               ←
             </button>
@@ -86,7 +86,7 @@ export function ScrollableRail({
               onClick={() => scrollByStep(1)}
               disabled={!canScrollRight}
               aria-label={`Scroll ${ariaLabel} right`}
-              className="grid h-7 w-7 place-items-center rounded-md border border-line bg-white text-ink transition-all duration-200 ease-out hover:border-slate-300 hover:bg-paper disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-[#0D1628] dark:text-slate-100 dark:hover:border-white/30 dark:hover:bg-slate-800"
+              className="grid h-7 w-7 place-items-center rounded-md border border-line bg-white text-ink transition-all duration-200 ease-out hover:border-slate-300 hover:bg-paper disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-white/30 dark:hover:bg-slate-800"
             >
               →
             </button>
