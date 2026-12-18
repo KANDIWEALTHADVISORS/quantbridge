@@ -17,7 +17,7 @@ const reliabilityIcons = [
 
 function SafeguardGraphic({ index }: { index: number }) {
   return (
-    <div aria-hidden="true" className="mt-5 rounded-xl border border-white/10 bg-[#050810]/90 p-4">
+    <div aria-hidden="true" className="mt-4 rounded-xl border border-white/10 bg-[#050810]/90 p-4">
       <svg viewBox="0 0 340 74" className="h-auto w-full" fill="none">
         {index === 0 ? (
           <>
@@ -248,12 +248,9 @@ export function ReliabilityPage() {
               })}
             </div>
 
-            {/* Right: Morphing obsidian safeguard architecture detail panel */}
-            <TiltCard maxTilt={3.2} className="lg:sticky lg:top-24">
-              <div
-                key={currentSafeguard.title}
-                className="surface-dark fade-in relative overflow-hidden rounded-2xl p-6 text-white sm:p-7"
-              >
+            {/* Right: Morphing obsidian safeguard architecture detail panel — fixed width & height across all 5 tabs */}
+            <TiltCard maxTilt={3.2} className="w-full min-w-0 lg:sticky lg:top-24">
+              <div className="surface-dark relative flex min-h-[540px] w-full flex-col justify-between overflow-hidden rounded-2xl p-6 text-white sm:min-h-[544px] sm:p-7">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent"
@@ -262,42 +259,48 @@ export function ReliabilityPage() {
                   aria-hidden="true"
                   className="flow-beam pointer-events-none absolute -top-20 left-0 h-44 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
                 />
-                <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3.5">
-                  <span className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-emerald-400">
-                    Safeguard architecture
-                  </span>
-                  <span className="font-mono text-xs text-slate-400 num">
-                    {String(activeSafeguard + 1).padStart(2, '0')} / 05
-                  </span>
+                <div key={currentSafeguard.title} className="fade-in flex flex-1 flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+                      <span className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-emerald-400">
+                        Safeguard architecture
+                      </span>
+                      <span className="font-mono text-xs text-slate-400 num">
+                        {String(activeSafeguard + 1).padStart(2, '0')} / 05
+                      </span>
+                    </div>
+
+                    <h3 className="h3 mt-4 text-white">{currentSafeguard.title}</h3>
+                    {currentSafeguard.problem ? (
+                      <p className="mt-2.5 text-[14.5px] leading-relaxed text-slate-300">
+                        {currentSafeguard.problem}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <div>
+                    <SafeguardGraphic index={activeSafeguard} />
+
+                    <div className="mt-4 rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-4">
+                      <p className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                        What we do
+                      </p>
+                      <p className="mt-1.5 text-[14.5px] leading-relaxed text-white">
+                        {currentSafeguard.response}
+                      </p>
+                    </div>
+
+                    {currentSafeguard.footnotes?.length ? (
+                      <ul className="mt-3.5 space-y-1 border-t border-white/10 pt-3">
+                        {currentSafeguard.footnotes.map((note) => (
+                          <li key={note} className="text-xs leading-relaxed text-slate-400">
+                            {note}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
                 </div>
-
-                <h3 className="h3 mt-4 text-white">{currentSafeguard.title}</h3>
-                {currentSafeguard.problem ? (
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-slate-300">
-                    {currentSafeguard.problem}
-                  </p>
-                ) : null}
-
-                <SafeguardGraphic index={activeSafeguard} />
-
-                <div className="mt-5 rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-4">
-                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-300">
-                    What we do
-                  </p>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-white">
-                    {currentSafeguard.response}
-                  </p>
-                </div>
-
-                {currentSafeguard.footnotes?.length ? (
-                  <ul className="mt-4 space-y-1.5 border-t border-white/10 pt-4">
-                    {currentSafeguard.footnotes.map((note) => (
-                      <li key={note} className="text-xs leading-relaxed text-slate-400">
-                        {note}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
               </div>
             </TiltCard>
           </Reveal>

@@ -1054,7 +1054,9 @@ export function TermsPage() {
     'schedule ii upstream provider ipxo rir bgp roa rpki'.includes(normalizedQuery);
   const showSchedule3 =
     !normalizedQuery ||
-    'schedule iii record of customer acceptance clickwrap electronic'.includes(normalizedQuery);
+    'schedule iii record of customer acceptance clickwrap electronic end of agreement clause 11.1'.includes(
+      normalizedQuery,
+    );
 
   const handleJump = (id: string) => {
     if (normalizedQuery) setClauseQuery('');
@@ -1303,7 +1305,19 @@ export function TermsPage() {
             </table>
           </div>
           <p className="mt-4 body-sm text-slate-700 dark:text-slate-300">
-            By accepting, the Customer confirms review and acceptance of: (1) The Master IP Address Leasing Agreement; (2) Schedule I — Acceptable Use Policy; (3) Schedule II — Upstream Provider Requirements; and (4) The Privacy Policy published on the Platform. Commercial particulars of each order (IP addresses, subnet, designated Brokers, lease period, fees and taxes) are recorded in the Lease Order and tax invoice (Clause 11.1).
+            By accepting, the Customer confirms review and acceptance of:
+          </p>
+          <ol className="mt-2.5 list-decimal space-y-1 pl-5 body-sm text-slate-700 dark:text-slate-300">
+            <li>The Master IP Address Leasing Agreement.</li>
+            <li>Schedule I — Acceptable Use Policy.</li>
+            <li>Schedule II — Upstream Provider Requirements.</li>
+            <li>The Privacy Policy published on the Platform.</li>
+          </ol>
+          <p className="mt-3 body-sm text-slate-700 dark:text-slate-300">
+            The commercial and technical particulars of each purchase (IP addresses, subnet, designated Brokers, lease period, fees and taxes) are recorded in the relevant Lease Order and tax invoice on the Platform (Clause 11.1), and do not form part of this acceptance record.
+          </p>
+          <p className="mt-5 border-t border-slate-200/80 pt-3 text-center font-mono text-xs font-semibold tracking-[0.18em] text-slate-500 dark:border-white/10 dark:text-slate-400">
+            END OF AGREEMENT
           </p>
         </LegalCard>
       ) : null}

@@ -45,6 +45,7 @@ interface StackedCardDeckProps {
   items: StackedCardItem[];
   activeIndex?: number;
   onActiveChange?: (index: number) => void;
+  compact?: boolean;
   className?: string;
 }
 
@@ -56,6 +57,7 @@ export function StackedCardDeck({
   items,
   activeIndex: controlledIndex,
   onActiveChange,
+  compact = false,
   className,
 }: StackedCardDeckProps) {
   const [internalIndex, setInternalIndex] = useState(0);
@@ -71,7 +73,7 @@ export function StackedCardDeck({
   return (
     <div className={cn('w-full min-w-0 select-none', className)}>
       {/* Header controls with Fan-Out / Stack toggle */}
-      <div className="mb-3.5 flex items-center justify-between gap-2">
+      <div className={cn('flex items-center justify-between gap-2', compact ? 'mb-2.5' : 'mb-3.5')}>
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/80 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -175,15 +177,29 @@ export function StackedCardDeck({
         </div>
       ) : (
         /* 3D layered card deck with deepened Z-stacking */
-        <div className="perspective-1200 preserve-3d relative min-h-[336px] min-[420px]:min-h-[296px] sm:min-h-[276px]">
+        <div
+          className={cn(
+            'perspective-1200 preserve-3d relative',
+            compact
+              ? 'min-h-[246px] min-[420px]:min-h-[224px] sm:min-h-[214px]'
+              : 'min-h-[336px] min-[420px]:min-h-[296px] sm:min-h-[276px]',
+          )}
+        >
           {items.map((item, idx) => {
             const offset = (idx - active + items.length) % items.length;
             const isFront = offset === 0;
             const isVisibleBackLayer = offset === 1 || offset === 2;
             const styles = cardToneStyles[item.tone];
 
-            const depthTransform =
-              offset === 0
+            const depthTransform = compact
+              ? offset === 0
+                ? 'perspective(1100px) translate3d(0, 0px, 0px) rotateX(0deg) scale(1)'
+                : offset === 1
+                  ? 'perspective(1100px) translate3d(0, 12px, -48px) rotateX(-3deg) scale(0.96)'
+                  : offset === 2
+                    ? 'perspective(1100px) translate3d(0, 22px, -92px) rotateX(-5deg) scale(0.92)'
+                    : 'perspective(1100px) translate3d(0, 30px, -128px) rotateX(-7deg) scale(0.885)'
+              : offset === 0
                 ? 'perspective(1100px) translate3d(0, 0px, 0px) rotateX(0deg) scale(1)'
                 : offset === 1
                   ? 'perspective(1100px) translate3d(0, 16px, -54px) rotateX(-3.5deg) scale(0.956)'
@@ -204,7 +220,8 @@ export function StackedCardDeck({
                   zIndex: items.length - offset,
                 }}
                 className={cn(
-                  'backface-hidden preserve-3d absolute inset-x-0 top-0 flex min-h-[224px] w-full flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-[640ms] ease-spring sm:p-6',
+                  'backface-hidden preserve-3d absolute inset-x-0 top-0 flex w-full flex-col justify-between rounded-2xl border text-left transition-all duration-[640ms] ease-spring',
+                  compact ? 'min-h-[182px] p-4 sm:p-5' : 'min-h-[224px] p-5 sm:p-6',
                   isFront
                     ? cn(
                         styles.bg,
@@ -224,7 +241,8 @@ export function StackedCardDeck({
                   <div className="flex items-center justify-between gap-3">
                     <span
                       className={cn(
-                        'grid h-10 w-10 shrink-0 place-items-center rounded-xl border',
+                        'grid shrink-0 place-items-center rounded-xl border',
+                        compact ? 'h-8 w-8' : 'h-10 w-10',
                         styles.iconBox,
                       )}
                     >
@@ -237,15 +255,28 @@ export function StackedCardDeck({
                     </div>
                   </div>
 
-                  <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-ink dark:text-slate-100 sm:text-[19px]">
+                  <h3
+                    className={cn(
+                      'font-display font-semibold leading-snug text-ink dark:text-slate-100',
+                      compact ? 'mt-2.5 text-[16.5px] sm:text-[17.5px]' : 'mt-4 text-lg sm:text-[19px]',
+                    )}
+                  >
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-[14.5px] leading-relaxed text-slate-700 dark:text-slate-300">{item.summary}</p>
+                  <p
+                    className={cn(
+                      'leading-relaxed text-slate-700 dark:text-slate-300',
+                      compact ? 'mt-1.5 text-[13.5px]' : 'mt-2 text-[14.5px]',
+                    )}
+                  >
+                    {item.summary}
+                  </p>
                 </div>
 
                 <div
                   className={cn(
-                    'mt-4 flex items-center justify-between gap-3 border-t border-slate-200/75 pt-3 text-xs transition-opacity duration-150 dark:border-white/10',
+                    'flex items-center justify-between gap-3 border-t border-slate-200/75 text-xs transition-opacity duration-150 dark:border-white/10',
+                    compact ? 'mt-3 pt-2.5' : 'mt-4 pt-3',
                     isFront ? 'opacity-100' : 'pointer-events-none select-none opacity-0',
                   )}
                 >
@@ -263,7 +294,7 @@ export function StackedCardDeck({
       )}
 
       {/* Tactile step selector controls underneath */}
-      <div className="mt-9 flex flex-wrap items-center justify-between gap-3">
+      <div className={cn('flex flex-wrap items-center justify-between gap-3', compact ? 'mt-5' : 'mt-9')}>
         <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Select card step">
           {items.map((item, idx) => {
             const selected = idx === active;

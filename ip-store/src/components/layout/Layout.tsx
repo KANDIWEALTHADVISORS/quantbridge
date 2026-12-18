@@ -27,12 +27,19 @@ function ScrollManager() {
     prevHashRef.current = hash;
 
     if (hash && (groupChanged || hashChanged)) {
-      const target = document.querySelector(hash);
-      if (target) {
+      const scrollToHash = () => {
+        const target = document.querySelector(hash);
+        if (!target) return false;
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-        return;
+        return true;
+      };
+      if (!scrollToHash()) {
+        window.requestAnimationFrame(() => {
+          scrollToHash();
+        });
       }
+      return;
     }
 
     if (groupChanged) {

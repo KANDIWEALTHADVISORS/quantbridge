@@ -270,12 +270,12 @@ export function SetupGuidesPage() {
       />
 
       {/* Visual 4-step timeline with synchronized stacked deck & live console preview */}
-      <section className="bg-fintech-mint border-b border-slate-200 py-14 dark:border-white/10 sm:py-16">
+      <section className="bg-fintech-mint border-b border-slate-200 py-8 dark:border-white/10 sm:py-10">
         <div className="shell">
           <Reveal>
-            <div className="mb-8 max-w-2xl">
+            <div className="mb-5 max-w-2xl">
               <p className="eyebrow">Step-by-step timeline</p>
-              <h2 className="h2 mt-2">From sign-up to registered IP in minutes</h2>
+              <h2 className="h2 mt-1.5">From sign-up to registered IP in minutes</h2>
             </div>
           </Reveal>
 
@@ -283,7 +283,7 @@ export function SetupGuidesPage() {
             {/* Illuminated horizontal track connecting the 4 step cards on desktop */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-11 hidden h-1 overflow-hidden rounded-full bg-slate-200/90 dark:bg-white/15 lg:block"
+              className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-9 hidden h-1 overflow-hidden rounded-full bg-slate-200/90 dark:bg-white/15 lg:block"
             >
               <div
                 className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 shadow-[0_0_12px_rgba(16,185,129,0.5)] transition-all duration-300 ease-spring"
@@ -304,7 +304,7 @@ export function SetupGuidesPage() {
                   <li key={step.title} className="h-full">
                     <div
                       className={cn(
-                        'group relative flex h-full min-h-[268px] w-full flex-col justify-between overflow-hidden rounded-2xl border p-6 text-left transition-[background-color,border-color,box-shadow] duration-150 ease-out focus-within:ring-2 focus-within:ring-emerald-500/40',
+                        'group relative flex h-full min-h-[208px] w-full flex-col justify-between overflow-hidden rounded-2xl border p-4 text-left transition-[background-color,border-color,box-shadow] duration-150 ease-out focus-within:ring-2 focus-within:ring-emerald-500/40 sm:p-5',
                         selected
                           ? 'border-emerald-500/75 bg-white shadow-sm ring-2 ring-emerald-500/20 dark:border-emerald-400/65 dark:bg-[#171A2E] dark:ring-emerald-400/25'
                           : passed
@@ -361,13 +361,13 @@ export function SetupGuidesPage() {
                               ) : null}
                             </div>
                           </div>
-                          <h3 className="h4 mt-4">{step.title}</h3>
-                          <p className="body-sm mt-2">{step.body}</p>
+                          <h3 className="h4 mt-3">{step.title}</h3>
+                          <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-300">{step.body}</p>
                         </div>
 
                         <div
                           className={cn(
-                            'mt-4 flex items-center justify-between border-t pt-3 font-mono text-[11px]',
+                            'mt-3 flex items-center justify-between border-t pt-2.5 font-mono text-[11px]',
                             selected ? 'border-emerald-200/80 dark:border-emerald-400/25' : 'border-slate-100 dark:border-white/10',
                           )}
                         >
@@ -485,10 +485,11 @@ export function SetupGuidesPage() {
           {/* Split Visual-Left (Interactive Stacked Cards) / Live Dynamic Dark Console Preview Right */}
           <Reveal
             delay={90}
-            className="doc-sheet mt-10 grid grid-cols-1 items-center gap-8 bg-white p-4 dark:bg-[#171A2E] sm:p-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]"
+            className="doc-sheet mt-5 grid grid-cols-1 items-center gap-6 bg-white p-4 dark:bg-[#171A2E] sm:p-6 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]"
           >
             <div className="min-w-0">
               <StackedCardDeck
+                compact
                 activeIndex={activeStepIndex}
                 onActiveChange={setActiveStepIndex}
                 items={
@@ -515,16 +516,18 @@ export function SetupGuidesPage() {
 
             <div key={activeStepIndex} className="min-w-0 fade-in">
               <p className="eyebrow">{activePreview.eyebrow}</p>
-              <h3 className="h3 mt-2 text-ink dark:text-slate-100">{activePreview.heading}</h3>
-              <p className="body-sm mt-2.5">{activePreview.description}</p>
+              <h3 className="h3 mt-1.5 text-ink dark:text-slate-100">{activePreview.heading}</h3>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600 dark:text-slate-300">
+                {activePreview.description}
+              </p>
 
-              <TiltCard maxTilt={2.8} className="mt-5">
-                <div aria-hidden="true" className="surface-dark relative overflow-hidden rounded-2xl p-6 text-white">
+              <TiltCard maxTilt={2.8} className="mt-3.5">
+                <div aria-hidden="true" className="surface-dark relative overflow-hidden rounded-2xl p-4 text-white sm:p-5">
                   <div
                     aria-hidden="true"
                     className="flow-beam pointer-events-none absolute -top-20 left-0 h-40 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
                   />
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
                     <span className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-emerald-400">
                       {activePreview.panelTitle} · Live Preview
                     </span>
@@ -532,12 +535,12 @@ export function SetupGuidesPage() {
                       Step {String(activeStepIndex + 1).padStart(2, '0')} / 04
                     </span>
                   </div>
-                  <div className="mt-4 space-y-3 text-xs">
-                    <div className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
+                  <div className="mt-3 space-y-2.5 text-xs">
+                    <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
                       <span className="block font-mono text-[10.5px] uppercase tracking-wider text-slate-400">
                         {activePreview.row1Label}
                       </span>
-                      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+                      <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono text-sm font-semibold text-white num">
                           {activePreview.row1Value}
                         </span>
@@ -546,11 +549,11 @@ export function SetupGuidesPage() {
                         </span>
                       </div>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
+                    <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
                       <span className="block font-mono text-[10.5px] uppercase tracking-wider text-slate-400">
                         {activePreview.row2Label}
                       </span>
-                      <span className="mt-1.5 block font-mono text-xs text-slate-300">
+                      <span className="mt-1 block font-mono text-xs text-slate-300">
                         {activePreview.row2Value}
                       </span>
                     </div>

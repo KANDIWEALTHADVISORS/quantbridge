@@ -261,12 +261,7 @@ export function CheckMyIpPage() {
               <ButtonLink to={routes.dashboard} variant="accent" size="md">
                 Open dashboard to copy credentials
               </ButtonLink>
-              <ButtonLink
-                to={routes.setupGuides}
-                variant="outline"
-                size="md"
-                className="border-white/20 text-white hover:bg-white/10 hover:text-white"
-              >
+              <ButtonLink to={routes.setupGuides} variant="inverse" size="md">
                 Setup guides →
               </ButtonLink>
             </div>
@@ -852,7 +847,7 @@ export function StatusPage() {
             <p className="mt-2.5 body-sm">{operationalCopy.dataCentreAndCity}</p>
             <p className="mt-2.5 body-sm">{reliabilityPage.reliability.whereWeRun.uptimeNote}</p>
             <div className="mt-5 border-t border-slate-200/80 pt-4 dark:border-white/10">
-              <SmartLink to={routes.reliability} className="link-underline text-sm">
+              <SmartLink to={`${routes.reliability}#reliable`} className="link-underline text-sm">
                 See how we prevent the five IP failures →
               </SmartLink>
             </div>
