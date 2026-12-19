@@ -98,6 +98,7 @@ function TermSelector({
           role="radiogroup"
           ariaLabel={pricingCopy.termLabel}
           size={size}
+          singleLine
           value={value}
           onChange={onChange}
           options={terms.map((term) => ({

@@ -157,6 +157,7 @@ function SafeguardGraphic({ index }: { index: number }) {
 export function ReliabilityPage() {
   useDocumentMeta(seo.reliability);
   const [activeSafeguard, setActiveSafeguard] = useState(0);
+  const [activeSecurity, setActiveSecurity] = useState<number | null>(null);
   const currentSafeguard =
     reliabilityPage.reliability.items[activeSafeguard] ?? reliabilityPage.reliability.items[0];
 
@@ -199,31 +200,33 @@ export function ReliabilityPage() {
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setActiveSafeguard(index)}
+                    onPointerEnter={() => setActiveSafeguard(index)}
                     onMouseEnter={() => setActiveSafeguard(index)}
+                    onTouchStart={() => setActiveSafeguard(index)}
                     onFocus={() => setActiveSafeguard(index)}
                     className={cn(
-                      'group relative flex w-full items-center justify-between gap-4 px-4 py-4.5 text-left transition-colors duration-100 ease-out sm:px-5',
+                      'group relative flex w-full items-center justify-between gap-4 px-4 py-4.5 text-left transition-[transform,background-color,color] duration-150 ease-out hover:translate-x-1 sm:px-5',
                       selected
-                        ? 'bg-white/95 dark:bg-[#171A2E]'
-                        : 'hover:bg-white/65 dark:hover:bg-white/[0.03]',
+                        ? 'translate-x-1 bg-white/95 shadow-[inset_0_1px_0_rgba(16,185,129,0.08)] dark:bg-[#171A2E]'
+                        : 'hover:bg-white/75 dark:hover:bg-white/[0.04]',
                     )}
                   >
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'absolute inset-y-2.5 left-0 w-[3px] rounded-full transition-[opacity,transform] duration-120 ease-out',
+                        'absolute inset-y-2.5 left-0 w-[3px] rounded-full transition-[opacity,transform] duration-150 ease-out',
                         selected
                           ? 'scale-y-100 bg-emerald-600 opacity-100 dark:bg-emerald-400'
-                          : 'scale-y-75 bg-slate-400/50 opacity-0 group-hover:opacity-60',
+                          : 'scale-y-50 bg-emerald-500/60 opacity-0 group-hover:scale-y-100 group-hover:opacity-75',
                       )}
                     />
                     <div className="flex min-w-0 items-center gap-3.5">
                       <span
                         className={cn(
-                          'grid h-9 w-9 shrink-0 place-items-center rounded-xl border transition-colors duration-120 ease-out',
+                          'grid h-9 w-9 shrink-0 place-items-center rounded-xl border transition-[transform,color,background-color,border-color] duration-150 ease-out group-hover:-translate-y-0.5 group-hover:scale-105',
                           selected
-                            ? 'border-emerald-600 bg-emerald-600 text-white'
-                            : 'border-slate-200 bg-white text-emerald-700 group-hover:border-slate-300 dark:border-white/15 dark:bg-[#171A2E] dark:text-emerald-300',
+                            ? '-translate-y-0.5 scale-105 border-emerald-600 bg-emerald-600 text-white shadow-sm'
+                            : 'border-slate-200 bg-white text-emerald-700 group-hover:border-emerald-500/50 dark:border-white/15 dark:bg-[#171A2E] dark:text-emerald-300',
                         )}
                       >
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -238,7 +241,7 @@ export function ReliabilityPage() {
                       </span>
                       <span
                         className={cn(
-                          'font-display text-[15.5px] font-semibold leading-snug transition-colors duration-100',
+                          'font-display text-[15.5px] font-semibold leading-snug transition-colors duration-150',
                           selected ? 'text-ink dark:text-white' : 'text-slate-700 group-hover:text-ink dark:text-slate-200 dark:group-hover:text-white',
                         )}
                       >
@@ -247,8 +250,8 @@ export function ReliabilityPage() {
                     </div>
                     <span
                       className={cn(
-                        'shrink-0 font-mono text-xs font-semibold num',
-                        selected ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-400 dark:text-slate-500',
+                        'shrink-0 font-mono text-xs font-semibold num transition-transform duration-150',
+                        selected ? 'translate-x-0.5 text-emerald-700 dark:text-emerald-300' : 'text-slate-400 group-hover:translate-x-0.5 dark:text-slate-500',
                       )}
                     >
                       {String(index + 1).padStart(2, '0')}
@@ -342,42 +345,76 @@ export function ReliabilityPage() {
           </Reveal>
 
           <Reveal className="reveal-stagger mt-8 grid grid-cols-1 border-t border-emerald-900/12 dark:border-white/10 md:grid-cols-2">
-            {reliabilityPage.security.items.map((item, index) => (
-              <article
-                key={item.title}
-                className={cn(
-                  'group relative flex flex-col justify-between border-b border-emerald-900/12 px-2 py-6 transition-colors duration-120 ease-out hover:bg-white/60 dark:border-white/10 dark:hover:bg-white/[0.03] sm:px-5',
-                  index % 2 === 0 && 'md:border-r md:pr-8',
-                  index % 2 === 1 && 'md:pl-8',
-                )}
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-4 left-0 w-[3px] rounded-full bg-emerald-600/75 opacity-0 transition-opacity duration-120 ease-out group-hover:opacity-100 dark:bg-emerald-400/80"
-                />
-                <div className="flex items-start gap-4">
-                  <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-emerald-900/12 bg-white text-emerald-700 transition-colors duration-120 group-hover:border-slate-300 group-hover:text-emerald-800 dark:border-white/15 dark:bg-[#171A2E] dark:text-emerald-300">
-                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                      <path
-                        d="M8 1.8 13.2 4v4.1c0 3-2.2 5.1-5.2 6.1-3-1-5.2-3.1-5.2-6.1V4L8 1.8Z"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="h4 text-ink dark:text-slate-100">{item.title}</h3>
-                      <span className="shrink-0 font-mono text-xs font-medium text-slate-400 dark:text-slate-500 num">
-                        {String(index + 1).padStart(2, '0')} / 07
-                      </span>
+            {reliabilityPage.security.items.map((item, index) => {
+              const isHovered = activeSecurity === index;
+              return (
+                <article
+                  key={item.title}
+                  tabIndex={0}
+                  onPointerEnter={() => setActiveSecurity(index)}
+                  onPointerLeave={() => setActiveSecurity((prev) => (prev === index ? null : prev))}
+                  onTouchStart={() => setActiveSecurity(index)}
+                  onFocus={() => setActiveSecurity(index)}
+                  onBlur={() => setActiveSecurity((prev) => (prev === index ? null : prev))}
+                  className={cn(
+                    'group relative flex flex-col justify-between border-b border-emerald-900/12 px-2 py-6 outline-none transition-[transform,background-color] duration-150 ease-out hover:translate-x-1 hover:bg-white/75 focus-visible:bg-white/75 dark:border-white/10 dark:hover:bg-white/[0.045] dark:focus-visible:bg-white/[0.045] sm:px-5',
+                    isHovered && 'translate-x-1 bg-white/75 dark:bg-white/[0.045]',
+                    index % 2 === 0 && 'md:border-r md:pr-8',
+                    index % 2 === 1 && 'md:pl-8',
+                  )}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'pointer-events-none absolute inset-y-4 left-0 w-[3px] origin-center rounded-full bg-emerald-600 transition-[opacity,transform] duration-150 ease-out dark:bg-emerald-400',
+                      isHovered
+                        ? 'scale-y-100 opacity-100'
+                        : 'scale-y-0 opacity-0 group-hover:scale-y-100 group-hover:opacity-100 group-focus-visible:scale-y-100 group-focus-visible:opacity-100',
+                    )}
+                  />
+                  <div className="flex items-start gap-4">
+                    <span
+                      className={cn(
+                        'mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl border transition-[transform,border-color,background-color,color,box-shadow] duration-150 ease-out group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white group-hover:shadow-sm',
+                        isHovered
+                          ? '-translate-y-0.5 scale-105 border-emerald-600 bg-emerald-600 text-white shadow-sm dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950'
+                          : 'border-emerald-900/12 bg-white text-emerald-700 dark:border-white/15 dark:bg-[#171A2E] dark:text-emerald-300',
+                      )}
+                    >
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path
+                          d="M8 1.8 13.2 4v4.1c0 3-2.2 5.1-5.2 6.1-3-1-5.2-3.1-5.2-6.1V4L8 1.8Z"
+                          stroke="currentColor"
+                          strokeWidth="1.4"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <h3
+                          className={cn(
+                            'h4 transition-colors duration-150 group-hover:text-emerald-900 dark:group-hover:text-emerald-300',
+                            isHovered ? 'text-emerald-900 dark:text-emerald-300' : 'text-ink dark:text-slate-100',
+                          )}
+                        >
+                          {item.title}
+                        </h3>
+                        <span
+                          className={cn(
+                            'shrink-0 font-mono text-xs font-medium num transition-colors duration-150',
+                            isHovered ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-400 dark:text-slate-500',
+                          )}
+                        >
+                          {String(index + 1).padStart(2, '0')} / 07
+                        </span>
+                      </div>
+                      <p className="mt-2 body-sm">{item.body}</p>
                     </div>
-                    <p className="mt-2 body-sm">{item.body}</p>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </Reveal>
         </div>
       </section>

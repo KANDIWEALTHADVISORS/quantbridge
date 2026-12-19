@@ -106,24 +106,25 @@ export function CheckMyIpPage() {
         }
       />
 
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-8 dark:border-white/10 sm:py-10">
-        <div className="shell grid gap-6 lg:grid-cols-2 lg:items-stretch">
-          <Reveal className="h-full">
-            <TiltCard maxTilt={2.6} className="h-full">
-              <div className="fx-card fx-highlight-glow group relative flex h-full flex-col justify-between overflow-hidden p-6 transition-[border-color,box-shadow] duration-200 ease-out hover:border-emerald-500/55 dark:hover:border-emerald-400/50 sm:p-7">
+      <section className="bg-fintech-indigo overflow-x-clip border-b border-slate-200/80 py-8 dark:border-white/10 sm:py-10">
+        <div className="shell grid min-w-0 max-w-full gap-6 lg:grid-cols-2 lg:items-stretch">
+          <Reveal className="h-full min-w-0 max-w-full">
+            <TiltCard maxTilt={2.6} className="h-full min-w-0 max-w-full">
+              <div className="fx-card fx-highlight-glow group relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden p-4 transition-[border-color,box-shadow] duration-200 ease-out hover:border-emerald-500/55 dark:hover:border-emerald-400/50 sm:p-7">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-emerald-500 via-teal-400 to-lime-400 transition-transform duration-200 ease-out group-hover:scale-x-100"
                 />
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div>
+                <div className="min-w-0 max-w-full">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+                    <div className="min-w-0">
                       <p className="eyebrow">Step 1 · Command check</p>
                       <h2 className="mt-1.5 h3">Test from terminal or Python</h2>
                     </div>
                     <SlidingTabs
                       ariaLabel="Verification command language"
                       size="sm"
+                      singleLine
                       tone="soft"
                       value={snippetLang}
                       onChange={setSnippetLang}
@@ -135,16 +136,16 @@ export function CheckMyIpPage() {
                     />
                   </div>
 
-                  <p className="mt-3 body-sm">
+                  <p className="mt-3 body-sm break-words">
                     Run this command with the credentials shown on your QuantBridge dashboard to confirm traffic exits through your
                     dedicated static IP:
                   </p>
 
-                  <div className="mt-4 overflow-hidden rounded-xl border border-slate-800/80 bg-[#050810] text-emerald-300 transition-colors duration-200 group-hover:border-emerald-500/45">
-                    <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5">
-                      <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium text-slate-300">
-                        <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
-                        <span>{activeSnippet.label} check</span>
+                  <div className="mt-4 w-full min-w-0 max-w-full overflow-hidden rounded-xl border border-slate-800/80 bg-[#050810] text-emerald-300 transition-colors duration-200 group-hover:border-emerald-500/45">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3 py-2.5 sm:gap-3 sm:px-4">
+                      <span className="inline-flex min-w-0 items-center gap-2 font-mono text-[11px] font-medium text-slate-300">
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
+                        <span className="truncate">{activeSnippet.label} check</span>
                         <span className="hidden text-slate-500 sm:inline">· api.ipify.org</span>
                       </span>
                       <CopyButton
@@ -152,18 +153,18 @@ export function CheckMyIpPage() {
                         value={activeSnippet.code}
                         label="Copy command"
                         copiedLabel="Copied"
-                        className="text-xs"
+                        className="shrink-0 text-xs"
                       />
                     </div>
-                    <pre key={snippetLang} className="fade-in overflow-x-auto p-4 font-mono text-xs leading-relaxed">
-                      <code>
+                    <pre key={snippetLang} className="fade-in max-w-full overflow-x-auto p-3 font-mono text-[11.5px] leading-relaxed sm:p-4 sm:text-xs">
+                      <code className="block max-w-full whitespace-pre">
                         {activeSnippet.code}
                         <span className="ml-1 inline-block h-3.5 w-1.5 translate-y-[2px] bg-emerald-400/90 animate-pulse" aria-hidden="true" />
                       </code>
                     </pre>
                   </div>
 
-                  <p className="mt-3 small">
+                  <p className="mt-3 small break-words">
                     Expected output: <span className="font-mono font-semibold text-ink dark:text-slate-100">103.x.x.x</span> (or{' '}
                     <span className="font-mono font-semibold text-ink dark:text-slate-100">2001:db8::x</span> for IPv6).{' '}
                     {activeSnippet.note}
@@ -222,14 +223,14 @@ export function CheckMyIpPage() {
             </TiltCard>
           </Reveal>
 
-          <Reveal delay={80} className="h-full">
-            <TiltCard maxTilt={2.6} tone="dark" className="h-full">
-              <div className="surface-dark fx-highlight-glow group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-6 text-white transition-[border-color,box-shadow] duration-200 ease-out hover:border-emerald-400/50 sm:p-7">
+          <Reveal delay={80} className="h-full min-w-0 max-w-full">
+            <TiltCard maxTilt={2.6} tone="dark" className="h-full min-w-0 max-w-full">
+              <div className="surface-dark fx-highlight-glow group relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl p-4 text-white transition-[border-color,box-shadow] duration-200 ease-out hover:border-emerald-400/50 sm:p-7">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-emerald-400 via-teal-400 to-lime-400 transition-transform duration-200 ease-out group-hover:scale-x-100"
                 />
-                <div>
+                <div className="min-w-0 max-w-full">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="eyebrow text-emerald-400">Interactive comparison</p>
                     <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400">
@@ -238,7 +239,7 @@ export function CheckMyIpPage() {
                     </span>
                   </div>
                   <h2 className="mt-2 h3 text-white">Direct internet vs QuantBridge proxy</h2>
-                  <p className="mt-2 text-sm text-slate-300">
+                  <p className="mt-2 text-sm text-slate-300 break-words">
                     Select an exit mode to compare what your broker API sees when your home router restarts or switches to a hotspot.
                   </p>
 
@@ -253,10 +254,11 @@ export function CheckMyIpPage() {
                       <button
                         key={option}
                         type="button"
+                        onPointerEnter={() => setSimulatedIp(option)}
                         onClick={() => setSimulatedIp(option)}
                         aria-pressed={simulatedIp === option}
                         className={cn(
-                          'rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition-[transform,border-color,background-color,color] duration-150 ease-out hover:-translate-y-0.5',
+                          'max-w-full break-words rounded-lg border px-2.5 py-1.5 text-left font-mono text-[11px] font-medium transition-[transform,border-color,background-color,color] duration-150 ease-out hover:-translate-y-0.5 sm:px-3 sm:text-xs',
                           simulatedIp === option
                             ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200 shadow-sm'
                             : 'border-white/15 bg-white/5 text-slate-300 hover:border-white/30 hover:bg-white/10',
@@ -269,7 +271,7 @@ export function CheckMyIpPage() {
 
                   <div
                     key={simulatedIp}
-                    className="fade-in mt-5 space-y-3 rounded-xl border border-white/10 bg-[#050810] p-4 font-mono text-xs transition-colors duration-200 group-hover:border-emerald-500/35"
+                    className="fade-in mt-5 w-full min-w-0 max-w-full space-y-3 overflow-hidden rounded-xl border border-white/10 bg-[#050810] p-3 font-mono text-xs transition-colors duration-200 group-hover:border-emerald-500/35 sm:p-4"
                   >
                     {/* Animated SVG Packet Telemetry Bar */}
                     <svg viewBox="0 0 460 44" className="h-auto w-full" fill="none" aria-hidden="true">
@@ -536,7 +538,7 @@ export function Ipv6GuidePage() {
                         IPv6 Ready ✓
                       </text>
                     </svg>
-                    <div className="mt-2.5 grid grid-cols-3 gap-2 border-t border-emerald-500/15 pt-2 font-mono text-[10.5px]">
+                    <div className="mt-2.5 grid grid-cols-1 gap-2 border-t border-emerald-500/15 pt-2 font-mono text-[10.5px] min-[380px]:grid-cols-3">
                       <div>
                         <span className="block text-[9.5px] text-slate-500 dark:text-slate-400">Fallback</span>
                         <span className="font-semibold text-ink dark:text-slate-200">None (Strict)</span>
@@ -545,7 +547,7 @@ export function Ipv6GuidePage() {
                         <span className="block text-[9.5px] text-slate-500 dark:text-slate-400">Rate</span>
                         <span className="font-semibold text-emerald-700 dark:text-emerald-300">₹150/mo</span>
                       </div>
-                      <div className="text-right">
+                      <div className="min-[380px]:text-right">
                         <span className="block text-[9.5px] text-slate-500 dark:text-slate-400">Term delta</span>
                         <span className="font-semibold text-emerald-700 dark:text-emerald-300">−{formatInr(savingsInr)}</span>
                       </div>
@@ -626,7 +628,7 @@ export function Ipv6GuidePage() {
                         7+ Brokers ✓
                       </text>
                     </svg>
-                    <div className="mt-2.5 grid grid-cols-3 gap-2 border-t border-sky-500/15 pt-2 font-mono text-[10.5px]">
+                    <div className="mt-2.5 grid grid-cols-1 gap-2 border-t border-sky-500/15 pt-2 font-mono text-[10.5px] min-[380px]:grid-cols-3">
                       <div>
                         <span className="block text-[9.5px] text-slate-500 dark:text-slate-400">Fallback</span>
                         <span className="font-semibold text-ink dark:text-slate-200">None (Strict)</span>
@@ -635,7 +637,7 @@ export function Ipv6GuidePage() {
                         <span className="block text-[9.5px] text-slate-500 dark:text-slate-400">Rate</span>
                         <span className="font-semibold text-ink dark:text-slate-200">₹350/mo</span>
                       </div>
-                      <div className="text-right">
+                      <div className="min-[380px]:text-right">
                         <span className="block text-[9.5px] text-slate-500 dark:text-slate-400">Refund rule</span>
                         <span className="font-semibold text-slate-700 dark:text-slate-300">Clause 10.6</span>
                       </div>
@@ -1412,23 +1414,24 @@ export function ContactPage() {
                 Support desk
               </p>
               <dl className="mt-4 space-y-3 text-sm">
-                <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
-                  <dt className="text-slate-300">Email</dt>
-                  <dd className="flex items-center gap-2">
-                    <span className="font-mono text-white">{operationalCopy.supportEmail}</span>
+                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-white/10 pb-3 sm:items-center">
+                  <dt className="shrink-0 text-slate-300">Email</dt>
+                  <dd className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2">
+                    <span className="break-all font-mono text-[12.5px] text-white sm:text-sm">{operationalCopy.supportEmail}</span>
                     <CopyButton
+                      variant="dark"
                       value={operationalCopy.supportEmail}
                       label="Copy"
                       copiedLabel="Copied"
-                      className="border-white/20 bg-white/10 px-2 py-1 text-xs text-white hover:bg-white/15"
+                      className="shrink-0 px-2.5 py-1 text-xs"
                     />
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                   <dt className="text-slate-300">Support window</dt>
                   <dd className="text-right font-mono text-xs text-emerald-300">{operationalCopy.supportHoursWindow}</dd>
                 </div>
-                <div className="flex items-center justify-between gap-3 pt-0.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                   <dt className="text-slate-300">Email escalation SLA</dt>
                   <dd className="font-mono text-xs text-slate-200">Within 24 hours</dd>
                 </div>

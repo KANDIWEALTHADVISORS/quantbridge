@@ -577,7 +577,8 @@
       0 8px 22px -14px rgba(0, 0, 0, 0.48);
   }
 
-  .fx-card:hover {
+  .fx-card:hover,
+  .fx-card:active {
     transform: translate3d(0, -4px, 0);
     border-color: rgba(148, 163, 184, 0.72);
     box-shadow:
@@ -585,7 +586,8 @@
       0 14px 28px -16px rgba(15, 23, 42, 0.1);
   }
 
-  .dark .fx-card:hover {
+  .dark .fx-card:hover,
+  .dark .fx-card:active {
     border-color: rgba(148, 163, 184, 0.26);
     box-shadow:
       0 8px 18px -10px rgba(0, 0, 0, 0.4),
@@ -600,14 +602,16 @@
       border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .fx-highlight-glow:hover {
+  .fx-highlight-glow:hover,
+  .fx-highlight-glow:active {
     border-color: rgba(16, 185, 129, 0.58);
     box-shadow:
       0 0 0 1px rgba(16, 185, 129, 0.22),
       0 18px 36px -14px rgba(16, 185, 129, 0.2);
   }
 
-  .dark .fx-highlight-glow:hover {
+  .dark .fx-highlight-glow:hover,
+  .dark .fx-highlight-glow:active {
     border-color: rgba(52, 211, 153, 0.52);
     box-shadow:
       0 0 0 1px rgba(52, 211, 153, 0.28),
@@ -680,7 +684,8 @@
     will-change: transform;
   }
 
-  .fx-card-dark:hover {
+  .fx-card-dark:hover,
+  .fx-card-dark:active {
     transform: translate3d(0, -4px, 0);
     border-color: rgba(255, 255, 255, 0.28);
     background: rgba(255, 255, 255, 0.075);

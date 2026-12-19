@@ -20,6 +20,7 @@ export function PricingPage() {
   return (
     <>
       <PageHeader
+        compact
         eyebrow={pricingCopy.eyebrow}
         title={pricingCopy.h2}
         intro={

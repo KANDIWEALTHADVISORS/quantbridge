@@ -18,11 +18,11 @@ function PillarSvg({ id }: { id: string }) {
     return (
       <div
         aria-hidden="true"
-        className="mt-3.5 flex h-[112px] items-center justify-between gap-3 rounded-xl border border-slate-200/85 bg-slate-50/85 px-3.5 py-2.5 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729]"
+        className="mt-3.5 flex h-[108px] items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200/85 bg-slate-50/85 px-2.5 py-2 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729] sm:h-[112px] sm:gap-3 sm:px-3.5 sm:py-2.5"
       >
         {/* Left: Regulatory Compliance Seal with animated verification ring */}
-        <div className="relative flex h-[74px] w-[74px] shrink-0 items-center justify-center rounded-xl border border-emerald-200/90 bg-white dark:border-emerald-400/25 dark:bg-[#0F1B2E]">
-          <svg viewBox="0 0 64 64" className="h-14 w-14" fill="none">
+        <div className="relative flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-xl border border-emerald-200/90 bg-white dark:border-emerald-400/25 dark:bg-[#0F1B2E] sm:h-[74px] sm:w-[74px]">
+          <svg viewBox="0 0 64 64" className="h-11 w-11 sm:h-14 sm:w-14" fill="none">
             <circle cx="32" cy="32" r="26" className="stroke-emerald-500/20 dark:stroke-emerald-400/20" strokeWidth="1.5" strokeDasharray="3 3" />
             <circle
               cx="32"
@@ -60,22 +60,22 @@ function PillarSvg({ id }: { id: string }) {
 
         {/* Right: Structured KYD Audit Attestation Record */}
         <div className="min-w-0 flex-1 space-y-1.5">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-emerald-700 dark:text-emerald-300">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="truncate font-mono text-[9.5px] font-semibold uppercase tracking-[0.04em] text-emerald-700 dark:text-emerald-300 sm:text-[10px]">
               SEBI Para 5.I(d)
             </span>
-            <span className="rounded border border-emerald-300/70 bg-white px-1.5 py-0.5 font-mono text-[9.5px] font-semibold text-emerald-700 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-300">
-              1 : 1 Match
+            <span className="shrink-0 whitespace-nowrap rounded border border-emerald-300/70 bg-white px-1.5 py-0.5 font-mono text-[9px] font-semibold text-emerald-700 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-300 sm:text-[9.5px]">
+              1:1 Match
             </span>
           </div>
-          <div className="space-y-1 rounded-lg border border-slate-200/80 bg-white px-2.5 py-1.5 font-mono text-[10px] dark:border-white/10 dark:bg-[#0D1626]">
-            <div className="flex items-center justify-between">
-              <span className="text-slate-500 dark:text-slate-400">Owner Bind</span>
-              <span className="font-semibold text-slate-800 dark:text-slate-100">Single Trader ✓</span>
+          <div className="space-y-1 rounded-lg border border-slate-200/80 bg-white px-2 py-1.5 font-mono text-[9.5px] dark:border-white/10 dark:bg-[#0D1626] sm:px-2.5 sm:text-[10px]">
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="truncate text-slate-500 dark:text-slate-400">Owner</span>
+              <span className="shrink-0 font-semibold text-slate-800 dark:text-slate-100">Single Trader ✓</span>
             </div>
-            <div className="flex items-center justify-between">
-              <span className="text-slate-500 dark:text-slate-400">Assigned IP</span>
-              <span className="font-semibold text-emerald-700 dark:text-emerald-300">103.x.x.x</span>
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="truncate text-slate-500 dark:text-slate-400">Assigned IP</span>
+              <span className="shrink-0 font-semibold text-emerald-700 dark:text-emerald-300">103.x.x.x</span>
             </div>
           </div>
         </div>
@@ -92,30 +92,31 @@ function PillarSvg({ id }: { id: string }) {
     ][sourceIndex];
 
     return (
-      <div className="mt-3.5 flex h-[112px] flex-col justify-between rounded-xl border border-slate-200/85 bg-slate-50/85 px-3.5 py-2.5 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729]">
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-600 dark:text-slate-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>{activeSource}</span>
+      <div className="mt-3.5 flex h-[108px] flex-col justify-between overflow-hidden rounded-xl border border-slate-200/85 bg-slate-50/85 px-2.5 py-2 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729] sm:h-[112px] sm:px-3.5 sm:py-2.5">
+        <div className="flex items-center justify-between gap-1.5">
+          <span className="inline-flex min-w-0 items-center gap-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.04em] text-slate-600 dark:text-slate-300 sm:text-[10px]">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="truncate">{activeSource}</span>
           </span>
           <button
             type="button"
+            onPointerEnter={() => setSourceIndex((prev) => (prev + 1) % reliableSources.length)}
             onClick={() => setSourceIndex((prev) => (prev + 1) % reliableSources.length)}
-            className="rounded border border-slate-300/80 bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-700 transition-colors duration-150 hover:border-emerald-500/60 hover:text-emerald-700 dark:border-white/20 dark:bg-white/[0.08] dark:text-slate-200 dark:hover:border-emerald-400/60 dark:hover:text-emerald-300"
+            className="shrink-0 whitespace-nowrap rounded border border-slate-300/80 bg-white px-2 py-0.5 font-mono text-[9.5px] font-semibold text-slate-700 transition-colors duration-150 hover:border-emerald-500/60 hover:text-emerald-700 dark:border-white/20 dark:bg-white/[0.08] dark:text-slate-200 dark:hover:border-emerald-400/60 dark:hover:text-emerald-300 sm:text-[10px]"
           >
             Switch ↻
           </button>
         </div>
 
-        <div className="flex items-end justify-between gap-3">
+        <div className="flex items-end justify-between gap-2 sm:gap-3">
           {/* Interactive signal health equalizer bars */}
-          <div className="flex h-11 items-end gap-1 rounded-lg border border-slate-200/80 bg-white px-2.5 py-1.5 dark:border-white/10 dark:bg-[#0D1626]" aria-hidden="true">
+          <div className="flex h-11 shrink-0 items-end gap-1 rounded-lg border border-slate-200/80 bg-white px-2 py-1.5 dark:border-white/10 dark:bg-[#0D1626] sm:px-2.5" aria-hidden="true">
             {metrics.bars.map((pct, i) => (
               <span
                 key={`${sourceIndex}-${i}`}
                 style={{ height: `${Math.round(pct * 0.28)}px` }}
                 className={cn(
-                  'w-2 rounded-sm transition-[height,background-color] duration-200 ease-out',
+                  'w-1.5 rounded-sm transition-[height,background-color] duration-200 ease-out sm:w-2',
                   i >= 5 ? 'bg-emerald-500 dark:bg-emerald-400' : 'bg-emerald-500/55 dark:bg-emerald-400/50',
                 )}
               />
@@ -124,14 +125,14 @@ function PillarSvg({ id }: { id: string }) {
 
           {/* Constant pinned exit readout */}
           <div className="min-w-0 flex-1 text-right font-mono">
-            <div className="flex items-baseline justify-end gap-2">
-              <span className="text-[18px] font-bold leading-none text-emerald-700 dark:text-emerald-300 num">
+            <div className="flex items-baseline justify-end gap-1.5 sm:gap-2">
+              <span className="text-[16px] font-bold leading-none text-emerald-700 dark:text-emerald-300 num sm:text-[18px]">
                 99.9%
               </span>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400">{metrics.latency}</span>
+              <span className="shrink-0 text-[9.5px] text-slate-500 dark:text-slate-400 sm:text-[10px]">{metrics.latency}</span>
             </div>
-            <p className="mt-1 truncate text-[10.5px] font-medium text-slate-700 dark:text-slate-200">
-              Exit IP stays 103.x.x.x
+            <p className="mt-1 truncate text-[9.5px] font-medium text-slate-700 dark:text-slate-200 sm:text-[10.5px]">
+              Exit IP: 103.x.x.x
             </p>
           </div>
         </div>
@@ -143,11 +144,11 @@ function PillarSvg({ id }: { id: string }) {
     return (
       <div
         aria-hidden="true"
-        className="mt-3.5 flex h-[112px] items-center justify-between gap-3 rounded-xl border border-slate-200/85 bg-slate-50/85 px-3.5 py-2.5 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729]"
+        className="mt-3.5 flex h-[108px] items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200/85 bg-slate-50/85 px-2.5 py-2 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729] sm:h-[112px] sm:gap-3 sm:px-3.5 sm:py-2.5"
       >
         {/* Dark metallic Vault Credential Badge */}
-        <div className="relative grid h-[74px] w-[74px] shrink-0 place-items-center rounded-xl border border-slate-800/15 bg-[#0D1526] text-emerald-400 shadow-inner dark:border-emerald-400/25">
-          <svg width="34" height="34" viewBox="0 0 28 28" fill="none">
+        <div className="relative grid h-[58px] w-[58px] shrink-0 place-items-center rounded-xl border border-slate-800/15 bg-[#0D1526] text-emerald-400 shadow-inner dark:border-emerald-400/25 sm:h-[74px] sm:w-[74px]">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" className="sm:h-[34px] sm:w-[34px]">
             <rect x="5" y="12.5" width="18" height="11.5" rx="3" stroke="currentColor" strokeWidth="1.6" fill="rgba(16,185,129,0.12)" />
             <path d="M9.5 12.5V9.5a4.5 4.5 0 0 1 9 0v3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             <circle cx="14" cy="18" r="1.6" fill="currentColor" />
@@ -157,19 +158,19 @@ function PillarSvg({ id }: { id: string }) {
 
         {/* Sealed Cipher Keycard */}
         <div className="min-w-0 flex-1 space-y-1.5">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-600 dark:text-slate-300">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="truncate font-mono text-[9.5px] font-semibold uppercase tracking-[0.04em] text-slate-600 dark:text-slate-300 sm:text-[10px]">
               Credential Vault
             </span>
-            <span className="rounded border border-emerald-300/70 bg-white px-1.5 py-0.5 font-mono text-[9.5px] font-semibold text-emerald-700 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-300">
+            <span className="shrink-0 whitespace-nowrap rounded border border-emerald-300/70 bg-white px-1.5 py-0.5 font-mono text-[9px] font-semibold text-emerald-700 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-300 sm:text-[9.5px]">
               TLS 1.3
             </span>
           </div>
-          <div className="rounded-lg border border-slate-200/90 bg-white px-2.5 py-1.5 font-mono dark:border-white/10 dark:bg-[#0D1626]">
-            <p className="truncate text-[10.5px] tracking-[0.14em] text-slate-500 dark:text-slate-300">
+          <div className="rounded-lg border border-slate-200/90 bg-white px-2 py-1.5 font-mono dark:border-white/10 dark:bg-[#0D1626] sm:px-2.5">
+            <p className="truncate text-[10px] tracking-[0.12em] text-slate-500 dark:text-slate-300 sm:text-[10.5px]">
               qb_••••_••••_84f2
             </p>
-            <p className="mt-0.5 text-[9.5px] font-medium text-emerald-700 dark:text-emerald-300">
+            <p className="mt-0.5 truncate text-[9px] font-medium text-emerald-700 dark:text-emerald-300 sm:text-[9.5px]">
               Payloads unreadable · Dedicated auth
             </p>
           </div>
@@ -181,11 +182,11 @@ function PillarSvg({ id }: { id: string }) {
   return (
     <div
       aria-hidden="true"
-      className="mt-3.5 flex h-[112px] items-center justify-between gap-3 rounded-xl border border-slate-200/85 bg-slate-50/85 px-3.5 py-2.5 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729]"
+      className="mt-3.5 flex h-[108px] items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200/85 bg-slate-50/85 px-2.5 py-2 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729] sm:h-[112px] sm:gap-3 sm:px-3.5 sm:py-2.5"
     >
       {/* Circular Chrono Speed Dial (< 2m) */}
-      <div className="relative flex h-[74px] w-[74px] shrink-0 flex-col items-center justify-center rounded-xl border border-emerald-200/90 bg-white dark:border-emerald-400/25 dark:bg-[#0F1B2E]">
-        <svg viewBox="0 0 56 56" className="h-14 w-14" fill="none">
+      <div className="relative flex h-[58px] w-[58px] shrink-0 flex-col items-center justify-center rounded-xl border border-emerald-200/90 bg-white dark:border-emerald-400/25 dark:bg-[#0F1B2E] sm:h-[74px] sm:w-[74px]">
+        <svg viewBox="0 0 56 56" className="h-11 w-11 sm:h-14 sm:w-14" fill="none">
           <circle cx="28" cy="28" r="21" className="stroke-slate-200 dark:stroke-white/12" strokeWidth="3.5" />
           <circle
             cx="28"
@@ -199,8 +200,8 @@ function PillarSvg({ id }: { id: string }) {
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-mono text-[12px] font-bold leading-none text-emerald-700 dark:text-emerald-300">&lt;2m</span>
-          <span className="mt-0.5 font-mono text-[8px] uppercase text-slate-500 dark:text-slate-400">Ready</span>
+          <span className="font-mono text-[10.5px] font-bold leading-none text-emerald-700 dark:text-emerald-300 sm:text-[12px]">&lt;2m</span>
+          <span className="mt-0.5 font-mono text-[7px] uppercase text-slate-500 dark:text-slate-400 sm:text-[8px]">Ready</span>
         </div>
       </div>
 
@@ -213,10 +214,10 @@ function PillarSvg({ id }: { id: string }) {
         ].map((row) => (
           <div
             key={row.num}
-            className="flex items-center justify-between gap-2 rounded-md border border-slate-200/80 bg-white px-2.5 py-1 font-mono text-[10px] dark:border-white/10 dark:bg-[#0D1626]"
+            className="flex items-center justify-between gap-1.5 rounded-md border border-slate-200/80 bg-white px-2 py-1 font-mono text-[9.5px] dark:border-white/10 dark:bg-[#0D1626] sm:gap-2 sm:px-2.5 sm:text-[10px]"
           >
             <span className="truncate text-slate-700 dark:text-slate-200">
-              <strong className="mr-1.5 text-emerald-700 dark:text-emerald-300">{row.num}.</strong>
+              <strong className="mr-1 text-emerald-700 dark:text-emerald-300 sm:mr-1.5">{row.num}.</strong>
               {row.label}
             </span>
             <span className="shrink-0 font-semibold text-emerald-700 dark:text-emerald-300">{row.tag}</span>
@@ -288,13 +289,13 @@ export function WhyQuantBridge() {
                 <TiltCard
                   key={card.id}
                   maxTilt={3}
-                  className="h-full w-[84%] max-w-[340px] shrink-0 snap-start sm:w-auto sm:max-w-none"
+                  className="flex h-auto w-[86%] max-w-[318px] shrink-0 self-stretch snap-start sm:h-full sm:w-auto sm:max-w-none"
                 >
                   <article
                     id={card.id}
                     data-highlighted={isHighlighted || undefined}
                     className={cn(
-                      'fx-card group relative flex h-full scroll-mt-[84px] flex-col justify-between overflow-hidden p-4 transition-[border-color,background-color,box-shadow] duration-200 ease-out hover:border-emerald-500/55 dark:hover:border-emerald-400/55 sm:p-5',
+                      'fx-card group relative flex h-full min-h-[356px] w-full flex-col justify-between overflow-hidden p-4 transition-[border-color,background-color,box-shadow] duration-200 ease-out hover:border-emerald-500/55 dark:hover:border-emerald-400/55 sm:min-h-[336px] sm:p-5',
                       isHighlighted && 'border-emerald-500 bg-emerald-50/75 ring-2 ring-emerald-500/50 dark:border-emerald-400 dark:bg-emerald-500/15 dark:ring-emerald-400/60',
                     )}
                   >
@@ -305,9 +306,9 @@ export function WhyQuantBridge() {
                         isHighlighted ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
                       )}
                     />
-                    <div className="flex flex-1 flex-col justify-between">
+                    <div className="flex min-w-0 flex-1 flex-col justify-between">
                       <div>
-                        <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center justify-between gap-2">
                           <span className="inline-flex items-center rounded-md border border-emerald-200/90 bg-emerald-50/80 px-2.5 py-0.5 font-display text-[10.5px] font-semibold uppercase tracking-[0.12em] text-emerald-800 transition-colors duration-150 ease-out group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:group-hover:border-emerald-400 dark:group-hover:bg-emerald-500 dark:group-hover:text-slate-950">
                             {card.title}
                           </span>
@@ -316,19 +317,19 @@ export function WhyQuantBridge() {
                           </span>
                         </div>
                         <h3 className="mt-2.5 h3 leading-snug text-ink transition-colors duration-150 group-hover:text-emerald-950 dark:text-slate-100 dark:group-hover:text-white">{card.lead}</h3>
-                        <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600 dark:text-slate-300">{card.body}</p>
+                        <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-300 sm:text-[14px]">{card.body}</p>
                       </div>
                       <PillarSvg id={card.id} />
                     </div>
                     {card.link ? (
                       <SmartLink
                         to={card.link.to}
-                        className="link-underline group/link mt-3.5 inline-flex min-h-[22px] items-center text-[14px] transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+                        className="link-underline group/link mt-3.5 inline-flex min-h-[22px] items-center text-[13.5px] transition-transform duration-150 ease-out group-hover:translate-x-0.5 sm:text-[14px]"
                       >
                         {card.link.label}
                       </SmartLink>
                     ) : (
-                      <span className="mt-3.5 inline-flex min-h-[22px] items-center font-mono text-xs font-medium text-slate-500 transition-colors duration-150 group-hover:text-emerald-700 dark:text-slate-400 dark:group-hover:text-emerald-300">
+                      <span className="mt-3.5 inline-flex min-h-[22px] items-center font-mono text-[11.5px] font-medium text-slate-500 transition-colors duration-150 group-hover:text-emerald-700 dark:text-slate-400 dark:group-hover:text-emerald-300 sm:text-xs">
                         Instant details after checkout · No waiting
                       </span>
                     )}

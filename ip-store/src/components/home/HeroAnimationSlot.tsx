@@ -32,6 +32,7 @@ interface HeroAnimationSlotProps {
   gifAlt?: string;
   htmlSrc?: string;
   htmlTitle?: string;
+  fit?: 'cover' | 'contain';
   children?: ReactNode;
   className?: string;
 }
@@ -47,6 +48,7 @@ export function HeroAnimationSlot({
   gifAlt = heroAnimationConfig.gifAlt ?? 'Static IP routing animation',
   htmlSrc = heroAnimationConfig.htmlSrc,
   htmlTitle = heroAnimationConfig.htmlTitle ?? 'QuantBridge routing animation',
+  fit = 'cover',
   children,
   className,
 }: HeroAnimationSlotProps) {
@@ -59,12 +61,23 @@ export function HeroAnimationSlot({
   }
 
   if (mode === 'gif' && gifSrc) {
+    if (fit === 'contain') {
+      return (
+        <div aria-hidden="true" className={cn('pointer-events-none h-full w-full overflow-hidden', className)}>
+          <img
+            src={gifSrc}
+            alt={gifAlt}
+            className="block h-full w-full object-contain object-center opacity-100"
+          />
+        </div>
+      );
+    }
     return (
       <div aria-hidden="true" className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)}>
         <img
           src={gifSrc}
           alt={gifAlt}
-          className="h-full w-full object-cover object-[50%_58%] opacity-95 sm:object-center"
+          className="h-full w-full object-cover object-center opacity-95"
         />
       </div>
     );

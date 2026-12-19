@@ -752,7 +752,7 @@ export function SebiRulePage() {
                             </div>
 
                             {/* 2-column explanation without clipping */}
-                            <div className="mt-3.5 grid grid-cols-2 items-start gap-5 border-t border-slate-200/85 pt-3 dark:border-white/10">
+                            <div className="mt-3.5 grid grid-cols-1 items-start gap-4 border-t border-slate-200/85 pt-3 dark:border-white/10 sm:grid-cols-2 sm:gap-5">
                               <div className="min-w-0">
                                 <p className="font-display text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-600 dark:text-slate-400">
                                   Rule summary

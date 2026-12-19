@@ -196,13 +196,24 @@ export function WhyYouNeed() {
                 <TiltCard
                   key={card.title}
                   maxTilt={3}
-                  className="h-full w-[82%] max-w-[296px] shrink-0 snap-start md:w-auto md:max-w-none"
+                  className="flex h-auto w-[84%] max-w-[304px] shrink-0 self-stretch snap-start md:h-full md:w-auto md:max-w-none"
                 >
                   <article
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
+                        setOpenIndex(index);
+                      }
+                    }}
+                    onPointerLeave={(event) => {
+                      if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
+                        setOpenIndex((prev) => (prev === index ? null : prev));
+                      }
+                    }}
+                    onTouchStart={() => setOpenIndex(index)}
                     onMouseLeave={() => {
                       if (isOpen) setOpenIndex(null);
                     }}
-                    className="fx-card group relative flex h-full min-h-[214px] flex-col justify-between overflow-hidden p-4 sm:min-h-[246px] sm:p-6"
+                    className="fx-card group relative flex h-full min-h-[226px] w-full flex-col justify-between overflow-hidden p-4 sm:min-h-[246px] sm:p-6"
                   >
                     {/* Resting clean white card: text alone across all 3 cards */}
                     <div className="flex h-full flex-col justify-between">
@@ -225,7 +236,10 @@ export function WhyYouNeed() {
                         </span>
                         <button
                           type="button"
-                          onClick={() => setOpenIndex((prev) => (prev === index ? null : index))}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setOpenIndex((prev) => (prev === index ? null : index));
+                          }}
                           aria-expanded={isOpen}
                           aria-label={`View diagram for ${card.title}`}
                           className="font-mono text-[11px] font-semibold text-emerald-700 transition-colors hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300"
@@ -253,7 +267,11 @@ export function WhyYouNeed() {
                         {isOpen ? (
                           <button
                             type="button"
-                            onClick={() => setOpenIndex(null)}
+                            onTouchStart={(event) => event.stopPropagation()}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              setOpenIndex(null);
+                            }}
                             className="pointer-events-auto shrink-0 rounded border border-slate-300 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-ink hover:bg-slate-100 dark:border-white/20 dark:text-white dark:hover:bg-white/10"
                           >
                             Close

@@ -21,17 +21,17 @@ export function Hero() {
   };
 
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-58px)] flex-col items-center justify-center overflow-hidden bg-[#060913] text-white sm:min-h-[calc(100svh-68px)] sm:justify-start">
+    <section className="relative isolate flex flex-col items-center justify-between overflow-hidden bg-[#060913] text-white lg:min-h-[calc(100svh-68px)] lg:justify-start">
       {/* Subtle emerald ambient glow across upper canopy */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-[radial-gradient(ellipse_85%_60%_at_50%_0%,rgba(16,185,129,0.14),rgba(20,184,166,0.05)_55%,transparent_85%)]"
       />
 
-      {/* Exact isometric QuantBridge GIF animation centered cleanly */}
+      {/* Desktop full-bleed background GIF animation */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        className="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden lg:block"
         style={{
           WebkitMaskImage:
             'linear-gradient(to bottom, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.92) 22%, rgba(0,0,0,1) 86%, rgba(0,0,0,0.88) 100%)',
@@ -42,14 +42,14 @@ export function Hero() {
         <HeroAnimationSlot />
       </div>
 
-      {/* Wide smooth readability scrim keeping text crisp without creating a center seam */}
+      {/* Desktop wide smooth readability scrim */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(6,9,19,0.72)_0%,rgba(6,9,19,0.48)_34%,rgba(6,9,19,0.16)_68%,rgba(6,9,19,0.45)_100%)]"
+        className="pointer-events-none absolute inset-0 z-10 hidden bg-[linear-gradient(180deg,rgba(6,9,19,0.72)_0%,rgba(6,9,19,0.48)_34%,rgba(6,9,19,0.16)_68%,rgba(6,9,19,0.45)_100%)] lg:block"
       />
 
       {/* Centered Upper-Aligned Copy, CTAs, and Core Pillars below buttons */}
-      <div className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-8 pt-4 text-center sm:px-6 sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-11">
+      <div className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-2 pt-7 text-center sm:px-6 sm:pb-4 sm:pt-12 lg:pb-20 lg:pt-11">
         <Reveal className="flex flex-col items-center">
           {/* Bold Display Headline with QuantBridge logo bridge-green gradient */}
           <h1 className="font-display text-[1.72rem] font-bold leading-[1.12] tracking-[-0.03em] text-white sm:text-[2.65rem] sm:leading-[1.08] lg:text-[3.45rem] lg:leading-[1.06]">
@@ -68,14 +68,14 @@ export function Hero() {
           <div className="mt-4 flex w-full max-w-[300px] flex-col items-stretch justify-center gap-2.5 sm:mt-6 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
             <Link
               to={hero.primaryCta.to}
-              className="inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-emerald-500 px-6 py-2.5 text-center text-[14px] font-semibold text-slate-950 shadow-[0_12px_28px_-10px_rgba(16,185,129,0.55)] transition-colors duration-200 ease-smooth hover:bg-emerald-400 active:translate-y-px sm:px-7 sm:py-3.5 sm:text-[15px]"
+              className="inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-emerald-500 px-6 py-2.5 text-center text-[14px] font-semibold text-slate-950 shadow-[0_12px_28px_-10px_rgba(16,185,129,0.55)] transition-[background-color,transform] duration-200 ease-smooth hover:bg-emerald-400 active:translate-y-px sm:px-7 sm:py-3.5 sm:text-[15px]"
             >
               {hero.primaryCta.label}
             </Link>
             <a
               href={hero.secondaryCta.to}
               onClick={(event) => scrollToAndHighlight(event, hero.secondaryCta.to.slice(1))}
-              className="inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/25 bg-[#0B1221]/85 px-6 py-2.5 text-center text-[14px] font-medium text-slate-100 shadow-sm backdrop-blur-md transition-colors duration-200 ease-smooth hover:border-emerald-400/55 hover:bg-white/[0.14] active:translate-y-px sm:px-7 sm:py-3.5 sm:text-[15px]"
+              className="inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/25 bg-[#0B1221]/85 px-6 py-2.5 text-center text-[14px] font-medium text-slate-100 shadow-sm backdrop-blur-md transition-[background-color,border-color,transform] duration-200 ease-smooth hover:border-emerald-400/55 hover:bg-white/[0.14] active:translate-y-px sm:px-7 sm:py-3.5 sm:text-[15px]"
             >
               {hero.secondaryCta.label}
             </a>
@@ -98,6 +98,22 @@ export function Hero() {
             ))}
           </div>
         </Reveal>
+      </div>
+
+      {/* Mobile & tablet dedicated uncropped full-width animation stage */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative z-10 mt-2 w-full overflow-hidden bg-[#060913] sm:mt-4 lg:hidden"
+        style={{
+          WebkitMaskImage:
+            'linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.92) 14%, rgba(0,0,0,1) 92%, rgba(0,0,0,0.85) 100%)',
+          maskImage:
+            'linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.92) 14%, rgba(0,0,0,1) 92%, rgba(0,0,0,0.85) 100%)',
+        }}
+      >
+        <div className="mx-auto w-full max-w-[920px] aspect-[16/9]">
+          <HeroAnimationSlot fit="contain" />
+        </div>
       </div>
     </section>
   );

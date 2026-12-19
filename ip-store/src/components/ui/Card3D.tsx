@@ -41,8 +41,7 @@ export function TiltCard({
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const coarse = window.matchMedia('(pointer: coarse)').matches;
-    setCanTilt(!reduced && !coarse && !disabled && clampedMaxTilt > 0);
+    setCanTilt(!reduced && !disabled && clampedMaxTilt > 0);
   }, [disabled, clampedMaxTilt]);
 
   const resetPosition = useCallback(() => {
@@ -66,30 +65,14 @@ export function TiltCard({
     };
   }, [resetPosition]);
 
-  const handlePointerEnter = useCallback(() => {
-    if (disabled) return;
-    setLifted(true);
-  }, [disabled]);
-
-  const handlePointerDown = useCallback(() => {
-    if (disabled) return;
-    setLifted(true);
-  }, [disabled]);
-
-  const handlePointerUp = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== 'mouse') {
-      resetPosition();
-    }
-  }, [resetPosition]);
-
-  const handleMouseMove = useCallback(
-    (event: React.MouseEvent<HTMLDivElement>) => {
+  const applyTiltFromClientPoint = useCallback(
+    (clientX: number, clientY: number) => {
       if (!canTilt || !ref.current) return;
       const rect = ref.current.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
 
-      const nx = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-      const ny = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+      const nx = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      const ny = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
       const px = nx - 0.5;
       const py = ny - 0.5;
 
@@ -112,6 +95,38 @@ export function TiltCard({
       });
     },
     [canTilt, clampedMaxTilt],
+  );
+
+  const handlePointerEnter = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
+    if (disabled) return;
+    setLifted(true);
+    applyTiltFromClientPoint(event.clientX, event.clientY);
+  }, [applyTiltFromClientPoint, disabled]);
+
+  const handlePointerDown = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
+    if (disabled) return;
+    setLifted(true);
+    applyTiltFromClientPoint(event.clientX, event.clientY);
+  }, [applyTiltFromClientPoint, disabled]);
+
+  const handlePointerMove = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
+    if (disabled) return;
+    if (event.pointerType === 'mouse' || event.pointerType === 'pen' || lifted) {
+      applyTiltFromClientPoint(event.clientX, event.clientY);
+    }
+  }, [applyTiltFromClientPoint, disabled, lifted]);
+
+  const handlePointerUp = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse') {
+      resetPosition();
+    }
+  }, [resetPosition]);
+
+  const handleMouseMove = useCallback(
+    (event: React.MouseEvent<HTMLDivElement>) => {
+      applyTiltFromClientPoint(event.clientX, event.clientY);
+    },
+    [applyTiltFromClientPoint],
   );
 
   const sheenBackground =
@@ -143,6 +158,7 @@ export function TiltCard({
       data-lifted={!disabled && lifted ? 'true' : 'false'}
       onPointerEnter={handlePointerEnter}
       onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={resetPosition}
       onPointerLeave={resetPosition}

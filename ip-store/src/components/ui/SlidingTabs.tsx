@@ -14,6 +14,7 @@ interface SlidingTabsProps<T extends string | number> {
   role?: 'tablist' | 'radiogroup' | 'group';
   tone?: 'light' | 'dark' | 'soft';
   size?: 'sm' | 'md';
+  singleLine?: boolean;
   className?: string;
 }
 
@@ -29,6 +30,7 @@ export function SlidingTabs<T extends string | number>({
   role = 'tablist',
   tone = 'light',
   size = 'sm',
+  singleLine = false,
   className,
 }: SlidingTabsProps<T>) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -78,7 +80,8 @@ export function SlidingTabs<T extends string | number>({
       role={role}
       aria-label={ariaLabel}
       className={cn(
-        'relative inline-flex max-w-full flex-wrap gap-1 rounded-xl border p-1',
+        'relative inline-flex max-w-full rounded-xl border p-1',
+        singleLine ? 'flex-nowrap gap-0.5 overflow-x-auto sm:gap-1' : 'flex-wrap gap-1',
         wrapperColors,
         className,
       )}
@@ -116,7 +119,13 @@ export function SlidingTabs<T extends string | number>({
             onClick={() => onChange(option.id)}
             className={cn(
               'relative z-10 inline-flex items-center whitespace-nowrap shrink-0 rounded-lg font-medium transition-colors duration-200 ease-smooth active:scale-[0.98]',
-              size === 'md' ? 'px-3.5 py-2 text-sm' : 'px-3 py-1.5 text-xs',
+              singleLine
+                ? size === 'md'
+                  ? 'px-2.5 py-1.5 text-[11.5px] sm:px-3.5 sm:py-2 sm:text-sm'
+                  : 'px-2 py-1 text-[11px] sm:px-3 sm:py-1.5 sm:text-xs'
+                : size === 'md'
+                  ? 'px-3.5 py-2 text-sm'
+                  : 'px-3 py-1.5 text-xs',
               active
                 ? tone === 'soft'
                   ? 'text-ink font-semibold dark:text-white'

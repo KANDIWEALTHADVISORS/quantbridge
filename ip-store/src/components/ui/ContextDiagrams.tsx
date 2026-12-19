@@ -62,13 +62,13 @@ export function BrokerVerifyDiagram({ className }: { className?: string }) {
       }}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className={cn('surface-dark relative overflow-hidden rounded-2xl p-5 text-white sm:p-6', className)}
+      className={cn('surface-dark relative overflow-hidden rounded-2xl p-4 text-white sm:p-5', className)}
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
       />
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
         <div>
           <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
             How brokers verify orders
@@ -83,8 +83,8 @@ export function BrokerVerifyDiagram({ className }: { className?: string }) {
       </div>
 
       {/* Connected SVG optical fiber schematic */}
-      <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-[#060B16] p-4 sm:p-5">
-        <svg viewBox="0 0 760 118" className="h-auto w-full" fill="none" aria-hidden="true">
+      <div className="mt-3 overflow-hidden rounded-xl border border-white/10 bg-[#060B16] p-3 sm:p-4">
+        <svg viewBox="0 0 760 108" className="h-auto w-full" fill="none" aria-hidden="true">
           <defs>
             <linearGradient id="qb-broker-fiber" x1="60" y1="59" x2="700" y2="59" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor="#38BDF8" />
