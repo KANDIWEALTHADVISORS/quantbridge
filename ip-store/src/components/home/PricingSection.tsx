@@ -72,9 +72,6 @@ function IsometricProtocolMark({ isMint }: { isMint: boolean }) {
         >
           {isMint ? 'IPv6 · Modern 128-bit' : 'IPv4 · Universal 32-bit'}
         </span>
-        <span className="mt-0.5 block truncate font-mono text-[10px] text-slate-500 dark:text-slate-400 sm:text-[11px]">
-          {isMint ? '2001:db8::x · Listed IPv6 brokers' : '103.x.x.x · Every broker on our list'}
-        </span>
       </div>
     </div>
   );
@@ -154,8 +151,8 @@ function PlanCard({
       className={cn(
         'fx-highlight-glow group relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl p-4 transition-[border-color,box-shadow] duration-200 ease-out sm:p-6',
         isMint
-          ? 'border border-emerald-200/90 border-t-[3px] border-t-emerald-600 bg-[#EFFCF6] shadow-[0_12px_36px_-14px_rgba(16,185,129,0.14)] hover:border-emerald-500/80 hover:shadow-[0_28px_56px_-14px_rgba(16,185,129,0.28)] dark:border-emerald-400/25 dark:border-t-emerald-400 dark:bg-[#102523] dark:shadow-[0_12px_36px_-14px_rgba(0,0,0,0.55)] dark:hover:border-emerald-400/75'
-          : 'border border-slate-200/90 border-t-[3px] border-t-ink bg-white shadow-[0_12px_36px_-14px_rgba(15,23,42,0.08)] hover:border-emerald-500/75 hover:shadow-[0_28px_56px_-14px_rgba(16,185,129,0.24)] dark:border-white/10 dark:border-t-slate-200 dark:bg-[#171A2E] dark:shadow-[0_12px_36px_-14px_rgba(0,0,0,0.55)] dark:hover:border-emerald-400/75',
+          ? 'border border-emerald-200/80 border-t-[3px] border-t-emerald-600 bg-[#EFFCF6] shadow-[0_6px_18px_-12px_rgba(16,185,129,0.12)] hover:border-emerald-500/70 hover:shadow-[0_14px_30px_-14px_rgba(16,185,129,0.2)] dark:border-emerald-400/20 dark:border-t-emerald-400 dark:bg-[#102523] dark:shadow-[0_8px_22px_-14px_rgba(0,0,0,0.42)] dark:hover:border-emerald-400/65'
+          : 'border border-slate-200/80 border-t-[3px] border-t-ink bg-white shadow-[0_6px_18px_-12px_rgba(15,23,42,0.06)] hover:border-emerald-500/65 hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.12)] dark:border-white/10 dark:border-t-slate-200 dark:bg-[#171A2E] dark:shadow-[0_8px_22px_-14px_rgba(0,0,0,0.42)] dark:hover:border-emerald-400/65',
         highlighted && 'ring-2 ring-emerald-600/60 dark:ring-emerald-400/70',
       )}
     >
@@ -195,28 +192,23 @@ function PlanCard({
           </div>
         </div>
 
-        <div className="mt-2.5 border-b border-slate-200/80 pb-2 dark:border-white/10 sm:mt-3.5 sm:pb-3">
-          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-display text-[17.5px] font-bold tracking-[-0.02em] text-ink dark:text-slate-50 sm:text-[20px]">
-                {plan.name}
-              </h3>
-              <span
-                className={cn(
-                  'inline-flex whitespace-nowrap rounded-full border px-2.5 py-0.5 font-display text-[10px] font-semibold tracking-tight sm:hidden',
-                  isMint
-                    ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300'
-                    : 'border-slate-900 bg-ink text-white dark:border-emerald-400/40 dark:bg-emerald-500 dark:text-slate-950',
-                )}
-              >
-                {isMint ? 'Lower cost' : 'Popular'}
-              </span>
-            </div>
-            <span className={cn('font-mono text-[10.5px] font-medium sm:text-[11px]', isMint ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-300')}>
-              {isMint ? 'Check broker support' : 'every broker on our list'}
+        <div className="mt-2.5 border-b border-slate-200/80 pb-2 dark:border-white/10 sm:mt-3 sm:pb-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-display text-[17.5px] font-bold tracking-[-0.02em] text-ink dark:text-slate-50 sm:text-[20px]">
+              {plan.name}
+            </h3>
+            <span
+              className={cn(
+                'inline-flex whitespace-nowrap rounded-full border px-2.5 py-0.5 font-display text-[10px] font-semibold tracking-tight sm:hidden',
+                isMint
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300'
+                  : 'border-slate-900 bg-ink text-white dark:border-emerald-400/40 dark:bg-emerald-500 dark:text-slate-950',
+              )}
+            >
+              {isMint ? 'Lower cost' : 'Popular'}
             </span>
           </div>
-          <p className="mt-0.5 max-w-[38ch] text-[13px] leading-snug text-slate-600 dark:text-slate-300 sm:mt-1 sm:min-h-[2.6rem] sm:text-[14.5px]">
+          <p className="mt-0.5 max-w-[38ch] text-[13px] leading-snug text-slate-600 dark:text-slate-300 sm:mt-1 sm:min-h-[2.4rem] sm:text-[14.5px]">
             {plan.tagline}
           </p>
         </div>
@@ -236,11 +228,18 @@ function PlanCard({
             {!isMint ? (
               <SmartLink
                 to="/compare"
-                className="text-xs font-medium text-slate-500 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-ink dark:text-slate-400 dark:decoration-white/25 dark:hover:text-white"
+                className="link-underline text-xs"
               >
                 {pricingCopy.cloudBenchmarkNote} →
               </SmartLink>
-            ) : null}
+            ) : (
+              <SmartLink
+                to="/ipv6-guide"
+                className="link-underline text-xs"
+              >
+                Save ₹200/mo on IPv6-ready brokers →
+              </SmartLink>
+            )}
           </div>
 
           <div
@@ -300,14 +299,14 @@ function PlanCard({
           {isMint ? (
             <SmartLink
               to={pricingCopy.ipv6SupportLink.to}
-              className="link-underline w-fit text-[12px] text-emerald-700 hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300 sm:text-[13.5px]"
+              className="link-underline w-fit text-[12px] sm:text-[13.5px]"
             >
               {pricingCopy.ipv6SupportLink.label}
             </SmartLink>
           ) : (
             <SmartLink
               to="/brokers"
-              className="link-underline w-fit text-[12px] text-slate-600 hover:text-ink dark:text-slate-300 dark:hover:text-white sm:text-[13.5px]"
+              className="link-underline w-fit text-[12px] sm:text-[13.5px]"
             >
               Works with every broker on our list →
             </SmartLink>
@@ -633,6 +632,12 @@ function OrderCalculator({
             <span className="font-semibold text-ink dark:text-slate-100">{pricingCopy.exampleLabel}: </span>
             {pricingCopy.example}
           </p>
+
+          <ul className="mt-3.5 space-y-1.5 border-t border-slate-200/70 pt-3.5 font-mono text-[11.5px] text-slate-500 dark:border-white/10 dark:text-slate-400">
+            <li>· First broker included with every IP · Instant setup after payment</li>
+            <li>· {pricingConfig.gstPercent}% GST invoice issued for every order · Optional GSTIN supported</li>
+            <li>· {pricingCopy.calculator.panLabel}</li>
+          </ul>
         </div>
       </div>
 
@@ -774,19 +779,19 @@ export function PricingSection({
     <>
       <section
         id="pricing"
-        className="bg-fintech-pricing bg-fintech-grid-light relative scroll-mt-[72px] overflow-hidden border-b border-slate-200/80 py-6 dark:border-white/10 sm:scroll-mt-[84px] sm:py-10 lg:py-12"
+        className="bg-fintech-pricing bg-fintech-grid-light relative scroll-mt-[72px] overflow-hidden border-b border-slate-200/80 py-6 dark:border-white/10 sm:scroll-mt-[84px] sm:py-8 lg:py-9"
       >
         <div
           aria-hidden="true"
           className="ambient-glow drift-aura -left-20 top-8 h-72 w-72 bg-emerald-400/18"
         />
         <div className="shell relative">
-          <div className="space-y-3 border-b border-slate-200/80 pb-3.5 dark:border-white/10 sm:space-y-3.5 sm:pb-4">
+          <div className="space-y-2.5 border-b border-slate-200/80 pb-3 dark:border-white/10 sm:space-y-3 sm:pb-3.5">
             {showHeading ? (
               <div className="max-w-2xl">
                 <p className="eyebrow">{pricingCopy.eyebrow}</p>
-                <h2 className="mt-1.5 h2">{pricingCopy.h2}</h2>
-                <p className="mt-1.5 body">{pricingCopy.sub}</p>
+                <h2 className="mt-1 h2">{pricingCopy.h2}</h2>
+                <p className="mt-1 body">{pricingCopy.sub}</p>
               </div>
             ) : (
               <div className="max-w-2xl">
@@ -798,13 +803,13 @@ export function PricingSection({
                 </p>
               </div>
             )}
-            <div id="pricing-term-selector" className="scroll-mt-[84px] border-t border-slate-200/70 pt-3 dark:border-white/10 sm:scroll-mt-[96px] sm:pt-3.5">
+            <div id="pricing-term-selector" className="scroll-mt-[84px] border-t border-slate-200/70 pt-2.5 dark:border-white/10 sm:scroll-mt-[96px] sm:pt-3">
               <TermSelector value={months} onChange={setMonths} align="start" />
             </div>
           </div>
 
-          {/* Interactive 3D Tilt + Flip Plan Stage (sized to fit cleanly in one viewport) */}
-          <Reveal className="reveal-stagger mt-2 grid grid-cols-1 items-stretch gap-4 pt-3 sm:mt-3 sm:gap-5 sm:pt-3 md:grid-cols-2 lg:gap-6">
+          {/* Interactive 3D Tilt + Flip Plan Stage (sized to fit cleanly in one viewport with lift headroom) */}
+          <Reveal className="reveal-stagger mt-2 grid grid-cols-1 items-stretch gap-4 pt-3 sm:mt-2.5 sm:gap-5 sm:pt-4 md:grid-cols-2 lg:gap-6">
             <PlanCard protocol="ipv4" months={months} highlighted={highlighted} />
             <PlanCard protocol="ipv6" months={months} highlighted={highlighted} />
           </Reveal>

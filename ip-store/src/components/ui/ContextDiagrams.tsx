@@ -1,0 +1,1060 @@
+import { useEffect, useState } from 'react';
+import { cn } from '@/lib/cn';
+
+/**
+ * Interactive architectural visuals with GPU packet motion, interactive node inspection,
+ * and zero layout shift (CLS = 0). No generic card-grid clones or ASCII arrows.
+ */
+
+export function BrokerVerifyDiagram({ className }: { className?: string }) {
+  const [active, setActive] = useState(2);
+  const [paused, setPaused] = useState(false);
+
+  const stages = [
+    {
+      id: 'allowlist',
+      step: '01',
+      title: 'Broker portal allowlist',
+      short: 'Allowlist IP',
+      endpoint: 'Developer App Console · Static IP Field',
+      detail: 'Register your allotted static IPv4 (103.x.x.x) or IPv6 (2001:db8::x) once inside your broker API settings.',
+      result: 'Saved on API key',
+    },
+    {
+      id: 'tunnel',
+      step: '02',
+      title: 'Mumbai single-user proxy hop',
+      short: 'Proxy Gateway',
+      endpoint: 'HTTPS Tunnel · Authenticated Static Exit',
+      detail: 'Orders route from your laptop, home PC, or VPS through your dedicated exit port even when local Wi-Fi changes.',
+      result: 'Fixed exit 103.x.x.x',
+    },
+    {
+      id: 'verify',
+      step: '03',
+      title: 'Broker gateway IP match',
+      short: 'Source Verified',
+      endpoint: 'Broker Order API · Remote-Addr Checked',
+      detail: 'Incoming order requests carry only your registered QuantBridge IP and pass SEBI para 5.I(d) traceability.',
+      result: 'Order Accepted ✓',
+    },
+  ];
+
+  useEffect(() => {
+    if (paused) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActive((prev) => (prev + 1) % stages.length);
+    }, 3400);
+    return () => window.clearInterval(timer);
+  }, [paused, stages.length]);
+
+  const current = stages[active];
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => {
+        setPaused(false);
+        setActive(2);
+      }}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      className={cn('surface-dark relative overflow-hidden rounded-2xl p-5 text-white sm:p-6', className)}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+      />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+        <div>
+          <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
+            How brokers verify orders
+          </p>
+          <p className="mt-0.5 text-xs text-slate-300">
+            Hover or select any stage along the optical verification path
+          </p>
+        </div>
+        <span className="rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+          {current.result}
+        </span>
+      </div>
+
+      {/* Connected SVG optical fiber schematic */}
+      <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-[#060B16] p-4 sm:p-5">
+        <svg viewBox="0 0 760 118" className="h-auto w-full" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="qb-broker-fiber" x1="60" y1="59" x2="700" y2="59" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#38BDF8" />
+              <stop offset="50%" stopColor="#10B981" />
+              <stop offset="100%" stopColor="#84CC16" />
+            </linearGradient>
+          </defs>
+
+          {/* Base circuit rails strictly between node boxes (206->278 and 484->554) */}
+          <path
+            d="M206 56 L278 56"
+            stroke="rgba(148,163,184,0.22)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M206 56 L278 56"
+            stroke="url(#qb-broker-fiber)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            opacity={active >= 1 ? 0.92 : 0.4}
+          />
+          <circle cx="242" cy="56" r="4" fill="#34D399" opacity={active >= 1 ? 1 : 0.45}>
+            <animate attributeName="cx" values="212;272" dur="1.6s" repeatCount="indefinite" />
+          </circle>
+
+          <path
+            d="M484 56 L554 56"
+            stroke="rgba(148,163,184,0.22)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M484 56 L554 56"
+            stroke="url(#qb-broker-fiber)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            opacity={active === 2 ? 0.95 : 0.45}
+          />
+          <circle cx="519" cy="56" r="4" fill="#A3E635" opacity={active === 2 ? 1 : 0.45}>
+            <animate attributeName="cx" values="490;548" dur="1.6s" repeatCount="indefinite" />
+          </circle>
+
+          {/* Node 1: Broker Console */}
+          <g>
+            <rect
+              x="16"
+              y="20"
+              width="190"
+              height="72"
+              rx="12"
+              fill={active === 0 ? 'rgba(16,185,129,0.18)' : 'rgba(255,255,255,0.04)'}
+              stroke={active === 0 ? '#34D399' : 'rgba(148,163,184,0.28)'}
+              strokeWidth={active === 0 ? '1.8' : '1.2'}
+            />
+            <text x="34" y="44" fill="#34D399" fontSize="10" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+              01 · ALLOWLIST
+            </text>
+            <text x="34" y="64" fill="#FFFFFF" fontSize="13.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
+              Broker API Key
+            </text>
+            <text x="34" y="81" fill="#94A3B8" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+              103.x.x.x saved once
+            </text>
+          </g>
+
+          {/* Node 2: Mumbai Proxy */}
+          <g>
+            <rect
+              x="278"
+              y="14"
+              width="206"
+              height="84"
+              rx="14"
+              fill={active === 1 ? 'rgba(16,185,129,0.2)' : 'rgba(15,23,42,0.92)'}
+              stroke={active === 1 ? '#34D399' : 'rgba(52,211,153,0.45)'}
+              strokeWidth={active === 1 ? '2' : '1.3'}
+            />
+            <text x="381" y="38" textAnchor="middle" fill="#6EE7B7" fontSize="10" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+              02 · QUANTBRIDGE NODE
+            </text>
+            <text x="381" y="60" textAnchor="middle" fill="#FFFFFF" fontSize="14.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+              Dedicated Static Exit
+            </text>
+            <text x="381" y="80" textAnchor="middle" fill="#94A3B8" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+              Mumbai · End-to-End TLS
+            </text>
+          </g>
+
+          {/* Node 3: Exchange Gateway */}
+          <g>
+            <rect
+              x="554"
+              y="20"
+              width="190"
+              height="72"
+              rx="12"
+              fill={active === 2 ? 'rgba(16,185,129,0.2)' : 'rgba(255,255,255,0.04)'}
+              stroke={active === 2 ? '#84CC16' : 'rgba(148,163,184,0.28)'}
+              strokeWidth={active === 2 ? '1.8' : '1.2'}
+            />
+            <text x="572" y="44" fill="#A3E635" fontSize="10" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+              03 · MATCH CHECK
+            </text>
+            <text x="572" y="64" fill="#FFFFFF" fontSize="13.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
+              Broker Order Gate
+            </text>
+            <text x="572" y="81" fill="#6EE7B7" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+              Remote IP Verified ✓
+            </text>
+          </g>
+        </svg>
+
+        {/* Interactive stage selector tabs right under schematic */}
+        <div role="tablist" aria-label="Broker verification stages" className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+          {stages.map((item, idx) => {
+            const isSelected = active === idx;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onMouseEnter={() => setActive(idx)}
+                onFocus={() => setActive(idx)}
+                onClick={() => setActive(idx)}
+                className={cn(
+                  'rounded-lg border px-3 py-2 text-left transition-colors duration-150',
+                  isSelected
+                    ? 'border-emerald-400/70 bg-emerald-500/15 text-white'
+                    : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:bg-white/[0.06]',
+                )}
+              >
+                <span className="font-mono text-[10.5px] font-semibold text-emerald-400">
+                  {item.step} · {item.short}
+                </span>
+                <p className="mt-0.5 text-xs font-medium text-slate-200">{item.title}</p>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Live readout strip */}
+      <div key={current.id} className="fade-in mt-3 flex flex-col justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-xs sm:flex-row sm:items-center">
+        <span className="font-mono font-semibold text-emerald-300">{current.endpoint}</span>
+        <span className="text-slate-300">{current.detail}</span>
+      </div>
+    </div>
+  );
+}
+
+export function ComplianceFlowDiagram({ className }: { className?: string }) {
+  const [focusedLayer, setFocusedLayer] = useState<number | null>(null);
+  const layers = [
+    { label: 'SEBI Circular (4 Feb 2025)', note: 'Unique static IP per API key — para 5.I(d)' },
+    { label: 'NSE Operating Modalities (22 Jul 2025)', note: 'Up to 1 static IP change per 7-day window' },
+    { label: 'QuantBridge Allocation Record', note: 'Dedicated address tied solely to your account & Lease Order' },
+  ];
+
+  return (
+    <div
+      onMouseLeave={() => setFocusedLayer(null)}
+      className={cn('doc-sheet p-5 sm:p-6', className)}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="eyebrow">Regulatory Traceability Stack</p>
+        <span className="font-mono text-xs text-slate-500 dark:text-slate-400">SEBI &amp; Exchange alignment</span>
+      </div>
+      <div className="mt-4 divide-y divide-slate-200/80 border-y border-slate-200/80 dark:divide-white/10 dark:border-white/10">
+        {layers.map((layer, idx) => {
+          const active = focusedLayer === idx;
+          return (
+            <div
+              key={layer.label}
+              onMouseEnter={() => setFocusedLayer(idx)}
+              className={cn(
+                'flex flex-col justify-between gap-1 px-2 py-3.5 transition-colors duration-150 sm:flex-row sm:items-center sm:gap-4',
+                active && 'bg-emerald-50/50 dark:bg-emerald-500/10',
+              )}
+            >
+              <div className="flex items-center gap-3">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-emerald-50 font-mono text-xs font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                  L{idx + 1}
+                </span>
+                <span className="font-display text-[15px] font-semibold text-ink dark:text-white">
+                  {layer.label}
+                </span>
+              </div>
+              <span className="text-[13px] text-slate-600 dark:text-slate-300">{layer.note}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function SafeguardPipelineDiagram({ className }: { className?: string }) {
+  const [activeCode, setActiveCode] = useState<'AUTH' | 'RATE' | 'BIND' | 'AUDIT'>('AUTH');
+  const [paused, setPaused] = useState(false);
+
+  const controls: {
+    code: 'AUTH' | 'RATE' | 'BIND' | 'AUDIT';
+    label: string;
+    detail: string;
+    clause: string;
+    x: number;
+  }[] = [
+    {
+      code: 'AUTH',
+      label: 'Unique Credentials',
+      detail: 'Dedicated proxy username & password isolated per allocated static IP — zero credential sharing.',
+      clause: 'Clause 6.2',
+      x: 155,
+    },
+    {
+      code: 'RATE',
+      label: 'Flood & Abuse Shield',
+      detail: 'Automated edge throttling protects upstream ASN reputation and ensures clean broker order reachability.',
+      clause: 'Schedule I · §3',
+      x: 315,
+    },
+    {
+      code: 'BIND',
+      label: 'Single-Owner Bind',
+      detail: 'One-to-one customer attribution preserves SEBI Para 5.I(d) traceability across broker API logs.',
+      clause: 'SEBI 5.I(d)',
+      x: 475,
+    },
+    {
+      code: 'AUDIT',
+      label: 'Encrypted TLS Bypass',
+      detail: 'Timestamps and byte counters retained per Schedule I without ever inspecting your API keys or order payloads.',
+      clause: 'Schedule I · §5',
+      x: 635,
+    },
+  ];
+
+  useEffect(() => {
+    if (paused) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const order: ('AUTH' | 'RATE' | 'BIND' | 'AUDIT')[] = ['AUTH', 'RATE', 'BIND', 'AUDIT'];
+    const timer = window.setInterval(() => {
+      setActiveCode((prev) => order[(order.indexOf(prev) + 1) % order.length]);
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  const selected = controls.find((c) => c.code === activeCode) ?? controls[0];
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className={cn('surface-dark relative overflow-hidden rounded-2xl p-5 text-white sm:p-6', className)}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+      />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+        <div>
+          <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
+            Security &amp; Control Gateway Architecture
+          </p>
+          <p className="mt-0.5 text-xs text-slate-300">
+            Interactive TLS tunnel inspection — select any gateway node along the request pipeline
+          </p>
+        </div>
+        <span className="rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+          Zero TLS Inspection
+        </span>
+      </div>
+
+      {/* Architectural SVG Gate Pipeline (NOT 4 button cards!) */}
+      <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-[#050811] p-4 sm:p-5">
+        <svg viewBox="0 0 820 156" className="h-auto w-full" fill="none">
+          <defs>
+            <linearGradient id="qb-tls-arc" x1="80" y1="26" x2="740" y2="26" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#38BDF8" />
+              <stop offset="50%" stopColor="#10B981" />
+              <stop offset="100%" stopColor="#84CC16" />
+            </linearGradient>
+          </defs>
+
+          {/* Upper End-to-End Encrypted TLS Tunnel Bypass */}
+          <path
+            d="M72 44 C 220 10, 600 10, 748 44"
+            stroke="url(#qb-tls-arc)"
+            strokeOpacity="0.42"
+            strokeWidth="1.8"
+            strokeDasharray="4 4"
+          />
+          <rect x="308" y="10" width="204" height="22" rx="6" fill="#0B1626" stroke="rgba(52,211,153,0.4)" />
+          <text x="410" y="25" textAnchor="middle" fill="#6EE7B7" fontSize="9.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+            E2E TLS · API KEYS UNREADABLE
+          </text>
+
+          {/* Main Horizontal Data Spine */}
+          <line x1="78" y1="92" x2="742" y2="92" stroke="rgba(148,163,184,0.22)" strokeWidth="3" strokeLinecap="round" />
+          <line
+            x1="78"
+            y1="92"
+            x2={selected.x}
+            y2="92"
+            stroke="url(#qb-tls-arc)"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          <circle cx="105" cy="92" r="3.5" fill="#34D399" className="packet-pulse-x" />
+          <circle cx="380" cy="92" r="3.5" fill="#38BDF8" className="packet-pulse-x packet-pulse-delay" />
+
+          {/* Left Endpoint: Trader Algo */}
+          <rect x="10" y="64" width="76" height="56" rx="10" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.4)" />
+          <text x="48" y="88" textAnchor="middle" fill="#7DD3FC" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+            ALGO
+          </text>
+          <text x="48" y="105" textAnchor="middle" fill="#E2E8F0" fontSize="10" fontFamily="DM Sans, sans-serif">
+            Local App
+          </text>
+
+          {/* Right Endpoint: Broker */}
+          <rect x="734" y="64" width="76" height="56" rx="10" fill="rgba(132,204,22,0.12)" stroke="rgba(163,230,53,0.45)" />
+          <text x="772" y="88" textAnchor="middle" fill="#BEF264" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+            BROKER
+          </text>
+          <text x="772" y="105" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontFamily="DM Sans, sans-serif">
+            Exchange
+          </text>
+
+          {/* 4 Interactive Pipeline Nodes Directly Inside SVG */}
+          {controls.map((gate) => {
+            const isSelected = activeCode === gate.code;
+            return (
+              <g
+                key={gate.code}
+                role="button"
+                tabIndex={0}
+                aria-label={`${gate.code}: ${gate.label}`}
+                onClick={() => setActiveCode(gate.code)}
+                onMouseEnter={() => setActiveCode(gate.code)}
+                onFocus={() => setActiveCode(gate.code)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveCode(gate.code);
+                  }
+                }}
+                style={{ cursor: 'pointer' }}
+              >
+                <circle
+                  cx={gate.x}
+                  cy="92"
+                  r={isSelected ? '27' : '22'}
+                  fill={isSelected ? '#0E2F26' : '#0F172A'}
+                  stroke={isSelected ? '#34D399' : 'rgba(148,163,184,0.38)'}
+                  strokeWidth={isSelected ? '2.2' : '1.4'}
+                />
+                <text
+                  x={gate.x}
+                  y="95"
+                  textAnchor="middle"
+                  fill={isSelected ? '#6EE7B7' : '#CBD5E1'}
+                  fontSize="10.5"
+                  fontWeight="700"
+                  fontFamily="JetBrains Mono, monospace"
+                >
+                  {gate.code}
+                </text>
+                <text
+                  x={gate.x}
+                  y="140"
+                  textAnchor="middle"
+                  fill={isSelected ? '#FFFFFF' : '#94A3B8'}
+                  fontSize="10.5"
+                  fontWeight={isSelected ? '600' : '500'}
+                  fontFamily="DM Sans, sans-serif"
+                >
+                  {gate.label}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      {/* Synchronized Telemetry Readout */}
+      <div
+        key={selected.code}
+        className="fade-in mt-3 flex flex-col justify-between gap-2 rounded-xl border border-emerald-400/25 bg-white/[0.04] px-4 py-3 text-xs sm:flex-row sm:items-center"
+      >
+        <div className="min-w-0">
+          <span className="font-mono font-bold text-emerald-300">
+            [{selected.code}] {selected.label}:
+          </span>{' '}
+          <span className="text-slate-200">{selected.detail}</span>
+        </div>
+        <span className="shrink-0 font-mono text-[11px] font-semibold text-emerald-400">
+          {selected.clause}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function CheckIpTraceDiagram({ className }: { className?: string }) {
+  const [selectedHop, setSelectedHop] = useState(1);
+  const [paused, setPaused] = useState(false);
+
+  const hops = [
+    {
+      k: 'Browser / Local App',
+      v: 'Reads your live ISP or VPS network socket.',
+      ip: 'Dynamic local IP',
+    },
+    {
+      k: 'QuantBridge Proxy Node',
+      v: 'Rewrites egress source exclusively to your leased static address.',
+      ip: '103.x.x.x / 2001:db8::x',
+    },
+    {
+      k: 'Broker API Allowlist',
+      v: 'Matches incoming order IP against your developer console record.',
+      ip: 'Whitelisted · Match ✓',
+    },
+  ];
+
+  useEffect(() => {
+    if (paused) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setSelectedHop((prev) => (prev + 1) % hops.length);
+    }, 2800);
+    return () => window.clearInterval(timer);
+  }, [paused, hops.length]);
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => {
+        setPaused(false);
+        setSelectedHop(1);
+      }}
+      className={cn('doc-sheet overflow-hidden p-5 sm:p-6', className)}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="eyebrow">How this check works</p>
+        <span className="font-mono text-xs text-emerald-700 dark:text-emerald-300">
+          Live egress verification trace
+        </span>
+      </div>
+
+      {/* Animated fiber signal beam traveling horizontally across the 3 hops */}
+      <div
+        aria-hidden="true"
+        className="relative mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/10"
+      >
+        <div
+          className="h-full rounded-full bg-gradient-to-r from-sky-500 via-emerald-500 to-lime-400 transition-transform duration-500 ease-out"
+          style={{
+            width: '33.333%',
+            transform: `translate3d(${selectedHop * 100}%, 0, 0)`,
+          }}
+        />
+      </div>
+
+      <div className="mt-3 divide-y divide-slate-200/80 overflow-hidden rounded-xl border border-slate-200/85 bg-slate-50/65 dark:divide-white/10 dark:border-white/10 dark:bg-white/[0.03] md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
+        {hops.map((item, idx) => {
+          const active = selectedHop === idx;
+          return (
+            <button
+              key={item.k}
+              type="button"
+              onMouseEnter={() => setSelectedHop(idx)}
+              onFocus={() => setSelectedHop(idx)}
+              onClick={() => setSelectedHop(idx)}
+              className={cn(
+                'relative flex flex-col justify-between p-4 text-left transition-colors duration-200 ease-out',
+                active
+                  ? 'bg-emerald-50/90 dark:bg-emerald-500/15'
+                  : 'hover:bg-slate-100/80 dark:hover:bg-[#1B223D]',
+              )}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                    0{idx + 1} · {item.k}
+                  </p>
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'font-mono text-[10px] font-semibold uppercase tracking-wider transition-opacity duration-200',
+                      active ? 'text-emerald-700 opacity-100 dark:text-emerald-300' : 'opacity-0',
+                    )}
+                  >
+                    Active
+                  </span>
+                </div>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
+                  {item.v}
+                </p>
+              </div>
+              <p className="mt-3 border-t border-slate-200/70 pt-2 font-mono text-[11px] font-semibold text-ink dark:border-white/10 dark:text-slate-200">
+                {item.ip}
+              </p>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function StatusTopologyDiagram({ className }: { className?: string }) {
+  const [selectedIdx, setSelectedIdx] = useState(2);
+
+  const nodes = [
+    {
+      name: 'Checkout & Payments',
+      state: 'Operational',
+      scope: 'Razorpay UPI / Card checkout flow & automated 18% GST tax invoice creation.',
+      plane: 'Control Plane',
+    },
+    {
+      name: 'IP Allocation Engine',
+      state: 'Operational',
+      scope: 'Immediate pool provisioning across IPv4 (103.x.x.x) and IPv6 (2001:db8::x) addresses.',
+      plane: 'Control Plane',
+    },
+    {
+      name: 'Proxy Gateways (Mumbai)',
+      state: 'Operational',
+      scope: 'Isolated data-plane cluster keeping existing active IPs routing up to 6 hours during site faults.',
+      plane: 'Data Plane · Isolated',
+    },
+    {
+      name: 'Renewal & Notice Jobs',
+      state: 'Operational',
+      scope: '7 / 3 / 1-day courtesy notices and 3-day IP retention window on expiry.',
+      plane: 'Lifecycle Plane',
+    },
+  ];
+  const current = nodes[selectedIdx];
+
+  return (
+    <div className={cn('surface-dark relative overflow-hidden rounded-2xl p-5 text-white sm:p-6', className)}>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+      />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+        <div>
+          <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
+            Control Plane vs Data Plane Topology
+          </p>
+          <p className="mt-0.5 text-xs text-slate-300">
+            Click or hover any subsystem inside the isolation diagram to inspect boundary behavior
+          </p>
+        </div>
+        <span className="rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+          All Systems Nominal
+        </span>
+      </div>
+
+      {/* True Split-Plane SVG Architectural Topology (replaces 4 rectangular button cards) */}
+      <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-[#050811] p-4 sm:p-5">
+        <svg viewBox="0 0 820 184" className="h-auto w-full" fill="none">
+          {/* Left Zone: Website & Billing Control Plane */}
+          <rect x="14" y="14" width="336" height="156" rx="14" fill="rgba(255,255,255,0.025)" stroke="rgba(148,163,184,0.22)" />
+          <text x="30" y="34" fill="#94A3B8" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+            WEBSITE &amp; BILLING PLANE
+          </text>
+
+          {/* Isolation Barrier Wall */}
+          <line x1="406" y1="22" x2="406" y2="162" stroke="rgba(52,211,153,0.45)" strokeWidth="2" strokeDasharray="5 5" />
+          <rect x="362" y="76" width="88" height="32" rx="8" fill="#0B1B22" stroke="#34D399" />
+          <text x="406" y="96" textAnchor="middle" fill="#6EE7B7" fontSize="9" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+            6H ISOLATION
+          </text>
+
+          {/* Sync bus connecting left nodes through isolation wall to Data Plane */}
+          <path d="M334 62 H 370" stroke="rgba(52,211,153,0.4)" strokeWidth="1.5" />
+          <path d="M334 102 H 370" stroke="rgba(52,211,153,0.4)" strokeWidth="1.5" />
+          <path d="M334 142 H 370" stroke="rgba(52,211,153,0.4)" strokeWidth="1.5" />
+          <path d="M450 92 H 494" stroke="#34D399" strokeWidth="2" />
+          <circle cx="454" cy="92" r="3" fill="#34D399" className="packet-pulse-x" />
+
+          {/* Interactive Left Plane Nodes */}
+          {[0, 1, 3].map((nodeIdx, rowPos) => {
+            const node = nodes[nodeIdx];
+            const y = 46 + rowPos * 40;
+            const active = selectedIdx === nodeIdx;
+            return (
+              <g
+                key={node.name}
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelectedIdx(nodeIdx)}
+                onMouseEnter={() => setSelectedIdx(nodeIdx)}
+                onFocus={() => setSelectedIdx(nodeIdx)}
+                style={{ cursor: 'pointer' }}
+              >
+                <rect
+                  x="28"
+                  y={y}
+                  width="306"
+                  height="32"
+                  rx="8"
+                  fill={active ? 'rgba(16,185,129,0.18)' : 'rgba(255,255,255,0.04)'}
+                  stroke={active ? '#34D399' : 'rgba(148,163,184,0.25)'}
+                  strokeWidth={active ? '1.6' : '1'}
+                />
+                <text x="42" y={y + 20} fill={active ? '#FFFFFF' : '#CBD5E1'} fontSize="11.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
+                  {node.name}
+                </text>
+                <text x="320" y={y + 20} textAnchor="end" fill="#6EE7B7" fontSize="10" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+                  OK ✓
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Right Zone: Decoupled Data Plane */}
+          <g
+            role="button"
+            tabIndex={0}
+            onClick={() => setSelectedIdx(2)}
+            onMouseEnter={() => setSelectedIdx(2)}
+            onFocus={() => setSelectedIdx(2)}
+            style={{ cursor: 'pointer' }}
+          >
+            <rect
+              x="494"
+              y="14"
+              width="312"
+              height="156"
+              rx="14"
+              fill={selectedIdx === 2 ? 'rgba(16,185,129,0.18)' : 'rgba(16,185,129,0.08)'}
+              stroke={selectedIdx === 2 ? '#34D399' : 'rgba(52,211,153,0.45)'}
+              strokeWidth={selectedIdx === 2 ? '2' : '1.4'}
+            />
+            <text x="514" y="38" fill="#34D399" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+              ISOLATED DATA PLANE · MUMBAI
+            </text>
+            <text x="514" y="68" fill="#FFFFFF" fontSize="16" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+              Proxy Forwarding Cluster
+            </text>
+            <text x="514" y="92" fill="#CBD5E1" fontSize="11.5" fontFamily="DM Sans, sans-serif">
+              Routes active IPv4 &amp; IPv6 broker sessions
+            </text>
+            <text x="514" y="110" fill="#CBD5E1" fontSize="11.5" fontFamily="DM Sans, sans-serif">
+              independently from local settings state
+            </text>
+            <rect x="514" y="128" width="272" height="26" rx="6" fill="rgba(5,8,17,0.75)" stroke="rgba(52,211,153,0.35)" />
+            <text x="526" y="145" fill="#6EE7B7" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+              Egress: 103.x.x.x · Active Routing ✓
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      {/* Synchronized Boundary Inspection Strip */}
+      <div
+        key={current.name}
+        className="fade-in mt-3 flex flex-col justify-between gap-2 rounded-xl border border-emerald-400/25 bg-white/[0.04] px-4 py-3 text-xs sm:flex-row sm:items-center"
+      >
+        <div className="min-w-0">
+          <span className="font-mono font-bold text-emerald-300">{current.name}:</span>{' '}
+          <span className="text-slate-200">{current.scope}</span>
+        </div>
+        <span className="shrink-0 font-mono text-[11px] font-semibold text-emerald-400">{current.plane}</span>
+      </div>
+    </div>
+  );
+}
+
+export function ProductSnapshotDiagram({ className }: { className?: string }) {
+  const [activePlane, setActivePlane] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const planes = [
+    {
+      label: 'Data Plane · Mumbai',
+      value: 'IPv4 & IPv6 Proxy',
+      note: 'Dedicated per-order exit IP · Zero TLS payload inspection across broker calls',
+      badge: '6h Isolated',
+      x: 410,
+    },
+    {
+      label: 'Billing Plane · GST',
+      value: '18% Tax Invoice',
+      note: 'Upfront GST tax breakdown with optional 15-digit GSTIN & PAN check > ₹2L',
+      badge: 'Clause 11',
+      x: 155,
+    },
+    {
+      label: 'Control Plane · Portal',
+      value: 'Self-Serve Dashboard',
+      note: 'Reveal password, switch brokers once a day, renew early & download PDFs anytime',
+      badge: 'Real-Time',
+      x: 665,
+    },
+  ];
+
+  useEffect(() => {
+    if (paused) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActivePlane((prev) => (prev + 1) % planes.length);
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, [paused, planes.length]);
+
+  const current = planes[activePlane];
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className={cn('fx-card overflow-hidden p-5 sm:p-7', className)}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-3.5 dark:border-white/10">
+        <div>
+          <p className="eyebrow">Live Architecture Routing Path</p>
+          <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+            Watch encrypted order packets traverse the Mumbai Data Plane independently from billing
+          </p>
+        </div>
+        <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+          {current.badge}
+        </span>
+      </div>
+
+      {/* Animated SVG Multi-Plane Flow */}
+      <div className="mt-4 overflow-hidden rounded-xl border border-slate-800/70 bg-[#060B16] p-4 text-white sm:p-5">
+        <svg viewBox="0 0 820 112" className="h-auto w-full" fill="none" aria-hidden="true">
+          <line x1="120" y1="56" x2="700" y2="56" stroke="rgba(148,163,184,0.25)" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="120" y1="56" x2="700" y2="56" stroke="#10B981" strokeOpacity="0.65" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="195" cy="56" r="3.6" fill="#34D399" className="packet-pulse-x" />
+          <circle cx="485" cy="56" r="3.6" fill="#84CC16" className="packet-pulse-x packet-pulse-delay" />
+
+          {planes.map((plane, idx) => {
+            const boxX = idx === 0 ? 290 : idx === 1 ? 26 : 554;
+            const active = activePlane === idx;
+            return (
+              <g key={plane.label}>
+                <rect
+                  x={boxX}
+                  y="18"
+                  width="240"
+                  height="76"
+                  rx="12"
+                  fill={active ? 'rgba(16,185,129,0.2)' : '#0E1629'}
+                  stroke={active ? '#34D399' : 'rgba(148,163,184,0.3)'}
+                  strokeWidth={active ? '1.8' : '1.2'}
+                />
+                <text x={boxX + 18} y="42" fill="#34D399" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+                  {plane.label.toUpperCase()}
+                </text>
+                <text x={boxX + 18} y="65" fill="#FFFFFF" fontSize="14" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+                  {plane.value}
+                </text>
+                <text x={boxX + 18} y="82" fill="#94A3B8" fontSize="10" fontFamily="JetBrains Mono, monospace">
+                  {plane.badge}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      {/* Interactive selector + detail bar */}
+      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        {planes.map((plane, idx) => {
+          const active = activePlane === idx;
+          return (
+            <button
+              key={plane.label}
+              type="button"
+              onMouseEnter={() => setActivePlane(idx)}
+              onFocus={() => setActivePlane(idx)}
+              onClick={() => setActivePlane(idx)}
+              className={cn(
+                'rounded-xl border px-3.5 py-2.5 text-left transition-colors duration-150',
+                active
+                  ? 'border-emerald-500/70 bg-emerald-50/80 dark:border-emerald-400/60 dark:bg-emerald-500/15'
+                  : 'border-slate-200/85 bg-slate-50/70 hover:border-slate-300 dark:border-white/10 dark:bg-[#111322]',
+              )}
+            >
+              <p className="font-mono text-[10.5px] font-semibold text-emerald-700 dark:text-emerald-400">{plane.label}</p>
+              <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">{plane.note}</p>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function CompareArchitectureVisual({ className }: { className?: string }) {
+  const [selectedPath, setSelectedPath] = useState<'qb' | 'cloud' | 'isp'>('qb');
+
+  const paths = {
+    qb: {
+      title: 'QuantBridge Static Proxy',
+      badge: 'From ₹150/mo + GST · Ready in minutes',
+      summary: 'Your laptop, desktop, or VPS dials out through a Mumbai data-center proxy exit — switch Wi-Fi or 5G mid-market and your broker still sees the exact same whitelisted static IP.',
+      effort: 'Paste 4 credentials · Zero OS maintenance',
+      failover: 'Hotspot / secondary fiber seamless',
+    },
+    cloud: {
+      title: 'AWS / Cloud Server (VPS)',
+      badge: '₹400–₹1,200/mo · Server sysadmin required',
+      summary: 'Requires renting a VM, configuring firewall rules, securing SSH, migrating your algo scripts, and patching OS updates yourself.',
+      effort: 'Full cloud setup & daemon monitoring',
+      failover: 'Algo runs remotely (no local execution)',
+    },
+    isp: {
+      title: 'Home Broadband Static IP',
+      badge: '₹200–₹600/mo ISP add-on · Single-line locked',
+      summary: 'Tied to one physical fiber router. If home fiber drops or power trips, switching to a 5G hotspot changes your IP and fails the broker whitelist check.',
+      effort: 'ISP KYC & router port dependency',
+      failover: 'Breaks on mobile hotspot switch',
+    },
+  } as const;
+
+  const current = paths[selectedPath];
+
+  return (
+    <div className={cn('surface-dark relative overflow-hidden rounded-2xl p-5 text-white sm:p-6', className)}>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+      />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+        <div>
+          <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
+            Routing Architecture Comparison
+          </p>
+          <p className="mt-0.5 text-xs text-slate-300">
+            Inspect how each static-IP path connects your algo to Indian broker APIs
+          </p>
+        </div>
+        <span className="rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+          {current.badge}
+        </span>
+      </div>
+
+      {/* Architectural SVG topology lanes */}
+      <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-[#050811] p-4 sm:p-5">
+        <svg viewBox="0 0 820 176" className="h-auto w-full" fill="none">
+          {/* Lane 1: QuantBridge */}
+          <g
+            role="button"
+            tabIndex={0}
+            onClick={() => setSelectedPath('qb')}
+            onMouseEnter={() => setSelectedPath('qb')}
+            onFocus={() => setSelectedPath('qb')}
+            style={{ cursor: 'pointer' }}
+          >
+            <rect
+              x="16"
+              y="14"
+              width="788"
+              height="44"
+              rx="10"
+              fill={selectedPath === 'qb' ? 'rgba(16,185,129,0.16)' : 'rgba(255,255,255,0.03)'}
+              stroke={selectedPath === 'qb' ? '#34D399' : 'rgba(148,163,184,0.22)'}
+              strokeWidth={selectedPath === 'qb' ? '1.8' : '1'}
+            />
+            <text x="34" y="40" fill="#6EE7B7" fontSize="11.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+              QuantBridge Proxy
+            </text>
+            <line x1="210" y1="36" x2="620" y2="36" stroke={selectedPath === 'qb' ? '#34D399' : 'rgba(148,163,184,0.28)'} strokeWidth="2" />
+            <circle cx="250" cy="36" r="3.5" fill="#34D399" className="packet-pulse-x" />
+            <rect x="348" y="23" width="166" height="26" rx="6" fill="#0B1F22" stroke="#34D399" strokeOpacity="0.5" />
+            <text x="431" y="40" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+              MUMBAI STATIC EXIT
+            </text>
+            <text x="786" y="40" textAnchor="end" fill="#6EE7B7" fontSize="10.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+              Hotspot-safe ✓
+            </text>
+          </g>
+
+          {/* Lane 2: Cloud VPS */}
+          <g
+            role="button"
+            tabIndex={0}
+            onClick={() => setSelectedPath('cloud')}
+            onMouseEnter={() => setSelectedPath('cloud')}
+            onFocus={() => setSelectedPath('cloud')}
+            style={{ cursor: 'pointer' }}
+          >
+            <rect
+              x="16"
+              y="66"
+              width="788"
+              height="44"
+              rx="10"
+              fill={selectedPath === 'cloud' ? 'rgba(99,102,241,0.16)' : 'rgba(255,255,255,0.03)'}
+              stroke={selectedPath === 'cloud' ? '#818CF8' : 'rgba(148,163,184,0.22)'}
+              strokeWidth={selectedPath === 'cloud' ? '1.8' : '1'}
+            />
+            <text x="34" y="92" fill="#C7D2FE" fontSize="11.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+              Cloud Server (AWS)
+            </text>
+            <line x1="210" y1="88" x2="620" y2="88" stroke="rgba(129,140,248,0.45)" strokeWidth="2" strokeDasharray="4 4" />
+            <rect x="348" y="75" width="166" height="26" rx="6" fill="#131936" stroke="rgba(129,140,248,0.45)" />
+            <text x="431" y="92" textAnchor="middle" fill="#E0E7FF" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+              SELF-MANAGED VM
+            </text>
+            <text x="786" y="92" textAnchor="end" fill="#A5B4FC" fontSize="10.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+              DevOps needed
+            </text>
+          </g>
+
+          {/* Lane 3: Home ISP Static IP */}
+          <g
+            role="button"
+            tabIndex={0}
+            onClick={() => setSelectedPath('isp')}
+            onMouseEnter={() => setSelectedPath('isp')}
+            onFocus={() => setSelectedPath('isp')}
+            style={{ cursor: 'pointer' }}
+          >
+            <rect
+              x="16"
+              y="118"
+              width="788"
+              height="44"
+              rx="10"
+              fill={selectedPath === 'isp' ? 'rgba(244,63,94,0.14)' : 'rgba(255,255,255,0.03)'}
+              stroke={selectedPath === 'isp' ? '#FB7185' : 'rgba(148,163,184,0.22)'}
+              strokeWidth={selectedPath === 'isp' ? '1.8' : '1'}
+            />
+            <text x="34" y="144" fill="#CBD5E1" fontSize="11.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+              Home ISP Add-on
+            </text>
+            <line x1="210" y1="140" x2="620" y2="140" stroke="rgba(251,113,133,0.42)" strokeWidth="2" strokeDasharray="3 5" />
+            <rect x="348" y="127" width="166" height="26" rx="6" fill="#23121B" stroke="rgba(251,113,133,0.45)" />
+            <text x="431" y="144" textAnchor="middle" fill="#FECDD3" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+              1 PHYSICAL ROUTER
+            </text>
+            <text x="786" y="144" textAnchor="end" fill="#FDA4AF" fontSize="10.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+              Single-ISP lock
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      {/* Interactive readout strip */}
+      <div
+        key={selectedPath}
+        className="fade-in mt-3 flex flex-col justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-xs sm:flex-row sm:items-center"
+      >
+        <div className="min-w-0">
+          <span className="font-mono font-bold text-emerald-300">{current.title}:</span>{' '}
+          <span className="text-slate-200">{current.summary}</span>
+        </div>
+        <span className="shrink-0 font-mono text-[11px] font-semibold text-slate-300">
+          {current.failover}
+        </span>
+      </div>
+    </div>
+  );
+}

@@ -62,7 +62,16 @@ export function SmartLink({ to, children, className, pending, title, tabIndex }:
 
   if (to.startsWith('http')) {
     return (
-      <a href={to} className={linkClass} tabIndex={tabIndex} target="_blank" rel="noreferrer noopener">
+      <a
+        href={to}
+        className={cn(
+          linkClass,
+          '!text-blue-700 !decoration-blue-700/40 hover:!text-blue-900 hover:!decoration-blue-900 dark:!text-blue-400 dark:!decoration-blue-400/45 dark:hover:!text-blue-300',
+        )}
+        tabIndex={tabIndex}
+        target="_blank"
+        rel="noreferrer noopener"
+      >
         {content}
       </a>
     );

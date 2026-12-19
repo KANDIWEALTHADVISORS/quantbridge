@@ -22,7 +22,17 @@ export function PricingPage() {
       <PageHeader
         eyebrow={pricingCopy.eyebrow}
         title={pricingCopy.h2}
-        intro={<p>{pricingCopy.sub}</p>}
+        intro={
+          <div className="space-y-3">
+            <p>{pricingCopy.sub}</p>
+            <p className="text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
+              {pricingCopy.moreBrokers}
+            </p>
+            <p className="font-mono text-xs text-slate-600 dark:text-slate-300">
+              Pay by UPI, card or net banking · Instant details after payment · 18% GST invoice
+            </p>
+          </div>
+        }
         aside={
           <TiltCard maxTilt={3.8} float tone="dark" className="w-full min-w-0">
             <div className="surface-dark relative w-full min-w-0 overflow-hidden rounded-2xl p-5 text-white sm:p-6">

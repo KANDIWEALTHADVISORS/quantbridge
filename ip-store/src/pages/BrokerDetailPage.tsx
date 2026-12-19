@@ -8,7 +8,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { TiltCard } from '@/components/ui/Card3D';
 import { Reveal } from '@/components/ui/Reveal';
-import { RoutingDiagram } from '@/components/ui/RoutingDiagram';
+import { BrokerVerifyDiagram } from '@/components/ui/ContextDiagrams';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
 /**
@@ -77,7 +77,7 @@ export function BrokerDetailPage() {
 
       <section className="bg-fintech-mint border-b border-slate-200 py-8 dark:border-white/10 sm:py-10">
         <div className="shell">
-          <RoutingDiagram variant="light" />
+          <BrokerVerifyDiagram />
         </div>
       </section>
 

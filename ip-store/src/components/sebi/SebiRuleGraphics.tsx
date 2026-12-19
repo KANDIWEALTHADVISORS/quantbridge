@@ -38,10 +38,12 @@ function RuleSvg({ index }: { index: number }) {
             Unidentified call
           </text>
 
-          <path d="M138 30h46" stroke="var(--diagram-rose-border)" strokeWidth="1.6" strokeDasharray="4 3" />
+          <path d="M138 30h46" stroke="var(--diagram-rose-border)" strokeWidth="1.6" strokeLinecap="round" />
+          <circle cx="161" cy="30" r="6" fill="var(--diagram-rose)" stroke="var(--diagram-rose-border)" />
+          <path d="m158.8 27.8 4.4 4.4m0-4.4-4.4 4.4" stroke="var(--diagram-rose-text)" strokeWidth="1.4" strokeLinecap="round" />
           <rect x="190" y="13" width="62" height="34" rx="7" fill="var(--diagram-rose)" stroke="var(--diagram-rose-border)" />
           <text x="221" y="34" textAnchor="middle" fill="var(--diagram-rose-text)" fontSize="10.5" fontWeight="700" fontFamily="DM Sans, sans-serif">
-            Blocked ✕
+            Blocked
           </text>
 
           {/* Bottom row: Verified trader allowed */}
@@ -55,9 +57,9 @@ function RuleSvg({ index }: { index: number }) {
             ID + API Key
           </text>
 
-          <path d="M138 87h110" stroke="var(--diagram-mint-border)" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M138 87h110" stroke="#10B981" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
-          <path d="m242 82 6 5-6 5" stroke="#10B981" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M138 87h112" stroke="var(--diagram-mint-border)" strokeWidth="2" strokeLinecap="round" />
+          <path d="M138 87h112" stroke="#10B981" strokeWidth="2" strokeLinecap="round" className="signal-rail" />
+          <circle cx="142" cy="87" r="3.2" fill="#10B981" className="packet-pulse-x" />
 
           <rect x="254" y="64" width="100" height="46" rx="8" fill="#111322" stroke="rgba(52,211,153,0.35)" />
           <text x="304" y="84" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
@@ -89,9 +91,9 @@ function RuleSvg({ index }: { index: number }) {
             103.x.x.x
           </text>
 
-          <path d="M124 32c22 0 22 27 44 27" stroke="var(--diagram-line)" strokeWidth="1.6" />
-          <path d="M124 86c22 0 22-27 44-27" stroke="var(--diagram-mint-border)" strokeWidth="1.6" />
-          <path d="M124 86c22 0 22-27 44-27" stroke="#10B981" strokeWidth="1.8" className="packet-flow" />
+          <path d="M124 32c22 0 22 27 44 27" stroke="var(--diagram-line)" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M124 86c22 0 22-27 44-27" stroke="var(--diagram-mint-border)" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M124 86c22 0 22-27 44-27" stroke="#10B981" strokeWidth="2" strokeLinecap="round" className="signal-rail" />
 
           {/* Paired checkpoint */}
           <rect x="170" y="26" width="80" height="66" rx="10" fill="#111322" stroke="rgba(52,211,153,0.35)" />
@@ -104,7 +106,9 @@ function RuleSvg({ index }: { index: number }) {
             Both required
           </text>
 
-          <path d="M250 59h22" stroke="#10B981" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
+          <path d="M250 59h24" stroke="var(--diagram-mint-border)" strokeWidth="2" strokeLinecap="round" />
+          <path d="M250 59h24" stroke="#10B981" strokeWidth="2" strokeLinecap="round" className="signal-rail" />
+          <circle cx="252" cy="59" r="2.6" fill="#10B981" className="packet-pulse-x" />
           <rect x="276" y="16" width="78" height="38" rx="8" fill="var(--diagram-mint)" stroke="var(--diagram-mint-border)" />
           <text x="315" y="34" textAnchor="middle" fill="var(--diagram-ink)" fontSize="10" fontWeight="700" fontFamily="DM Sans, sans-serif">
             Match ✓
@@ -139,7 +143,9 @@ function RuleSvg({ index }: { index: number }) {
             1 customer
           </text>
 
-          <path d="M104 32h46" stroke="#10B981" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
+          <path d="M104 32h46" stroke="var(--diagram-mint-border)" strokeWidth="2" strokeLinecap="round" />
+          <path d="M104 32h46" stroke="#10B981" strokeWidth="2" strokeLinecap="round" className="signal-rail" />
+          <circle cx="108" cy="32" r="2.8" fill="#10B981" className="packet-pulse-x" />
           <rect x="154" y="12" width="102" height="40" rx="8" fill="var(--diagram-mint)" stroke="var(--diagram-mint-border)" />
           <text x="205" y="30" textAnchor="middle" fill="var(--diagram-ink)" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace">
             103.x.x.x
@@ -147,7 +153,8 @@ function RuleSvg({ index }: { index: number }) {
           <text x="205" y="43" textAnchor="middle" fill="var(--diagram-emerald)" fontSize="8.5" fontFamily="DM Sans, sans-serif">
             Dedicated IP
           </text>
-          <path d="M260 32h22" stroke="#10B981" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
+          <path d="M260 32h22" stroke="var(--diagram-mint-border)" strokeWidth="2" strokeLinecap="round" />
+          <path d="M260 32h22" stroke="#10B981" strokeWidth="2" strokeLinecap="round" className="signal-rail" />
           <rect x="286" y="12" width="68" height="40" rx="8" fill="#111322" stroke="rgba(52,211,153,0.35)" />
           <text x="320" y="36" textAnchor="middle" fill="#34D399" fontSize="10" fontWeight="600" fontFamily="DM Sans, sans-serif">
             Traced ✓
@@ -161,7 +168,9 @@ function RuleSvg({ index }: { index: number }) {
           <text x="77" y="97" textAnchor="middle" fill="var(--diagram-muted)" fontSize="8.5" fontFamily="DM Sans, sans-serif">
             Mixed with other users
           </text>
-          <path d="M152 87h32" stroke="var(--diagram-line)" strokeWidth="1.5" strokeDasharray="3 3" />
+          <path d="M152 87h32" stroke="var(--diagram-rose-border)" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="168" cy="87" r="5.5" fill="var(--diagram-rose)" stroke="var(--diagram-rose-border)" />
+          <path d="m166 85 4 4m0-4-4 4" stroke="var(--diagram-rose-text)" strokeWidth="1.3" strokeLinecap="round" />
           <rect x="188" y="66" width="166" height="42" rx="8" fill="var(--diagram-rose)" stroke="var(--diagram-rose-border)" />
           <text x="271" y="91" textAnchor="middle" fill="var(--diagram-rose-text)" fontSize="10" fontWeight="600" fontFamily="DM Sans, sans-serif">
             No clear investor link ✕
@@ -199,8 +208,9 @@ function RuleSvg({ index }: { index: number }) {
             Extra guard
           </text>
 
-          <path d="M238 59h24" stroke="#10B981" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
-          <path d="m257 54 6 5-6 5" stroke="#10B981" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M238 59h24" stroke="var(--diagram-mint-border)" strokeWidth="2" strokeLinecap="round" />
+          <path d="M238 59h24" stroke="#10B981" strokeWidth="2" strokeLinecap="round" className="signal-rail" />
+          <circle cx="240" cy="59" r="2.6" fill="#10B981" className="packet-pulse-x" />
 
           <rect x="266" y="22" width="88" height="74" rx="10" fill="#111322" stroke="rgba(52,211,153,0.35)" />
           <path d="M310 38 322 43v6.5c0 6-4.5 10.3-12 12.7-7.5-2.4-12-6.7-12-12.7V43l12-5Z" stroke="#34D399" strokeWidth="1.6" />
@@ -223,7 +233,9 @@ function RuleSvg({ index }: { index: number }) {
             Sent via API
           </text>
 
-          <path d="M100 59h26" stroke="#10B981" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
+          <path d="M100 59h26" stroke="var(--diagram-mint-border)" strokeWidth="2" strokeLinecap="round" />
+          <path d="M100 59h26" stroke="#10B981" strokeWidth="2" strokeLinecap="round" className="signal-rail" />
+          <circle cx="102" cy="59" r="2.6" fill="#10B981" className="packet-pulse-x" />
 
           <rect x="130" y="20" width="112" height="78" rx="10" fill="var(--diagram-mint)" stroke="var(--diagram-mint-border)" />
           <rect x="144" y="34" width="84" height="24" rx="5" fill="var(--diagram-card)" stroke="var(--diagram-mint-border)" />
@@ -237,7 +249,9 @@ function RuleSvg({ index }: { index: number }) {
             Automatic for you
           </text>
 
-          <path d="M246 59h24" stroke="#10B981" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
+          <path d="M246 59h24" stroke="var(--diagram-mint-border)" strokeWidth="2" strokeLinecap="round" />
+          <path d="M246 59h24" stroke="#10B981" strokeWidth="2" strokeLinecap="round" className="signal-rail" />
+          <circle cx="248" cy="59" r="2.6" fill="#10B981" className="packet-pulse-x" />
 
           <rect x="274" y="26" width="80" height="66" rx="9" fill="#111322" stroke="rgba(52,211,153,0.35)" />
           <text x="314" y="52" textAnchor="middle" fill="#34D399" fontSize="10.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
@@ -267,7 +281,7 @@ function RuleSvg({ index }: { index: number }) {
           </text>
 
           {/* Threshold divider */}
-          <line x1="229" y1="28" x2="229" y2="96" stroke="var(--diagram-ink)" strokeWidth="2" strokeDasharray="3 3" />
+          <line x1="229" y1="28" x2="229" y2="96" stroke="var(--diagram-ink)" strokeOpacity="0.45" strokeWidth="2" />
           <rect x="205" y="92" width="48" height="20" rx="4" fill="var(--diagram-ink)" />
           <text x="229" y="105" textAnchor="middle" fill="var(--diagram-card)" fontSize="9" fontWeight="700" fontFamily="JetBrains Mono, monospace">
             10/sec
@@ -315,7 +329,7 @@ function RuleSvg({ index }: { index: number }) {
           </text>
 
           {/* Outside box: Not allowed */}
-          <rect x="250" y="18" width="102" height="82" rx="10" fill="var(--diagram-rose)" stroke="var(--diagram-rose-border)" strokeDasharray="4 3" />
+          <rect x="250" y="18" width="102" height="82" rx="10" fill="var(--diagram-rose)" stroke="var(--diagram-rose-border)" strokeWidth="1.5" />
           <text x="301" y="45" textAnchor="middle" fill="var(--diagram-rose-text)" fontSize="10.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
             Friends &amp;
           </text>
@@ -348,8 +362,9 @@ function RuleSvg({ index }: { index: number }) {
             103.x.x.x (backup)
           </text>
 
-          <path d="M154 33c32 0 32 26 64 26" stroke="#10B981" strokeWidth="1.8" className="packet-flow" />
-          <path d="M154 85c32 0 32-26 64-26" stroke="var(--diagram-subtle)" strokeWidth="1.5" strokeDasharray="4 3" />
+          <path d="M154 33c32 0 32 26 64 26" stroke="var(--diagram-mint-border)" strokeWidth="2" strokeLinecap="round" />
+          <path d="M154 33c32 0 32 26 64 26" stroke="#10B981" strokeWidth="2" strokeLinecap="round" className="signal-rail" />
+          <path d="M154 85c32 0 32-26 64-26" stroke="var(--diagram-line)" strokeWidth="1.5" strokeLinecap="round" />
 
           <rect x="222" y="26" width="130" height="66" rx="10" fill="#111322" stroke="rgba(52,211,153,0.35)" />
           <text x="287" y="54" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
@@ -432,7 +447,8 @@ function RuleSvg({ index }: { index: number }) {
       return (
         <svg viewBox="0 0 360 118" className="h-auto w-full" fill="none">
           <line x1="56" y1="54" x2="304" y2="54" stroke="var(--diagram-line)" strokeWidth="2.5" strokeLinecap="round" />
-          <line x1="56" y1="54" x2="304" y2="54" stroke="#10B981" strokeWidth="2.5" strokeLinecap="round" className="packet-flow" />
+          <line x1="56" y1="54" x2="304" y2="54" stroke="#10B981" strokeWidth="2.5" strokeLinecap="round" className="signal-rail" />
+          <circle cx="80" cy="54" r="3.4" fill="#10B981" className="packet-pulse-x" />
 
           {/* Stop 1 */}
           <rect x="6" y="14" width="98" height="32" rx="7" fill="var(--diagram-card)" stroke="var(--diagram-border)" />

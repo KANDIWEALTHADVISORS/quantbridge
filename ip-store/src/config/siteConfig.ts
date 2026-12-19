@@ -162,6 +162,7 @@ export const header = {
     { label: 'Brokers', to: routes.brokers },
     { label: 'Setup guides', to: routes.setupGuides },
     { label: 'SEBI rules', to: routes.sebiRule },
+    { label: 'Check my IP', to: routes.checkMyIp },
     { label: 'Help', to: routes.help },
     { label: 'Log in', to: routes.login },
   ] as NavItem[],

@@ -129,6 +129,35 @@
     --diagram-rose-text: #be123c;
     --diagram-indigo-text: #4338ca;
     --diagram-line: #e2e8f0;
+
+    /* Hero Isometric Scene — Light Mode (crisp white, soft slate, emerald) */
+    --hero-top-1: #ffffff;
+    --hero-top-2: #f0fdf8;
+    --hero-wall-1: #f1f5f9;
+    --hero-wall-2: #e2e8f0;
+    --hero-face-t1: #ffffff;
+    --hero-face-t2: #ecfdf5;
+    --hero-face-l1: #f1f5f9;
+    --hero-face-l2: #e2e8f0;
+    --hero-face-r1: #e2e8f0;
+    --hero-face-r2: #cbd5e1;
+    --hero-cap-fill: #d1fae5;
+    --hero-cap-stroke: rgba(5, 150, 105, 0.32);
+    --hero-rim: rgba(15, 23, 42, 0.14);
+    --hero-pad: rgba(5, 150, 105, 0.24);
+    --hero-edge: rgba(15, 23, 42, 0.16);
+    --hero-band: rgba(15, 23, 42, 0.1);
+    --hero-node-fill: #ffffff;
+    --hero-spark: #059669;
+    --hero-halo: #10b981;
+    --hero-halo-opacity: 0.14;
+    --hero-brand-1: #0f766e;
+    --hero-brand-2: #0d9488;
+    --hero-brand-3: #059669;
+    --hero-brand-4: #10b981;
+    --hero-lite-1: #10b981;
+    --hero-lite-2: #34d399;
+    --hero-lite-3: #6ee7b7;
   }
 
   :root.dark {
@@ -206,6 +235,35 @@
     --diagram-rose-text: #fda4af;
     --diagram-indigo-text: #a5b4fc;
     --diagram-line: #272d47;
+
+    /* Hero Isometric Scene — Dark Mode (deep obsidian-emerald) */
+    --hero-top-1: #161b30;
+    --hero-top-2: #1c2340;
+    --hero-wall-1: #131938;
+    --hero-wall-2: #0a0e1d;
+    --hero-face-t1: #3a4468;
+    --hero-face-t2: #2b3353;
+    --hero-face-l1: #262e4d;
+    --hero-face-l2: #171c33;
+    --hero-face-r1: #1a2039;
+    --hero-face-r2: #0f1326;
+    --hero-cap-fill: #0a0d18;
+    --hero-cap-stroke: rgba(148, 163, 184, 0.16);
+    --hero-rim: rgba(148, 163, 184, 0.22);
+    --hero-pad: rgba(94, 234, 212, 0.1);
+    --hero-edge: rgba(203, 213, 225, 0.2);
+    --hero-band: rgba(148, 163, 184, 0.1);
+    --hero-node-fill: #0a0e1b;
+    --hero-spark: #ffffff;
+    --hero-halo: #10b981;
+    --hero-halo-opacity: 0.24;
+    --hero-brand-1: #1d4ed8;
+    --hero-brand-2: #0d9488;
+    --hero-brand-3: #059669;
+    --hero-brand-4: #84cc16;
+    --hero-lite-1: #93b4ff;
+    --hero-lite-2: #5eead4;
+    --hero-lite-3: #d9f99d;
   }
 
   *,
@@ -281,7 +339,7 @@
 
   .h1 {
     @apply font-display font-bold leading-[1.06] tracking-[-0.03em] text-ink dark:text-slate-50;
-    font-size: clamp(2rem, 1.35rem + 3vw, 3.65rem);
+    font-size: clamp(1.85rem, 1.2rem + 2.85vw, 3.65rem);
     overflow-wrap: break-word;
     word-wrap: break-word;
     text-wrap: balance;
@@ -352,7 +410,7 @@
   }
 
   .link-underline {
-    @apply inline-flex max-w-full flex-wrap items-center gap-1.5 font-medium text-green-700 underline decoration-emerald-500/35 decoration-1 underline-offset-4 transition-colors duration-150 ease-smooth hover:text-emerald-800 hover:decoration-emerald-700 dark:text-emerald-400 dark:decoration-emerald-400/40 dark:hover:text-emerald-300 dark:hover:decoration-emerald-300;
+    @apply inline-flex max-w-full flex-wrap items-center gap-1.5 font-medium text-ink underline decoration-ink/30 decoration-1 underline-offset-4 transition-colors duration-150 ease-smooth hover:text-emerald-700 hover:decoration-emerald-700 dark:text-slate-100 dark:decoration-white/35 dark:hover:text-emerald-300 dark:hover:decoration-emerald-300;
   }
 
   .nav-link {
@@ -416,10 +474,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image:
-      linear-gradient(to right, var(--bg-grid-light-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--bg-grid-light-line) 1px, transparent 1px);
-    background-size: 44px 44px;
+    background-image: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(16, 185, 129, 0.04), transparent 72%);
   }
 
   .bg-fintech-grid-dark {
@@ -433,10 +488,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image:
-      linear-gradient(to right, var(--bg-grid-dark-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--bg-grid-dark-line) 1px, transparent 1px);
-    background-size: 44px 44px;
+    background-image: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(16, 185, 129, 0.08), transparent 72%);
   }
 
   .bg-fintech-indigo {
@@ -506,10 +558,10 @@
   /* High-craft fintech card with crisp upward lift on hover and instant zero-lag return. */
   .fx-card {
     @apply max-w-full rounded-2xl bg-white dark:bg-[#171A2E] text-left;
-    border: 1px solid rgba(203, 213, 225, 0.78);
+    border: 1px solid rgba(203, 213, 225, 0.58);
     box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.04),
-      0 10px 28px -12px rgba(15, 23, 42, 0.09);
+      0 1px 2px rgba(15, 23, 42, 0.025),
+      0 6px 18px -12px rgba(15, 23, 42, 0.06);
     transform: translate3d(0, 0, 0);
     transition:
       transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -519,33 +571,40 @@
   }
 
   .dark .fx-card {
-    border-color: rgba(148, 163, 184, 0.18);
+    border-color: rgba(148, 163, 184, 0.14);
     box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.3),
-      0 14px 32px -12px rgba(0, 0, 0, 0.65);
+      0 1px 2px rgba(0, 0, 0, 0.2),
+      0 8px 22px -14px rgba(0, 0, 0, 0.48);
   }
 
   .fx-card:hover {
     transform: translate3d(0, -4px, 0);
-    border-color: rgba(148, 163, 184, 0.92);
+    border-color: rgba(148, 163, 184, 0.72);
     box-shadow:
-      0 8px 18px -8px rgba(15, 23, 42, 0.1),
-      0 20px 38px -14px rgba(15, 23, 42, 0.14);
+      0 6px 16px -10px rgba(15, 23, 42, 0.08),
+      0 14px 28px -16px rgba(15, 23, 42, 0.1);
   }
 
   .dark .fx-card:hover {
-    border-color: rgba(148, 163, 184, 0.34);
+    border-color: rgba(148, 163, 184, 0.26);
     box-shadow:
-      0 10px 22px -8px rgba(0, 0, 0, 0.52),
-      0 22px 44px -14px rgba(0, 0, 0, 0.74);
+      0 8px 18px -10px rgba(0, 0, 0, 0.4),
+      0 16px 32px -16px rgba(0, 0, 0, 0.56);
   }
 
-  /* Selective dark-mode ambient hover glow (applied only to featured/highlight cards) */
+  /* Selective ambient hover glow (applied only to featured/highlight cards) */
   .fx-highlight-glow {
     transition:
       transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
       box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
       border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .fx-highlight-glow:hover {
+    border-color: rgba(16, 185, 129, 0.58);
+    box-shadow:
+      0 0 0 1px rgba(16, 185, 129, 0.22),
+      0 18px 36px -14px rgba(16, 185, 129, 0.2);
   }
 
   .dark .fx-highlight-glow:hover {
@@ -559,17 +618,17 @@
   /* Calm document & editorial sheet surface with no boxy hover bounce or green outline shift. */
   .doc-sheet {
     @apply max-w-full rounded-2xl bg-white dark:bg-[#171A2E] text-left;
-    border: 1px solid rgba(203, 213, 225, 0.82);
+    border: 1px solid rgba(203, 213, 225, 0.6);
     box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.04),
-      0 8px 24px -14px rgba(15, 23, 42, 0.08);
+      0 1px 2px rgba(15, 23, 42, 0.025),
+      0 6px 18px -14px rgba(15, 23, 42, 0.05);
   }
 
   .dark .doc-sheet {
-    border-color: rgba(148, 163, 184, 0.18);
+    border-color: rgba(148, 163, 184, 0.14);
     box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.28),
-      0 12px 28px -14px rgba(0, 0, 0, 0.58);
+      0 1px 2px rgba(0, 0, 0, 0.18),
+      0 8px 22px -14px rgba(0, 0, 0, 0.42);
   }
 
   /* Printable GST tax invoice sheet keeps paper contrast regardless of UI theme. */
@@ -728,17 +787,17 @@
 
   .qb-hero-scene .rim {
     fill: none;
-    stroke: rgba(148, 163, 184, 0.22);
+    stroke: var(--hero-rim);
     stroke-width: 1;
   }
   .qb-hero-scene .pad {
     fill: none;
-    stroke: rgba(94, 234, 212, 0.1);
+    stroke: var(--hero-pad);
     stroke-width: 1;
   }
   .qb-hero-scene .edge {
     fill: none;
-    stroke: rgba(203, 213, 225, 0.2);
+    stroke: var(--hero-edge);
     stroke-width: 1;
     stroke-linejoin: round;
   }
@@ -747,11 +806,11 @@
     stroke: url(#brand);
     stroke-width: 1.2;
     stroke-linejoin: round;
-    opacity: 0.75;
+    opacity: 0.72;
   }
   .qb-hero-scene .band {
     fill: none;
-    stroke: rgba(148, 163, 184, 0.1);
+    stroke: var(--hero-band);
     stroke-width: 1;
   }
   .qb-hero-scene .base path {
@@ -759,10 +818,10 @@
     stroke: url(#brand);
     stroke-width: 1.5;
     stroke-linejoin: round;
-    opacity: 0.85;
+    opacity: 0.82;
   }
   .qb-hero-scene .nodes circle {
-    fill: #0a0e1b;
+    fill: var(--hero-node-fill);
     stroke: url(#brand);
     stroke-width: 1.5;
   }
@@ -781,7 +840,7 @@
     stroke-width: 2.6;
   }
   .qb-hero-scene .pulse.spark {
-    stroke: #ffffff;
+    stroke: var(--hero-spark);
     stroke-width: 1.3;
   }
 
@@ -1096,10 +1155,15 @@
     }
   }
 
-  /* Animated SVG packet stream & traveling signal pulses along connectors. */
+  /* Clean solid signal rail and GPU traveling packet pulses along connectors (no dashed clutter). */
+  .signal-rail {
+    stroke-linecap: round;
+    opacity: 0.45;
+  }
+
   .packet-flow {
-    stroke-dasharray: 7 9;
-    animation: packet-stream 2.2s linear infinite;
+    stroke-linecap: round;
+    opacity: 0.55;
   }
 
   @keyframes packet-stream {

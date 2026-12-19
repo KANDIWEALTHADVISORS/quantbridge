@@ -18,96 +18,123 @@ function PillarSvg({ id }: { id: string }) {
     return (
       <div
         aria-hidden="true"
-        className="mt-3.5 flex h-[92px] flex-col justify-between rounded-lg border border-slate-200/80 bg-slate-50/80 p-2.5 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-400/55 group-hover:bg-emerald-50/45 dark:border-white/12 dark:bg-[#0A1324] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0D1A2D]"
+        className="mt-3.5 flex h-[112px] items-center justify-between gap-3 rounded-xl border border-slate-200/85 bg-slate-50/85 px-3.5 py-2.5 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729]"
       >
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-500 transition-colors duration-150 group-hover:text-emerald-700 dark:text-slate-400 dark:group-hover:text-emerald-300">
-            Compliance · SEBI 5.I(d)
-          </span>
-          <span className="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
-            Verified trace
-          </span>
+        {/* Left: Regulatory Compliance Seal with animated verification ring */}
+        <div className="relative flex h-[74px] w-[74px] shrink-0 items-center justify-center rounded-xl border border-emerald-200/90 bg-white dark:border-emerald-400/25 dark:bg-[#0F1B2E]">
+          <svg viewBox="0 0 64 64" className="h-14 w-14" fill="none">
+            <circle cx="32" cy="32" r="26" className="stroke-emerald-500/20 dark:stroke-emerald-400/20" strokeWidth="1.5" strokeDasharray="3 3" />
+            <circle
+              cx="32"
+              cy="32"
+              r="26"
+              className="stroke-emerald-500 dark:stroke-emerald-400"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeDasharray="42 122"
+            >
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="0 32 32"
+                to="360 32 32"
+                dur="8s"
+                repeatCount="indefinite"
+              />
+            </circle>
+            <path
+              d="M32 16 20 21.3v8.4c0 7.6 5.1 13.1 12 15.6 6.9-2.5 12-8 12-15.6v-8.4L32 16Z"
+              className="fill-emerald-500/12 stroke-emerald-600 dark:fill-emerald-400/15 dark:stroke-emerald-300"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            <path
+              d="m26.5 31.2 3.8 3.8 7.5-7.6"
+              className="stroke-emerald-700 dark:stroke-emerald-300"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </div>
-        <svg viewBox="0 0 260 66" className="h-[54px] w-full" fill="none">
-          <rect x="2" y="13" width="52" height="40" rx="6" fill="var(--diagram-mint)" stroke="var(--diagram-mint-border)" />
-          <path d="M28 21 38 25.5v6.2c0 5.4-3.7 9.2-10 11.3-6.3-2.1-10-5.9-10-11.3v-6.2L28 21Z" stroke="var(--diagram-emerald)" strokeWidth="1.5" strokeLinejoin="round" />
-          <path d="m24 32 3 3 5.5-5.5" stroke="var(--diagram-emerald)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 ease-out group-hover:translate-x-[0.5px]" />
-          <path d="M58 33h18" stroke="var(--diagram-mint-border)" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M58 33h18" stroke="var(--diagram-emerald)" strokeWidth="1.7" strokeLinecap="round" className="packet-flow" />
-          <rect x="78" y="13" width="82" height="40" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" />
-          <rect x="78" y="13" width="82" height="40" rx="6" stroke="var(--diagram-emerald)" strokeWidth="1.8" className="qb-beam-trace" />
-          <text x="119" y="30" textAnchor="middle" fill="var(--diagram-ink)" fontSize="9.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
-            103.x.x.x
-          </text>
-          <text x="119" y="43" textAnchor="middle" fill="var(--diagram-subtle)" fontSize="8.5" fontFamily="DM Sans, sans-serif">
-            Dedicated IP
-          </text>
-          <path d="M164 33h16" stroke="var(--diagram-mint-border)" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M164 33h16" stroke="var(--diagram-emerald)" strokeWidth="1.7" strokeLinecap="round" className="packet-flow" />
-          <rect
-            x="182"
-            y="13"
-            width="76"
-            height="40"
-            rx="6"
-            fill="var(--diagram-surface)"
-            stroke="var(--diagram-mint-border)"
-            className="transition-all duration-200 ease-out group-hover:fill-[var(--diagram-mint)]"
-          />
-          <text x="220" y="30" textAnchor="middle" fill="var(--diagram-emerald)" fontSize="9.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
-            Audit trace
-          </text>
-          <text x="220" y="43" textAnchor="middle" fill="var(--diagram-emerald)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            SEBI 5.I(d) ✓
-          </text>
-        </svg>
+
+        {/* Right: Structured KYD Audit Attestation Record */}
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-emerald-700 dark:text-emerald-300">
+              SEBI Para 5.I(d)
+            </span>
+            <span className="rounded border border-emerald-300/70 bg-white px-1.5 py-0.5 font-mono text-[9.5px] font-semibold text-emerald-700 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-300">
+              1 : 1 Match
+            </span>
+          </div>
+          <div className="space-y-1 rounded-lg border border-slate-200/80 bg-white px-2.5 py-1.5 font-mono text-[10px] dark:border-white/10 dark:bg-[#0D1626]">
+            <div className="flex items-center justify-between">
+              <span className="text-slate-500 dark:text-slate-400">Owner Bind</span>
+              <span className="font-semibold text-slate-800 dark:text-slate-100">Single Trader ✓</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-slate-500 dark:text-slate-400">Assigned IP</span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-300">103.x.x.x</span>
+            </div>
+          </div>
+        </div>
       </div>
     );
   }
 
   if (id === 'why-reliable') {
     const activeSource = reliableSources[sourceIndex];
+    const metrics = [
+      { latency: '11 ms', bars: [42, 68, 56, 82, 74, 92, 88, 100] },
+      { latency: '18 ms', bars: [34, 58, 72, 64, 86, 78, 94, 96] },
+      { latency: '14 ms', bars: [52, 64, 78, 70, 88, 84, 96, 98] },
+    ][sourceIndex];
+
     return (
-      <div className="mt-3.5 flex h-[92px] flex-col justify-between rounded-lg border border-slate-200/80 bg-slate-50/80 p-2.5 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-400/55 group-hover:bg-emerald-50/45 dark:border-white/12 dark:bg-[#0A1324] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0D1A2D]">
+      <div className="mt-3.5 flex h-[112px] flex-col justify-between rounded-xl border border-slate-200/85 bg-slate-50/85 px-3.5 py-2.5 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729]">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-500 transition-colors duration-150 group-hover:text-emerald-700 dark:text-slate-400 dark:group-hover:text-emerald-300">
-            Source · {activeSource}
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-600 dark:text-slate-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span>{activeSource}</span>
           </span>
           <button
             type="button"
             onClick={() => setSourceIndex((prev) => (prev + 1) % reliableSources.length)}
-            className="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-700 transition-colors duration-150 hover:border-emerald-500/60 hover:text-emerald-700 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-emerald-400/60 dark:hover:text-emerald-300"
+            className="rounded border border-slate-300/80 bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-700 transition-colors duration-150 hover:border-emerald-500/60 hover:text-emerald-700 dark:border-white/20 dark:bg-white/[0.08] dark:text-slate-200 dark:hover:border-emerald-400/60 dark:hover:text-emerald-300"
           >
-            Switch network ↻
+            Switch ↻
           </button>
         </div>
-        <svg key={activeSource} viewBox="0 0 260 66" className="h-[54px] w-full fade-in" fill="none" aria-hidden="true">
-          <rect
-            x="2"
-            y="13"
-            width="82"
-            height="40"
-            rx="6"
-            fill="var(--diagram-surface)"
-            stroke="var(--diagram-border)"
-            className="transition-all duration-200 group-hover:translate-x-[1.5px] group-hover:stroke-emerald-400/70"
-          />
-          <text x="43" y="30" textAnchor="middle" fill="var(--diagram-ink)" fontSize="9.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
-            {activeSource}
-          </text>
-          <text x="43" y="43" textAnchor="middle" fill="var(--diagram-subtle)" fontSize="8.5" fontFamily="DM Sans, sans-serif">
-            Any network
-          </text>
-          <path d="M88 33h20" stroke="var(--diagram-mint-border)" strokeOpacity="0.45" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M88 33h20" stroke="var(--diagram-emerald)" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
-          <rect x="112" y="13" width="146" height="40" rx="6" fill="var(--diagram-mint)" stroke="var(--diagram-mint-border)" strokeWidth="1.4" />
-          <text x="124" y="30" fill="var(--diagram-emerald)" fontSize="9.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
-            Data centre static IP
-          </text>
-          <text x="124" y="43" fill="var(--diagram-emerald)" fontSize="8.5" fontFamily="DM Sans, sans-serif">
-            Unchanged if Wi-Fi drops
-          </text>
-        </svg>
+
+        <div className="flex items-end justify-between gap-3">
+          {/* Interactive signal health equalizer bars */}
+          <div className="flex h-11 items-end gap-1 rounded-lg border border-slate-200/80 bg-white px-2.5 py-1.5 dark:border-white/10 dark:bg-[#0D1626]" aria-hidden="true">
+            {metrics.bars.map((pct, i) => (
+              <span
+                key={`${sourceIndex}-${i}`}
+                style={{ height: `${Math.round(pct * 0.28)}px` }}
+                className={cn(
+                  'w-2 rounded-sm transition-[height,background-color] duration-200 ease-out',
+                  i >= 5 ? 'bg-emerald-500 dark:bg-emerald-400' : 'bg-emerald-500/55 dark:bg-emerald-400/50',
+                )}
+              />
+            ))}
+          </div>
+
+          {/* Constant pinned exit readout */}
+          <div className="min-w-0 flex-1 text-right font-mono">
+            <div className="flex items-baseline justify-end gap-2">
+              <span className="text-[18px] font-bold leading-none text-emerald-700 dark:text-emerald-300 num">
+                99.9%
+              </span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400">{metrics.latency}</span>
+            </div>
+            <p className="mt-1 truncate text-[10.5px] font-medium text-slate-700 dark:text-slate-200">
+              Exit IP stays 103.x.x.x
+            </p>
+          </div>
+        </div>
       </div>
     );
   }
@@ -116,54 +143,37 @@ function PillarSvg({ id }: { id: string }) {
     return (
       <div
         aria-hidden="true"
-        className="mt-3.5 flex h-[92px] flex-col justify-between rounded-lg border border-slate-200/80 bg-slate-50/80 p-2.5 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-400/55 group-hover:bg-emerald-50/45 dark:border-white/12 dark:bg-[#0A1324] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0D1A2D]"
+        className="mt-3.5 flex h-[112px] items-center justify-between gap-3 rounded-xl border border-slate-200/85 bg-slate-50/85 px-3.5 py-2.5 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729]"
       >
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-500 transition-colors duration-150 group-hover:text-emerald-700 dark:text-slate-400 dark:group-hover:text-emerald-300">
-            Tunnel · Encrypted auth
-          </span>
-          <span className="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
-            Zero key sharing
-          </span>
+        {/* Dark metallic Vault Credential Badge */}
+        <div className="relative grid h-[74px] w-[74px] shrink-0 place-items-center rounded-xl border border-slate-800/15 bg-[#0D1526] text-emerald-400 shadow-inner dark:border-emerald-400/25">
+          <svg width="34" height="34" viewBox="0 0 28 28" fill="none">
+            <rect x="5" y="12.5" width="18" height="11.5" rx="3" stroke="currentColor" strokeWidth="1.6" fill="rgba(16,185,129,0.12)" />
+            <path d="M9.5 12.5V9.5a4.5 4.5 0 0 1 9 0v3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <circle cx="14" cy="18" r="1.6" fill="currentColor" />
+            <path d="M14 19.6v2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
         </div>
-        <svg viewBox="0 0 260 66" className="h-[54px] w-full" fill="none">
-          <rect x="2" y="13" width="70" height="40" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" />
-          <text x="37" y="30" textAnchor="middle" fill="var(--diagram-ink)" fontSize="9.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
-            API Keys
-          </text>
-          <text x="37" y="43" textAnchor="middle" fill="var(--diagram-subtle)" fontSize="8.5" fontFamily="DM Sans, sans-serif">
-            Encrypted
-          </text>
-          <path d="M76 33h18" stroke="var(--diagram-mint-border)" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M76 33h18" stroke="var(--diagram-emerald)" strokeWidth="1.7" strokeLinecap="round" className="packet-flow" />
-          <rect
-            x="96"
-            y="13"
-            width="68"
-            height="40"
-            rx="6"
-            fill="#090D16"
-            stroke="#334155"
-            className="transition-colors duration-200 ease-out group-hover:stroke-emerald-400/85"
-          />
-          <rect x="122" y="29" width="16" height="12" rx="2.5" stroke="#34D399" strokeWidth="1.4" />
-          <path
-            d="M126 29v-3a4 4 0 0 1 8 0v3"
-            stroke="#34D399"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            className="transition-transform duration-200 ease-out group-hover:translate-y-[2px]"
-          />
-          <path d="M168 33h16" stroke="var(--diagram-mint-border)" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M168 33h16" stroke="var(--diagram-emerald)" strokeWidth="1.7" strokeLinecap="round" className="packet-flow" />
-          <rect x="186" y="13" width="72" height="40" rx="6" fill="var(--diagram-mint)" stroke="var(--diagram-mint-border)" />
-          <text x="222" y="30" textAnchor="middle" fill="var(--diagram-emerald)" fontSize="9.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
-            Isolated IP
-          </text>
-          <text x="222" y="43" textAnchor="middle" fill="var(--diagram-emerald)" fontSize="8.5" fontFamily="DM Sans, sans-serif">
-            Own password
-          </text>
-        </svg>
+
+        {/* Sealed Cipher Keycard */}
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-600 dark:text-slate-300">
+              Credential Vault
+            </span>
+            <span className="rounded border border-emerald-300/70 bg-white px-1.5 py-0.5 font-mono text-[9.5px] font-semibold text-emerald-700 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-300">
+              TLS 1.3
+            </span>
+          </div>
+          <div className="rounded-lg border border-slate-200/90 bg-white px-2.5 py-1.5 font-mono dark:border-white/10 dark:bg-[#0D1626]">
+            <p className="truncate text-[10.5px] tracking-[0.14em] text-slate-500 dark:text-slate-300">
+              qb_••••_••••_84f2
+            </p>
+            <p className="mt-0.5 text-[9.5px] font-medium text-emerald-700 dark:text-emerald-300">
+              Payloads unreadable · Dedicated auth
+            </p>
+          </div>
+        </div>
       </div>
     );
   }
@@ -171,50 +181,48 @@ function PillarSvg({ id }: { id: string }) {
   return (
     <div
       aria-hidden="true"
-      className="mt-3.5 flex h-[92px] flex-col justify-between rounded-lg border border-slate-200/80 bg-slate-50/80 p-2.5 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-400/55 group-hover:bg-emerald-50/45 dark:border-white/12 dark:bg-[#0A1324] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0D1A2D]"
+      className="mt-3.5 flex h-[112px] items-center justify-between gap-3 rounded-xl border border-slate-200/85 bg-slate-50/85 px-3.5 py-2.5 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729]"
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-500 transition-colors duration-150 group-hover:text-emerald-700 dark:text-slate-400 dark:group-hover:text-emerald-300">
-          Setup · Direct allotment
-        </span>
-        <span className="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
-          Immediate details
-        </span>
+      {/* Circular Chrono Speed Dial (< 2m) */}
+      <div className="relative flex h-[74px] w-[74px] shrink-0 flex-col items-center justify-center rounded-xl border border-emerald-200/90 bg-white dark:border-emerald-400/25 dark:bg-[#0F1B2E]">
+        <svg viewBox="0 0 56 56" className="h-14 w-14" fill="none">
+          <circle cx="28" cy="28" r="21" className="stroke-slate-200 dark:stroke-white/12" strokeWidth="3.5" />
+          <circle
+            cx="28"
+            cy="28"
+            r="21"
+            className="stroke-emerald-500 dark:stroke-emerald-400"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeDasharray="106 132"
+            transform="rotate(-90 28 28)"
+          />
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <span className="font-mono text-[12px] font-bold leading-none text-emerald-700 dark:text-emerald-300">&lt;2m</span>
+          <span className="mt-0.5 font-mono text-[8px] uppercase text-slate-500 dark:text-slate-400">Ready</span>
+        </div>
       </div>
-      <svg viewBox="0 0 260 66" className="h-[54px] w-full" fill="none">
-        <rect x="2" y="14" width="68" height="38" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" />
-        <text x="36" y="30" textAnchor="middle" fill="var(--diagram-ink)" fontSize="9.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
-          1. Pay
-        </text>
-        <text x="36" y="43" textAnchor="middle" fill="var(--diagram-subtle)" fontSize="8.5" fontFamily="DM Sans, sans-serif">
-          UPI / Card
-        </text>
-        <path d="M74 33h14" stroke="var(--diagram-mint-border)" strokeOpacity="0.3" strokeWidth="1.5" strokeLinecap="round" />
-        <path d="M74 33h14" stroke="var(--diagram-emerald)" strokeWidth="2" strokeLinecap="round" className="qb-fast-line" />
-        <rect x="90" y="14" width="78" height="38" rx="6" fill="var(--diagram-mint)" stroke="var(--diagram-mint-border)" />
-        <text x="129" y="30" textAnchor="middle" fill="var(--diagram-emerald)" fontSize="9.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
-          2. Issued
-        </text>
-        <text x="129" y="43" textAnchor="middle" fill="var(--diagram-emerald)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-          On screen
-        </text>
-        <path d="M172 33h14" stroke="var(--diagram-mint-border)" strokeOpacity="0.3" strokeWidth="1.5" strokeLinecap="round" />
-        <path d="M172 33h14" stroke="var(--diagram-emerald)" strokeWidth="2" strokeLinecap="round" className="qb-fast-line" />
-        <rect
-          x="188"
-          y="14"
-          width="70"
-          height="38"
-          rx="6"
-          fill="var(--diagram-surface)"
-          stroke="var(--diagram-mint-border)"
-          className="transition-colors duration-200 group-hover:fill-[var(--diagram-mint)]"
-        />
-        <path d="m224 22-4 7h4.5l-2 7 6-8.5H224l2-5.5Z" fill="var(--diagram-emerald)" className="transition-transform duration-200 ease-out group-hover:translate-y-[-1.5px]" />
-        <text x="223" y="45" textAnchor="middle" fill="var(--diagram-emerald)" fontSize="8.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
-          Minutes
-        </text>
-      </svg>
+
+      {/* Compact Vertical Provisioning Checklist */}
+      <div className="min-w-0 flex-1 space-y-1">
+        {[
+          { num: '1', label: 'Pay via UPI or card', tag: 'Instant' },
+          { num: '2', label: 'Dedicated IP issued', tag: 'Auto' },
+          { num: '3', label: 'Whitelist in broker', tag: 'Done ✓' },
+        ].map((row) => (
+          <div
+            key={row.num}
+            className="flex items-center justify-between gap-2 rounded-md border border-slate-200/80 bg-white px-2.5 py-1 font-mono text-[10px] dark:border-white/10 dark:bg-[#0D1626]"
+          >
+            <span className="truncate text-slate-700 dark:text-slate-200">
+              <strong className="mr-1.5 text-emerald-700 dark:text-emerald-300">{row.num}.</strong>
+              {row.label}
+            </span>
+            <span className="shrink-0 font-semibold text-emerald-700 dark:text-emerald-300">{row.tag}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -286,7 +294,7 @@ export function WhyQuantBridge() {
                     id={card.id}
                     data-highlighted={isHighlighted || undefined}
                     className={cn(
-                      'fx-card group relative flex h-full scroll-mt-[84px] flex-col justify-between overflow-hidden p-4 transition-[border-color,background-color,box-shadow] duration-200 ease-out hover:border-emerald-500/55 hover:shadow-[0_14px_30px_-14px_rgba(16,185,129,0.22)] dark:hover:border-emerald-400/55 sm:p-5',
+                      'fx-card group relative flex h-full scroll-mt-[84px] flex-col justify-between overflow-hidden p-4 transition-[border-color,background-color,box-shadow] duration-200 ease-out hover:border-emerald-500/55 dark:hover:border-emerald-400/55 sm:p-5',
                       isHighlighted && 'border-emerald-500 bg-emerald-50/75 ring-2 ring-emerald-500/50 dark:border-emerald-400 dark:bg-emerald-500/15 dark:ring-emerald-400/60',
                     )}
                   >
@@ -300,7 +308,7 @@ export function WhyQuantBridge() {
                     <div className="flex flex-1 flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between gap-3">
-                          <span className="inline-flex items-center rounded-full border border-emerald-200/90 bg-emerald-50/80 px-2.5 py-0.5 font-display text-[10.5px] font-semibold uppercase tracking-[0.12em] text-emerald-800 transition-colors duration-150 ease-out group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:group-hover:border-emerald-400 dark:group-hover:bg-emerald-500 dark:group-hover:text-slate-950">
+                          <span className="inline-flex items-center rounded-md border border-emerald-200/90 bg-emerald-50/80 px-2.5 py-0.5 font-display text-[10.5px] font-semibold uppercase tracking-[0.12em] text-emerald-800 transition-colors duration-150 ease-out group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:group-hover:border-emerald-400 dark:group-hover:bg-emerald-500 dark:group-hover:text-slate-950">
                             {card.title}
                           </span>
                           <span className="font-mono text-xs font-semibold text-slate-500 transition-colors duration-150 ease-out group-hover:text-emerald-600 dark:text-slate-400 dark:group-hover:text-emerald-400 num">

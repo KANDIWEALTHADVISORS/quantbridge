@@ -281,7 +281,9 @@ function StageFrame({
 /** Section 5: interactive moving-frame showcase for the four trading setups. */
 export function PickSetup() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [manualPause, setManualPause] = useState(false);
+  const [isHovering, setIsHovering] = useState(false);
+  const isPaused = manualPause || isHovering;
 
   useEffect(() => {
     if (isPaused) return;
@@ -296,39 +298,38 @@ export function PickSetup() {
 
   const selectPersona = (index: number) => {
     setActiveIndex(index);
-    setIsPaused(true);
   };
 
   return (
     <section
       id="pick-your-setup"
-      className="bg-fintech-sky scroll-mt-[84px] border-b border-slate-200/80 py-16 dark:border-white/10 sm:py-24"
+      className="bg-fintech-sky scroll-mt-[84px] border-b border-slate-200/80 py-10 dark:border-white/10 sm:py-12"
     >
       <div className="shell">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <p className="eyebrow">{pickSetup.eyebrow}</p>
-            <h2 className="mt-3 h2">{pickSetup.h2}</h2>
+            <h2 className="mt-2 h2">{pickSetup.h2}</h2>
           </div>
 
           <button
             type="button"
-            onClick={() => setIsPaused((p) => !p)}
+            onClick={() => setManualPause((p) => !p)}
             className="inline-flex items-center gap-2 self-start rounded-full border border-slate-300/80 bg-white/85 px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-emerald-500/50 hover:text-ink dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:border-emerald-400/50 dark:hover:text-white sm:self-auto"
           >
-            {isPaused ? 'Paused · Resume rotation' : 'Auto-cycling · Pause'}
+            {manualPause ? 'Paused · Resume loop' : 'Looping · Pause'}
           </button>
         </div>
 
         <Reveal
-          className="mt-10 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-12"
+          className="mt-7 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-10"
         >
           {/* Left selector list — open hairline-divided editorial rows */}
           <div
             role="tablist"
             aria-label="Trading setup modes"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
+            onMouseEnter={() => setIsHovering(true)}
+            onMouseLeave={() => setIsHovering(false)}
             className="flex flex-col divide-y divide-slate-300/75 border-y border-slate-300/75 dark:divide-white/12 dark:border-white/12"
           >
             {pickSetup.personas.map((persona, index) => {
@@ -348,7 +349,9 @@ export function PickSetup() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => selectPersona(index)}
-                    className="w-full px-4 py-5 text-left sm:px-5"
+                    onMouseEnter={() => selectPersona(index)}
+                    onFocus={() => selectPersona(index)}
+                    className="w-full px-4 py-3 text-left sm:px-5 sm:py-3.5"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <span className="flex min-w-0 items-center gap-3">
@@ -364,11 +367,11 @@ export function PickSetup() {
                         0{index + 1}
                       </span>
                     </div>
-                    <p className="mt-2 body-sm text-slate-600 dark:text-slate-300">{persona.body}</p>
+                    <p className="mt-1.5 body-sm text-slate-600 dark:text-slate-300">{persona.body}</p>
                   </button>
 
                   {persona.to && active ? (
-                    <div className="px-4 pb-4 sm:px-5">
+                    <div className="px-4 pb-3 sm:px-5">
                       <SmartLink to={persona.to} className="link-underline text-sm">
                         {persona.cta} →
                       </SmartLink>
@@ -395,9 +398,9 @@ export function PickSetup() {
           {/* Right animated UI Stage Frame */}
           <TiltCard maxTilt={3.2} float sheen tone="dark" className="h-full w-full min-w-0">
             <div
-              onMouseEnter={() => setIsPaused(true)}
-              onMouseLeave={() => setIsPaused(false)}
-              className="surface-dark fx-highlight-glow relative h-full min-w-0 overflow-hidden rounded-2xl p-5 text-white sm:p-7"
+              onMouseEnter={() => setIsHovering(true)}
+              onMouseLeave={() => setIsHovering(false)}
+              className="surface-dark fx-highlight-glow relative h-full min-w-0 overflow-hidden rounded-2xl p-5 text-white sm:p-6"
             >
               <div
                 aria-hidden="true"
@@ -424,7 +427,7 @@ export function PickSetup() {
 
                   <StageFrame
                     activeIndex={activeIndex}
-                    onUserInteract={() => setIsPaused(true)}
+                    onUserInteract={() => setIsHovering(true)}
                   />
                 </div>
 
@@ -447,7 +450,7 @@ export function PickSetup() {
                   {pickSetup.personas[activeIndex].to ? (
                     <SmartLink
                       to={pickSetup.personas[activeIndex].to!}
-                      className="text-xs font-medium text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+                      className="text-xs font-medium text-emerald-300 underline decoration-emerald-300/45 underline-offset-4 hover:text-emerald-200"
                     >
                       {pickSetup.personas[activeIndex].cta} →
                     </SmartLink>

@@ -6,7 +6,7 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { ButtonLink } from '@/components/ui/Button';
 import { TiltCard } from '@/components/ui/Card3D';
 import { Reveal } from '@/components/ui/Reveal';
-import { RoutingDiagram } from '@/components/ui/RoutingDiagram';
+import { ComplianceFlowDiagram } from '@/components/ui/ContextDiagrams';
 import { ScrollableRail } from '@/components/ui/ScrollableRail';
 import { SlidingTabs } from '@/components/ui/SlidingTabs';
 import { StackedCardDeck, type DeckTone, type StackedCardItem } from '@/components/ui/StackedCardDeck';
@@ -451,7 +451,7 @@ export function SebiRulePage() {
       <section id="official-circulars" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-20">
         <div className="shell space-y-12">
           <Reveal>
-            <RoutingDiagram variant="light" />
+            <ComplianceFlowDiagram />
           </Reveal>
 
           <Reveal delay={70}>
@@ -493,7 +493,7 @@ export function SebiRulePage() {
                               href={row.url}
                               target="_blank"
                               rel="noreferrer noopener"
-                              className="link-underline break-anywhere"
+                              className="inline-flex max-w-full flex-wrap items-center gap-1.5 font-medium text-blue-700 underline decoration-blue-700/40 decoration-1 underline-offset-4 transition-colors duration-150 ease-smooth hover:text-blue-900 hover:decoration-blue-900 dark:text-blue-400 dark:decoration-blue-400/45 dark:hover:text-blue-300 break-anywhere"
                             >
                               {row.document}
                             </a>
@@ -923,7 +923,7 @@ export function SebiRulePage() {
                         <tr key={row.asks}>
                           <th scope="row">{row.asks}</th>
                           <td>{row.meets}</td>
-                          <td className="whitespace-nowrap font-mono text-xs text-slate-600 dark:text-slate-400">
+                          <td className="font-mono text-xs text-slate-600 dark:text-slate-400 sm:whitespace-nowrap">
                             {row.reference}
                           </td>
                         </tr>

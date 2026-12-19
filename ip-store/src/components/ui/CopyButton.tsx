@@ -7,7 +7,7 @@ interface CopyButtonProps {
   copiedLabel?: string;
   onCopied?: () => void;
   className?: string;
-  variant?: 'quiet' | 'solid';
+  variant?: 'quiet' | 'solid' | 'dark';
 }
 
 export async function copyText(value: string): Promise<boolean> {
@@ -61,9 +61,12 @@ export function CopyButton({
       aria-live="polite"
       className={cn(
         'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-all duration-200 ease-out active:scale-[0.97]',
-        variant === 'quiet'
-          ? 'border border-line bg-white/85 text-slate-700 hover:border-ink/30 hover:bg-white hover:text-slate-900 hover:shadow-sm dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-white/30 dark:hover:bg-white/10 dark:hover:text-white'
-          : 'bg-ink text-white hover:bg-ink-700 hover:shadow-sm dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400',
+        variant === 'dark'
+          ? 'border border-white/25 bg-white/15 text-white hover:border-emerald-400/60 hover:bg-emerald-500/20 hover:text-white'
+          : variant === 'quiet'
+            ? 'border border-line bg-white/85 text-slate-700 hover:border-ink/30 hover:bg-white hover:text-slate-900 hover:shadow-sm dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-white/30 dark:hover:bg-white/10 dark:hover:text-white'
+            : 'bg-ink text-white hover:bg-ink-700 hover:shadow-sm dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400',
+        copied && variant === 'dark' && 'border-emerald-400/60 bg-emerald-500/25 text-emerald-200',
         copied && variant === 'quiet' && 'border-emerald-500/50 bg-mint text-green-700 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-300',
         className,
       )}

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { brokerCheck, routes, seo } from '@/config/siteConfig';
+import { routes, seo } from '@/config/siteConfig';
 import { brokers } from '@/config/brokers';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -9,8 +9,8 @@ import { ComparePreview } from '@/components/home/ComparePreview';
 import { Badge } from '@/components/ui/Badge';
 import { BrokerLogo } from '@/components/ui/BrokerLogo';
 import { TiltCard } from '@/components/ui/Card3D';
+import { BrokerVerifyDiagram } from '@/components/ui/ContextDiagrams';
 import { Reveal } from '@/components/ui/Reveal';
-import { RoutingDiagram } from '@/components/ui/RoutingDiagram';
 import { SlidingTabs } from '@/components/ui/SlidingTabs';
 import { cn } from '@/lib/cn';
 
@@ -74,9 +74,10 @@ export function BrokersPage() {
   return (
     <>
       <PageHeader
+        compact
         eyebrow="Brokers"
-        title={brokerCheck.label}
-        intro={<p>Search your broker below to check protocol support and open its step-by-step setup guide.</p>}
+        title="Supported brokers & static IP setup"
+        intro={<p>Check IPv4 and IPv6 support for your broker, test how orders verify, and open your broker’s setup guide.</p>}
         aside={
           <TiltCard maxTilt={3.2} float>
             <div className="surface-dark relative overflow-hidden rounded-xl p-5 text-white">
@@ -85,62 +86,87 @@ export function BrokersPage() {
                 className="flow-beam pointer-events-none absolute -top-20 left-0 h-40 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
               />
               <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-emerald-400">
-                How brokers verify your orders
+                Quick Compatibility Snapshot
               </p>
-              <div className="mt-4 flex items-center justify-between gap-2 text-center text-xs">
-                <div className="flex-1 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-2.5">
-                  <span className="block font-medium text-slate-200">Your Device</span>
-                  <span className="mt-0.5 block font-mono text-[10px] text-slate-400">Home / VPS</span>
+              <dl className="mt-3.5 space-y-2 text-xs">
+                <div className="flex items-center justify-between border-b border-white/10 pb-2">
+                  <dt className="text-slate-300">IPv4 static IP (₹350/mo + GST)</dt>
+                  <dd className="font-mono font-semibold text-emerald-300">All listed brokers</dd>
                 </div>
-                <span aria-hidden="true" className="font-mono text-emerald-400">→</span>
-                <div className="flex-1 rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-2.5">
-                  <span className="block font-medium text-emerald-200">Static IP</span>
-                  <span className="mt-0.5 block font-mono text-[10px] text-emerald-300">103.x.x.x</span>
+                <div className="flex items-center justify-between border-b border-white/10 pb-2">
+                  <dt className="text-slate-300">IPv6 static IP (₹150/mo + GST)</dt>
+                  <dd className="font-mono font-semibold text-slate-200">IPv6-ready brokers</dd>
                 </div>
-                <span aria-hidden="true" className="font-mono text-emerald-400">→</span>
-                <div className="flex-1 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-2.5">
-                  <span className="block font-medium text-slate-200">Broker API</span>
-                  <span className="mt-0.5 block font-mono text-[10px] text-emerald-400">Accepted ✓</span>
+                <div className="flex items-center justify-between">
+                  <dt className="text-slate-300">Extra or switch broker</dt>
+                  <dd className="font-mono font-semibold text-slate-200 num">₹50/mo (prorated)</dd>
                 </div>
-              </div>
-              <p className="mt-3 text-xs leading-relaxed text-slate-300">
-                Your broker sees only your registered static IP, even if your home Wi-Fi restarts.
-              </p>
+              </dl>
             </div>
           </TiltCard>
         }
       />
 
-      <section className="bg-fintech-mint border-b border-slate-200 py-10 dark:border-white/10 sm:py-12">
-        <div className="shell space-y-6">
-          <Reveal>
-            <RoutingDiagram variant="light" />
-          </Reveal>
-
+      <section className="bg-fintech-mint border-b border-slate-200 py-8 dark:border-white/10 sm:py-10">
+        <div className="shell space-y-5">
           <Reveal className="reveal-stagger grid items-stretch gap-4 md:grid-cols-3">
             {[
               {
                 num: '01',
                 title: 'Search your broker',
                 body: 'Check right below whether your broker accepts IPv4, IPv6, or both.',
+                spec: 'All 7+ listed brokers',
+                icon: (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.7" />
+                    <path d="m16 16 4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                  </svg>
+                ),
               },
               {
                 num: '02',
                 title: 'Get your dedicated IP',
                 body: 'IPv4 works everywhere (₹350/mo + GST); IPv6 starts at ₹150/mo + GST.',
+                spec: 'IPv4 ₹350 · IPv6 ₹150',
+                icon: (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3.5" y="5" width="17" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.7" />
+                    <path d="M8 10h8M8 14h5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                  </svg>
+                ),
               },
               {
                 num: '03',
                 title: 'Whitelist once in API settings',
                 body: 'Paste the IP in your broker portal. Extra brokers are ₹50/mo; switch once a day per IP (₹50/mo, prorated).',
+                spec: '₹50/mo extra or switch',
+                icon: (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3 4.5 6.3v5.4c0 4.8 3.2 8.2 7.5 9.8 4.3-1.6 7.5-5 7.5-9.8V6.3L12 3Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                    <path d="m8.8 12.1 2.2 2.2 4.5-4.6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                ),
               },
             ].map((step) => (
               <TiltCard key={step.num} maxTilt={3} className="h-full">
-                <div className="fx-card flex h-full flex-col justify-between p-6">
+                <div className="fx-card group relative flex h-full flex-col justify-between overflow-hidden p-5 transition-[border-color,box-shadow] duration-200 hover:border-emerald-500/70 hover:shadow-md dark:hover:border-emerald-400/65 sm:p-6">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-500/70 via-teal-400/40 to-transparent opacity-60 transition-opacity duration-200 group-hover:opacity-100"
+                  />
                   <div>
-                    <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 num">{step.num}</span>
-                    <h2 className="h4 mt-2.5 text-ink dark:text-slate-100">{step.title}</h2>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 num">{step.num}</span>
+                      <span className="grid h-8 w-8 place-items-center rounded-lg border border-emerald-200/80 bg-emerald-50/70 text-emerald-700 transition-colors duration-150 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+                        {step.icon}
+                      </span>
+                    </div>
+                    <h2 className="h4 mt-3 text-ink dark:text-slate-100">{step.title}</h2>
                     <p className="body-sm mt-2">{step.body}</p>
+                  </div>
+                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-[11px] font-medium text-slate-500 dark:border-white/10 dark:text-slate-400">
+                    <span>{step.spec}</span>
+                    <span className="text-emerald-700 dark:text-emerald-400">Step {step.num}</span>
                   </div>
                 </div>
               </TiltCard>
@@ -215,77 +241,82 @@ export function BrokersPage() {
                     </span>
                   </div>
 
-                  <div key={activeRoute.id} className="mt-5 fade-in">
-                    <svg viewBox="0 0 380 120" className="h-auto w-full" fill="none" aria-hidden="true">
-                      <rect x="4" y="24" width="96" height="72" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(226,232,240,0.2)" />
-                      <text x="52" y="53" textAnchor="middle" fill="#FFFFFF" fontSize="11.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
-                        Your App
-                      </text>
-                      <text x="52" y="72" textAnchor="middle" fill="#94A3B8" fontSize="10" fontFamily="DM Sans, sans-serif">
-                        Wi-Fi / 5G
-                      </text>
+                  <div key={activeRoute.id} className="mt-4 space-y-3.5 fade-in">
+                    <div className="overflow-hidden rounded-xl border border-white/10 bg-[#050810] px-3.5 py-3">
+                      <svg viewBox="0 0 500 84" className="h-auto w-full" fill="none" aria-hidden="true">
+                        {/* Local socket origin */}
+                        <circle cx="34" cy="42" r="20" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" strokeWidth="1.5" />
+                        <text x="34" y="40" textAnchor="middle" fill="#BAE6FD" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+                          WI-FI
+                        </text>
+                        <text x="34" y="51" textAnchor="middle" fill="#94A3B8" fontSize="7.5" fontFamily="JetBrains Mono, monospace">
+                          5G/ISP
+                        </text>
 
-                      <path
-                        d="M102 60h34"
-                        stroke={activeRoute.allowed ? '#34D399' : '#FB7185'}
-                        strokeWidth="2"
-                        className={activeRoute.allowed ? 'packet-flow' : undefined}
-                        strokeDasharray={activeRoute.allowed ? undefined : '4 4'}
-                      />
+                        {/* Connector 1 */}
+                        <line x1="54" y1="42" x2="152" y2="42" stroke={activeRoute.allowed ? '#10B981' : '#FB7185'} strokeWidth="2" strokeDasharray="4 4" />
+                        <circle cy="42" r="3.5" fill={activeRoute.allowed ? '#34D399' : '#FB7185'}>
+                          <animate attributeName="cx" values="58;148" dur="1.4s" repeatCount="indefinite" />
+                        </circle>
 
-                      <rect
-                        x="138"
-                        y="16"
-                        width="120"
-                        height="88"
-                        rx="11"
-                        fill={activeRoute.allowed ? 'rgba(16,185,129,0.14)' : 'rgba(244,63,94,0.14)'}
-                        stroke={activeRoute.allowed ? 'rgba(52,211,153,0.5)' : 'rgba(251,113,133,0.5)'}
-                      />
-                      <text
-                        x="198"
-                        y="40"
-                        textAnchor="middle"
-                        fill={activeRoute.allowed ? '#6EE7B7' : '#FDA4AF'}
-                        fontSize="10"
-                        fontWeight="700"
-                        fontFamily="JetBrains Mono, monospace"
-                      >
-                        {activeRoute.allowed ? 'SEEN BY BROKER' : 'UNREGISTERED'}
-                      </text>
-                      <text x="198" y="64" textAnchor="middle" fill="#FFFFFF" fontSize="11.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
-                        {activeRoute.ip}
-                      </text>
-                      <text x="198" y="84" textAnchor="middle" fill="#CBD5E1" fontSize="10" fontFamily="DM Sans, sans-serif">
-                        {activeRoute.allowed ? 'Dedicated to you' : 'Changes on reconnect'}
-                      </text>
+                        {/* Center seen-by-broker address shield */}
+                        <rect
+                          x="152"
+                          y="14"
+                          width="174"
+                          height="56"
+                          rx="12"
+                          fill={activeRoute.allowed ? 'rgba(16,185,129,0.18)' : 'rgba(244,63,94,0.16)'}
+                          stroke={activeRoute.allowed ? '#34D399' : '#FB7185'}
+                          strokeWidth="1.6"
+                        />
+                        <text
+                          x="239"
+                          y="34"
+                          textAnchor="middle"
+                          fill={activeRoute.allowed ? '#6EE7B7' : '#FDA4AF'}
+                          fontSize="9"
+                          fontWeight="700"
+                          fontFamily="JetBrains Mono, monospace"
+                        >
+                          {activeRoute.allowed ? 'SEEN BY BROKER' : 'UNREGISTERED IP'}
+                        </text>
+                        <text x="239" y="54" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+                          {activeRoute.ip}
+                        </text>
 
-                      <path
-                        d="M260 60h26"
-                        stroke={activeRoute.allowed ? '#34D399' : '#FB7185'}
-                        strokeWidth="2"
-                        className={activeRoute.allowed ? 'packet-flow' : undefined}
-                        strokeDasharray={activeRoute.allowed ? undefined : '4 4'}
-                      />
+                        {/* Connector 2 */}
+                        <line x1="326" y1="42" x2="394" y2="42" stroke={activeRoute.allowed ? '#34D399' : '#FB7185'} strokeWidth="2" strokeDasharray={activeRoute.allowed ? 'none' : '3 4'} />
+                        {activeRoute.allowed ? (
+                          <circle cy="42" r="3.5" fill="#A3E635">
+                            <animate attributeName="cx" values="330;390" dur="1.4s" repeatCount="indefinite" />
+                          </circle>
+                        ) : (
+                          <path d="M354 36l12 12M366 36l-12 12" stroke="#FB7185" strokeWidth="2.2" strokeLinecap="round" />
+                        )}
 
-                      <rect x="288" y="24" width="88" height="72" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(226,232,240,0.22)" />
-                      <text x="332" y="53" textAnchor="middle" fill="#FFFFFF" fontSize="11.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
-                        Broker
-                      </text>
-                      <text
-                        x="332"
-                        y="73"
-                        textAnchor="middle"
-                        fill={activeRoute.allowed ? '#34D399' : '#FDA4AF'}
-                        fontSize="10.5"
-                        fontWeight="700"
-                        fontFamily="DM Sans, sans-serif"
-                      >
-                        {activeRoute.allowed ? 'Accepted ✓' : 'Blocked ✕'}
-                      </text>
-                    </svg>
+                        {/* Broker Firewall Outcome */}
+                        <path
+                          d="M442 14 L486 24 V44 C486 58 466 68 442 74 C418 68 398 58 398 44 V24 Z"
+                          fill={activeRoute.allowed ? 'rgba(16,185,129,0.2)' : 'rgba(244,63,94,0.2)'}
+                          stroke={activeRoute.allowed ? '#84CC16' : '#FB7185'}
+                          strokeWidth="1.6"
+                        />
+                        <text
+                          x="442"
+                          y="45"
+                          textAnchor="middle"
+                          fill={activeRoute.allowed ? '#D9F99D' : '#FECDD3'}
+                          fontSize="9.5"
+                          fontWeight="700"
+                          fontFamily="JetBrains Mono, monospace"
+                        >
+                          {activeRoute.allowed ? 'PASS ✓' : 'BLOCK ✕'}
+                        </text>
+                      </svg>
+                    </div>
 
-                    <p className="mt-3.5 text-sm leading-relaxed text-slate-300">{activeRoute.detail}</p>
+                    <p className="text-sm leading-relaxed text-slate-300">{activeRoute.detail}</p>
                   </div>
                 </div>
               </TiltCard>
@@ -295,6 +326,14 @@ export function BrokersPage() {
       </section>
 
       <BrokerCheck />
+
+      <section className="bg-fintech-indigo border-b border-slate-200/80 py-10 dark:border-white/10 sm:py-12">
+        <div className="shell">
+          <Reveal>
+            <BrokerVerifyDiagram />
+          </Reveal>
+        </div>
+      </section>
 
       <section className="bg-fintech-warm border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
         <div className="shell">
@@ -349,9 +388,9 @@ export function BrokersPage() {
                             className={cn(
                               'group flex h-full flex-col justify-between rounded-2xl border p-6 text-left transition-[background-color,border-color,color,opacity,box-shadow,transform] duration-150 ease-out',
                               isHovered
-                                ? 'z-10 -translate-y-1 border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
+                                ? 'z-10 -translate-y-1 border-emerald-500/70 bg-white text-ink shadow-[0_18px_38px_-16px_rgba(16,185,129,0.22)] dark:border-emerald-400/60 dark:bg-[#1B223C] dark:text-white dark:shadow-[0_18px_40px_-14px_rgba(16,185,129,0.22)]'
                                 : hasHover
-                                  ? 'border-slate-200/70 bg-white/75 opacity-60 dark:border-white/10 dark:bg-[#171A2E]/65'
+                                  ? 'border-slate-200/70 bg-white/80 opacity-65 dark:border-white/10 dark:bg-[#171A2E]/65'
                                   : 'border-slate-200/80 bg-white shadow-xs dark:border-white/10 dark:bg-[#171A2E]',
                             )}
                           >
@@ -366,12 +405,7 @@ export function BrokersPage() {
                                       isHovered && 'shadow-md',
                                     )}
                                   />
-                                  <span
-                                    className={cn(
-                                      'truncate font-display text-[16px] font-semibold transition-colors duration-150',
-                                      isHovered ? 'text-white' : 'text-ink dark:text-slate-100',
-                                    )}
-                                  >
+                                  <span className="truncate font-display text-[16px] font-semibold text-ink dark:text-slate-100">
                                     {broker.name}
                                   </span>
                                 </div>
@@ -381,46 +415,30 @@ export function BrokersPage() {
                                       <Badge
                                         key={p}
                                         tone={p === 'ipv6' ? 'mint' : 'neutral'}
-                                        className={cn(
-                                          isHovered && 'border-emerald-400/35 bg-emerald-500/20 text-emerald-200',
-                                        )}
                                       >
                                         {p === 'ipv4' ? 'IPv4' : 'IPv6'}
                                       </Badge>
                                     ))
                                   ) : (
-                                    <Badge
-                                      tone="neutral"
-                                      className={cn(isHovered && 'border-white/20 bg-white/10 text-slate-200')}
-                                    >
+                                    <Badge tone="neutral">
                                       Check broker
                                     </Badge>
                                   )}
                                 </span>
                               </div>
 
-                              <p
-                                className={cn(
-                                  'mt-4 text-[13.5px] leading-relaxed transition-colors duration-300',
-                                  isHovered ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300',
-                                )}
-                              >
+                              <p className="mt-4 text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-300">
                                 {broker.protocols?.includes('ipv6')
                                   ? 'Supports dedicated IPv4 and IPv6 static IPs for API order whitelisting.'
                                   : 'Dedicated IPv4 static IP with step-by-step API whitelist setup guide.'}
                               </p>
                             </div>
 
-                            <div
-                              className={cn(
-                                'mt-5 flex items-center justify-between border-t pt-3.5 text-xs transition-colors duration-300',
-                                isHovered ? 'border-white/10' : 'border-slate-100 dark:border-white/10',
-                              )}
-                            >
+                            <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs dark:border-white/10">
                               <span
                                 className={cn(
-                                  'font-medium transition-colors duration-300',
-                                  isHovered ? 'text-emerald-300' : 'text-slate-500 dark:text-slate-400',
+                                  'font-medium transition-colors duration-150',
+                                  isHovered ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-400',
                                 )}
                               >
                                 View {broker.name} setup guide
@@ -428,8 +446,8 @@ export function BrokersPage() {
                               <span
                                 aria-hidden="true"
                                 className={cn(
-                                  'font-mono font-semibold transition-all duration-300 ease-smooth',
-                                  isHovered ? 'translate-x-1 text-emerald-400' : 'text-slate-400 dark:text-slate-500',
+                                  'font-mono font-semibold transition-transform duration-150 ease-smooth',
+                                  isHovered ? 'translate-x-1 text-emerald-700 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500',
                                 )}
                               >
                                 →
@@ -456,7 +474,7 @@ export function BrokersPage() {
                       className={cn(
                         'group flex h-full flex-col justify-between rounded-2xl border p-6 text-left transition-[background-color,border-color,color,opacity,box-shadow,transform] duration-150 ease-out',
                         isHovered
-                          ? '-translate-y-1 border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
+                          ? '-translate-y-1 border-emerald-500/70 bg-white text-ink shadow-[0_18px_38px_-16px_rgba(16,185,129,0.22)] dark:border-emerald-400/60 dark:bg-[#1B223C] dark:text-white dark:shadow-[0_18px_40px_-14px_rgba(16,185,129,0.22)]'
                           : 'border-slate-200/80 bg-white shadow-xs dark:border-white/10 dark:bg-[#171A2E]',
                       )}
                     >
@@ -464,7 +482,7 @@ export function BrokersPage() {
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex min-w-0 items-center gap-3">
                             <BrokerLogo id={broker.id} size="md" />
-                            <span className={cn('truncate font-display text-[16px] font-semibold', isHovered ? 'text-white' : 'text-ink dark:text-slate-100')}>
+                            <span className="truncate font-display text-[16px] font-semibold text-ink dark:text-slate-100">
                               {broker.name}
                             </span>
                           </div>
@@ -473,22 +491,21 @@ export function BrokersPage() {
                               <Badge
                                 key={p}
                                 tone={p === 'ipv6' ? 'mint' : 'neutral'}
-                                className={cn(isHovered && 'border-emerald-400/35 bg-emerald-500/20 text-emerald-200')}
                               >
                                 {p === 'ipv4' ? 'IPv4' : 'IPv6'}
                               </Badge>
                             ))}
                           </span>
                         </div>
-                        <p className={cn('mt-4 text-[13.5px] leading-relaxed', isHovered ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300')}>
+                        <p className="mt-4 text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-300">
                           Supports dedicated IPv4 and IPv6 static IPs for API order whitelisting.
                         </p>
                       </div>
-                      <div className={cn('mt-5 flex items-center justify-between border-t pt-3.5 text-xs', isHovered ? 'border-white/10' : 'border-slate-100 dark:border-white/10')}>
-                        <span className={cn('font-medium', isHovered ? 'text-emerald-300' : 'text-slate-500 dark:text-slate-400')}>
+                      <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs dark:border-white/10">
+                        <span className={cn('font-medium', isHovered ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-400')}>
                           View {broker.name} setup guide
                         </span>
-                        <span aria-hidden="true" className={cn('font-mono font-semibold', isHovered ? 'text-emerald-400' : 'text-slate-400 dark:text-slate-500')}>
+                        <span aria-hidden="true" className={cn('font-mono font-semibold', isHovered ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500')}>
                           →
                         </span>
                       </div>

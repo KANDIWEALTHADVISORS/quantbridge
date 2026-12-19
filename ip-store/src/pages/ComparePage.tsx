@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { ButtonLink } from '@/components/ui/Button';
 import { FlipCard3D, TiltCard } from '@/components/ui/Card3D';
 import { Reveal } from '@/components/ui/Reveal';
-import { RoutingDiagram } from '@/components/ui/RoutingDiagram';
+import { CompareArchitectureVisual } from '@/components/ui/ContextDiagrams';
 import { ScrollableRail } from '@/components/ui/ScrollableRail';
 import { SlidingTabs } from '@/components/ui/SlidingTabs';
 
@@ -69,7 +69,7 @@ export function ComparePage() {
 
       <section className="bg-fintech-mint border-b border-slate-200 py-8 dark:border-white/10 sm:py-10">
         <Reveal className="shell">
-          <RoutingDiagram variant="light" />
+          <CompareArchitectureVisual />
         </Reveal>
       </section>
 

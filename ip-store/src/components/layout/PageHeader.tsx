@@ -15,10 +15,12 @@ interface PageHeaderProps {
  * copy and optional right-hand summary panel.
  */
 export function PageHeader({ eyebrow, title, intro, aside, compact = false, className }: PageHeaderProps) {
+  const isLongTitle = title.length > 48;
+
   return (
     <section
       className={cn(
-        'bg-fintech-hero bg-fintech-grid-light relative overflow-hidden border-b border-slate-200/80 dark:border-white/10',
+        'bg-fintech-hero bg-fintech-grid-light relative overflow-hidden border-b border-slate-200/45 dark:border-white/[0.06]',
         className,
       )}
     >
@@ -34,20 +36,27 @@ export function PageHeader({ eyebrow, title, intro, aside, compact = false, clas
       <div
         className={cn(
           'shell relative',
-          compact ? 'pb-7 pt-6 sm:pb-8 sm:pt-8' : 'pb-12 pt-10 sm:pb-16 sm:pt-14 lg:pt-16',
+          compact ? 'pb-6 pt-5 sm:pb-7 sm:pt-7' : 'pb-10 pt-8 sm:pb-12 sm:pt-11 lg:pt-12',
         )}
       >
         <div
           className={cn(
             'grid grid-cols-1 lg:items-start',
-            compact ? 'gap-6 lg:gap-8' : 'gap-10',
+            compact ? 'gap-5 lg:gap-7' : 'gap-8 lg:gap-9',
             aside ? 'lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]' : '',
           )}
         >
           <div className="min-w-0 animate-rise-in">
             {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-            <h1 className={cn('h1 mt-2.5 max-w-[22ch]', compact && 'text-[clamp(1.75rem,1.25rem+2.1vw,2.75rem)]')}>{title}</h1>
-            <div className={cn('body-lg max-w-3xl', compact ? 'mt-3 text-[15.5px]' : 'mt-5')}>{intro}</div>
+            <h1
+              className={cn(
+                'h1 mt-2 max-w-[24ch]',
+                (compact || isLongTitle) && 'text-[clamp(1.65rem,1.2rem+1.85vw,2.65rem)] leading-[1.12]',
+              )}
+            >
+              {title}
+            </h1>
+            <div className={cn('body-lg max-w-3xl', compact ? 'mt-2.5 text-[15.5px]' : 'mt-4')}>{intro}</div>
           </div>
           {aside ? (
             <div

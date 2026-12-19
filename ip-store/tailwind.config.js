@@ -86,6 +86,9 @@ export default {
         'fade-in': 'fade-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both',
         'slide-panel': 'slide-panel 0.24s cubic-bezier(0.16, 1, 0.3, 1) both',
       },
+      opacity: {
+        12: '0.12',
+      },
     },
   },
   plugins: [],

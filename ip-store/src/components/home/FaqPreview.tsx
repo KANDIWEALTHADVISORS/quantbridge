@@ -1,12 +1,22 @@
+import { useMemo, useState } from 'react';
 import { faqs, helpSection } from '@/config/siteConfig';
 import { Accordion } from '@/components/ui/Accordion';
 import { useHelpBot } from '@/components/ui/HelpBot';
 import { Reveal } from '@/components/ui/Reveal';
+import { SlidingTabs } from '@/components/ui/SlidingTabs';
 import { SmartLink } from '@/components/ui/SmartLink';
 
-/** Section 11: the eight homepage questions, then Help Bot & "See all questions →". */
+type HomeFaqFilter = 'all' | (typeof faqs)[number]['category'];
+
+/** Section 11: the eight homepage questions with quick topic filter, Help Bot & "See all questions →". */
 export function FaqPreview() {
   const helpBot = useHelpBot();
+  const [topic, setTopic] = useState<HomeFaqFilter>('all');
+
+  const homepageFaqs = useMemo(() => {
+    const base = faqs.filter((faq) => faq.onHomepage);
+    return topic === 'all' ? base : base.filter((faq) => faq.category === topic);
+  }, [topic]);
 
   return (
     <section id="help" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-16 dark:border-white/10 sm:py-24">
@@ -29,14 +39,25 @@ export function FaqPreview() {
             </div>
           </Reveal>
 
-          <Reveal delay={100} className="min-w-0">
+          <Reveal delay={100} className="min-w-0 space-y-4">
+            <SlidingTabs<HomeFaqFilter>
+              ariaLabel="Filter homepage questions by topic"
+              value={topic}
+              onChange={setTopic}
+              options={[
+                { id: 'all', label: 'All questions' },
+                { id: 'Getting started', label: 'Getting started' },
+                { id: 'Safety and speed', label: 'Safety & speed' },
+                { id: 'Changing things later', label: 'Changing later' },
+                { id: 'Paying and renewing', label: 'Paying & renewing' },
+              ]}
+            />
             <Accordion
-              className="border-slate-300/80 dark:border-white/10"
-              items={faqs
-                .filter((faq) => faq.onHomepage)
-                .map((faq) => ({
-                  id: faq.id,
-                  question: faq.question,
+              key={topic}
+              className="border-slate-300/80 dark:border-white/10 fade-in"
+              items={homepageFaqs.map((faq) => ({
+                id: faq.id,
+                question: faq.question,
                 content: (
                   <div className="space-y-2">
                     {faq.answer.map((paragraph) => (

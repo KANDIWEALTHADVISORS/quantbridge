@@ -7,6 +7,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import { TiltCard } from '@/components/ui/Card3D';
 import { useHelpBot } from '@/components/ui/HelpBot';
 import { Reveal } from '@/components/ui/Reveal';
+import { SlidingTabs } from '@/components/ui/SlidingTabs';
 import { cn } from '@/lib/cn';
 
 type TopicId =
@@ -155,10 +156,10 @@ export function HelpPage() {
                     aria-pressed={selected}
                     onClick={() => handleSelectTopic(selected ? 'all' : topic.id)}
                     className={cn(
-                      'group fx-card flex h-full w-full flex-col justify-between p-6 text-left transition-colors duration-150 ease-out',
+                      'group fx-card flex h-full w-full flex-col justify-between p-6 text-left transition-[border-color,background-color,box-shadow] duration-150 ease-out',
                       selected
-                        ? 'border-emerald-600 bg-white ring-2 ring-emerald-500 dark:border-emerald-400 dark:bg-[#171A2E] dark:ring-emerald-400/70'
-                        : 'hover:border-slate-300 dark:hover:border-white/25',
+                        ? 'border-emerald-600 bg-white ring-2 ring-emerald-500 dark:border-emerald-400 dark:bg-[#192038] dark:ring-emerald-400/70'
+                        : 'hover:border-emerald-500/70 hover:bg-emerald-50/50 hover:shadow-md dark:hover:border-emerald-400/65 dark:hover:bg-[#1C233D]',
                     )}
                   >
                   <div>
@@ -168,21 +169,23 @@ export function HelpPage() {
                           'grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition-colors duration-200 ease-smooth',
                           selected
                             ? 'border-emerald-600 bg-emerald-600 text-white dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950'
-                            : topic.iconBg,
+                            : cn(topic.iconBg, 'group-hover:border-emerald-500 group-hover:bg-emerald-600 group-hover:text-white dark:group-hover:border-emerald-400 dark:group-hover:bg-emerald-500 dark:group-hover:text-slate-950'),
                         )}
                       >
                         {topic.icon}
                       </span>
                       <span
                         className={cn(
-                          'font-mono text-[11px] font-semibold uppercase tracking-[0.06em]',
-                          selected ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500',
+                          'font-mono text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors',
+                          selected
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : 'text-slate-400 group-hover:text-emerald-700 dark:text-slate-500 dark:group-hover:text-emerald-300',
                         )}
                       >
                         {selected ? 'Active' : 'Topic'}
                       </span>
                     </div>
-                    <p className="mt-4 font-display text-[15.5px] font-semibold leading-snug text-ink dark:text-slate-100">
+                    <p className="mt-4 font-display text-[15.5px] font-semibold leading-snug text-ink transition-colors group-hover:text-emerald-950 dark:text-slate-100 dark:group-hover:text-white">
                       {topic.title}
                     </p>
                     <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-300">
@@ -261,8 +264,21 @@ export function HelpPage() {
 
       <section id="faq-list" className="bg-fintech-indigo scroll-mt-[84px] py-14 sm:py-16">
         <div className="shell grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:gap-10">
-          <div key={`${activeTopic}-${searchQuery}-${selectedFaqId ?? ''}`} className="pop-in min-w-0">
-            {filteredFaqs.length > 0 ? (
+          <div className="min-w-0 space-y-4">
+            <SlidingTabs<TopicId>
+              ariaLabel="Filter FAQ list by topic"
+              value={activeTopic}
+              onChange={handleSelectTopic}
+              options={[
+                { id: 'all', label: `All (${faqs.length})` },
+                { id: 'Getting started', label: 'Getting started' },
+                { id: 'Safety and speed', label: 'Safety & speed' },
+                { id: 'Changing things later', label: 'Changing later' },
+                { id: 'Paying and renewing', label: 'Paying & renewing' },
+              ]}
+            />
+            <div key={`${activeTopic}-${searchQuery}-${selectedFaqId ?? ''}`} className="pop-in min-w-0">
+              {filteredFaqs.length > 0 ? (
               <div className="doc-sheet px-5 py-1 sm:px-7">
                 <Accordion
                   defaultOpenId={selectedFaqId ?? filteredFaqs[0]?.id ?? null}
@@ -300,6 +316,7 @@ export function HelpPage() {
                 </button>
               </div>
             )}
+            </div>
           </div>
 
           <TiltCard maxTilt={3.2} float className="lg:sticky lg:top-24">

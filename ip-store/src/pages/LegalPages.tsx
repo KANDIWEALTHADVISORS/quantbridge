@@ -1344,7 +1344,7 @@ const privacyBlocks = [
   {
     id: 'privacy-4',
     title: '4. Retention & account closure (Clause 14.11)',
-    body: 'Customer-initiated account closure is handled through customer support after settling active Lease Orders, outstanding dues, and Wallet/credit balances. Statutory billing and security logs are retained as required by Indian law.',
+    body: 'Customer-initiated account closure is handled through customer support after settling active Lease Orders, outstanding dues, and any applicable credit balances. Statutory billing and security logs are retained as required by Indian law.',
   },
 ];
 

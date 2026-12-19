@@ -3,10 +3,37 @@ import { TiltCard } from '@/components/ui/Card3D';
 import { cn } from '@/lib/cn';
 
 /**
- * Architectural 3-node routing diagram showing how orders flow from a trader's
- * code or algo tool through their dedicated static IP to the broker's API.
- * Supports light, tinted, and deep obsidian-emerald dark console variants.
+ * Asymmetric live packet-trace & header inspection card showing how orders
+ * travel from any dynamic connection through QuantBridge's dedicated static IP
+ * to the broker's allowlist without repeating a 3-box horizontal row.
  */
+const LOCAL_SOURCES = [
+  {
+    id: 'wifi',
+    label: 'Home Wi-Fi',
+    localIp: '49.36.88.14 (dynamic)',
+    tunnelStatus: 'Encrypted CONNECT tunnel',
+    brokerSaw: '103.x.x.x (Whitelisted)',
+    note: 'Router reboots change your ISP address, while your broker sees only your fixed QuantBridge exit.',
+  },
+  {
+    id: '5g',
+    label: 'Mobile 5G Hotspot',
+    localIp: '106.78.19.204 (dynamic)',
+    tunnelStatus: 'Encrypted CONNECT tunnel',
+    brokerSaw: '103.x.x.x (Whitelisted)',
+    note: 'Switch seamlessly to your phone hotspot during a power cut without updating broker settings.',
+  },
+  {
+    id: 'vps',
+    label: 'Cloud VPS',
+    localIp: '13.234.x.x',
+    tunnelStatus: 'Encrypted CONNECT tunnel',
+    brokerSaw: '103.x.x.x (Whitelisted)',
+    note: 'Run multiple scripts across machines and unify their outbound order source behind one registered IP.',
+  },
+] as const;
+
 export function RoutingDiagram({
   className,
   variant = 'light',
@@ -14,14 +41,15 @@ export function RoutingDiagram({
   className?: string;
   variant?: 'light' | 'tinted' | 'dark';
 }) {
-  const [activeNode, setActiveNode] = useState<0 | 1 | 2>(1);
+  const [sourceIndex, setSourceIndex] = useState(0);
   const isDark = variant === 'dark';
+  const source = LOCAL_SOURCES[sourceIndex];
 
   return (
-    <TiltCard maxTilt={3} tone={isDark ? 'dark' : 'light'} className={className}>
+    <TiltCard maxTilt={2.5} tone={isDark ? 'dark' : 'light'} className={className}>
       <div
         className={cn(
-          'relative w-full min-w-0 overflow-hidden rounded-2xl p-4 sm:p-7',
+          'relative w-full min-w-0 overflow-hidden rounded-2xl p-5 sm:p-6',
           isDark
             ? 'surface-dark bg-fintech-grid-dark text-white'
             : 'fx-card bg-white dark:bg-[#171A2E]',
@@ -31,234 +59,163 @@ export function RoutingDiagram({
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/55 to-transparent"
         />
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span
+
+        {/* Header + interactive local source switcher */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <span
+              className={cn(
+                'eyebrow',
+                isDark ? 'text-emerald-400' : 'text-emerald-700 dark:text-emerald-400',
+              )}
+            >
+              How orders reach your broker
+            </span>
+            <p
+              className={cn(
+                'mt-1 text-sm',
+                isDark ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300',
+              )}
+            >
+              Test switching where your code runs — the exit IP your broker sees never moves.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Test local internet connection source"
             className={cn(
-              'eyebrow',
-              isDark ? 'text-emerald-400' : 'text-slate-600 dark:text-emerald-400',
-            )}
-          >
-            How orders reach your broker
-          </span>
-          <span
-            className={cn(
-              'inline-flex items-center rounded-full px-3 py-1 font-mono text-xs font-semibold',
+              'inline-flex flex-wrap items-center gap-1 rounded-xl border p-1',
               isDark
-                ? 'border border-emerald-400/25 bg-emerald-500/10 text-emerald-300'
-                : 'border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-500/10 dark:text-emerald-300',
+                ? 'border-white/12 bg-white/[0.04]'
+                : 'border-slate-200 bg-slate-50 dark:border-white/12 dark:bg-white/[0.04]',
             )}
           >
-            One fixed source IP · Dedicated exit
-          </span>
+            {LOCAL_SOURCES.map((item, idx) => {
+              const active = sourceIndex === idx;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSourceIndex(idx)}
+                  onMouseEnter={() => setSourceIndex(idx)}
+                  className={cn(
+                    'rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors duration-150',
+                    active
+                      ? isDark
+                        ? 'bg-emerald-500 text-slate-950'
+                        : 'bg-ink text-white dark:bg-emerald-500 dark:text-slate-950'
+                      : isDark
+                        ? 'text-slate-300 hover:text-white'
+                        : 'text-slate-600 hover:text-ink dark:text-slate-300 dark:hover:text-white',
+                  )}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Horizontal / responsive 3-node routing flow */}
-        <div className="mt-6 grid grid-cols-1 items-stretch gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.2fr)_auto_minmax(0,1fr)]">
-          {/* Node 1: Trader setup */}
-          <button
-            type="button"
-            onMouseEnter={() => setActiveNode(0)}
-            onClick={() => setActiveNode(0)}
-            aria-pressed={activeNode === 0}
-            className={cn(
-              'flex min-w-0 flex-col justify-between rounded-2xl border p-5 text-left transition-[background-color,border-color,box-shadow] duration-120 ease-out',
-              isDark
-                ? activeNode === 0
-                  ? 'border-emerald-400/60 bg-white/[0.08] ring-1 ring-emerald-400/25'
-                  : 'border-white/12 bg-white/[0.035] hover:border-white/25 hover:bg-white/[0.06]'
-                : activeNode === 0
-                  ? 'border-emerald-500/70 bg-white shadow-[0_12px_28px_-12px_rgba(5,150,105,0.22)] ring-1 ring-emerald-500/20 dark:border-emerald-400/60 dark:bg-white/[0.07] dark:ring-emerald-400/25'
-                  : 'border-slate-200/90 bg-white shadow-xs hover:border-slate-300 dark:border-white/12 dark:bg-white/[0.035] dark:hover:border-white/25',
-            )}
-          >
-            <div className="flex items-center gap-3">
-              <span
-                className={cn(
-                  'grid h-9 w-9 shrink-0 place-items-center rounded-xl border transition-colors duration-200',
-                  isDark
-                    ? activeNode === 0
-                      ? 'border-emerald-400 bg-emerald-500/20 text-emerald-300'
-                      : 'border-white/15 bg-white/[0.06] text-slate-200'
-                    : activeNode === 0
-                      ? 'border-emerald-500 bg-emerald-600 text-white dark:border-emerald-400 dark:bg-emerald-500/20 dark:text-emerald-300'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200',
-                )}
-              >
-                <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <rect x="2" y="3" width="12" height="8.5" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
-                  <path d="M5.5 14h5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-                </svg>
-              </span>
-              <div className="min-w-0">
-                <p className={cn('font-display text-[15px] font-semibold', isDark ? 'text-white' : 'text-ink dark:text-white')}>
-                  Your trading setup
-                </p>
-                <p className={cn('text-[13px]', isDark ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400')}>
-                  Python script or algo tool
-                </p>
-              </div>
-            </div>
-            <p
-              className={cn(
-                'mt-3.5 truncate border-t pt-3 font-mono text-xs',
-                isDark ? 'border-white/10 text-slate-300' : 'border-slate-100 text-slate-600 dark:border-white/10 dark:text-slate-300',
-              )}
-            >
-              Home Wi-Fi · Laptop · VPS
-            </p>
-          </button>
-
-          {/* Connector 1 */}
-          <div className="flex flex-col items-center justify-center gap-1.5 text-center" aria-hidden="true">
-            <span className={cn('font-mono text-xs font-medium', isDark ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300')}>
-              HTTP / HTTPS Proxy
-            </span>
-            <svg
-              width="58"
-              height="16"
-              viewBox="0 0 58 16"
-              fill="none"
-              className={cn('hidden md:block', isDark ? 'text-emerald-400' : 'text-emerald-600')}
-            >
-              <path d="M2 8h48" stroke={isDark ? 'rgba(148,163,184,0.35)' : '#CBD5E1'} strokeWidth="1.6" strokeLinecap="round" />
-              <path d="M2 8h48" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
-              <circle cx="4" cy="8" r="2.8" fill="#10B981" className="packet-pulse-x" />
-              <circle cx="4" cy="8" r="2.2" fill="#6EE7B7" className="packet-pulse-x packet-pulse-delay" />
-              <path d="m47.5 4.5 4.5 3.5-4.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <svg
-              width="16"
-              height="26"
-              viewBox="0 0 16 26"
-              fill="none"
-              className={cn('md:hidden', isDark ? 'text-emerald-400' : 'text-emerald-600')}
-            >
-              <path d="M8 2v19" stroke={isDark ? 'rgba(148,163,184,0.35)' : '#CBD5E1'} strokeWidth="1.6" strokeLinecap="round" />
-              <path d="M8 2v19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
-              <circle cx="8" cy="4" r="2.6" fill="#10B981" className="packet-pulse-y" />
-              <path d="m4.5 18.5 3.5 4.5 3.5-4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-
-          {/* Node 2: Dedicated QuantBridge gateway */}
-          <button
-            type="button"
-            onMouseEnter={() => setActiveNode(1)}
-            onClick={() => setActiveNode(1)}
-            aria-pressed={activeNode === 1}
-            className={cn(
-              'relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5 text-left text-white transition-[background-color,border-color,box-shadow] duration-120 ease-out',
-              isDark
-                ? 'border border-emerald-400/40 bg-[#05070D]/80'
-                : 'surface-dark',
-              activeNode === 1 && 'border-emerald-400/70 ring-1 ring-emerald-400/35',
-            )}
-          >
-            <div
+        {/* Asymmetric 2-column trace visualization + live header readout */}
+        <div className="mt-5 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
+          {/* Left: Vertical layered network trace rail */}
+          <div className="relative flex flex-col justify-between space-y-3 pl-5">
+            <span
               aria-hidden="true"
-              className="flow-beam pointer-events-none absolute -top-16 left-0 h-36 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
+              className="absolute bottom-5 left-[9px] top-5 w-px bg-gradient-to-b from-slate-400/50 via-emerald-400 to-emerald-400/70"
             />
-            <div className="relative flex items-center justify-between gap-2">
-              <span className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-emerald-400">
-                QuantBridge Gateway
-              </span>
-              <span className="rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
-                Dedicated
-              </span>
-            </div>
-            <p className="relative mt-2.5 break-anywhere font-mono text-xl font-semibold tracking-tight text-white num">
-              103.x.x.x
-            </p>
-            <p className="relative mt-2.5 border-t border-white/10 pt-2.5 text-[13px] text-slate-300">
-              Same IP on every request · Used only by you
-            </p>
-          </button>
 
-          {/* Connector 2 */}
-          <div className="flex flex-col items-center justify-center gap-1.5 text-center" aria-hidden="true">
-            <span className={cn('font-mono text-xs font-semibold', isDark ? 'text-emerald-300' : 'text-emerald-700 dark:text-emerald-300')}>
-              Whitelisted IP
-            </span>
-            <svg
-              width="58"
-              height="16"
-              viewBox="0 0 58 16"
-              fill="none"
-              className={cn('hidden md:block', isDark ? 'text-emerald-400' : 'text-emerald-600 dark:text-emerald-400')}
-            >
-              <path d="M2 8h48" stroke={isDark ? 'rgba(52,211,153,0.35)' : '#A7F3D0'} strokeWidth="1.6" strokeLinecap="round" />
-              <path d="M2 8h48" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
-              <circle cx="4" cy="8" r="2.8" fill="#10B981" className="packet-pulse-x" />
-              <circle cx="4" cy="8" r="2.2" fill="#6EE7B7" className="packet-pulse-x packet-pulse-delay" />
-              <path d="m47.5 4.5 4.5 3.5-4.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <svg
-              width="16"
-              height="26"
-              viewBox="0 0 16 26"
-              fill="none"
-              className={cn('md:hidden', isDark ? 'text-emerald-400' : 'text-emerald-600 dark:text-emerald-400')}
-            >
-              <path d="M8 2v19" stroke={isDark ? 'rgba(52,211,153,0.35)' : '#A7F3D0'} strokeWidth="1.6" strokeLinecap="round" />
-              <path d="M8 2v19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
-              <circle cx="8" cy="4" r="2.6" fill="#10B981" className="packet-pulse-y packet-pulse-delay" />
-              <path d="m4.5 18.5 3.5 4.5 3.5-4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-
-          {/* Node 3: Broker API */}
-          <button
-            type="button"
-            onMouseEnter={() => setActiveNode(2)}
-            onClick={() => setActiveNode(2)}
-            aria-pressed={activeNode === 2}
-            className={cn(
-              'flex min-w-0 flex-col justify-between rounded-2xl border p-5 text-left transition-[background-color,border-color,box-shadow] duration-120 ease-out',
-              isDark
-                ? activeNode === 2
-                  ? 'border-emerald-400/60 bg-white/[0.08] ring-1 ring-emerald-400/25'
-                  : 'border-white/12 bg-white/[0.035] hover:border-white/25 hover:bg-white/[0.06]'
-                : activeNode === 2
-                  ? 'border-emerald-500/70 bg-white shadow-[0_12px_28px_-12px_rgba(5,150,105,0.22)] ring-1 ring-emerald-500/20 dark:border-emerald-400/60 dark:bg-white/[0.07] dark:ring-emerald-400/25'
-                  : 'border-slate-200/90 bg-white shadow-xs hover:border-slate-300 dark:border-white/12 dark:bg-white/[0.035] dark:hover:border-white/25',
-            )}
-          >
-            <div className="flex items-center gap-3">
+            {/* Layer 1: Origin */}
+            <div className="relative flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
               <span
-                className={cn(
-                  'grid h-9 w-9 shrink-0 place-items-center rounded-xl border transition-colors duration-200',
-                  isDark
-                    ? activeNode === 2
-                      ? 'border-emerald-400 bg-emerald-500/20 text-emerald-300'
-                      : 'border-emerald-400/25 bg-emerald-500/10 text-emerald-300'
-                    : activeNode === 2
-                      ? 'border-emerald-500 bg-emerald-600 text-white dark:border-emerald-400 dark:bg-emerald-500/20 dark:text-emerald-300'
-                      : 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-500/10 dark:text-emerald-300',
-                )}
-              >
-                <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M8 2.2 13 4.5v3.4c0 3.2-2.1 5.4-5 6.1-2.9-.7-5-2.9-5-6.1V4.5l5-2.3Z" stroke="currentColor" strokeWidth="1.4" />
-                  <path d="m5.8 8.1 1.6 1.6 3-3.2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
+                aria-hidden="true"
+                className="absolute -left-[16px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full border-2 border-slate-400 bg-[#0B111E]"
+              />
               <div className="min-w-0">
-                <p className={cn('font-display text-[15px] font-semibold', isDark ? 'text-white' : 'text-ink dark:text-white')}>
-                  Broker order API
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-slate-400">
+                  Origin · {source.label}
                 </p>
-                <p className={cn('text-[13px]', isDark ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400')}>
-                  Zerodha, Upstox, Dhan &amp; more
+                <p className="mt-0.5 truncate font-mono text-xs font-medium text-slate-200">
+                  POST api.broker.in/orders
                 </p>
               </div>
+              <span className="shrink-0 rounded-md border border-white/10 bg-white/[0.05] px-2 py-0.5 font-mono text-[11px] text-slate-300 num">
+                {source.localIp}
+              </span>
             </div>
-            <p
-              className={cn(
-                'mt-3.5 truncate border-t pt-3 font-mono text-xs font-semibold',
-                isDark ? 'border-white/10 text-emerald-300' : 'border-slate-100 text-emerald-700 dark:border-white/10 dark:text-emerald-300',
-              )}
-            >
-              IP check passed ✓
+
+            {/* Layer 2: Dedicated QuantBridge Gateway */}
+            <div className="relative flex items-center justify-between gap-3 rounded-xl border border-emerald-400/45 bg-emerald-500/12 px-4 py-3">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[16px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]"
+              />
+              <div className="min-w-0">
+                <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-emerald-300">
+                  QuantBridge Mumbai Node
+                </p>
+                <p className="mt-0.5 truncate text-xs text-slate-200">
+                  {source.tunnelStatus} · Encrypted end-to-end
+                </p>
+              </div>
+              <span className="shrink-0 rounded-md border border-emerald-400/35 bg-emerald-500/20 px-2.5 py-0.5 font-mono text-xs font-semibold text-emerald-200 num">
+                103.x.x.x
+              </span>
+            </div>
+
+            {/* Layer 3: Broker API Allowlist */}
+            <div className="relative flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[16px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full border-2 border-emerald-400 bg-emerald-500"
+              />
+              <div className="min-w-0">
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-slate-400">
+                  Broker API Gateway
+                </p>
+                <p className="mt-0.5 text-xs font-medium text-white">
+                  Registered static IP matched
+                </p>
+              </div>
+              <span className="shrink-0 rounded-md bg-emerald-500/20 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300">
+                200 Accepted ✓
+              </span>
+            </div>
+          </div>
+
+          {/* Right: Live Request Inspection Card */}
+          <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#050811]/90 p-4 font-mono text-xs">
+            <div>
+              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
+                  What your broker verifies
+                </span>
+                <span className="text-[10.5px] text-slate-400">SEBI 5.I(d)</span>
+              </div>
+
+              <dl className="mt-3.5 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <dt className="text-slate-400">Your local IP</dt>
+                  <dd className="text-slate-300 num">{source.localIp}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <dt className="text-slate-400">Payload contents</dt>
+                  <dd className="text-slate-200">TLS Encrypted (unread)</dd>
+                </div>
+                <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-2.5">
+                  <dt className="text-emerald-300">Source IP seen</dt>
+                  <dd className="font-semibold text-white num">{source.brokerSaw}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <p className="mt-4 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-2.5 font-sans text-xs leading-relaxed text-slate-200">
+              {source.note}
             </p>
-          </button>
+          </div>
         </div>
       </div>
     </TiltCard>

@@ -75,8 +75,7 @@ export function StackedCardDeck({
       {/* Header controls with Fan-Out / Stack toggle */}
       <div className={cn('flex items-center justify-between gap-2', compact ? 'mb-2.5' : 'mb-3.5')}>
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/80 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="inline-flex items-center rounded-md border border-emerald-300/80 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300">
             {isFanned ? 'Fanned view' : '3D stack'}
           </span>
           <span className="hidden text-xs text-slate-500 dark:text-slate-400 sm:inline">
@@ -176,120 +175,150 @@ export function StackedCardDeck({
           })}
         </div>
       ) : (
-        /* 3D layered card deck with deepened Z-stacking */
-        <div
-          className={cn(
-            'perspective-1200 preserve-3d relative',
-            compact
-              ? 'min-h-[246px] min-[420px]:min-h-[224px] sm:min-h-[214px]'
-              : 'min-h-[336px] min-[420px]:min-h-[296px] sm:min-h-[276px]',
-          )}
-        >
-          {items.map((item, idx) => {
-            const offset = (idx - active + items.length) % items.length;
-            const isFront = offset === 0;
-            const isVisibleBackLayer = offset === 1 || offset === 2;
-            const styles = cardToneStyles[item.tone];
-
-            const depthTransform = compact
-              ? offset === 0
-                ? 'perspective(1100px) translate3d(0, 0px, 0px) rotateX(0deg) scale(1)'
-                : offset === 1
-                  ? 'perspective(1100px) translate3d(0, 12px, -48px) rotateX(-3deg) scale(0.96)'
-                  : offset === 2
-                    ? 'perspective(1100px) translate3d(0, 22px, -92px) rotateX(-5deg) scale(0.92)'
-                    : 'perspective(1100px) translate3d(0, 30px, -128px) rotateX(-7deg) scale(0.885)'
-              : offset === 0
-                ? 'perspective(1100px) translate3d(0, 0px, 0px) rotateX(0deg) scale(1)'
-                : offset === 1
-                  ? 'perspective(1100px) translate3d(0, 16px, -54px) rotateX(-3.5deg) scale(0.956)'
-                  : offset === 2
-                    ? 'perspective(1100px) translate3d(0, 30px, -104px) rotateX(-6deg) scale(0.914)'
-                    : 'perspective(1100px) translate3d(0, 42px, -142px) rotateX(-8deg) scale(0.878)';
-
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActive(isFront ? active + 1 : idx)}
-                aria-current={isFront ? 'true' : undefined}
-                aria-hidden={!isFront}
-                tabIndex={isFront ? 0 : -1}
-                style={{
-                  transform: depthTransform,
-                  zIndex: items.length - offset,
-                }}
-                className={cn(
-                  'backface-hidden preserve-3d absolute inset-x-0 top-0 flex w-full flex-col justify-between rounded-2xl border text-left transition-all duration-[640ms] ease-spring',
-                  compact ? 'min-h-[182px] p-4 sm:p-5' : 'min-h-[224px] p-5 sm:p-6',
-                  isFront
-                    ? cn(
-                        styles.bg,
-                        'pointer-events-auto opacity-100 shadow-[0_20px_44px_-14px_rgba(15,23,42,0.18)] ring-1 ring-ink/5 hover:border-emerald-400/70',
-                      )
-                    : isVisibleBackLayer
-                      ? cn(styles.backShell, 'pointer-events-none opacity-100 shadow-card')
-                      : 'pointer-events-none opacity-0',
-                )}
-              >
-                <div
+        /* Interactive 3D layered card deck: hover or click any visible stacked layer tab to bring it forward */
+        <div>
+          <div
+            aria-label="Stacked layers"
+            className="mb-2.5 flex flex-wrap items-center gap-1.5"
+          >
+            {items.map((item, idx) => {
+              const isFront = idx === active;
+              return (
+                <button
+                  key={`layer-ridge-${item.id}`}
+                  type="button"
+                  onMouseEnter={() => setActive(idx)}
+                  onFocus={() => setActive(idx)}
+                  onClick={() => setActive(idx)}
+                  aria-pressed={isFront}
                   className={cn(
-                    'transition-opacity duration-150',
-                    isFront ? 'opacity-100' : 'pointer-events-none select-none opacity-0',
+                    'flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors duration-150',
+                    isFront
+                      ? 'border-emerald-600 bg-emerald-600 text-white shadow-xs dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950'
+                      : 'border-slate-200/90 bg-white/85 text-slate-600 hover:border-emerald-500/50 hover:bg-emerald-50/70 hover:text-ink dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-300 dark:hover:border-emerald-400/50 dark:hover:text-white',
                   )}
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <span
+                  <span className="font-mono text-[10.5px] font-bold num">{item.step}</span>
+                  <span className="hidden sm:inline">{item.title}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            className={cn(
+              'perspective-1200 preserve-3d relative',
+              compact
+                ? 'min-h-[256px] min-[420px]:min-h-[238px] sm:min-h-[228px]'
+                : 'min-h-[336px] min-[420px]:min-h-[296px] sm:min-h-[276px]',
+            )}
+          >
+            {items.map((item, idx) => {
+              const offset = (idx - active + items.length) % items.length;
+              const isFront = offset === 0;
+              const isVisibleBackLayer = offset === 1 || offset === 2;
+              const styles = cardToneStyles[item.tone];
+
+              const depthTransform = compact
+                ? offset === 0
+                  ? 'perspective(1100px) translate3d(0, 0px, 0px) rotateX(0deg) scale(1)'
+                  : offset === 1
+                    ? 'perspective(1100px) translate3d(0, 12px, -48px) rotateX(-3deg) scale(0.96)'
+                    : offset === 2
+                      ? 'perspective(1100px) translate3d(0, 22px, -92px) rotateX(-5deg) scale(0.92)'
+                      : 'perspective(1100px) translate3d(0, 30px, -128px) rotateX(-7deg) scale(0.885)'
+                : offset === 0
+                  ? 'perspective(1100px) translate3d(0, 0px, 0px) rotateX(0deg) scale(1)'
+                  : offset === 1
+                    ? 'perspective(1100px) translate3d(0, 16px, -54px) rotateX(-3.5deg) scale(0.956)'
+                    : offset === 2
+                      ? 'perspective(1100px) translate3d(0, 30px, -104px) rotateX(-6deg) scale(0.914)'
+                      : 'perspective(1100px) translate3d(0, 42px, -142px) rotateX(-8deg) scale(0.878)';
+
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActive(isFront ? active + 1 : idx)}
+                  aria-current={isFront ? 'true' : undefined}
+                  aria-hidden={!isFront}
+                  tabIndex={isFront ? 0 : -1}
+                  style={{
+                    transform: depthTransform,
+                    zIndex: items.length - offset,
+                  }}
+                  className={cn(
+                    'backface-hidden preserve-3d absolute inset-x-0 top-0 flex w-full flex-col justify-between rounded-2xl border text-left transition-all duration-[640ms] ease-spring',
+                    compact ? 'min-h-[182px] p-4 sm:p-5' : 'min-h-[224px] p-5 sm:p-6',
+                    isFront
+                      ? cn(
+                          styles.bg,
+                          'pointer-events-auto opacity-100 shadow-[0_20px_44px_-14px_rgba(15,23,42,0.18)] ring-1 ring-ink/5 hover:border-emerald-400/70',
+                        )
+                      : isVisibleBackLayer
+                        ? cn(styles.backShell, 'pointer-events-none opacity-100 shadow-card')
+                        : 'pointer-events-none opacity-0',
+                  )}
+                >
+                  <div
+                    className={cn(
+                      'transition-opacity duration-150',
+                      isFront ? 'opacity-100' : 'pointer-events-none select-none opacity-0',
+                    )}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={cn(
+                          'grid shrink-0 place-items-center rounded-xl border',
+                          compact ? 'h-8 w-8' : 'h-10 w-10',
+                          styles.iconBox,
+                        )}
+                      >
+                        {item.icon}
+                      </span>
+                      <div className="flex items-center gap-2 font-mono text-xs font-semibold num">
+                        <span className={styles.badge}>{item.tag}</span>
+                        <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
+                        <span className="text-slate-500 dark:text-slate-400">{item.step}</span>
+                      </div>
+                    </div>
+
+                    <h3
                       className={cn(
-                        'grid shrink-0 place-items-center rounded-xl border',
-                        compact ? 'h-8 w-8' : 'h-10 w-10',
-                        styles.iconBox,
+                        'font-display font-semibold leading-snug text-ink dark:text-slate-100',
+                        compact ? 'mt-2.5 text-[16.5px] sm:text-[17.5px]' : 'mt-4 text-lg sm:text-[19px]',
                       )}
                     >
-                      {item.icon}
-                    </span>
-                    <div className="flex items-center gap-2 font-mono text-xs font-semibold num">
-                      <span className={styles.badge}>{item.tag}</span>
-                      <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
-                      <span className="text-slate-500 dark:text-slate-400">{item.step}</span>
-                    </div>
+                      {item.title}
+                    </h3>
+                    <p
+                      className={cn(
+                        'leading-relaxed text-slate-700 dark:text-slate-300',
+                        compact ? 'mt-1.5 text-[13.5px]' : 'mt-2 text-[14.5px]',
+                      )}
+                    >
+                      {item.summary}
+                    </p>
                   </div>
 
-                  <h3
+                  <div
                     className={cn(
-                      'font-display font-semibold leading-snug text-ink dark:text-slate-100',
-                      compact ? 'mt-2.5 text-[16.5px] sm:text-[17.5px]' : 'mt-4 text-lg sm:text-[19px]',
+                      'flex items-center justify-between gap-3 border-t border-slate-200/75 text-xs transition-opacity duration-150 dark:border-white/10',
+                      compact ? 'mt-3 pt-2.5' : 'mt-4 pt-3',
+                      isFront ? 'opacity-100' : 'pointer-events-none select-none opacity-0',
                     )}
                   >
-                    {item.title}
-                  </h3>
-                  <p
-                    className={cn(
-                      'leading-relaxed text-slate-700 dark:text-slate-300',
-                      compact ? 'mt-1.5 text-[13.5px]' : 'mt-2 text-[14.5px]',
-                    )}
-                  >
-                    {item.summary}
-                  </p>
-                </div>
-
-                <div
-                  className={cn(
-                    'flex items-center justify-between gap-3 border-t border-slate-200/75 text-xs transition-opacity duration-150 dark:border-white/10',
-                    compact ? 'mt-3 pt-2.5' : 'mt-4 pt-3',
-                    isFront ? 'opacity-100' : 'pointer-events-none select-none opacity-0',
-                  )}
-                >
-                  <span className={cn('font-medium', styles.badge)}>
-                    {item.highlight ?? 'Click card for next →'}
-                  </span>
-                  <span className="font-mono text-slate-500 dark:text-slate-400">
-                    {isFront ? 'Next →' : ''}
-                  </span>
-                </div>
-              </button>
-            );
-          })}
+                    <span className={cn('font-medium', styles.badge)}>
+                      {item.highlight ?? 'Click card for next →'}
+                    </span>
+                    <span className="font-mono text-slate-500 dark:text-slate-400">
+                      {isFront ? 'Next →' : ''}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 
@@ -305,6 +334,8 @@ export function StackedCardDeck({
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setActive(idx)}
+                onMouseEnter={() => setActive(idx)}
+                onFocus={() => setActive(idx)}
                 className={cn(
                   'whitespace-nowrap rounded-lg px-2.5 py-1 font-mono text-xs font-medium transition-all duration-200 ease-smooth num',
                   selected

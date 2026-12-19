@@ -360,10 +360,21 @@ export function DashboardPage() {
 
         {needsAttention > 0 ? (
           <div className="mt-6 flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-500/30 dark:bg-amber-500/15 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[14.5px] text-amber-900 dark:text-amber-200">
-              {needsAttention} IP{needsAttention > 1 ? 's need' : ' needs'} attention. Renewing early
-              never costs you days.
-            </p>
+            <div className="flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="grid h-6 w-6 shrink-0 place-items-center rounded-md border border-amber-300/70 bg-white/80 text-amber-700 dark:border-amber-400/30 dark:bg-amber-500/20 dark:text-amber-300"
+              >
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                  <path d="M8 5v3.5M8 11h.01" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                  <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.4" />
+                </svg>
+              </span>
+              <p className="text-[14.5px] text-amber-900 dark:text-amber-200">
+                {needsAttention} IP{needsAttention > 1 ? 's need' : ' needs'} attention. Renewing early
+                never costs you days.
+              </p>
+            </div>
             <Button
               size="sm"
               variant="outline"
@@ -437,7 +448,7 @@ export function DashboardPage() {
           ) : (
             <>
               {/* Desktop table */}
-              <div className="hidden lg:block">
+              <div className="hidden overflow-x-auto lg:block">
                 <table className="w-full text-left text-[14.5px]">
                   <thead>
                     <tr className="border-b border-line bg-paper/70 dark:border-slate-800 dark:bg-[#111322]/80">
@@ -648,7 +659,7 @@ export function DashboardPage() {
                     <button
                       type="button"
                       onClick={() => void handleInvoice(lease)}
-                      className="font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300"
+                      className="link-underline text-xs font-semibold"
                     >
                       {dashboardCopy.actions.invoice}
                     </button>

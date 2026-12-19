@@ -20,13 +20,13 @@ export function FloatingHomeButton() {
 
   return (
     <>
-      {/* Sideways desktop/tablet dock on subpages */}
+      {/* Sideways wide-desktop dock on subpages */}
       <Link
         to={routes.home}
         onClick={handleClick}
         aria-label="Go to QuantBridge Home page"
         title="QuantBridge Home"
-        className="group fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-1.5 rounded-2xl border border-slate-200/95 bg-white/95 px-2.5 py-3 text-slate-800 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.14)] backdrop-blur-xl transition-all duration-200 ease-smooth hover:-translate-x-0.5 hover:border-emerald-500/60 hover:text-emerald-800 dark:border-white/15 dark:bg-[#171A2E]/95 dark:text-slate-100 dark:shadow-[0_12px_30px_-8px_rgba(0,0,0,0.75)] dark:hover:border-emerald-400/60 dark:hover:text-emerald-300 md:flex"
+        className="group fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-1.5 rounded-2xl border border-slate-200/95 bg-white/95 px-2.5 py-3 text-slate-800 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.14)] backdrop-blur-xl transition-all duration-200 ease-smooth hover:-translate-x-0.5 hover:border-emerald-500/60 hover:text-emerald-800 dark:border-white/15 dark:bg-[#171A2E]/95 dark:text-slate-100 dark:shadow-[0_12px_30px_-8px_rgba(0,0,0,0.75)] dark:hover:border-emerald-400/60 dark:hover:text-emerald-300 xl:flex"
       >
         <span
           aria-hidden="true"

@@ -81,12 +81,12 @@ export function Header() {
           : 'border-slate-200/70 bg-[#F8FAFC]/90 backdrop-blur-lg dark:border-white/10 dark:bg-[#111322]/90',
       )}
     >
-      <div className="shell flex min-h-[58px] items-center justify-between gap-2 py-1.5 sm:min-h-[68px] sm:gap-4 sm:py-2 xl:gap-6">
-        <Logo showTagline />
+      <div className="shell flex min-h-[58px] items-center justify-between gap-2 py-1.5 sm:min-h-[68px] sm:gap-3 sm:py-2 xl:gap-5">
+        <Logo showTagline className="!px-1.5 !py-2 sm:!px-2.5 sm:!py-2.5" />
 
         <nav aria-label="Primary" className="hidden min-w-0 items-center gap-0.5 lg:flex xl:gap-1">
           {!isHome ? (
-            <Link to={routes.home} onClick={scrollTop} className="nav-link lg:px-2 lg:text-[13.5px] xl:px-2.5 xl:text-[14px]">
+            <Link to={routes.home} onClick={scrollTop} className="nav-link whitespace-nowrap lg:px-1.5 lg:text-[13px] xl:px-2.5 xl:text-[14px]">
               Home
             </Link>
           ) : null}
@@ -94,7 +94,7 @@ export function Header() {
             const to = item.to ?? '#';
             if (to.includes('#')) {
               return (
-                <Link key={item.label} to={to} className="nav-link lg:px-2 lg:text-[13.5px] xl:px-2.5 xl:text-[14px]">
+                <Link key={item.label} to={to} className="nav-link whitespace-nowrap lg:px-1.5 lg:text-[13px] xl:px-2.5 xl:text-[14px]">
                   {item.label}
                 </Link>
               );
@@ -103,10 +103,10 @@ export function Header() {
               <NavLink
                 key={item.label}
                 to={to}
-                end={to === routes.brokers || to === routes.help || to === routes.setupGuides}
+                end={to === routes.brokers || to === routes.help || to === routes.setupGuides || to === routes.checkMyIp}
                 className={({ isActive }) =>
                   cn(
-                    'nav-link transition-all duration-200 ease-smooth lg:px-2 lg:text-[13.5px] xl:px-2.5 xl:text-[14px]',
+                    'nav-link whitespace-nowrap transition-colors duration-200 ease-smooth lg:px-1.5 lg:text-[13px] xl:px-2.5 xl:text-[14px]',
                     isActive &&
                       'bg-emerald-50/90 font-semibold text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-300',
                   )
@@ -118,28 +118,28 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-3">
+        <div className="hidden shrink-0 items-center gap-1.5 lg:flex xl:gap-2.5">
           {status === 'authenticated' ? (
             <>
-              <Link to={routes.dashboard} className="nav-link lg:px-2 lg:text-[13.5px] xl:px-2.5 xl:text-[14px]">
+              <Link to={routes.dashboard} className="nav-link whitespace-nowrap lg:px-1.5 lg:text-[13px] xl:px-2.5 xl:text-[14px]">
                 Dashboard
               </Link>
               <button
                 type="button"
                 onClick={() => void signOut()}
-                className="nav-link lg:px-2 lg:text-[13.5px] xl:px-2.5 xl:text-[14px]"
+                className="nav-link whitespace-nowrap lg:px-1.5 lg:text-[13px] xl:px-2.5 xl:text-[14px]"
                 title={user?.email}
               >
                 Log out
               </button>
             </>
           ) : (
-            <Link to={routes.login} className="nav-link lg:px-2 lg:text-[13.5px] xl:px-2.5 xl:text-[14px]">
+            <Link to={routes.login} className="nav-link whitespace-nowrap lg:px-1.5 lg:text-[13px] xl:px-2.5 xl:text-[14px]">
               Log in
             </Link>
           )}
           <ThemeToggleButton />
-          <ButtonLink to={routes.getIp} size="sm" className="whitespace-nowrap shrink-0">
+          <ButtonLink to={routes.getIp} size="sm" className="shrink-0 whitespace-nowrap lg:px-3 xl:px-4">
             {header.cta.label}
           </ButtonLink>
         </div>

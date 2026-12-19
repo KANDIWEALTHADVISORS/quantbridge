@@ -21,133 +21,83 @@ export function Hero() {
   };
 
   return (
-    <section className="relative isolate flex flex-col justify-between overflow-hidden border-b border-slate-900/20 bg-[#080D1B] text-slate-50">
-      {/* Subtle teal-green top atmospheric glow behind centered hero copy */}
+    <section className="relative isolate flex min-h-[calc(100svh-58px)] flex-col items-center justify-center overflow-hidden bg-[#060913] text-white sm:min-h-[calc(100svh-68px)] sm:justify-start">
+      {/* Subtle emerald ambient glow across upper canopy */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_62%_56%_at_50%_0%,rgba(16,185,129,0.16),rgba(20,184,166,0.08)_46%,transparent_76%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-[radial-gradient(ellipse_85%_60%_at_50%_0%,rgba(16,185,129,0.14),rgba(20,184,166,0.05)_55%,transparent_85%)]"
       />
 
-      {/* Top Zone — 2-Column Desktop Split (Left copy/CTAs, Right IP status card) */}
-      <div className="relative z-20 mx-auto w-full max-w-6xl px-4 pb-6 pt-12 sm:px-6 sm:pb-8 sm:pt-16 lg:pb-6 lg:pt-20">
-        <Reveal className="grid grid-cols-1 items-center gap-9 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:gap-12">
-          {/* Left Column — Left-Aligned Copy & CTAs */}
-          <div className="flex flex-col items-start text-left">
-            {/* Eyebrow anchor links — each word links to its card inside #why-quantbridge */}
-            <div className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1">
-              {hero.eyebrow.map((word) => (
-                <a
-                  key={word.label}
-                  href={word.anchor}
-                  onClick={(event) => scrollToAndHighlight(event, word.anchor.slice(1), word.cardId)}
-                  className="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-400 transition-colors duration-200 ease-smooth hover:text-emerald-300 sm:text-[12px]"
-                >
-                  {word.label}
-                </a>
-              ))}
-            </div>
+      {/* Exact isometric QuantBridge GIF animation centered cleanly */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        style={{
+          WebkitMaskImage:
+            'linear-gradient(to bottom, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.92) 22%, rgba(0,0,0,1) 86%, rgba(0,0,0,0.88) 100%)',
+          maskImage:
+            'linear-gradient(to bottom, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.92) 22%, rgba(0,0,0,1) 86%, rgba(0,0,0,0.88) 100%)',
+        }}
+      >
+        <HeroAnimationSlot />
+      </div>
 
-            {/* Bold Display Headline with Green Second Line */}
-            <h1 className="h1 mt-4 max-w-[18ch] text-left text-white sm:mt-5">
-              <span className="block text-white">{headline.line1}</span>
-              <span className="mt-1.5 block text-emerald-400">
-                {headline.line2}
-              </span>
-            </h1>
+      {/* Wide smooth readability scrim keeping text crisp without creating a center seam */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(6,9,19,0.72)_0%,rgba(6,9,19,0.48)_34%,rgba(6,9,19,0.16)_68%,rgba(6,9,19,0.45)_100%)]"
+      />
 
-            {/* Subheadline */}
-            <p className="mt-4 max-w-[54ch] text-left text-[15px] leading-[1.65] text-slate-300 sm:mt-5 sm:text-[17.5px]">
-              {hero.sub}
-            </p>
+      {/* Centered Upper-Aligned Copy, CTAs, and Core Pillars below buttons */}
+      <div className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-8 pt-4 text-center sm:px-6 sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-11">
+        <Reveal className="flex flex-col items-center">
+          {/* Bold Display Headline with QuantBridge logo bridge-green gradient */}
+          <h1 className="font-display text-[1.72rem] font-bold leading-[1.12] tracking-[-0.03em] text-white sm:text-[2.65rem] sm:leading-[1.08] lg:text-[3.45rem] lg:leading-[1.06]">
+            <span className="block">{headline.line1}</span>
+            <span className="mt-1 block bg-gradient-to-r from-[#2DD4BF] via-[#10B981] to-[#84CC16] bg-clip-text text-transparent sm:mt-2">
+              {headline.line2}
+            </span>
+          </h1>
 
-            {/* Primary & Secondary CTA Buttons */}
-            <div className="mt-6 flex w-full flex-col items-stretch gap-3 sm:mt-7 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
-              <Link
-                to={hero.primaryCta.to}
-                className="inline-flex max-w-full items-center justify-center gap-2 whitespace-normal rounded-xl bg-emerald-500 px-6 py-3 text-center text-[15px] font-semibold text-slate-950 shadow-[0_12px_30px_-8px_rgba(16,185,129,0.5)] transition-all duration-200 ease-smooth hover:bg-emerald-400 hover:shadow-[0_16px_36px_-8px_rgba(16,185,129,0.62)] active:scale-[0.99] sm:whitespace-nowrap sm:px-7 sm:py-3.5"
-              >
-                {hero.primaryCta.label}
-              </Link>
-              <a
-                href={hero.secondaryCta.to}
-                onClick={(event) => scrollToAndHighlight(event, hero.secondaryCta.to.slice(1))}
-                className="inline-flex max-w-full items-center justify-center gap-2 whitespace-normal rounded-xl border border-white/15 bg-[#111322]/85 px-6 py-3 text-center text-[15px] font-medium text-slate-100 backdrop-blur-md transition-all duration-200 ease-smooth hover:border-emerald-400/50 hover:bg-white/[0.1] hover:text-white active:scale-[0.99] sm:whitespace-nowrap sm:px-7 sm:py-3.5"
-              >
-                {hero.secondaryCta.label}
-              </a>
-            </div>
+          {/* Subheadline */}
+          <p className="mt-3 max-w-[54ch] text-center text-[13.5px] leading-[1.55] text-slate-200 sm:mt-4 sm:text-[16.5px] sm:leading-[1.62] lg:text-[17px]">
+            {hero.sub}
+          </p>
 
-            {/* Micro-copy Trust Strip */}
-            <a
-              href="#pricing"
-              onClick={(event) => scrollToAndHighlight(event, 'pricing')}
-              className="group mt-5 inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 text-left text-xs font-medium text-slate-300 transition-colors duration-200 ease-smooth hover:text-white sm:mt-6 sm:gap-x-3 sm:text-[13.5px]"
+          {/* Primary & Secondary CTA Buttons */}
+          <div className="mt-4 flex w-full max-w-[300px] flex-col items-stretch justify-center gap-2.5 sm:mt-6 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+            <Link
+              to={hero.primaryCta.to}
+              className="inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-emerald-500 px-6 py-2.5 text-center text-[14px] font-semibold text-slate-950 shadow-[0_12px_28px_-10px_rgba(16,185,129,0.55)] transition-colors duration-200 ease-smooth hover:bg-emerald-400 active:translate-y-px sm:px-7 sm:py-3.5 sm:text-[15px]"
             >
-              {hero.trustStrip.map((item, index) => (
-                <span key={item} className="inline-flex items-center gap-2.5 sm:gap-3">
-                  {index > 0 ? (
-                    <span aria-hidden="true" className="text-slate-500">
-                      ·
-                    </span>
-                  ) : null}
-                  <span className="num underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-200 group-hover:decoration-emerald-400/60">
-                    {item}
-                  </span>
-                </span>
-              ))}
+              {hero.primaryCta.label}
+            </Link>
+            <a
+              href={hero.secondaryCta.to}
+              onClick={(event) => scrollToAndHighlight(event, hero.secondaryCta.to.slice(1))}
+              className="inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/25 bg-[#0B1221]/85 px-6 py-2.5 text-center text-[14px] font-medium text-slate-100 shadow-sm backdrop-blur-md transition-colors duration-200 ease-smooth hover:border-emerald-400/55 hover:bg-white/[0.14] active:translate-y-px sm:px-7 sm:py-3.5 sm:text-[15px]"
+            >
+              {hero.secondaryCta.label}
             </a>
           </div>
 
-          {/* Right Column — Dashboard-Style Static IP Status Card */}
-          <div className="w-full max-w-md lg:ml-auto lg:max-w-none">
-            <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#111322]/95 p-5 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.65)] backdrop-blur-md transition-[border-color,box-shadow] duration-150 ease-out hover:border-emerald-400/50 hover:shadow-[0_0_0_1px_rgba(52,211,153,0.28),0_20px_48px_-14px_rgba(16,185,129,0.22)] sm:p-6">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/70 to-transparent"
-              />
-              <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
-                <div className="flex items-center gap-2.5">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                  </span>
-                  <span className="font-mono text-xl font-semibold tracking-tight text-white num sm:text-2xl">
-                    {hero.card.ip}
-                  </span>
-                </div>
-                <span className="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300">
-                  Active
-                </span>
-              </div>
-
-              <dl className="mt-4 space-y-3 text-sm">
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="text-slate-400">Allocation</dt>
-                  <dd className="font-medium text-slate-100">{hero.card.lines[0]}</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="text-slate-400">Broker whitelist</dt>
-                  <dd className="font-semibold text-emerald-400">{hero.card.lines[1]}</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-3">
-                  <dt className="text-slate-400">Lease period</dt>
-                  <dd className="font-mono text-xs font-medium text-slate-200 num">{hero.card.validTill}</dd>
-                </div>
-              </dl>
-            </div>
+          {/* Core pillar eyebrow placed cleanly below CTA buttons with matching QuantBridge bridge gradient */}
+          <div
+            aria-label="Core pillars"
+            className="mt-4 inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:mt-5 sm:gap-x-4"
+          >
+            {hero.eyebrow.map((word) => (
+              <a
+                key={word.label}
+                href={word.anchor}
+                onClick={(event) => scrollToAndHighlight(event, word.anchor.slice(1), word.cardId)}
+                className="font-display text-[11px] font-bold uppercase tracking-[0.16em] bg-gradient-to-r from-[#2DD4BF] via-[#10B981] to-[#84CC16] bg-clip-text text-transparent transition-opacity duration-150 ease-smooth hover:opacity-80 sm:text-[12px]"
+              >
+                {word.label}
+              </a>
+            ))}
           </div>
         </Reveal>
-      </div>
-
-      {/* Bottom Zone — Full-Width Looping Isometric Bridge Animation Closely Framed Below Hero */}
-      <div className="relative z-10 -mt-6 h-[215px] w-full overflow-hidden min-[440px]:h-[245px] sm:-mt-10 sm:h-[290px] md:-mt-14 md:h-[330px] lg:-mt-16 lg:h-[365px]">
-        <HeroAnimationSlot />
-
-        {/* Soft top feather so upper tower edges blend smoothly into the dark hero backdrop */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-14 bg-gradient-to-b from-[#080D1B] via-[#080D1B]/55 to-transparent sm:h-20"
-        />
       </div>
     </section>
   );

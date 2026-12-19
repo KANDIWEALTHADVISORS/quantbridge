@@ -4,7 +4,7 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { TiltCard } from '@/components/ui/Card3D';
 import { Reveal } from '@/components/ui/Reveal';
-import { RoutingDiagram } from '@/components/ui/RoutingDiagram';
+import { SafeguardPipelineDiagram } from '@/components/ui/ContextDiagrams';
 import { cn } from '@/lib/cn';
 
 const reliabilityIcons = [
@@ -28,7 +28,9 @@ function SafeguardGraphic({ index }: { index: number }) {
             <text x="52" y="50" textAnchor="middle" fill="#6EE7B7" fontSize="10" fontFamily="DM Sans, sans-serif">
               Hotspot on
             </text>
-            <path d="M104 37h26" stroke="#34D399" strokeWidth="2" className="packet-flow" />
+            <path d="M104 37h26" stroke="rgba(52,211,153,0.35)" strokeWidth="2" strokeLinecap="round" />
+            <path d="M104 37h26" stroke="#34D399" strokeWidth="2" strokeLinecap="round" className="signal-rail" />
+            <circle cx="106" cy="37" r="2.6" fill="#34D399" className="packet-pulse-x" />
             <rect x="132" y="14" width="98" height="46" rx="8" fill="rgba(16,185,129,0.16)" stroke="rgba(52,211,153,0.5)" />
             <text x="181" y="34" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="700" fontFamily="JetBrains Mono, monospace">
               103.x.x.x
@@ -36,7 +38,8 @@ function SafeguardGraphic({ index }: { index: number }) {
             <text x="181" y="50" textAnchor="middle" fill="#6EE7B7" fontSize="10" fontFamily="DM Sans, sans-serif">
               Unchanged
             </text>
-            <path d="M234 37h18" stroke="#34D399" strokeWidth="2" className="packet-flow" />
+            <path d="M234 37h18" stroke="rgba(52,211,153,0.35)" strokeWidth="2" strokeLinecap="round" />
+            <path d="M234 37h18" stroke="#34D399" strokeWidth="2" strokeLinecap="round" className="signal-rail" />
             <rect x="254" y="14" width="82" height="46" rx="8" fill="rgba(16,185,129,0.22)" stroke="#34D399" />
             <text x="295" y="41" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="700" fontFamily="DM Sans, sans-serif">
               Orders OK ✓
@@ -52,8 +55,9 @@ function SafeguardGraphic({ index }: { index: number }) {
             <text x="59" y="58" textAnchor="middle" fill="#6EE7B7" fontSize="10.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
               Data-centre IP
             </text>
-            <path d="M118 20c22 0 22 17 44 17" stroke="#64748B" strokeWidth="1.5" strokeDasharray="3 3" />
-            <path d="M118 54c22 0 22-17 44-17" stroke="#34D399" strokeWidth="2" className="packet-flow" />
+            <path d="M118 20c22 0 22 17 44 17" stroke="#64748B" strokeOpacity="0.55" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M118 54c22 0 22-17 44-17" stroke="rgba(52,211,153,0.38)" strokeWidth="2" strokeLinecap="round" />
+            <path d="M118 54c22 0 22-17 44-17" stroke="#34D399" strokeWidth="2" strokeLinecap="round" className="signal-rail" />
             <rect x="166" y="14" width="170" height="46" rx="8" fill="rgba(16,185,129,0.16)" stroke="rgba(52,211,153,0.5)" />
             <text x="251" y="34" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="700" fontFamily="DM Sans, sans-serif">
               Same registered IP held
@@ -71,7 +75,9 @@ function SafeguardGraphic({ index }: { index: number }) {
             <text x="54" y="50" textAnchor="middle" fill="#CBD5E1" fontSize="10" fontFamily="DM Sans, sans-serif">
               Node swapped
             </text>
-            <path d="M108 37h26" stroke="#34D399" strokeWidth="2" className="packet-flow" />
+            <path d="M108 37h26" stroke="rgba(52,211,153,0.35)" strokeWidth="2" strokeLinecap="round" />
+            <path d="M108 37h26" stroke="#34D399" strokeWidth="2" strokeLinecap="round" className="signal-rail" />
+            <circle cx="110" cy="37" r="2.6" fill="#34D399" className="packet-pulse-x" />
             <rect x="136" y="14" width="200" height="46" rx="8" fill="rgba(16,185,129,0.16)" stroke="rgba(52,211,153,0.5)" />
             <text x="236" y="34" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="700" fontFamily="DM Sans, sans-serif">
               Same static IP address stays yours
@@ -89,7 +95,9 @@ function SafeguardGraphic({ index }: { index: number }) {
             <text x="53" y="50" textAnchor="middle" fill="#94A3B8" fontSize="10" fontFamily="DM Sans, sans-serif">
               Registered IPs
             </text>
-            <path d="M106 37h26" stroke="#34D399" strokeWidth="2" className="packet-flow" />
+            <path d="M106 37h26" stroke="rgba(52,211,153,0.35)" strokeWidth="2" strokeLinecap="round" />
+            <path d="M106 37h26" stroke="#34D399" strokeWidth="2" strokeLinecap="round" className="signal-rail" />
+            <circle cx="108" cy="37" r="2.6" fill="#34D399" className="packet-pulse-x" />
             <rect x="134" y="14" width="202" height="46" rx="8" fill="rgba(16,185,129,0.16)" stroke="rgba(52,211,153,0.5)" />
             <text x="235" y="34" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="700" fontFamily="DM Sans, sans-serif">
               1 backup IP supported by NSE
@@ -162,7 +170,7 @@ export function ReliabilityPage() {
 
       <section className="bg-fintech-indigo border-b border-slate-200/80 py-8 dark:border-white/10 sm:py-10">
         <Reveal className="shell">
-          <RoutingDiagram variant="light" />
+          <SafeguardPipelineDiagram />
         </Reveal>
       </section>
 
@@ -191,6 +199,8 @@ export function ReliabilityPage() {
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setActiveSafeguard(index)}
+                    onMouseEnter={() => setActiveSafeguard(index)}
+                    onFocus={() => setActiveSafeguard(index)}
                     className={cn(
                       'group relative flex w-full items-center justify-between gap-4 px-4 py-4.5 text-left transition-colors duration-100 ease-out sm:px-5',
                       selected

@@ -19,9 +19,9 @@ export interface HeroAnimationSlotConfig {
  * and provide `gifSrc` or `htmlSrc` here (or pass props to <HeroAnimationSlot />).
  */
 export const heroAnimationConfig: HeroAnimationSlotConfig = {
-  mode: 'quant-bridge',
-  gifSrc: '',
-  gifAlt: 'Static IP routing animation',
+  mode: 'gif',
+  gifSrc: '/assets/aistudio/quant-bridge-animation_020e7efc.gif',
+  gifAlt: 'Isometric network bridge routing static IP traffic between algo nodes and broker infrastructure',
   htmlSrc: '',
   htmlTitle: 'QuantBridge routing animation',
 };
@@ -38,8 +38,8 @@ interface HeroAnimationSlotProps {
 
 /**
  * Isolated Home hero background animation slot.
- * Default renders the dark obsidian isometric Quant Bridge SVG pulse scene
- * (`#brand` / `#brandLite` gradients, halo ellipse, bloom filter, and p1-p49 pulses).
+ * Renders the company's Quant Bridge GIF animation by default with clean
+ * light-mode white blending and native obsidian dark-mode presentation.
  */
 export function HeroAnimationSlot({
   mode = heroAnimationConfig.mode,
@@ -64,7 +64,7 @@ export function HeroAnimationSlot({
         <img
           src={gifSrc}
           alt={gifAlt}
-          className="h-full w-full object-cover object-center opacity-90"
+          className="h-full w-full object-cover object-[50%_58%] opacity-95 sm:object-center"
         />
       </div>
     );
@@ -106,49 +106,47 @@ function QuantBridgeScene() {
     >
       <defs>
         <linearGradient id="brand" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="1320" y2="0">
-          <stop offset="0" stopColor="#1D4ED8" />
-          <stop offset=".22" stopColor="#1D4ED8" />
-          <stop offset=".42" stopColor="#0D9488" />
-          <stop offset=".7" stopColor="#059669" />
-          <stop offset="1" stopColor="#84CC16" />
+          <stop offset="0" style={{ stopColor: 'var(--hero-brand-1)' }} />
+          <stop offset=".28" style={{ stopColor: 'var(--hero-brand-2)' }} />
+          <stop offset=".62" style={{ stopColor: 'var(--hero-brand-3)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--hero-brand-4)' }} />
         </linearGradient>
         <linearGradient id="brandLite" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="1320" y2="0">
-          <stop offset="0" stopColor="#93B4FF" />
-          <stop offset=".42" stopColor="#5EEAD4" />
-          <stop offset=".7" stopColor="#6EE7B7" />
-          <stop offset="1" stopColor="#D9F99D" />
+          <stop offset="0" style={{ stopColor: 'var(--hero-lite-1)' }} />
+          <stop offset=".5" style={{ stopColor: 'var(--hero-lite-2)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--hero-lite-3)' }} />
         </linearGradient>
         <linearGradient id="topL" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#161B30" />
-          <stop offset="1" stopColor="#1C2340" />
+          <stop offset="0" style={{ stopColor: 'var(--hero-top-1)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--hero-top-2)' }} />
         </linearGradient>
         <linearGradient id="topR" x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#161B30" />
-          <stop offset="1" stopColor="#1C2340" />
+          <stop offset="0" style={{ stopColor: 'var(--hero-top-1)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--hero-top-2)' }} />
         </linearGradient>
         <linearGradient id="wallL" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#131938" />
-          <stop offset="1" stopColor="#0A0E1D" />
+          <stop offset="0" style={{ stopColor: 'var(--hero-wall-1)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--hero-wall-2)' }} />
         </linearGradient>
         <linearGradient id="wallR" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#151B3B" />
-          <stop offset="1" stopColor="#0A0E1D" />
+          <stop offset="0" style={{ stopColor: 'var(--hero-wall-1)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--hero-wall-2)' }} />
         </linearGradient>
         <linearGradient id="faceT" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#3A4468" />
-          <stop offset="1" stopColor="#2B3353" />
+          <stop offset="0" style={{ stopColor: 'var(--hero-face-t1)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--hero-face-t2)' }} />
         </linearGradient>
         <linearGradient id="faceL" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#262E4D" />
-          <stop offset="1" stopColor="#171C33" />
+          <stop offset="0" style={{ stopColor: 'var(--hero-face-l1)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--hero-face-l2)' }} />
         </linearGradient>
         <linearGradient id="faceR" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1A2039" />
-          <stop offset="1" stopColor="#0F1326" />
+          <stop offset="0" style={{ stopColor: 'var(--hero-face-r1)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--hero-face-r2)' }} />
         </linearGradient>
         <radialGradient id="halo" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor="#10B981" stopOpacity=".24" />
-          <stop offset="1" stopColor="#10B981" stopOpacity="0" />
+          <stop offset="0" style={{ stopColor: 'var(--hero-halo)', stopOpacity: 'var(--hero-halo-opacity)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--hero-halo)', stopOpacity: 0 }} />
         </radialGradient>
         <filter id="bloom" x="-5%" y="-20%" width="110%" height="140%">
           <feGaussianBlur stdDeviation="4" />
@@ -279,7 +277,7 @@ function QuantBridgeScene() {
       <polygon fill="url(#faceL)" points="186.0,332.0 226.0,352.0 226.0,298.0 186.0,278.0" />
       <polygon fill="url(#faceR)" points="226.0,352.0 266.0,332.0 266.0,278.0 226.0,298.0" />
       <polygon fill="url(#faceT)" points="186.0,278.0 226.0,298.0 266.0,278.0 226.0,258.0" />
-      <polygon fill="#0a0d18" stroke="rgba(148,163,184,.16)" strokeWidth="1" points="205.2,278.0 226.0,288.4 246.8,278.0 226.0,267.6" />
+      <polygon fill="var(--hero-cap-fill)" stroke="var(--hero-cap-stroke)" strokeWidth="1" points="205.2,278.0 226.0,288.4 246.8,278.0 226.0,267.6" />
       <path className="edge" d="M186.0 278.0 L226.0 298.0 L266.0 278.0 M226.0 352.0 L226.0 298.0" />
 
       <polygon className="pad" points="338.0,381.0 294.0,359.0 338.0,337.0 382.0,359.0" />
@@ -313,14 +311,14 @@ function QuantBridgeScene() {
       <polygon fill="url(#faceL)" points="0.0,580.0 60.0,610.0 60.0,550.0 0.0,520.0" />
       <polygon fill="url(#faceR)" points="60.0,610.0 120.0,580.0 120.0,520.0 60.0,550.0" />
       <polygon fill="url(#faceT)" points="0.0,520.0 60.0,550.0 120.0,520.0 60.0,490.0" />
-      <polygon fill="#0a0d18" stroke="rgba(148,163,184,.16)" strokeWidth="1" points="28.8,520.0 60.0,535.6 91.2,520.0 60.0,504.4" />
+      <polygon fill="var(--hero-cap-fill)" stroke="var(--hero-cap-stroke)" strokeWidth="1" points="28.8,520.0 60.0,535.6 91.2,520.0 60.0,504.4" />
       <path className="edge" d="M0.0 520.0 L60.0 550.0 L120.0 520.0 M60.0 610.0 L60.0 550.0" />
 
       <polygon className="pad" points="326.0,621.0 274.0,595.0 326.0,569.0 378.0,595.0" />
       <polygon fill="url(#faceL)" points="292.0,595.0 326.0,612.0 326.0,586.0 292.0,569.0" />
       <polygon fill="url(#faceR)" points="326.0,612.0 360.0,595.0 360.0,569.0 326.0,586.0" />
       <polygon fill="url(#faceT)" points="292.0,569.0 326.0,586.0 360.0,569.0 326.0,552.0" />
-      <polygon fill="#0a0d18" stroke="rgba(148,163,184,.16)" strokeWidth="1" points="308.3,569.0 326.0,577.8 343.7,569.0 326.0,560.2" />
+      <polygon fill="var(--hero-cap-fill)" stroke="var(--hero-cap-stroke)" strokeWidth="1" points="308.3,569.0 326.0,577.8 343.7,569.0 326.0,560.2" />
       <path className="edge" d="M292.0 569.0 L326.0 586.0 L360.0 569.0 M326.0 612.0 L326.0 586.0" />
 
       <polygon className="pad" points="252.0,627.0 188.0,595.0 252.0,563.0 316.0,595.0" />
@@ -393,7 +391,7 @@ function QuantBridgeScene() {
       <polygon fill="url(#faceL)" points="1302.0,446.0 1350.0,470.0 1350.0,338.0 1302.0,314.0" />
       <polygon fill="url(#faceR)" points="1350.0,470.0 1398.0,446.0 1398.0,314.0 1350.0,338.0" />
       <polygon fill="url(#faceT)" points="1302.0,314.0 1350.0,338.0 1398.0,314.0 1350.0,290.0" />
-      <polygon fill="#0a0d18" stroke="rgba(148,163,184,.16)" strokeWidth="1" points="1325.0,314.0 1350.0,326.5 1375.0,314.0 1350.0,301.5" />
+      <polygon fill="var(--hero-cap-fill)" stroke="var(--hero-cap-stroke)" strokeWidth="1" points="1325.0,314.0 1350.0,326.5 1375.0,314.0 1350.0,301.5" />
       <path className="edge" d="M1302.0 314.0 L1350.0 338.0 L1398.0 314.0 M1350.0 470.0 L1350.0 338.0" />
 
       <polygon className="pad" points="1100.0,529.0 1052.0,505.0 1100.0,481.0 1148.0,505.0" />
@@ -421,7 +419,7 @@ function QuantBridgeScene() {
       <polygon fill="url(#faceL)" points="1232.0,582.0 1276.0,604.0 1276.0,554.0 1232.0,532.0" />
       <polygon fill="url(#faceR)" points="1276.0,604.0 1320.0,582.0 1320.0,532.0 1276.0,554.0" />
       <polygon fill="url(#faceT)" points="1232.0,532.0 1276.0,554.0 1320.0,532.0 1276.0,510.0" />
-      <polygon fill="#0a0d18" stroke="rgba(148,163,184,.16)" strokeWidth="1" points="1253.1,532.0 1276.0,543.4 1298.9,532.0 1276.0,520.6" />
+      <polygon fill="var(--hero-cap-fill)" stroke="var(--hero-cap-stroke)" strokeWidth="1" points="1253.1,532.0 1276.0,543.4 1298.9,532.0 1276.0,520.6" />
       <path className="edge" d="M1232.0 532.0 L1276.0 554.0 L1320.0 532.0 M1276.0 604.0 L1276.0 554.0" />
 
       <polygon className="pad" points="1384.0,649.0 1306.0,610.0 1384.0,571.0 1462.0,610.0" />

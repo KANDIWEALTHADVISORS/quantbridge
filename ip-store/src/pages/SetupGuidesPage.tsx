@@ -397,17 +397,17 @@ export function SetupGuidesPage() {
                         </div>
                       </button>
 
-                      {/* Contained sliding forest-green / dark overlay panel inside card on hover or focus */}
+                      {/* Theme-adaptive sliding overlay panel inside card on hover or focus (light in light mode, forest-green in dark mode) */}
                       <div
                         className={cn(
-                          'pointer-events-none absolute inset-x-0 bottom-0 top-[76px] z-20 flex translate-y-full flex-col justify-between border-t px-5 py-4 text-white opacity-0 transition-[transform,opacity] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100',
+                          'pointer-events-none absolute inset-x-0 bottom-0 top-[76px] z-20 flex translate-y-full flex-col justify-between border-t px-5 py-4 text-ink opacity-0 transition-[transform,opacity] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 dark:text-white',
                           selected
-                            ? 'border-emerald-400/45 bg-[#102820]'
-                            : 'border-emerald-400/30 bg-[#111322]',
+                            ? 'border-emerald-200 bg-white dark:border-emerald-400/45 dark:bg-[#102820]'
+                            : 'border-slate-200 bg-white dark:border-emerald-400/30 dark:bg-[#111322]',
                         )}
                       >
                         <div>
-                          <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-emerald-300">
+                          <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-emerald-700 dark:text-emerald-300">
                             {index === 0
                               ? 'Step 01 · ~45 sec'
                               : index === 1
@@ -416,7 +416,7 @@ export function SetupGuidesPage() {
                                   ? 'Step 03 · Checkout'
                                   : 'Step 04 · Whitelist'}
                           </p>
-                          <p className="mt-1.5 font-display text-[15px] font-semibold leading-snug text-white">
+                          <p className="mt-1.5 font-display text-[15px] font-semibold leading-snug text-ink dark:text-white">
                             {index === 0
                               ? 'Google or Email OTP'
                               : index === 1
@@ -425,7 +425,7 @@ export function SetupGuidesPage() {
                                   ? 'UPI, Card or Net Banking'
                                   : 'Paste IP in broker API settings'}
                           </p>
-                          <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-200">
+                          <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-600 dark:text-slate-200">
                             {index === 0
                               ? 'No broker passwords or trading credentials required.'
                               : index === 1
@@ -436,41 +436,41 @@ export function SetupGuidesPage() {
                           </p>
                         </div>
 
-                        <div className="flex items-center justify-between gap-2 border-t border-white/15 pt-2.5 font-mono text-[11px]">
+                        <div className="flex items-center justify-between gap-2 border-t border-slate-200 pt-2.5 font-mono text-[11px] dark:border-white/15">
                           {index === 0 ? (
                             <>
-                              <span className="text-slate-300">Email &amp; mobile</span>
-                              <span className="font-semibold text-emerald-300">OTP verified ✓</span>
+                              <span className="text-slate-500 dark:text-slate-300">Email &amp; mobile</span>
+                              <span className="font-semibold text-emerald-700 dark:text-emerald-300">OTP verified ✓</span>
                             </>
                           ) : null}
 
                           {index === 1 ? (
                             <>
-                              <span className="text-slate-300">Zerodha · Dhan +</span>
-                              <span className="font-semibold text-emerald-300">1 IP = 1 broker</span>
+                              <span className="text-slate-500 dark:text-slate-300">Zerodha · Dhan +</span>
+                              <span className="font-semibold text-emerald-700 dark:text-emerald-300">1 IP = 1 broker</span>
                             </>
                           ) : null}
 
                           {index === 2 ? (
                             <>
-                              <span className="text-slate-300">Optional GSTIN</span>
-                              <span className="font-semibold text-emerald-300">GST receipt ✓</span>
+                              <span className="text-slate-500 dark:text-slate-300">Optional GSTIN</span>
+                              <span className="font-semibold text-emerald-700 dark:text-emerald-300">GST receipt ✓</span>
                             </>
                           ) : null}
 
                           {index === 3 ? (
                             <>
                               <div className="flex items-center gap-2">
-                                <span className="font-semibold text-white">103.x.x.x</span>
+                                <span className="font-semibold text-ink dark:text-white">103.x.x.x</span>
                                 <button
                                   type="button"
                                   onClick={handleCopyStaticIp}
-                                  className="pointer-events-auto rounded border border-white/25 bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-white transition-colors duration-150 hover:bg-white/20"
+                                  className="pointer-events-auto rounded border border-slate-300 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-ink transition-colors duration-150 hover:bg-slate-100 dark:border-white/25 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
                                 >
                                   {copiedIp ? 'Copied ✓' : 'Copy'}
                                 </button>
                               </div>
-                              <span className="font-semibold text-emerald-300">Whitelisted</span>
+                              <span className="font-semibold text-emerald-700 dark:text-emerald-300">Whitelisted</span>
                             </>
                           ) : null}
                         </div>
@@ -736,9 +736,9 @@ export function SetupGuidesPage() {
                           className={cn(
                             'group flex w-[300px] shrink-0 scroll-mt-[88px] flex-col justify-between rounded-2xl border p-6 text-left transition-[background-color,border-color,color,opacity,box-shadow,transform] duration-150 ease-out sm:w-[335px]',
                             isHovered
-                              ? 'z-10 -translate-y-1 border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
+                              ? 'z-10 -translate-y-1 border-emerald-500/70 bg-white text-ink shadow-[0_18px_38px_-16px_rgba(16,185,129,0.2)] dark:border-emerald-400/60 dark:bg-[#1B223C] dark:text-white dark:shadow-[0_18px_40px_-14px_rgba(16,185,129,0.22)]'
                               : hasHover
-                                ? 'border-slate-200/70 bg-white/75 opacity-60 dark:border-white/10 dark:bg-[#171A2E]/65'
+                                ? 'border-slate-200/70 bg-white/80 opacity-65 dark:border-white/10 dark:bg-[#171A2E]/65'
                                 : active
                                   ? 'border-emerald-500/60 bg-white opacity-100 shadow-sm ring-2 ring-emerald-500/20 dark:border-emerald-400/60 dark:bg-[#171A2E]'
                                   : 'border-slate-200/80 bg-white shadow-xs dark:border-white/10 dark:bg-[#171A2E]',
@@ -755,23 +755,16 @@ export function SetupGuidesPage() {
                                     isHovered && 'shadow-md',
                                   )}
                                 />
-                                <h3
-                                  className={cn(
-                                    'truncate font-display text-[17px] font-semibold transition-colors duration-150',
-                                    isHovered ? 'text-white' : 'text-ink dark:text-slate-100',
-                                  )}
-                                >
+                                <h3 className="truncate font-display text-[17px] font-semibold text-ink dark:text-slate-100">
                                   {item.name}
                                 </h3>
                               </div>
                               <span
                                 className={cn(
-                                  'shrink-0 font-mono text-xs font-medium transition-colors duration-300',
-                                  isHovered
-                                    ? 'text-emerald-300'
-                                    : item.protocols
-                                      ? 'text-emerald-700 dark:text-emerald-400'
-                                      : 'text-slate-500 dark:text-slate-400',
+                                  'shrink-0 font-mono text-xs font-medium',
+                                  item.protocols
+                                    ? 'text-emerald-700 dark:text-emerald-400'
+                                    : 'text-slate-500 dark:text-slate-400',
                                 )}
                               >
                                 {item.protocols
@@ -779,31 +772,16 @@ export function SetupGuidesPage() {
                                   : 'Check broker'}
                               </span>
                             </div>
-                            <p
-                              className={cn(
-                                'mt-3.5 text-[14.5px] leading-relaxed transition-colors duration-300',
-                                isHovered ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300',
-                              )}
-                            >
+                            <p className="mt-3.5 text-[14.5px] leading-relaxed text-slate-600 dark:text-slate-300">
                               {item.note ??
                                 'Add the IP in your broker’s API settings, then add your login details to your code or tool.'}
                             </p>
                           </div>
-                          <div
-                            className={cn(
-                              'mt-5 border-t pt-3.5 transition-colors duration-300',
-                              isHovered ? 'border-white/10' : 'border-slate-100 dark:border-white/10',
-                            )}
-                          >
+                          <div className="mt-5 border-t border-slate-100 pt-3.5 dark:border-white/10">
                             <SmartLink
                               to={`${routes.setupGuides}/${item.id}`}
                               tabIndex={copyIdx === 1 ? -1 : undefined}
-                              className={cn(
-                                'inline-flex items-center gap-1.5 text-[14.5px] font-medium underline underline-offset-4 transition-colors duration-300',
-                                isHovered
-                                  ? 'text-emerald-400 decoration-emerald-400/40 hover:text-emerald-300'
-                                  : 'text-green-700 decoration-emerald-500/35 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300',
-                              )}
+                              className="link-underline text-[14.5px]"
                             >
                               {`See how to register your IP with ${item.name} →`}
                             </SmartLink>
@@ -828,7 +806,7 @@ export function SetupGuidesPage() {
                     className={cn(
                       'group flex flex-col justify-between rounded-2xl border p-6 text-left transition-[background-color,border-color,color,opacity,box-shadow,transform] duration-150 ease-out',
                       isHovered
-                        ? '-translate-y-1 border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
+                        ? '-translate-y-1 border-emerald-500/70 bg-white text-ink shadow-[0_18px_38px_-16px_rgba(16,185,129,0.2)] dark:border-emerald-400/60 dark:bg-[#1B223C] dark:text-white dark:shadow-[0_18px_40px_-14px_rgba(16,185,129,0.22)]'
                         : 'border-slate-200/80 bg-white shadow-xs dark:border-white/10 dark:bg-[#171A2E]',
                     )}
                   >
@@ -836,27 +814,24 @@ export function SetupGuidesPage() {
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
                           <BrokerLogo id={item.id} size="md" />
-                          <h3 className={cn('font-display text-[17px] font-semibold', isHovered ? 'text-white' : 'text-ink dark:text-slate-100')}>
+                          <h3 className="font-display text-[17px] font-semibold text-ink dark:text-slate-100">
                             {item.name}
                           </h3>
                         </div>
-                        <span className={cn('font-mono text-xs font-medium', isHovered ? 'text-emerald-300' : 'text-emerald-700 dark:text-emerald-400')}>
+                        <span className="font-mono text-xs font-medium text-emerald-700 dark:text-emerald-400">
                           {item.protocols
                             ? item.protocols.map((p) => (p === 'ipv4' ? 'IPv4' : 'IPv6')).join(' · ')
                             : 'Check broker'}
                         </span>
                       </div>
-                      <p className={cn('mt-3.5 text-[14.5px] leading-relaxed', isHovered ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300')}>
+                      <p className="mt-3.5 text-[14.5px] leading-relaxed text-slate-600 dark:text-slate-300">
                         Add the IP in your broker’s API settings, then add your login details to your code or tool.
                       </p>
                     </div>
-                    <div className={cn('mt-5 border-t pt-3.5', isHovered ? 'border-white/10' : 'border-slate-100 dark:border-white/10')}>
+                    <div className="mt-5 border-t border-slate-100 pt-3.5 dark:border-white/10">
                       <SmartLink
                         to={`${routes.setupGuides}/${item.id}`}
-                        className={cn(
-                          'inline-flex items-center gap-1.5 text-[14.5px] font-medium underline underline-offset-4',
-                          isHovered ? 'text-emerald-400 decoration-emerald-400/40' : 'text-green-700 decoration-emerald-500/35 dark:text-emerald-400',
-                        )}
+                        className="link-underline text-[14.5px]"
                       >
                         {`See how to register your IP with ${item.name} →`}
                       </SmartLink>
@@ -872,7 +847,7 @@ export function SetupGuidesPage() {
             <button
               type="button"
               onClick={() => helpBot.open()}
-              className="text-sm font-semibold text-emerald-700 underline decoration-emerald-400 underline-offset-4 hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300"
+              className="link-underline text-sm font-semibold"
             >
               Ask Help Bot →
             </button>

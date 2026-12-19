@@ -88,12 +88,12 @@ export function BrokerCheck() {
   };
 
   return (
-    <section id="brokers" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-16 dark:border-white/10 sm:py-20">
+    <section id="brokers" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-10 dark:border-white/10 sm:py-12">
       <div className="shell">
-        <Reveal className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-14">
+        <Reveal className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-12">
           <div className="min-w-0">
             <p className="eyebrow text-slate-500 dark:text-emerald-400">Broker compatibility</p>
-            <h2 className="h2 mt-3">{brokerCheck.label}</h2>
+            <h2 className="h2 mt-2.5">{brokerCheck.label}</h2>
           </div>
 
           <TiltCard maxTilt={2} sheen={false} className="min-w-0">
@@ -125,7 +125,7 @@ export function BrokerCheck() {
               </div>
 
               <ScrollableRail
-                className="mt-4 pb-1 sm:overflow-visible"
+                className="mt-3.5 pb-1 sm:overflow-visible"
                 ariaLabel="Popular brokers"
                 hint="Hover or pick broker"
               >
@@ -154,7 +154,7 @@ export function BrokerCheck() {
               </ScrollableRail>
 
               {/* Locked-height result container: zero vertical jump across idle, searching, found, and not-found */}
-              <div className="mt-4 h-[176px] sm:h-[138px]" aria-live="polite">
+              <div className="mt-3.5 h-[172px] sm:h-[132px]" aria-live="polite">
                 {state.status === 'idle' ? (
                   <div className="flex h-full items-center rounded-lg border border-dashed border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-slate-500 dark:border-white/12 dark:bg-white/[0.02] dark:text-slate-400">
                     <p>{brokerCheck.emptyState}</p>
@@ -177,7 +177,7 @@ export function BrokerCheck() {
                       </span>
                       <SmartLink
                         to={state.broker.guidePath}
-                        className="font-medium underline decoration-emerald-600/30 decoration-1 underline-offset-4 transition-colors duration-150 ease-out hover:text-emerald-800 hover:decoration-emerald-700 dark:text-emerald-300 dark:decoration-emerald-400/40 dark:hover:text-emerald-200"
+                        className="font-medium text-emerald-800 underline decoration-emerald-700/35 decoration-1 underline-offset-4 transition-colors duration-150 ease-out hover:text-emerald-950 hover:decoration-emerald-900 dark:text-emerald-300 dark:decoration-emerald-300/45 dark:hover:text-emerald-200"
                       >
                         {state.broker.protocols
                           ? brokerCheck.foundTemplate(
@@ -229,73 +229,49 @@ export function BrokerCheck() {
                 ) : null}
               </div>
 
-              <p className="mt-4 border-t border-slate-200/80 pt-3.5 text-xs leading-relaxed text-slate-600 dark:border-white/10 dark:text-slate-300">
+              <p className="mt-3.5 border-t border-slate-200/80 pt-3 text-xs leading-relaxed text-slate-600 dark:border-white/10 dark:text-slate-300">
                 Please verify that your chosen broker accepts static IPs and the address family you plan to order (IPv4 or IPv6) before placing an order — under our Terms (Clause 10.6), fees are non-refundable once allotted if a broker does not support IPv6 or declines an address.
               </p>
             </div>
           </TiltCard>
         </Reveal>
 
-        {/* Leftward-moving flowbar slider of all supported brokers (pauses cleanly on hover/focus) */}
-        <div className="mt-10 border-t border-slate-200/80 pt-7 dark:border-white/10">
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
-              Supported broker network
-            </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              Hover to pause · Click any broker to check
-            </span>
-          </div>
-
-          <div className="flow-marquee py-1" aria-label="All supported brokers slider">
-            <div className="flow-marquee-track">
-              {[0, 1].map((copyIdx) => (
-                <ul
-                  key={copyIdx}
-                  aria-hidden={copyIdx === 1 || undefined}
-                  className="flow-marquee-group"
-                >
-                  {brokers.map((broker) => {
-                    const isActive = query.trim().toLowerCase() === broker.name.toLowerCase();
-                    return (
-                      <li key={`${copyIdx}-${broker.id}`} className="shrink-0">
-                        <button
-                          type="button"
-                          tabIndex={copyIdx === 1 ? -1 : undefined}
-                          onClick={() => handleBrokerSelect(broker)}
-                          className={cn(
-                            'group flex w-[228px] items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-[background-color,border-color,box-shadow] duration-150 ease-out',
-                            isActive
-                              ? 'border-emerald-500 bg-emerald-50/90 shadow-xs dark:border-emerald-400/70 dark:bg-emerald-500/15'
-                              : 'border-slate-200/85 bg-white/95 hover:border-emerald-500/55 hover:bg-white hover:shadow-xs dark:border-white/12 dark:bg-[#171A2E] dark:hover:border-emerald-400/55 dark:hover:bg-[#1c2139]',
-                          )}
-                        >
-                          <div className="flex min-w-0 items-center gap-2.5">
-                            <BrokerLogo id={broker.id} size="sm" />
-                            <div className="min-w-0">
-                              <p className="truncate font-display text-[14px] font-semibold text-ink dark:text-slate-100">
-                                {broker.name}
-                              </p>
-                              <p className="truncate font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                                {broker.protocols
-                                  ? broker.protocols.map((p) => (p === 'ipv4' ? 'IPv4' : 'IPv6')).join(' · ')
-                                  : 'Supported broker'}
-                              </p>
-                            </div>
-                          </div>
-                          <span
-                            aria-hidden="true"
-                            className="shrink-0 font-mono text-xs text-emerald-600 transition-transform duration-150 ease-out group-hover:translate-x-0.5 dark:text-emerald-400"
-                          >
-                            →
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              ))}
-            </div>
+        {/* Continuous horizontal leftward-flowing broker stream (click to inspect in search card above; pauses on hover) */}
+        <div className="flow-marquee mt-6 border-t border-slate-200/80 pt-4 dark:border-white/10" aria-label="Supported broker ecosystem stream">
+          <div className="flow-marquee-track flow-marquee-track--slow">
+            {[0, 1].map((dup) => (
+              <div
+                key={`marquee-group-${dup}`}
+                aria-hidden={dup === 1 || undefined}
+                className={cn('flow-marquee-group', dup === 1 && 'flow-marquee-duplicate')}
+              >
+                {brokers.map((broker) => {
+                  const isActive = query.trim().toLowerCase() === broker.name.toLowerCase();
+                  return (
+                    <button
+                      key={`${dup}-${broker.id}`}
+                      type="button"
+                      tabIndex={dup === 1 ? -1 : undefined}
+                      onClick={() => handleBrokerSelect(broker)}
+                      className={cn(
+                        'inline-flex shrink-0 items-center gap-2.5 rounded-xl border px-3.5 py-2 text-left transition-colors duration-150 ease-out',
+                        isActive
+                          ? 'border-emerald-600 bg-emerald-50 text-ink dark:border-emerald-400 dark:bg-emerald-500/15 dark:text-white'
+                          : 'border-slate-200/90 bg-white/95 text-slate-700 hover:border-emerald-500/55 hover:bg-white dark:border-white/12 dark:bg-[#171A2E]/90 dark:text-slate-200 dark:hover:border-emerald-400/50',
+                      )}
+                    >
+                      <BrokerLogo id={broker.id} size="sm" className="!h-6 !w-6 !rounded-md border-0 shadow-none" />
+                      <span className="whitespace-nowrap font-display text-[13px] font-semibold text-ink dark:text-slate-100">
+                        {broker.name}
+                      </span>
+                      <span className="whitespace-nowrap rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-600 dark:bg-white/10 dark:text-slate-300">
+                        {broker.protocols?.includes('ipv6') ? 'IPv4 · IPv6' : 'IPv4'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </div>
       </div>
