@@ -88,17 +88,20 @@ export function BrokerCheck() {
   };
 
   return (
-    <section id="brokers" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-10 dark:border-white/10 sm:py-12">
+    <section
+      id="brokers"
+      className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-6 dark:border-white/10 sm:py-8 lg:flex lg:min-h-[calc(100svh-76px)] lg:flex-col lg:justify-center lg:py-6"
+    >
       <div className="shell">
-        <Reveal className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-12">
+        <Reveal className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-10">
           <div className="min-w-0">
             <p className="eyebrow text-slate-500 dark:text-emerald-400">Broker compatibility</p>
-            <h2 className="h2 mt-2.5">{brokerCheck.label}</h2>
+            <h2 className="h2 mt-2">{brokerCheck.label}</h2>
           </div>
 
           <TiltCard maxTilt={2} sheen={false} className="min-w-0">
-            <div className="fx-card min-w-0 max-w-full overflow-hidden p-5 sm:p-6">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="fx-card min-w-0 max-w-full overflow-hidden p-4 sm:p-5">
+              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                 <label htmlFor="broker-search" className="font-display text-sm font-semibold text-ink dark:text-slate-100">
                   Broker lookup
                 </label>
@@ -120,12 +123,12 @@ export function BrokerCheck() {
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder={brokerCheck.placeholder}
                   autoComplete="off"
-                  className="w-full rounded-lg border border-slate-300 bg-slate-50/50 py-3 pl-10 pr-3.5 text-[15px] text-ink placeholder:text-slate-400 transition-colors duration-150 ease-out focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-[#0A1324] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-400 dark:focus:bg-[#0A1324] dark:focus:ring-emerald-400/15"
+                  className="w-full rounded-lg border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-3.5 text-[15px] text-ink placeholder:text-slate-400 transition-colors duration-150 ease-out focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-[#0A1324] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-400 dark:focus:bg-[#0A1324] dark:focus:ring-emerald-400/15"
                 />
               </div>
 
               <ScrollableRail
-                className="mt-3.5 pb-1 sm:overflow-visible"
+                className="mt-3 pb-1 sm:overflow-visible"
                 ariaLabel="Popular brokers"
                 hint="Hover or pick broker"
               >
@@ -154,7 +157,7 @@ export function BrokerCheck() {
               </ScrollableRail>
 
               {/* Locked-height result container: zero vertical jump across idle, searching, found, and not-found */}
-              <div className="mt-3.5 h-[172px] sm:h-[132px]" aria-live="polite">
+              <div className="mt-3 h-[156px] sm:h-[118px]" aria-live="polite">
                 {state.status === 'idle' ? (
                   <div className="flex h-full items-center rounded-lg border border-dashed border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-slate-500 dark:border-white/12 dark:bg-white/[0.02] dark:text-slate-400">
                     <p>{brokerCheck.emptyState}</p>
@@ -229,7 +232,7 @@ export function BrokerCheck() {
                 ) : null}
               </div>
 
-              <p className="mt-3.5 border-t border-slate-200/80 pt-3 text-xs leading-relaxed text-slate-600 dark:border-white/10 dark:text-slate-300">
+              <p className="mt-3 border-t border-slate-200/80 pt-2.5 text-xs leading-relaxed text-slate-600 dark:border-white/10 dark:text-slate-300">
                 Please verify that your chosen broker accepts static IPs and the address family you plan to order (IPv4 or IPv6) before placing an order — under our Terms (Clause 10.6), fees are non-refundable once allotted if a broker does not support IPv6 or declines an address.
               </p>
             </div>
@@ -237,7 +240,7 @@ export function BrokerCheck() {
         </Reveal>
 
         {/* Continuous horizontal leftward-flowing broker stream (click to inspect in search card above; pauses on hover) */}
-        <div className="flow-marquee mt-6 border-t border-slate-200/80 pt-4 dark:border-white/10" aria-label="Supported broker ecosystem stream">
+        <div className="flow-marquee mt-5 border-t border-slate-200/80 pt-3.5 dark:border-white/10" aria-label="Supported broker ecosystem stream">
           <div className="flow-marquee-track flow-marquee-track--slow">
             {[0, 1].map((dup) => (
               <div

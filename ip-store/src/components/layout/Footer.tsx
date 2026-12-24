@@ -10,12 +10,12 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent"
       />
-      {/* Centered whisper-soft Q-bridge emblem behind footer columns so every link remains completely legible */}
+      {/* Full-span whisper-soft Q-bridge emblem watermark behind footer columns */}
       <svg
         aria-hidden="true"
         viewBox="0 0 58 58"
         fill="none"
-        className="pointer-events-none absolute left-1/2 top-[44%] z-0 h-auto w-[300px] -translate-x-1/2 -translate-y-1/2 select-none sm:w-[350px] lg:w-[390px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[125%] w-[min(94vw,980px)] -translate-x-1/2 -translate-y-1/2 select-none"
       >
         <defs>
           <linearGradient
@@ -36,23 +36,23 @@ export function Footer() {
           <path
             d="M936.583 383.25C923.236 383.25 912.416 394.07 912.416 407.417C912.416 420.764 923.236 431.583 936.583 431.583V418.292H920.874V403.792H929.937L936.583 397.146V383.25Z"
             fill="#F8FAFC"
-            fillOpacity="0.025"
+            fillOpacity="0.028"
             stroke="#94A3B8"
-            strokeOpacity="0.06"
-            strokeWidth="0.35"
+            strokeOpacity="0.055"
+            strokeWidth="0.3"
           />
           <path
             d="M941.418 426.75C954.765 426.75 965.585 415.931 965.585 402.584C965.585 389.237 954.765 378.417 941.418 378.417V391.709H957.126V406.209H948.064L941.418 412.855V426.75Z"
             fill="#F8FAFC"
-            fillOpacity="0.025"
+            fillOpacity="0.028"
             stroke="#94A3B8"
-            strokeOpacity="0.06"
-            strokeWidth="0.35"
+            strokeOpacity="0.055"
+            strokeWidth="0.3"
           />
           <path
             d="M924.5 407.416H931.46L943.543 395.333H953.5V402.583H946.54L934.457 414.666H924.5V407.416Z"
             fill="url(#footer-watermark-bridge-grad)"
-            fillOpacity="0.045"
+            fillOpacity="0.05"
           />
         </g>
       </svg>

@@ -1,12 +1,11 @@
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { operationalCopy, pricingCopy, routes, seo, withPlaceholder } from '@/config/siteConfig';
+import { operationalCopy, routes, seo, withPlaceholder } from '@/config/siteConfig';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ButtonLink } from '@/components/ui/Button';
 import { TiltCard } from '@/components/ui/Card3D';
 import { copyText } from '@/components/ui/CopyButton';
-import { Reveal } from '@/components/ui/Reveal';
 import { useToast } from '@/components/ui/Toast';
 import { cn } from '@/lib/cn';
 
@@ -555,9 +554,7 @@ interface LegalSectionMeta {
 const LEGAL_DOCS = [
   { label: 'Master Agreement', to: routes.terms, tag: 'Clauses 1–26' },
   { label: 'Privacy Policy', to: routes.privacy, tag: 'Clause 20' },
-  { label: 'Refund Policy', to: routes.refunds, tag: 'Clauses 15–16' },
   { label: 'Acceptable Use', to: routes.acceptableUse, tag: 'Schedule I' },
-  { label: 'Grace & Suspension', to: routes.graceSuspension, tag: 'Clauses 11 & 13' },
 ] as const;
 
 const LegalActiveContext = createContext<string>('');
@@ -594,15 +591,13 @@ function SectionLinkButton({ sectionId }: { sectionId: string }) {
 
 function LegalCard({
   id,
-  activeId,
   children,
 }: {
   id: string;
-  activeId?: string;
   children: ReactNode;
 }) {
-  const observedActiveId = useContext(LegalActiveContext);
-  const isActive = (activeId ? activeId === id : false) || observedActiveId === id;
+  const activeId = useContext(LegalActiveContext);
+  const isActive = activeId === id;
   return (
     <article
       id={id}
@@ -642,8 +637,8 @@ function PolicyShell({
   asideFacts,
   searchQuery,
   onSearchChange,
-  activeSectionId,
-  onSelectSection,
+  jumpRequest,
+  onActiveChange,
   children,
 }: {
   eyebrow: string;
@@ -653,81 +648,133 @@ function PolicyShell({
   asideFacts?: { label: string; value: string }[];
   searchQuery?: string;
   onSearchChange?: (next: string) => void;
-  activeSectionId?: string;
-  onSelectSection?: (id: string) => void;
+  jumpRequest?: { id: string; seq: number } | null;
+  onActiveChange?: (id: string) => void;
   children: ReactNode;
 }) {
   const { pathname, hash } = useLocation();
   const [observedId, setObservedId] = useState<string>(sections[0]?.id ?? '');
   const [scrollProgress, setScrollProgress] = useState(0);
   const tocListRef = useRef<HTMLUListElement | null>(null);
+  const jumpLockUntilRef = useRef<number>(0);
 
-  const currentActiveId = activeSectionId || observedId;
+  const currentActiveId = observedId;
+
+  const setActiveSafe = useCallback((nextId: string) => {
+    setObservedId((prev) => (prev === nextId ? prev : nextId));
+  }, []);
+
+  useEffect(() => {
+    if (observedId) {
+      onActiveChange?.(observedId);
+    }
+  }, [observedId, onActiveChange]);
 
   useEffect(() => {
     const cleanHash = hash.replace(/^#/, '');
     if (cleanHash && sections.some((s) => s.id === cleanHash)) {
-      setObservedId(cleanHash);
+      setActiveSafe(cleanHash);
+      jumpLockUntilRef.current = performance.now() + 500;
+      window.requestAnimationFrame(() => {
+        const target = document.getElementById(cleanHash);
+        if (target) {
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
     } else if (sections[0]) {
-      setObservedId(sections[0].id);
+      setActiveSafe(sections[0].id);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hash, pathname, sections]);
 
   useEffect(() => {
-    const updateProgress = () => {
+    let rafId = 0;
+
+    const syncScroll = () => {
+      rafId = 0;
       const total = document.documentElement.scrollHeight - window.innerHeight;
       if (total <= 0) {
         setScrollProgress(0);
+      } else {
+        setScrollProgress(Math.min(1, Math.max(0, window.scrollY / total)));
+      }
+
+      if (sections.length === 0 || performance.now() < jumpLockUntilRef.current) return;
+
+      const elements = sections
+        .map((s) => document.getElementById(s.id))
+        .filter((el): el is HTMLElement => el !== null);
+      if (elements.length === 0) return;
+
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
+      if (atBottom) {
+        setActiveSafe(elements[elements.length - 1].id);
         return;
       }
-      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / total)));
-    };
-    updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', updateProgress);
-      window.removeEventListener('resize', updateProgress);
-    };
-  }, [pathname]);
 
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined' || sections.length === 0) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting);
-        if (visible?.target.id) {
-          setObservedId(visible.target.id);
+      const thresholdY = 160;
+      let activeEl = elements[0];
+      for (const el of elements) {
+        if (el.getBoundingClientRect().top <= thresholdY) {
+          activeEl = el;
+        } else {
+          break;
         }
-      },
-      { rootMargin: '-18% 0px -65% 0px', threshold: 0 },
-    );
+      }
+      setActiveSafe(activeEl.id);
+    };
 
-    sections.forEach((sec) => {
-      const el = document.getElementById(sec.id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, [sections]);
+    const scheduleSync = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(syncScroll);
+    };
+
+    syncScroll();
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', scheduleSync);
+      window.removeEventListener('resize', scheduleSync);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, sections]);
 
   useEffect(() => {
-    if (!tocListRef.current || !currentActiveId) return;
-    const activeBtn = tocListRef.current.querySelector<HTMLElement>(`[data-toc-id="${currentActiveId}"]`);
-    if (activeBtn) {
-      activeBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const list = tocListRef.current;
+    if (!list || !currentActiveId) return;
+    const activeBtn = list.querySelector<HTMLElement>(`[data-toc-id="${currentActiveId}"]`);
+    if (!activeBtn) return;
+    // Instant internal sidebar scroll clamping — avoids queuing competing smooth scroll animations when scrolling fast
+    const btnTop = activeBtn.offsetTop - list.offsetTop;
+    const btnBottom = btnTop + activeBtn.offsetHeight;
+    if (btnTop < list.scrollTop) {
+      list.scrollTop = Math.max(0, btnTop - 4);
+    } else if (btnBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTop = btnBottom - list.clientHeight + 4;
     }
   }, [currentActiveId]);
 
   const jumpToSection = (id: string) => {
-    const target = document.getElementById(id);
-    setObservedId(id);
-    onSelectSection?.(id);
-    if (target) {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-      window.history.replaceState(null, '', `${pathname}#${id}`);
-    }
+    jumpLockUntilRef.current = performance.now() + 550;
+    setActiveSafe(id);
+    window.requestAnimationFrame(() => {
+      const target = document.getElementById(id);
+      if (target) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        window.history.replaceState(null, '', `${pathname}#${id}`);
+      }
+    });
   };
+
+  useEffect(() => {
+    if (jumpRequest?.id) {
+      jumpToSection(jumpRequest.id);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [jumpRequest]);
 
   const scrollToTop = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -789,7 +836,7 @@ function PolicyShell({
         }
       />
 
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-10 dark:border-white/10 sm:py-14">
+      <section className="bg-fintech-indigo border-b border-slate-200/80 section-band dark:border-white/10">
         <div className="shell">
           {/* Mobile / tablet quick policy switcher */}
           <div className="mb-6 flex gap-2 overflow-x-auto pb-1 lg:hidden">
@@ -986,7 +1033,7 @@ function PolicyShell({
             {/* Right Main Legal Content Column */}
             <LegalActiveContext.Provider value={currentActiveId}>
               <div className="min-w-0">
-                <Reveal className="space-y-4">{children}</Reveal>
+                <div className="space-y-4">{children}</div>
                 <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 dark:border-white/10">
                   <p className="small">
                     K&amp;I Wealth Tech Private Limited · {operationalCopy.supportEmail} ({operationalCopy.supportHoursWindow}) ·{' '}
@@ -1017,7 +1064,8 @@ function PolicyShell({
 export function TermsPage() {
   useDocumentMeta({ title: seo.terms.title, description: seo.home.description });
   const [clauseQuery, setClauseQuery] = useState('');
-  const [selectedJumpId, setSelectedJumpId] = useState<string>('');
+  const [activeClauseId, setActiveClauseId] = useState<string>('clause-1');
+  const [jumpRequest, setJumpRequest] = useState<{ id: string; seq: number } | null>(null);
 
   const sections = useMemo<LegalSectionMeta[]>(
     () => [
@@ -1060,15 +1108,7 @@ export function TermsPage() {
 
   const handleJump = (id: string) => {
     if (normalizedQuery) setClauseQuery('');
-    setSelectedJumpId(id);
-    window.requestAnimationFrame(() => {
-      const el = document.getElementById(id);
-      if (el) {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-        window.history.replaceState(null, '', `${routes.terms}#${id}`);
-      }
-    });
+    setJumpRequest((prev) => ({ id, seq: (prev?.seq ?? 0) + 1 }));
   };
 
   return (
@@ -1079,8 +1119,8 @@ export function TermsPage() {
       sections={sections}
       searchQuery={clauseQuery}
       onSearchChange={setClauseQuery}
-      activeSectionId={selectedJumpId}
-      onSelectSection={setSelectedJumpId}
+      jumpRequest={jumpRequest}
+      onActiveChange={setActiveClauseId}
       asideFacts={[
         { label: 'Version', value: '1.0' },
         { label: 'Effective date', value: '1 December 2026' },
@@ -1100,12 +1140,12 @@ export function TermsPage() {
           <Link to={routes.acceptableUse} className="link-underline">
             Schedule I: Acceptable Use Policy →
           </Link>
-          <Link to={routes.graceSuspension} className="link-underline">
-            Grace Period &amp; Suspension summary →
-          </Link>
-          <Link to={routes.refunds} className="link-underline">
-            Refund Policy →
-          </Link>
+          <button type="button" onClick={() => handleJump('clause-11')} className="link-underline cursor-pointer">
+            Grace Period &amp; Suspension (Clauses 11 &amp; 13) →
+          </button>
+          <button type="button" onClick={() => handleJump('clause-15')} className="link-underline cursor-pointer">
+            Cancellation &amp; Refunds (Clauses 15–16) →
+          </button>
         </div>
 
         {/* Mobile/quick search input inside overview sheet */}
@@ -1128,7 +1168,7 @@ export function TermsPage() {
               onClick={() => handleJump(clause.id)}
               className={cn(
                 'rounded-lg border px-2.5 py-1 text-xs font-medium transition-all duration-150 hover:-translate-y-px',
-                selectedJumpId === clause.id
+                activeClauseId === clause.id
                   ? 'border-emerald-600/75 bg-emerald-50 text-emerald-950 shadow-sm dark:border-emerald-400/65 dark:bg-emerald-500/20 dark:text-emerald-200'
                   : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800 dark:border-slate-700 dark:bg-[#111322] dark:text-slate-300 dark:hover:border-emerald-400/55 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-200',
               )}
@@ -1174,22 +1214,31 @@ export function TermsPage() {
       ) : null}
 
       {visibleClauses.map((clause) => (
-        <LegalCard key={clause.id} id={clause.id} activeId={selectedJumpId}>
+        <LegalCard key={clause.id} id={clause.id}>
           <div className="flex items-start justify-between gap-3">
             <h2 className="h4 text-ink dark:text-slate-100">{clause.title}</h2>
             <SectionLinkButton sectionId={clause.id} />
           </div>
-          <div className="mt-3 space-y-3 body-sm text-slate-700 dark:text-slate-300">
+          <div className="mt-3.5 space-y-3 border-t border-slate-200/75 pt-3.5 body-sm text-slate-700 dark:border-white/10 dark:text-slate-300">
             {clause.items.map((item, idx) => (
               <div key={`${clause.id}-${idx}`} className="space-y-1.5">
-                <p>
-                  {item.code ? (
-                    <span className="mr-1.5 font-mono text-xs font-semibold text-ink dark:text-slate-100">{item.code}.</span>
-                  ) : null}
-                  {item.text}
-                </p>
+                {item.code ? (
+                  <div className="grid grid-cols-[3.25rem_minmax(0,1fr)] items-baseline gap-2.5">
+                    <span className="font-mono text-xs font-semibold text-emerald-800 dark:text-emerald-300 num">
+                      {item.code}
+                    </span>
+                    <p className="leading-relaxed">{item.text}</p>
+                  </div>
+                ) : (
+                  <p className="leading-relaxed">{item.text}</p>
+                )}
                 {item.bullets ? (
-                  <ul className="space-y-1 pl-4 text-slate-700 dark:text-slate-300">
+                  <ul
+                    className={cn(
+                      'space-y-1.5 leading-relaxed text-slate-700 dark:text-slate-300',
+                      item.code ? 'pl-[3.875rem]' : 'pl-4',
+                    )}
+                  >
                     {item.bullets.map((bullet) => (
                       <li key={bullet}>{bullet}</li>
                     ))}
@@ -1203,7 +1252,7 @@ export function TermsPage() {
 
       {/* Schedule I */}
       {showSchedule1 ? (
-        <LegalCard id="schedule-1" activeId={selectedJumpId}>
+        <LegalCard id="schedule-1">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="h4 text-ink dark:text-slate-100">Schedule I — Acceptable Use Policy</h2>
@@ -1243,7 +1292,7 @@ export function TermsPage() {
 
       {/* Schedule II */}
       {showSchedule2 ? (
-        <LegalCard id="schedule-2" activeId={selectedJumpId}>
+        <LegalCard id="schedule-2">
           <div className="flex items-start justify-between gap-3">
             <h2 className="h4 text-ink dark:text-slate-100">Schedule II — Upstream Provider Requirements</h2>
             <SectionLinkButton sectionId="schedule-2" />
@@ -1269,7 +1318,7 @@ export function TermsPage() {
 
       {/* Schedule III */}
       {showSchedule3 ? (
-        <LegalCard id="schedule-3" activeId={selectedJumpId}>
+        <LegalCard id="schedule-3">
           <div className="flex items-start justify-between gap-3">
             <h2 className="h4 text-ink dark:text-slate-100">Schedule III — Record of Customer Acceptance</h2>
             <SectionLinkButton sectionId="schedule-3" />
@@ -1350,7 +1399,6 @@ const privacyBlocks = [
 
 export function PrivacyPage() {
   useDocumentMeta({ title: seo.privacy.title, description: seo.home.description });
-  const [selectedId, setSelectedId] = useState<string>('');
   const sections = useMemo<LegalSectionMeta[]>(
     () => privacyBlocks.map((b) => ({ id: b.id, label: b.title })),
     [],
@@ -1362,8 +1410,6 @@ export function PrivacyPage() {
       title="Privacy Policy"
       intro="How K&I Wealth Tech Private Limited collects, uses, logs, and protects your account, KYC, and connection metadata under Clause 20 and applicable Indian data protection law."
       sections={sections}
-      activeSectionId={selectedId}
-      onSelectSection={setSelectedId}
       asideFacts={[
         { label: 'Policy reference', value: 'Clause 20 · Ver 1.0' },
         { label: 'Effective date', value: '1 December 2026' },
@@ -1372,66 +1418,7 @@ export function PrivacyPage() {
       ]}
     >
       {privacyBlocks.map((block) => (
-        <LegalCard key={block.id} id={block.id} activeId={selectedId}>
-          <div className="flex items-start justify-between gap-3">
-            <h2 className="h4">{block.title}</h2>
-            <SectionLinkButton sectionId={block.id} />
-          </div>
-          <p className="mt-2.5 body-sm">{block.body}</p>
-        </LegalCard>
-      ))}
-    </PolicyShell>
-  );
-}
-
-const refundBlocks = [
-  {
-    id: 'refunds-1',
-    title: 'Non-refundable once allotted (Clauses 15.1–15.2 & 10.6)',
-    body: 'Fees paid for a Lease Period are non-refundable once the relevant IP addresses have been allotted — including where you no longer need them, terminate early without cause, or a designated Broker does not support, accept, or continue accepting the IP addresses (including IPv6). Always check Broker support before ordering.',
-  },
-  {
-    id: 'refunds-2',
-    title: 'Provisioning failure within 48 hours (Clauses 11.3 & 15.3)',
-    body: 'Ordinarily IP addresses are allotted straight away. Where the Company is unable to complete allotment within 48 hours of payment confirmation due to circumstances within its reasonable control, it may offer replacement IP addresses, service credits, or a refund of the affected unutilised portion.',
-  },
-  {
-    id: 'refunds-3',
-    title: 'Upstream discontinuation & duplicate payments (Clauses 15.5–15.7)',
-    body: 'If an Upstream Provider withdraws your IP block and no reasonably acceptable replacement is available, the Company may refund the prepaid unutilised Lease Period (net of amounts due). Verified duplicate or erroneous charges are refunded to the original payment method.',
-  },
-  {
-    id: 'refunds-4',
-    title: '7-day allotment-condition window (Clause 16.5)',
-    body: 'IP addresses are provided "as is" and "as available" as at allotment. Any claim regarding IP condition as at allotment must be raised within seven (7) days of allotment; otherwise the IPs are deemed accepted.',
-  },
-];
-
-export function RefundsPage() {
-  useDocumentMeta({ title: seo.refunds.title, description: seo.home.description });
-  const [selectedId, setSelectedId] = useState<string>('');
-  const sections = useMemo<LegalSectionMeta[]>(
-    () => refundBlocks.map((b) => ({ id: b.id, label: b.title })),
-    [],
-  );
-
-  return (
-    <PolicyShell
-      eyebrow="Legal · Clauses 10.6, 11.3, 15 & 16.5"
-      title="Refund & Cancellation Policy"
-      intro={pricingCopy.smallPrint}
-      sections={sections}
-      activeSectionId={selectedId}
-      onSelectSection={setSelectedId}
-      asideFacts={[
-        { label: 'Policy clauses', value: '10.6, 11.3, 15 & 16.5' },
-        { label: 'Provisioning SLA', value: 'Within 48 hours' },
-        { label: 'Inspection window', value: '7 days from allotment' },
-        { label: 'IPv6 note', value: 'Verify broker support first' },
-      ]}
-    >
-      {refundBlocks.map((block) => (
-        <LegalCard key={block.id} id={block.id} activeId={selectedId}>
+        <LegalCard key={block.id} id={block.id}>
           <div className="flex items-start justify-between gap-3">
             <h2 className="h4">{block.title}</h2>
             <SectionLinkButton sectionId={block.id} />
@@ -1451,7 +1438,6 @@ const acceptableUseSections: LegalSectionMeta[] = [
 
 export function AcceptableUsePage() {
   useDocumentMeta({ title: seo.acceptableUse.title, description: seo.home.description });
-  const [selectedId, setSelectedId] = useState<string>('');
 
   return (
     <PolicyShell
@@ -1459,8 +1445,6 @@ export function AcceptableUsePage() {
       title="Acceptable Use Policy"
       intro="Schedule I of the Master IP Address Leasing Agreement governing lawful, broker-designated use of QuantBridge dedicated static IPs."
       sections={acceptableUseSections}
-      activeSectionId={selectedId}
-      onSelectSection={setSelectedId}
       asideFacts={[
         { label: 'Schedule ref', value: 'Schedule I · Clauses 5–9' },
         { label: 'Permitted users', value: 'Account + immediate family' },
@@ -1468,7 +1452,7 @@ export function AcceptableUsePage() {
         { label: 'Prohibited list', value: '15 strict items' },
       ]}
     >
-      <LegalCard id="aup-boundaries" activeId={selectedId}>
+      <LegalCard id="aup-boundaries">
         <div className="flex items-start justify-between gap-3">
           <h2 className="h4">Designated broker &amp; family boundaries (Clauses 5.2(m), 6 &amp; 10.2–10.4)</h2>
           <SectionLinkButton sectionId="aup-boundaries" />
@@ -1478,7 +1462,7 @@ export function AcceptableUsePage() {
         </p>
       </LegalCard>
 
-      <LegalCard id="aup-prohibited" activeId={selectedId}>
+      <LegalCard id="aup-prohibited">
         <div className="flex items-start justify-between gap-3">
           <h2 className="h4">Prohibited activities (Schedule I, Part B, items 1–15)</h2>
           <SectionLinkButton sectionId="aup-prohibited" />
@@ -1490,7 +1474,7 @@ export function AcceptableUsePage() {
         </ul>
       </LegalCard>
 
-      <LegalCard id="aup-sla" activeId={selectedId}>
+      <LegalCard id="aup-sla">
         <div className="flex items-start justify-between gap-3">
           <h2 className="h4">24-hour abuse response SLA &amp; enforcement (Clauses 7.7 &amp; 13, Schedule I Part C–D)</h2>
           <SectionLinkButton sectionId="aup-sla" />
@@ -1499,79 +1483,14 @@ export function AcceptableUsePage() {
           Customers must acknowledge and respond to any abuse notice or investigation request from QuantBridge within 24 hours (or sooner if required by an Upstream Provider or competent authority), bear reasonable remediation/delisting costs where attributable, and note that urgent threats may result in immediate suspension without prior notice.
         </p>
         <div className="mt-4 flex flex-wrap gap-4 border-t border-slate-200/80 pt-3.5 text-sm dark:border-white/10">
-          <Link to={routes.graceSuspension} className="link-underline">
-            Grace Period &amp; Suspension →
+          <Link to={`${routes.terms}#clause-11`} className="link-underline">
+            Grace Period &amp; Suspension (Clauses 11 &amp; 13) →
           </Link>
           <Link to={routes.terms} className="link-underline">
             Full Master Agreement →
           </Link>
         </div>
       </LegalCard>
-    </PolicyShell>
-  );
-}
-
-const graceBlocks = [
-  {
-    id: 'grace-1',
-    title: 'No auto-renewal & courtesy reminders (Clause 11.6)',
-    body: 'QuantBridge never auto-renews or auto-charges your card or UPI. Renewal occurs only when you initiate and complete payment. Reminder emails sent 7, 3, and 1 day before expiry are a courtesy only.',
-  },
-  {
-    id: 'grace-2',
-    title: '3-day Grace Period & credential disabling (Clauses 1.16 & 11.7)',
-    body: 'Between expiry and renewal, your Access Credentials remain disabled so orders cannot route through an expired IP. You have a 3-day Grace Period after expiry to renew and keep the exact same IP address; when renewed during the Grace Period, the renewed Lease Period starts on the date of payment (not the previous expiry date).',
-  },
-  {
-    id: 'grace-3',
-    title: 'Post-grace release, quarantine & broker deregistration (Clauses 11.8 & 14.4)',
-    body: 'If not renewed within the 3-day Grace Period, the IP address is released, may be quarantined for remediation (Clause 14.10), and may thereafter be allotted to another customer. Upon expiry or termination, you must remove the IP address from each designated Broker’s API or static-IP whitelisting settings; any risk from leaving a terminated IP registered with a Broker rests with you (Clause 14.4(g)).',
-  },
-  {
-    id: 'grace-4',
-    title: 'Suspension triggers (Clause 13)',
-    body: 'Access may be suspended or disabled immediately without prior notice upon non-payment, chargeback, AUP/Agreement breach, blacklisting, upstream/RIR/authority direction, failure to assist in an abuse investigation, or attempted access to an undesignated broker.',
-  },
-];
-
-export function GraceSuspensionPage() {
-  useDocumentMeta({ title: seo.graceSuspension.title, description: seo.home.description });
-  const [selectedId, setSelectedId] = useState<string>('');
-  const sections = useMemo<LegalSectionMeta[]>(
-    () => graceBlocks.map((b) => ({ id: b.id, label: b.title })),
-    [],
-  );
-
-  return (
-    <PolicyShell
-      eyebrow="Legal · Clauses 11.6–11.9, 13 & 14"
-      title="Grace Period & Suspension Policy"
-      intro="How renewals, the 3-day Grace Period, disabled credentials, broker deregistration, and IP quarantine work."
-      sections={sections}
-      activeSectionId={selectedId}
-      onSelectSection={setSelectedId}
-      asideFacts={[
-        { label: 'Policy clauses', value: '11.6–11.9, 13 & 14' },
-        { label: 'Auto-renewal', value: 'Never auto-charged' },
-        { label: 'Grace period', value: '3 days after expiry' },
-        { label: 'Reminders', value: '7d, 3d, 1d before expiry' },
-      ]}
-    >
-      {graceBlocks.map((block, idx) => (
-        <LegalCard key={block.id} id={block.id} activeId={selectedId}>
-          <div className="flex items-start justify-between gap-3">
-            <h2 className="h4">{block.title}</h2>
-            <SectionLinkButton sectionId={block.id} />
-          </div>
-          <p className="mt-2.5 body-sm">{block.body}</p>
-          {idx === 3 ? (
-            <div className="mt-4 flex flex-wrap gap-4 border-t border-slate-200/80 pt-3.5 text-sm dark:border-white/10">
-              <Link to={routes.terms} className="link-underline">Read full Master Agreement →</Link>
-              <Link to={routes.refunds} className="link-underline">Read Refunds →</Link>
-            </div>
-          ) : null}
-        </LegalCard>
-      ))}
     </PolicyShell>
   );
 }

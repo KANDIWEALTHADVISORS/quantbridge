@@ -62,45 +62,49 @@ export function ComparePage() {
   return (
     <>
       <PageHeader
+        compact
         eyebrow="Compare"
         title={comparePage.h1}
         intro={<p>{comparePage.intro}</p>}
       />
 
-      <section className="bg-fintech-mint border-b border-slate-200 py-8 dark:border-white/10 sm:py-10">
+      <section className="bg-fintech-mint border-b border-slate-200 py-4 dark:border-white/10 sm:py-5">
         <Reveal className="shell">
           <CompareArchitectureVisual />
         </Reveal>
       </section>
 
-      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
+      <section className="bg-fintech-warm border-b border-slate-200/80 py-6 dark:border-white/10 sm:py-8">
         <div className="shell">
           <Reveal>
             <h2 className="h2">{comparePage.whichIsRight.title}</h2>
           </Reveal>
-          <Reveal className="reveal-stagger mt-7 grid gap-5 md:grid-cols-3">
+          <Reveal className="reveal-stagger mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
             {comparePage.whichIsRight.scenarios.map((scenario, index) => (
               <TiltCard key={scenario.title} maxTilt={3.2}>
-                <article className="group fx-card h-full p-5 sm:p-6">
-                  <span className="mb-3 grid h-8 w-8 place-items-center rounded-lg border border-emerald-200 bg-emerald-50 font-mono text-xs font-semibold text-emerald-700 num transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300">
+                <article className="group fx-card h-full p-4 transition-[border-color,box-shadow] duration-150 hover:border-emerald-500/60 dark:hover:border-emerald-400/50 sm:p-5">
+                  <span className="mb-2.5 grid h-7 w-7 place-items-center rounded-lg border border-emerald-200 bg-emerald-50 font-mono text-xs font-semibold text-emerald-700 num transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="h4">{scenario.title}</h3>
-                  <p className="mt-2 body-sm">{scenario.body}</p>
+                  <h3 className="h4 transition-colors duration-150 group-hover:text-emerald-800 dark:group-hover:text-emerald-300">
+                    {scenario.title}
+                  </h3>
+                  <p className="mt-1.5 body-sm">{scenario.body}</p>
                 </article>
               </TiltCard>
             ))}
           </Reveal>
 
           {/* Interactive Scenario Stress-Test Bar */}
-          <Reveal delay={80} className="mt-10 rounded-2xl border border-slate-200 bg-gradient-to-br from-[#ECFDF5]/65 via-white to-[#EEF2FF]/65 p-5 shadow-card dark:border-white/10 dark:from-emerald-950/35 dark:via-[#171A2E] dark:to-indigo-950/35 sm:p-7">
-            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          <Reveal delay={80} className="mt-6 rounded-2xl border border-slate-200 bg-gradient-to-br from-[#ECFDF5]/65 via-white to-[#EEF2FF]/65 p-4 shadow-card dark:border-white/10 dark:from-emerald-950/35 dark:via-[#171A2E] dark:to-indigo-950/35 sm:p-6">
+            <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
               <div>
                 <p className="eyebrow">Interactive check</p>
-                <h3 className="h3 mt-1 text-ink dark:text-slate-100">Compare side by side by situation</h3>
+                <h3 className="h3 mt-0.5 text-ink dark:text-slate-100">Compare side by side by situation</h3>
               </div>
               <SlidingTabs
                 ariaLabel="Pick comparison scenario"
+                size="sm"
                 value={activeStressId}
                 onChange={setActiveStressId}
                 options={stressScenarios.map((item) => ({
@@ -110,33 +114,33 @@ export function ComparePage() {
               />
             </div>
 
-            <div key={activeStress.id} className="mt-5 grid gap-4 md:grid-cols-3 fade-in">
+            <div key={activeStress.id} className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-3 fade-in">
               <TiltCard maxTilt={2.8} className="h-full">
-                <div className="surface-dark h-full rounded-xl p-5 text-white">
+                <div className="surface-dark h-full rounded-xl p-4 text-white">
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
                     {comparePage.table.columns.product}
                   </p>
-                  <p className="mt-2.5 text-[15px] font-medium leading-relaxed text-white num">
+                  <p className="mt-2 text-[14.5px] font-medium leading-relaxed text-white num">
                     {activeStress.product}
                   </p>
                 </div>
               </TiltCard>
               <TiltCard maxTilt={2.5} className="h-full">
-                <div className="fx-card h-full bg-white p-5 dark:bg-[#171A2E]">
+                <div className="fx-card h-full bg-white p-4 transition-colors duration-150 hover:border-slate-300 dark:bg-[#171A2E] dark:hover:border-white/25">
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {comparePage.table.columns.cloud}
                   </p>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-200 num">
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-slate-700 dark:text-slate-200 num">
                     {activeStress.cloud}
                   </p>
                 </div>
               </TiltCard>
               <TiltCard maxTilt={2.5} className="h-full">
-                <div className="fx-card h-full bg-white p-5 dark:bg-[#171A2E]">
+                <div className="fx-card h-full bg-white p-4 transition-colors duration-150 hover:border-slate-300 dark:bg-[#171A2E] dark:hover:border-white/25">
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {comparePage.table.columns.isp}
                   </p>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-200 num">
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-slate-700 dark:text-slate-200 num">
                     {activeStress.isp}
                   </p>
                 </div>
@@ -146,7 +150,7 @@ export function ComparePage() {
         </div>
       </section>
 
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
+      <section className="bg-fintech-indigo section-band border-b border-slate-200/80 dark:border-white/10">
         <div className="shell">
           <Reveal>
             <h2 className="h2">{comparePage.table.title}</h2>
@@ -210,7 +214,7 @@ export function ComparePage() {
         </div>
       </section>
 
-      <section className="bg-fintech-sky border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
+      <section className="bg-fintech-sky section-band border-b border-slate-200/80 dark:border-white/10">
         <div className="shell">
           <Reveal>
             <h2 className="h2">{comparePage.whatEachInvolves.title}</h2>

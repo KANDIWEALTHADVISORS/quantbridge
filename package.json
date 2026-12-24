@@ -9,5 +9,9 @@
     "build": "npm run build --workspace=ip-store && node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('ip-store/dist','dist',{recursive:true});\"",
     "lint": "npm run lint --workspace=ip-store",
     "preview": "npm run preview --workspace=ip-store"
+  },
+  "dependencies": {
+    "@types/leaflet": "^1.9.23",
+    "leaflet": "^1.9.4"
   }
 }

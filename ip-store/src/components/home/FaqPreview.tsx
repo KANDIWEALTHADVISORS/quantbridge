@@ -19,7 +19,7 @@ export function FaqPreview() {
   }, [topic]);
 
   return (
-    <section id="help" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-16 dark:border-white/10 sm:py-24">
+    <section id="help" className="bg-fintech-indigo section-band scroll-mt-[84px] border-b border-slate-200/80 dark:border-white/10">
       <div className="shell">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] lg:gap-16">
           <Reveal className="min-w-0">

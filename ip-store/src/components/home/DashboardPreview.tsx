@@ -34,7 +34,7 @@ export function DashboardPreview() {
   return (
     <section
       id="dashboard-preview"
-      className="bg-fintech-dark-band bg-fintech-grid-dark relative scroll-mt-[84px] overflow-x-clip py-16 text-white sm:py-24"
+      className="bg-fintech-dark-band bg-fintech-grid-dark section-band relative scroll-mt-[84px] overflow-x-clip text-white"
     >
       <div className="shell relative">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
@@ -47,7 +47,7 @@ export function DashboardPreview() {
               {dashboardPreview.sub}
             </p>
 
-            <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {dashboardPreview.callouts.map((callout, index) => (
                 <li
                   key={callout}

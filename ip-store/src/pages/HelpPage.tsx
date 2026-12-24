@@ -122,7 +122,7 @@ export function HelpPage() {
       />
 
       {/* Visual topic filter cards + instant FAQ keyword search */}
-      <section className="bg-fintech-mint border-b border-slate-200 py-10 dark:border-white/10 sm:py-12">
+      <section className="bg-fintech-mint section-band border-b border-slate-200 dark:border-white/10">
         <div className="shell">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -145,7 +145,7 @@ export function HelpPage() {
             ) : null}
           </div>
 
-          <Reveal className="reveal-stagger mt-6 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal className="reveal-stagger mt-6 grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {helpTopics.map((topic) => {
               const selected = activeTopic === topic.id;
               const topicCount = faqs.filter((f) => f.category === topic.id).length;
@@ -262,7 +262,7 @@ export function HelpPage() {
         </div>
       </section>
 
-      <section id="faq-list" className="bg-fintech-indigo scroll-mt-[84px] py-14 sm:py-16">
+      <section id="faq-list" className="bg-fintech-indigo section-band scroll-mt-[84px]">
         <div className="shell grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:gap-10">
           <div className="min-w-0 space-y-4">
             <SlidingTabs<TopicId>

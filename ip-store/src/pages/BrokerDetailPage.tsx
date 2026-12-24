@@ -75,13 +75,13 @@ export function BrokerDetailPage() {
         }
       />
 
-      <section className="bg-fintech-mint border-b border-slate-200 py-8 dark:border-white/10 sm:py-10">
+      <section className="bg-fintech-mint section-band border-b border-slate-200 dark:border-white/10">
         <div className="shell">
           <BrokerVerifyDiagram />
         </div>
       </section>
 
-      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
+      <section className="bg-fintech-warm section-band border-b border-slate-200/80 dark:border-white/10">
         <div className="shell grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
           <div className="min-w-0">
             <Reveal>
@@ -136,7 +136,7 @@ export function BrokerDetailPage() {
         </div>
       </section>
 
-      <section className="bg-fintech-indigo py-12 sm:py-14">
+      <section className="bg-fintech-indigo section-band">
         <Reveal className="shell">
           <p className="eyebrow">Other supported brokers</p>
           <ul className="mt-4 flex flex-wrap gap-2.5">

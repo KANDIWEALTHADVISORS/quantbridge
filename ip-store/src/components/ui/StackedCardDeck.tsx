@@ -79,7 +79,7 @@ export function StackedCardDeck({
             {isFanned ? 'Fanned view' : '3D stack'}
           </span>
           <span className="hidden text-xs text-slate-500 dark:text-slate-400 sm:inline">
-            {isFanned ? 'Click any card to inspect or stack' : 'Click card or toggle to fan out'}
+            {isFanned ? 'Hover or click any card to inspect' : 'Hover card edge or step to switch · Click to advance'}
           </span>
         </div>
 
@@ -119,6 +119,9 @@ export function StackedCardDeck({
             return (
               <div
                 key={item.id}
+                onPointerEnter={() => setActive(idx)}
+                onMouseEnter={() => setActive(idx)}
+                onFocus={() => setActive(idx)}
                 onClick={() => setActive(idx)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -187,6 +190,7 @@ export function StackedCardDeck({
                 <button
                   key={`layer-ridge-${item.id}`}
                   type="button"
+                  onPointerEnter={() => setActive(idx)}
                   onMouseEnter={() => setActive(idx)}
                   onFocus={() => setActive(idx)}
                   onClick={() => setActive(idx)}
@@ -209,24 +213,24 @@ export function StackedCardDeck({
             className={cn(
               'perspective-1200 preserve-3d relative',
               compact
-                ? 'min-h-[256px] min-[420px]:min-h-[238px] sm:min-h-[228px]'
+                ? 'min-h-[186px] min-[420px]:min-h-[178px] sm:min-h-[172px]'
                 : 'min-h-[336px] min-[420px]:min-h-[296px] sm:min-h-[276px]',
             )}
           >
             {items.map((item, idx) => {
               const offset = (idx - active + items.length) % items.length;
               const isFront = offset === 0;
-              const isVisibleBackLayer = offset === 1 || offset === 2;
+              const isVisibleBackLayer = offset > 0;
               const styles = cardToneStyles[item.tone];
 
               const depthTransform = compact
                 ? offset === 0
                   ? 'perspective(1100px) translate3d(0, 0px, 0px) rotateX(0deg) scale(1)'
                   : offset === 1
-                    ? 'perspective(1100px) translate3d(0, 12px, -48px) rotateX(-3deg) scale(0.96)'
+                    ? 'perspective(1100px) translate3d(0, 10px, -44px) rotateX(-3deg) scale(0.96)'
                     : offset === 2
-                      ? 'perspective(1100px) translate3d(0, 22px, -92px) rotateX(-5deg) scale(0.92)'
-                      : 'perspective(1100px) translate3d(0, 30px, -128px) rotateX(-7deg) scale(0.885)'
+                      ? 'perspective(1100px) translate3d(0, 19px, -84px) rotateX(-5deg) scale(0.92)'
+                      : 'perspective(1100px) translate3d(0, 27px, -118px) rotateX(-7deg) scale(0.885)'
                 : offset === 0
                   ? 'perspective(1100px) translate3d(0, 0px, 0px) rotateX(0deg) scale(1)'
                   : offset === 1
@@ -239,6 +243,12 @@ export function StackedCardDeck({
                 <button
                   key={item.id}
                   type="button"
+                  onPointerEnter={() => {
+                    if (isVisibleBackLayer) setActive(idx);
+                  }}
+                  onMouseEnter={() => {
+                    if (isVisibleBackLayer) setActive(idx);
+                  }}
                   onClick={() => setActive(isFront ? active + 1 : idx)}
                   aria-current={isFront ? 'true' : undefined}
                   aria-hidden={!isFront}
@@ -248,15 +258,15 @@ export function StackedCardDeck({
                     zIndex: items.length - offset,
                   }}
                   className={cn(
-                    'backface-hidden preserve-3d absolute inset-x-0 top-0 flex w-full flex-col justify-between rounded-2xl border text-left transition-all duration-[640ms] ease-spring',
-                    compact ? 'min-h-[182px] p-4 sm:p-5' : 'min-h-[224px] p-5 sm:p-6',
+                    'backface-hidden preserve-3d absolute inset-x-0 top-0 flex w-full flex-col justify-between rounded-2xl border text-left transition-all duration-[520ms] ease-spring',
+                    compact ? 'min-h-[144px] p-3.5 sm:p-4' : 'min-h-[224px] p-5 sm:p-6',
                     isFront
                       ? cn(
                           styles.bg,
-                          'pointer-events-auto opacity-100 shadow-[0_20px_44px_-14px_rgba(15,23,42,0.18)] ring-1 ring-ink/5 hover:border-emerald-400/70',
+                          'pointer-events-auto cursor-pointer opacity-100 shadow-[0_20px_44px_-14px_rgba(15,23,42,0.18)] ring-1 ring-ink/5 hover:border-emerald-400/70',
                         )
-                      : isVisibleBackLayer
-                        ? cn(styles.backShell, 'pointer-events-none opacity-100 shadow-card')
+                      : offset <= 3
+                        ? cn(styles.backShell, 'pointer-events-auto cursor-pointer opacity-100 shadow-card hover:border-emerald-400/50')
                         : 'pointer-events-none opacity-0',
                   )}
                 >
@@ -323,7 +333,7 @@ export function StackedCardDeck({
       )}
 
       {/* Tactile step selector controls underneath */}
-      <div className={cn('flex flex-wrap items-center justify-between gap-3', compact ? 'mt-5' : 'mt-9')}>
+      <div className={cn('flex flex-wrap items-center justify-between gap-3', compact ? 'mt-3' : 'mt-9')}>
         <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Select card step">
           {items.map((item, idx) => {
             const selected = idx === active;
@@ -334,6 +344,7 @@ export function StackedCardDeck({
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setActive(idx)}
+                onPointerEnter={() => setActive(idx)}
                 onMouseEnter={() => setActive(idx)}
                 onFocus={() => setActive(idx)}
                 className={cn(

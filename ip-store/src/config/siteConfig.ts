@@ -286,8 +286,8 @@ export const pickSetup = {
     {
       title: 'I run a trading desk',
       body: 'As many IPs as you need, GST invoices with input credit, and renewals in bulk.',
-      cta: 'Business accounts',
-      to: routes.businessAccounts,
+      cta: 'Estimate desk order',
+      to: `${routes.pricing}#estimator`,
     },
   ],
 };
@@ -742,7 +742,6 @@ export const footer = {
         { label: 'Pricing', to: routes.pricing },
         { label: 'Brokers', to: routes.brokers },
         { label: 'IPv6 guide', to: routes.ipv6Guide },
-        { label: 'Business accounts', to: routes.businessAccounts },
       ] as NavItem[],
     },
     {
@@ -770,7 +769,6 @@ export const footer = {
       items: [
         { label: 'Terms', to: routes.terms },
         { label: 'Privacy', to: routes.privacy },
-        { label: 'Refunds', to: routes.refunds },
         { label: 'Acceptable use', to: routes.acceptableUse },
       ] as NavItem[],
     },

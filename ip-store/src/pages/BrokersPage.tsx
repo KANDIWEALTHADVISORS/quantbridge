@@ -107,9 +107,9 @@ export function BrokersPage() {
         }
       />
 
-      <section className="bg-fintech-mint border-b border-slate-200 py-6 dark:border-white/10 sm:py-8">
+      <section className="bg-fintech-mint section-band border-b border-slate-200 dark:border-white/10">
         <div className="shell space-y-5">
-          <Reveal className="reveal-stagger grid items-stretch gap-4 md:grid-cols-3">
+          <Reveal className="reveal-stagger grid grid-cols-1 items-stretch gap-4 md:grid-cols-3">
             {[
               {
                 num: '01',
@@ -161,7 +161,9 @@ export function BrokersPage() {
                         {step.icon}
                       </span>
                     </div>
-                    <h2 className="h4 mt-3 text-ink dark:text-slate-100">{step.title}</h2>
+                    <h2 className="h4 mt-3 text-ink transition-colors duration-150 group-hover:text-emerald-700 dark:text-slate-100 dark:group-hover:text-emerald-300">
+                      {step.title}
+                    </h2>
                     <p className="body-sm mt-2">{step.body}</p>
                   </div>
                   <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-[11px] font-medium text-slate-500 dark:border-white/10 dark:text-slate-400">
@@ -310,7 +312,7 @@ export function BrokersPage() {
 
       <BrokerCheck />
 
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-7 dark:border-white/10 sm:py-9">
+      <section className="bg-fintech-indigo section-band border-b border-slate-200/80 dark:border-white/10">
         <div className="shell">
           <Reveal>
             <BrokerVerifyDiagram />
@@ -318,7 +320,7 @@ export function BrokersPage() {
         </div>
       </section>
 
-      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
+      <section className="bg-fintech-warm section-band border-b border-slate-200/80 dark:border-white/10">
         <div className="shell">
           <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>

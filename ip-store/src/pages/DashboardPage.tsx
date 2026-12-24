@@ -10,6 +10,7 @@ import { ipService } from '@/services/api/ipService';
 import { auditService } from '@/services/api/auditService';
 import { invoiceService } from '@/services/api/invoiceService';
 import { copyText } from '@/components/ui/CopyButton';
+import { BrokerLogo } from '@/components/ui/BrokerLogo';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
 import { BrokerIcon, CheckIcon, CopyIcon, DownloadIcon, EyeIcon, EyeOffIcon, RenewIcon } from '@/components/ui/icons';
@@ -68,15 +69,15 @@ function Expiry({ subscription }: { subscription: Subscription }) {
   const days = daysLeft(subscription.expiresAt);
   return (
     <div>
-      <p className="text-sm text-slate-700 num dark:text-slate-200">{formatDate(subscription.expiresAt)}</p>
+      <p className="text-sm font-medium text-slate-700 num dark:text-slate-200">{formatDate(subscription.expiresAt)}</p>
       <p
         className={cn(
-          'mt-0.5 text-sm num',
+          'mt-0.5 text-xs font-medium num',
           days < 0
             ? 'text-red-700 dark:text-rose-400'
             : days <= 7
               ? 'text-amber-700 dark:text-amber-300'
-              : 'text-slate-600 dark:text-slate-400',
+              : 'text-emerald-700 dark:text-emerald-300',
         )}
       >
         {days < 0 ? `${Math.abs(days)} days ago` : `${days} days left`}
@@ -194,8 +195,18 @@ export function DashboardPage() {
     [subscriptions],
   );
 
+  const activeRoutingCount = useMemo(
+    () => subscriptions.filter((s) => s.status === 'active').length,
+    [subscriptions],
+  );
+
   const needsAttention = useMemo(
     () => subscriptions.filter((s) => s.status === 'expiring' || s.status === 'grace').length,
+    [subscriptions],
+  );
+
+  const attachedBrokersCount = useMemo(
+    () => subscriptions.reduce((sum, s) => sum + s.brokerIds.length, 0),
     [subscriptions],
   );
 
@@ -304,10 +315,15 @@ export function DashboardPage() {
 
   if (status === 'loading') {
     return (
-      <section className="bg-fintech-indigo bg-fintech-grid-light relative overflow-hidden py-16">
+      <section className="bg-fintech-indigo bg-fintech-grid-light relative overflow-hidden py-14 sm:py-16">
         <div className="shell relative">
           <div className="h-8 w-56 animate-pulse rounded bg-ink/10 dark:bg-white/10" />
-          <div className="mt-6 h-40 animate-pulse rounded-xl bg-ink/5 dark:bg-white/5" />
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[0, 1, 2, 3].map((idx) => (
+              <div key={idx} className="h-20 animate-pulse rounded-xl bg-ink/5 dark:bg-white/5" />
+            ))}
+          </div>
+          <div className="mt-5 h-44 animate-pulse rounded-xl bg-ink/5 dark:bg-white/5" />
         </div>
       </section>
     );
@@ -334,7 +350,7 @@ export function DashboardPage() {
   }
 
   return (
-    <section className="bg-fintech-indigo bg-fintech-grid-light relative overflow-hidden py-12 sm:py-16">
+    <section className="bg-fintech-indigo bg-fintech-grid-light relative overflow-hidden py-10 sm:py-14">
       <div
         aria-hidden="true"
         className="ambient-glow drift-aura -right-24 -top-20 h-80 w-80 bg-emerald-400/20"
@@ -348,18 +364,66 @@ export function DashboardPage() {
         <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h1 className="h1">{dashboardCopy.h1}</h1>
-            <p className="body mt-2">{dashboardCopy.intro}</p>
+            <p className="body mt-1.5">{dashboardCopy.intro}</p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
             <span className="small break-anywhere">{user?.email}</span>
+            <ButtonLink to={routes.getIp} size="sm">
+              Get another IP
+            </ButtonLink>
             <Button variant="ghost" size="sm" onClick={() => void signOut()}>
               Log out
             </Button>
           </div>
         </Reveal>
 
+        <Reveal delay={40} className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="fx-card min-h-[82px] px-4 py-3.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted dark:text-slate-400">
+              Total IPs
+            </p>
+            <p className="mt-1.5 font-display text-2xl font-bold tracking-tight text-ink num dark:text-slate-100">
+              {subscriptions.length}
+            </p>
+          </div>
+          <div className="fx-card min-h-[82px] px-4 py-3.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted dark:text-slate-400">
+              Active Routing
+            </p>
+            <p className="mt-1.5 font-display text-2xl font-bold tracking-tight text-emerald-700 num dark:text-emerald-300">
+              {activeRoutingCount}
+            </p>
+          </div>
+          <div
+            className={cn(
+              'fx-card min-h-[82px] px-4 py-3.5',
+              needsAttention > 0 && 'border-amber-300/80 dark:border-amber-500/40',
+            )}
+          >
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted dark:text-slate-400">
+              Needs Attention
+            </p>
+            <p
+              className={cn(
+                'mt-1.5 font-display text-2xl font-bold tracking-tight num',
+                needsAttention > 0 ? 'text-amber-700 dark:text-amber-300' : 'text-ink dark:text-slate-100',
+              )}
+            >
+              {needsAttention}
+            </p>
+          </div>
+          <div className="fx-card min-h-[82px] px-4 py-3.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted dark:text-slate-400">
+              Attached Brokers
+            </p>
+            <p className="mt-1.5 font-display text-2xl font-bold tracking-tight text-ink num dark:text-slate-100">
+              {attachedBrokersCount}
+            </p>
+          </div>
+        </Reveal>
+
         {needsAttention > 0 ? (
-          <div className="mt-6 flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-500/30 dark:bg-amber-500/15 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-4 flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-500/30 dark:bg-amber-500/15 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2.5">
               <span
                 aria-hidden="true"
@@ -392,7 +456,7 @@ export function DashboardPage() {
           </div>
         ) : null}
 
-        <Reveal delay={70} className="fx-card mt-6 overflow-hidden">
+        <Reveal delay={70} className="fx-card mt-5 overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 dark:border-slate-800">
             <div className="flex flex-wrap items-center gap-3">
               <label className="flex items-center gap-2 text-[14px] text-ink-700 dark:text-slate-200">
@@ -490,12 +554,17 @@ export function DashboardPage() {
                               )
                             }
                             aria-label={`Select ${subscription.ip}`}
-                            className="h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#111322]"
+                            className="mt-1 h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#111322]"
                           />
                         </td>
                         <td className="px-3 py-3 align-top">
-                          <div className="flex items-start gap-1">
-                            <p className="break-anywhere font-mono text-[14px] text-ink num dark:text-slate-100">{subscription.ip}</p>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="break-anywhere rounded-md border border-line bg-paper px-2 py-0.5 font-mono text-[13.5px] font-semibold text-ink num dark:border-slate-700 dark:bg-[#111322] dark:text-slate-100">
+                              {subscription.ip}
+                            </span>
+                            <span className="rounded border border-line/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-muted dark:border-slate-700 dark:text-slate-400">
+                              {subscription.protocol}
+                            </span>
                             <IconButton
                               label={copied[subscription.id] === 'ip' ? dashboardCopy.actions.copied : dashboardCopy.actions.copyIp}
                               className="h-6 w-6 shrink-0"
@@ -504,7 +573,11 @@ export function DashboardPage() {
                               {copied[subscription.id] === 'ip' ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
                             </IconButton>
                           </div>
-                          <p className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-slate-600 dark:text-slate-400">
+                          <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400">
+                            <span className="font-mono text-slate-700 num dark:text-slate-300">
+                              {subscription.credential.host}:{subscription.credential.port}
+                            </span>
+                            <span aria-hidden="true">·</span>
                             <span className="font-mono">{subscription.credential.username}</span>
                             <span aria-hidden="true">·</span>
                             <span className="font-mono">
@@ -512,9 +585,28 @@ export function DashboardPage() {
                             </span>
                           </p>
                         </td>
-                        <td className="px-3 py-3 align-top text-sm text-slate-700 dark:text-slate-200">{subscription.planName}</td>
-                        <td className="px-3 py-3 align-top text-sm text-slate-700 dark:text-slate-200">
-                          {subscription.brokerIds.map((id) => brokerName(id)).join(', ')}
+                        <td className="px-3 py-3 align-top text-sm font-medium text-slate-700 dark:text-slate-200">
+                          {subscription.planName}
+                        </td>
+                        <td className="px-3 py-3 align-top">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {subscription.brokerIds.map((id) => (
+                              <span
+                                key={id}
+                                className="inline-flex items-center gap-1.5 rounded-md border border-line bg-paper px-2 py-0.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#111322] dark:text-slate-200"
+                              >
+                                <BrokerLogo id={id} size="sm" className="h-4 w-4 rounded" />
+                                {brokerName(id)}
+                              </span>
+                            ))}
+                            <button
+                              type="button"
+                              onClick={() => handlers.onBroker(subscription)}
+                              className="rounded-md border border-dashed border-line px-1.5 py-0.5 text-[11px] font-medium text-muted transition-colors hover:border-slate-400 hover:text-ink dark:border-slate-700 dark:text-slate-400 dark:hover:border-slate-500 dark:hover:text-slate-200"
+                            >
+                              + Add / Switch
+                            </button>
+                          </div>
                         </td>
                         <td className="px-3 py-3 align-top">
                           <Expiry subscription={subscription} />
@@ -556,8 +648,13 @@ export function DashboardPage() {
                           className="mt-1 h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#111322]"
                         />
                         <div>
-                          <div className="flex items-center gap-1">
-                            <p className="break-anywhere font-mono text-[14.5px] text-ink num dark:text-slate-100">{subscription.ip}</p>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="break-anywhere rounded-md border border-line bg-paper px-2 py-0.5 font-mono text-[14px] font-semibold text-ink num dark:border-slate-700 dark:bg-[#111322] dark:text-slate-100">
+                              {subscription.ip}
+                            </span>
+                            <span className="rounded border border-line/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-muted dark:border-slate-700 dark:text-slate-400">
+                              {subscription.protocol}
+                            </span>
                             <IconButton
                               label={copied[subscription.id] === 'ip' ? dashboardCopy.actions.copied : dashboardCopy.actions.copyIp}
                               className="h-6 w-6 shrink-0"
@@ -566,26 +663,55 @@ export function DashboardPage() {
                               {copied[subscription.id] === 'ip' ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
                             </IconButton>
                           </div>
-                          <p className="mt-1 text-[13px] text-subtle dark:text-slate-400">
-                            {subscription.planName} · {subscription.brokerIds.map((id) => brokerName(id)).join(', ')}
+                          <p className="mt-1 text-[13px] font-medium text-subtle dark:text-slate-300">
+                            {subscription.planName}
                           </p>
+                          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                            {subscription.brokerIds.map((id) => (
+                              <span
+                                key={id}
+                                className="inline-flex items-center gap-1 rounded-md border border-line bg-paper px-2 py-0.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#111322] dark:text-slate-200"
+                              >
+                                <BrokerLogo id={id} size="sm" className="h-4 w-4 rounded" />
+                                {brokerName(id)}
+                              </span>
+                            ))}
+                            <button
+                              type="button"
+                              onClick={() => handlers.onBroker(subscription)}
+                              className="rounded-md border border-dashed border-line px-1.5 py-0.5 text-[11px] font-medium text-muted transition-colors hover:border-slate-400 hover:text-ink dark:border-slate-700 dark:text-slate-400 dark:hover:border-slate-500 dark:hover:text-slate-200"
+                            >
+                              + Add / Switch
+                            </button>
+                          </div>
                         </div>
                       </div>
                       <StatusBadge status={subscription.status} />
                     </div>
 
-                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-3 dark:border-slate-800">
+                    <div className="mt-3 grid grid-cols-1 gap-2.5 border-t border-line pt-3 dark:border-slate-800 sm:grid-cols-3">
                       <div>
-                        <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-subtle dark:text-slate-400">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle dark:text-slate-400">
+                          Proxy Endpoint
+                        </p>
+                        <p className="mt-0.5 font-mono text-[13px] text-slate-700 num dark:text-slate-200">
+                          {subscription.credential.host}:{subscription.credential.port}
+                        </p>
+                        <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                          {subscription.credential.username}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle dark:text-slate-400">
                           {dashboardCopy.columns.expires}
                         </p>
                         <Expiry subscription={subscription} />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-subtle dark:text-slate-400">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle dark:text-slate-400">
                           {checkoutCopy.reveal.labels.password}
                         </p>
-                        <p className="break-anywhere font-mono text-[13.5px] text-body dark:text-slate-200">
+                        <p className="mt-0.5 break-anywhere font-mono text-[13.5px] text-body dark:text-slate-200">
                           {revealed[subscription.id] ? subscription.credential.password : '••••••••••••'}
                         </p>
                       </div>

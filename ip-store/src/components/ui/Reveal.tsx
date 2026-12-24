@@ -1,8 +1,8 @@
-import type { ElementType, ReactNode } from 'react';
+import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { useReveal } from '@/hooks/useReveal';
 
-interface RevealProps {
+interface RevealProps extends HTMLAttributes<HTMLElement> {
   children: ReactNode;
   className?: string;
   delay?: number;
@@ -10,14 +10,15 @@ interface RevealProps {
 }
 
 /** Fades and lifts its children in as they enter the viewport. */
-export function Reveal({ children, className, delay = 0, as: Tag = 'div' }: RevealProps) {
+export function Reveal({ children, className, delay = 0, as: Tag = 'div', style, ...rest }: RevealProps) {
   const { ref, visible } = useReveal<HTMLDivElement>();
 
   return (
     <Tag
       ref={ref}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      style={delay ? { transitionDelay: `${delay}ms`, ...style } : style}
       className={cn('reveal min-w-0 max-w-full', visible && 'is-visible', className)}
+      {...rest}
     >
       {children}
     </Tag>

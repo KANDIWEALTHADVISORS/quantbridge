@@ -36,12 +36,12 @@ export function PageHeader({ eyebrow, title, intro, aside, compact = false, clas
       <div
         className={cn(
           'shell relative',
-          compact ? 'pb-6 pt-5 sm:pb-7 sm:pt-7' : 'pb-10 pt-8 sm:pb-12 sm:pt-11 lg:pt-12',
+          compact ? 'pb-4 pt-4 sm:pb-5 sm:pt-5' : 'section-band',
         )}
       >
         <div
           className={cn(
-            'grid grid-cols-1 lg:items-start',
+            'grid grid-cols-1 lg:items-center',
             compact ? 'gap-5 lg:gap-7' : 'gap-8 lg:gap-9',
             aside ? 'lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]' : '',
           )}
@@ -50,17 +50,17 @@ export function PageHeader({ eyebrow, title, intro, aside, compact = false, clas
             {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
             <h1
               className={cn(
-                'h1 mt-2 max-w-[24ch]',
-                (compact || isLongTitle) && 'text-[clamp(1.65rem,1.2rem+1.85vw,2.65rem)] leading-[1.12]',
+                'h1 mt-1.5 max-w-[24ch]',
+                (compact || isLongTitle) && 'text-[clamp(1.6rem,1.15rem+1.8vw,2.55rem)] leading-[1.12]',
               )}
             >
               {title}
             </h1>
-            <div className={cn('body-lg max-w-3xl', compact ? 'mt-2.5 text-[15.5px]' : 'mt-4')}>{intro}</div>
+            <div className={cn('body-lg max-w-3xl', compact ? 'mt-2 text-[15px] leading-snug' : 'mt-4')}>{intro}</div>
           </div>
           {aside ? (
             <div
-              className="min-w-0 max-w-full animate-rise-in lg:pt-1"
+              className="min-w-0 max-w-full animate-rise-in"
               style={{ animationDelay: '140ms' }}
             >
               {aside}

@@ -92,10 +92,13 @@ function PillarSvg({ id }: { id: string }) {
     ][sourceIndex];
 
     return (
-      <div className="mt-3.5 flex h-[108px] flex-col justify-between overflow-hidden rounded-xl border border-slate-200/85 bg-slate-50/85 px-2.5 py-2 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729] sm:h-[112px] sm:px-3.5 sm:py-2.5">
+      <div
+        onMouseLeave={() => setSourceIndex(0)}
+        className="mt-3.5 flex h-[108px] flex-col justify-between overflow-hidden rounded-xl border border-slate-200/85 bg-slate-50/85 px-2.5 py-2 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729] sm:h-[112px] sm:px-3.5 sm:py-2.5"
+      >
         <div className="flex items-center justify-between gap-1.5">
           <span className="inline-flex min-w-0 items-center gap-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.04em] text-slate-600 dark:text-slate-300 sm:text-[10px]">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
             <span className="truncate">{activeSource}</span>
           </span>
           <button
@@ -268,13 +271,74 @@ export function WhyQuantBridge() {
     };
   }, [triggerHighlight]);
 
+  const renderCard = (card: (typeof whyQuantBridge.cards)[number], index: number) => {
+    const isHighlighted = highlightedId === card.id;
+    return (
+      <TiltCard
+        key={card.id}
+        maxTilt={3}
+        className="flex h-auto w-[86%] max-w-[318px] shrink-0 self-stretch snap-start sm:h-full sm:w-auto sm:max-w-none"
+      >
+        <article
+          id={card.id}
+          data-highlighted={isHighlighted || undefined}
+          className={cn(
+            'fx-card group relative flex h-full min-h-[300px] w-full flex-col justify-between overflow-hidden p-4 transition-[border-color,background-color,box-shadow] duration-200 ease-out hover:border-emerald-500/55 dark:hover:border-emerald-400/55 sm:min-h-[312px] sm:p-5',
+            isHighlighted && 'border-emerald-500 bg-emerald-50/75 ring-2 ring-emerald-500/50 dark:border-emerald-400 dark:bg-emerald-500/15 dark:ring-emerald-400/60',
+          )}
+        >
+          <span
+            aria-hidden="true"
+            className={cn(
+              'pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-500 transition-transform duration-200 ease-out',
+              isHighlighted ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
+            )}
+          />
+          <div className="flex min-w-0 flex-1 flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center rounded-md border border-emerald-200/90 bg-emerald-50/80 px-2.5 py-0.5 font-display text-[10.5px] font-semibold uppercase tracking-[0.12em] text-emerald-800 transition-colors duration-150 ease-out group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:group-hover:border-emerald-400 dark:group-hover:bg-emerald-500 dark:group-hover:text-slate-950">
+                  {card.title}
+                </span>
+                <span className="font-mono text-xs font-semibold text-slate-500 transition-colors duration-150 ease-out group-hover:text-emerald-600 dark:text-slate-400 dark:group-hover:text-emerald-400 num">
+                  0{index + 1}
+                </span>
+              </div>
+              <h3 className="mt-2.5 h3 leading-snug text-ink transition-colors duration-150 group-hover:text-emerald-950 dark:text-slate-100 dark:group-hover:text-white">{card.lead}</h3>
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-300 sm:text-[14px]">{card.body}</p>
+            </div>
+            <PillarSvg id={card.id} />
+          </div>
+          {card.link ? (
+            <SmartLink
+              to={card.link.to}
+              className="link-underline group/link mt-3.5 inline-flex min-h-[22px] items-center text-[13.5px] transition-transform duration-150 ease-out group-hover:translate-x-0.5 sm:text-[14px]"
+            >
+              {card.link.label}
+            </SmartLink>
+          ) : (
+            <span className="mt-3.5 inline-flex min-h-[22px] items-center font-mono text-[11.5px] font-medium text-slate-500 transition-colors duration-150 group-hover:text-emerald-700 dark:text-slate-400 dark:group-hover:text-emerald-300 sm:text-xs">
+              Instant details after checkout · No waiting
+            </span>
+          )}
+        </article>
+      </TiltCard>
+    );
+  };
+
   return (
-    <section id="why-quantbridge" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-10 dark:border-white/10 sm:py-12">
+    <section
+      id="why-quantbridge"
+      className="bg-fintech-indigo section-band scroll-mt-[84px] border-b border-slate-200/80 dark:border-white/10"
+    >
       <div className="shell">
-        <Reveal className="max-w-2xl">
-          <p className="eyebrow">{whyQuantBridge.eyebrow}</p>
-          <h2 className="mt-2 h2">{whyQuantBridge.h2}</h2>
-          <p className="mt-2 body">{whyQuantBridge.sub}</p>
+        <Reveal className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div className="max-w-2xl">
+            <p className="eyebrow">{whyQuantBridge.eyebrow}</p>
+            <h2 className="mt-1.5 h2">{whyQuantBridge.h2}</h2>
+            <p className="mt-1.5 body">{whyQuantBridge.sub}</p>
+          </div>
+          <span className="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400 num">01 — 04</span>
         </Reveal>
 
         <ScrollableRail
@@ -282,61 +346,8 @@ export function WhyQuantBridge() {
           ariaLabel="Why QuantBridge pillars"
           hint="Swipe pillars"
         >
-          <Reveal className="reveal-stagger flex items-stretch snap-x snap-mandatory gap-4 sm:grid sm:grid-cols-2 sm:gap-5">
-            {whyQuantBridge.cards.map((card, index) => {
-              const isHighlighted = highlightedId === card.id;
-              return (
-                <TiltCard
-                  key={card.id}
-                  maxTilt={3}
-                  className="flex h-auto w-[86%] max-w-[318px] shrink-0 self-stretch snap-start sm:h-full sm:w-auto sm:max-w-none"
-                >
-                  <article
-                    id={card.id}
-                    data-highlighted={isHighlighted || undefined}
-                    className={cn(
-                      'fx-card group relative flex h-full min-h-[356px] w-full flex-col justify-between overflow-hidden p-4 transition-[border-color,background-color,box-shadow] duration-200 ease-out hover:border-emerald-500/55 dark:hover:border-emerald-400/55 sm:min-h-[336px] sm:p-5',
-                      isHighlighted && 'border-emerald-500 bg-emerald-50/75 ring-2 ring-emerald-500/50 dark:border-emerald-400 dark:bg-emerald-500/15 dark:ring-emerald-400/60',
-                    )}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-500 transition-transform duration-200 ease-out',
-                        isHighlighted ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
-                      )}
-                    />
-                    <div className="flex min-w-0 flex-1 flex-col justify-between">
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center rounded-md border border-emerald-200/90 bg-emerald-50/80 px-2.5 py-0.5 font-display text-[10.5px] font-semibold uppercase tracking-[0.12em] text-emerald-800 transition-colors duration-150 ease-out group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:group-hover:border-emerald-400 dark:group-hover:bg-emerald-500 dark:group-hover:text-slate-950">
-                            {card.title}
-                          </span>
-                          <span className="font-mono text-xs font-semibold text-slate-500 transition-colors duration-150 ease-out group-hover:text-emerald-600 dark:text-slate-400 dark:group-hover:text-emerald-400 num">
-                            0{index + 1}
-                          </span>
-                        </div>
-                        <h3 className="mt-2.5 h3 leading-snug text-ink transition-colors duration-150 group-hover:text-emerald-950 dark:text-slate-100 dark:group-hover:text-white">{card.lead}</h3>
-                        <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-300 sm:text-[14px]">{card.body}</p>
-                      </div>
-                      <PillarSvg id={card.id} />
-                    </div>
-                    {card.link ? (
-                      <SmartLink
-                        to={card.link.to}
-                        className="link-underline group/link mt-3.5 inline-flex min-h-[22px] items-center text-[13.5px] transition-transform duration-150 ease-out group-hover:translate-x-0.5 sm:text-[14px]"
-                      >
-                        {card.link.label}
-                      </SmartLink>
-                    ) : (
-                      <span className="mt-3.5 inline-flex min-h-[22px] items-center font-mono text-[11.5px] font-medium text-slate-500 transition-colors duration-150 group-hover:text-emerald-700 dark:text-slate-400 dark:group-hover:text-emerald-300 sm:text-xs">
-                        Instant details after checkout · No waiting
-                      </span>
-                    )}
-                  </article>
-                </TiltCard>
-              );
-            })}
+          <Reveal className="reveal-stagger flex items-stretch snap-x snap-mandatory gap-4 sm:grid sm:grid-cols-2 sm:gap-5 lg:gap-6">
+            {whyQuantBridge.cards.map((card, idx) => renderCard(card, idx))}
           </Reveal>
         </ScrollableRail>
       </div>

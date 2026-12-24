@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   brand,
   operationalCopy,
@@ -8,7 +8,7 @@ import {
   seo,
   withPlaceholder,
 } from '@/config/siteConfig';
-import { pricingConfig, plans, terms } from '@/config/pricing';
+import { terms } from '@/config/pricing';
 import { formatInr } from '@/lib/pricing';
 import { pricingService } from '@/services/api/pricingService';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
@@ -19,10 +19,10 @@ import { CopyButton } from '@/components/ui/CopyButton';
 import { useHelpBot } from '@/components/ui/HelpBot';
 import { Reveal } from '@/components/ui/Reveal';
 import {
-  CheckIpTraceDiagram,
   ProductSnapshotDiagram,
   StatusTopologyDiagram,
 } from '@/components/ui/ContextDiagrams';
+import { LiveGeoMap } from '@/components/ui/LiveGeoMap';
 import { SlidingTabs } from '@/components/ui/SlidingTabs';
 import { SmartLink } from '@/components/ui/SmartLink';
 import { cn } from '@/lib/cn';
@@ -32,344 +32,544 @@ import type { IpProtocol, TermMonths } from '@/types';
 /* Check My IP                                                        */
 /* ------------------------------------------------------------------ */
 
-type VerifySnippetLang = 'curl' | 'python' | 'node';
-type NetworkSimOption =
-  | '49.36.x.x (Home Wi-Fi)'
-  | '103.x.x.x (QuantBridge IPv4)'
-  | '2001:db8::x (QuantBridge IPv6)';
+interface GeoLookupRecord {
+  status: 'loading' | 'ready' | 'unavailable';
+  checkedIp: string | null;
+  protocolClass: 'IPv4' | 'IPv6' | null;
+  asn: string | null;
+  isp: string | null;
+  country: string | null;
+  countryCode: string | null;
+  region: string | null;
+  city: string | null;
+  timezone: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  errorMessage?: string;
+}
 
-const VERIFY_SNIPPETS: Record<VerifySnippetLang, { label: string; code: string; note: string }> = {
-  curl: {
-    label: 'cURL',
-    code: 'curl -x http://USERNAME:PASSWORD@HOST:PORT https://api.ipify.org',
-    note: 'Returns your single static IP address straight in the terminal.',
-  },
-  python: {
-    label: 'Python',
-    code: `import requests\nproxy = "http://USERNAME:PASSWORD@HOST:PORT"\nprint(requests.get("https://api.ipify.org", proxies={"http": proxy, "https": proxy}).text)`,
-    note: 'Verifies that your Python session routes broker traffic via QuantBridge.',
-  },
-  node: {
-    label: 'Node.js',
-    code: `// Configure HTTP/HTTPS proxy agent with HOST:PORT & credentials\nfetch("https://api.ipify.org", { dispatcher: proxyAgent }).then(r => r.text()).then(console.log);`,
-    note: 'Confirms Node runtime requests carry the registered outbound static IP.',
-  },
+interface LiveIpProbe {
+  status: 'loading' | 'ready' | 'unavailable';
+  ipv4: string | null;
+  ipv6: string | null;
+  geo: GeoLookupRecord;
+}
+
+const INITIAL_GEO: GeoLookupRecord = {
+  status: 'loading',
+  checkedIp: null,
+  protocolClass: null,
+  asn: null,
+  isp: null,
+  country: null,
+  countryCode: null,
+  region: null,
+  city: null,
+  timezone: null,
+  latitude: null,
+  longitude: null,
 };
+
+const INITIAL_PROBE: LiveIpProbe = {
+  status: 'loading',
+  ipv4: null,
+  ipv6: null,
+  geo: INITIAL_GEO,
+};
+
+function parseGeoPayload(data: Record<string, unknown> | null, fallbackIp?: string | null): GeoLookupRecord {
+  if (!data || data.success === false) {
+    return {
+      ...INITIAL_GEO,
+      status: 'unavailable',
+      checkedIp: fallbackIp ?? null,
+      errorMessage: typeof data?.message === 'string' ? data.message : 'Unable to resolve network metadata for that IP.',
+    };
+  }
+  const ipStr = typeof data.ip === 'string' ? data.ip : fallbackIp ?? null;
+  const conn = (data.connection ?? {}) as Record<string, unknown>;
+  const tzObj = (data.timezone ?? {}) as Record<string, unknown>;
+
+  const asnNum = conn.asn ? `AS${String(conn.asn)}` : null;
+  const isp =
+    typeof conn.isp === 'string' && conn.isp
+      ? conn.isp
+      : typeof conn.org === 'string' && conn.org
+        ? conn.org
+        : null;
+
+  return {
+    status: 'ready',
+    checkedIp: ipStr,
+    protocolClass: ipStr ? (ipStr.includes(':') ? 'IPv6' : 'IPv4') : null,
+    asn: asnNum,
+    isp,
+    country: typeof data.country === 'string' ? data.country : null,
+    countryCode: typeof data.country_code === 'string' ? data.country_code : null,
+    region: typeof data.region === 'string' ? data.region : null,
+    city: typeof data.city === 'string' ? data.city : null,
+    timezone: typeof tzObj.id === 'string' ? tzObj.id : null,
+    latitude: typeof data.latitude === 'number' ? data.latitude : null,
+    longitude: typeof data.longitude === 'number' ? data.longitude : null,
+  };
+}
+
+function isValidIpInput(value: string): boolean {
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.length > 45) return false;
+  // IPv4 or IPv6 character check
+  const ipv4Regex = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
+  const ipv6Regex = /^[0-9a-fA-F:]+$/i;
+  return ipv4Regex.test(trimmed) || (trimmed.includes(':') && ipv6Regex.test(trimmed));
+}
+
+const CHECK_IP_INFO_CARDS = [
+  {
+    title: 'How Geolocation Works',
+    body: 'IP geolocation maps your public address to network locations registered by ISPs and regional internet registries (APNIC/RIPE).',
+  },
+  {
+    title: 'Accuracy Notice',
+    body: 'Location accuracy varies by ISP routing gateway. Mobile carrier IPs often terminate in major metro PoPs rather than street addresses.',
+  },
+  {
+    title: 'Privacy & Security',
+    body: 'Every website and broker API sees your public IP and ISP ASN. A dedicated static IP keeps that identity consistent across switches.',
+  },
+  {
+    title: 'Custom IP Lookup',
+    body: 'Inspect any public IPv4 or IPv6 address—including your QuantBridge Mumbai static IP—to verify ASN, city, and routing coordinates.',
+  },
+] as const;
 
 export function CheckMyIpPage() {
   useDocumentMeta({ title: seo.checkMyIp.title, description: seo.home.description });
-  const [snippetLang, setSnippetLang] = useState<VerifySnippetLang>('curl');
-  const [simulatedIp, setSimulatedIp] = useState<NetworkSimOption>('49.36.x.x (Home Wi-Fi)');
-  const [checkedSteps, setCheckedSteps] = useState<Record<number, boolean>>({ 0: true });
+  const [probe, setProbe] = useState<LiveIpProbe>(INITIAL_PROBE);
+  const [lookupInput, setLookupInput] = useState('');
+  const [lookupError, setLookupError] = useState<string | null>(null);
+  const [customGeo, setCustomGeo] = useState<GeoLookupRecord | null>(null);
+  const lookupAbortRef = useRef<AbortController | null>(null);
 
-  const isStatic = !simulatedIp.startsWith('49.');
-  const activeSnippet = VERIFY_SNIPPETS[snippetLang];
+  const safeJson = useCallback(async (url: string, signal?: AbortSignal) => {
+    try {
+      const res = await fetch(url, { signal, cache: 'no-store' });
+      if (!res.ok) return null;
+      return (await res.json()) as Record<string, unknown>;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  const runIpProbe = useCallback(
+    async (signal?: AbortSignal) => {
+      setProbe((prev) => ({ ...prev, status: 'loading', geo: { ...prev.geo, status: 'loading' } }));
+
+      const [v4Res, v6Res, geoRes] = await Promise.all([
+        safeJson('https://api.ipify.org?format=json', signal),
+        safeJson('https://api64.ipify.org?format=json', signal),
+        safeJson('https://ipwho.is/', signal),
+      ]);
+
+      if (signal?.aborted) return;
+
+      const rawV4 = typeof v4Res?.ip === 'string' ? v4Res.ip : null;
+      const rawAny = typeof v6Res?.ip === 'string' ? v6Res.ip : null;
+      const geoIp = typeof geoRes?.ip === 'string' ? geoRes.ip : null;
+
+      const ipv4 =
+        rawV4 && !rawV4.includes(':')
+          ? rawV4
+          : rawAny && !rawAny.includes(':')
+            ? rawAny
+            : geoIp && !geoIp.includes(':')
+              ? geoIp
+              : null;
+
+      const ipv6 =
+        rawAny && rawAny.includes(':')
+          ? rawAny
+          : geoIp && geoIp.includes(':')
+            ? geoIp
+            : null;
+
+      const parsedGeo = parseGeoPayload(geoRes, ipv4 ?? ipv6);
+      if (!ipv4 && !ipv6 && parsedGeo.status !== 'ready') {
+        setProbe({ ...INITIAL_PROBE, status: 'unavailable', geo: { ...INITIAL_GEO, status: 'unavailable' } });
+        return;
+      }
+
+      setProbe({
+        status: 'ready',
+        ipv4,
+        ipv6,
+        geo: parsedGeo,
+      });
+    },
+    [safeJson],
+  );
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void runIpProbe(controller.signal);
+    return () => {
+      controller.abort();
+      lookupAbortRef.current?.abort();
+    };
+  }, [runIpProbe]);
+
+  const handleAnalyzeIp = async (targetIp: string) => {
+    const trimmed = targetIp.trim();
+    if (!isValidIpInput(trimmed)) {
+      setLookupError('Enter a valid public IPv4 (e.g. 8.8.8.8) or IPv6 address.');
+      return;
+    }
+    setLookupError(null);
+    setLookupInput(trimmed);
+    lookupAbortRef.current?.abort();
+    const controller = new AbortController();
+    lookupAbortRef.current = controller;
+
+    setCustomGeo({ ...INITIAL_GEO, status: 'loading', checkedIp: trimmed });
+    const geoRes = await safeJson(`https://ipwho.is/${encodeURIComponent(trimmed)}`, controller.signal);
+    if (controller.signal.aborted) return;
+    setCustomGeo(parseGeoPayload(geoRes, trimmed));
+  };
+
+  const resetToVisitorIp = () => {
+    lookupAbortRef.current?.abort();
+    setCustomGeo(null);
+    setLookupInput('');
+    setLookupError(null);
+  };
+
+  const displayedGeo = customGeo ?? probe.geo;
+  const isCustomLookup = customGeo !== null;
 
   return (
     <>
-      <PageHeader
-        compact
-        eyebrow="Check my IP"
-        title="Verify what IP your setup sends to your broker"
-        intro={
-          <p>
-            Brokers reject orders if requests arrive from a rotating home ISP IP. Run the verification command below after
-            configuring your proxy credentials.
-          </p>
-        }
-        aside={
-          <TiltCard maxTilt={3.2} float tone="dark">
-            <div className="surface-dark relative overflow-hidden rounded-2xl p-4 text-white sm:p-5">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
-              />
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
-                Verification standard
+      {/* Hero + Live Connection & Custom Geo Diagnostic */}
+      <section className="bg-fintech-indigo bg-fintech-grid-light overflow-x-clip border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
+        <div className="shell space-y-3.5">
+          {/* Header Bar */}
+          <div className="flex flex-col justify-between gap-3 border-b border-slate-200/80 pb-3 dark:border-white/10 lg:flex-row lg:items-end">
+            <div className="min-w-0 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="eyebrow">Network diagnostics</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-emerald-800 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                  {probe.status === 'loading' ? 'Checking link' : 'Live IP & Geo'}
+                </span>
+              </div>
+              <h1 className="mt-1 h1">IP Connection &amp; Geo Diagnostic</h1>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                Inspect your live IPv4/IPv6 identity, test any IP address with geo &amp; ASN lookup, and locate subnet coordinates on the map.
               </p>
-              <dl className="mt-3 space-y-2 text-xs sm:text-sm">
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
-                  <dt className="text-slate-300">Expected IPv4 output</dt>
-                  <dd className="font-mono font-semibold text-white num">103.x.x.x</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
-                  <dt className="text-slate-300">Expected IPv6 output</dt>
-                  <dd className="font-mono font-semibold text-emerald-300 num">2001:db8::x</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3 pt-0.5">
-                  <dt className="text-slate-300">Payload visibility</dt>
-                  <dd className="font-mono text-xs text-slate-200">End-to-end TLS</dd>
-                </div>
-              </dl>
             </div>
-          </TiltCard>
-        }
-      />
 
-      <section className="bg-fintech-indigo overflow-x-clip border-b border-slate-200/80 py-8 dark:border-white/10 sm:py-10">
-        <div className="shell grid min-w-0 max-w-full gap-6 lg:grid-cols-2 lg:items-stretch">
-          <Reveal className="h-full min-w-0 max-w-full">
-            <TiltCard maxTilt={2.6} className="h-full min-w-0 max-w-full">
-              <div className="fx-card fx-highlight-glow group relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden p-4 transition-[border-color,box-shadow] duration-200 ease-out hover:border-emerald-500/55 dark:hover:border-emerald-400/50 sm:p-7">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-emerald-500 via-teal-400 to-lime-400 transition-transform duration-200 ease-out group-hover:scale-x-100"
-                />
-                <div className="min-w-0 max-w-full">
-                  <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-                    <div className="min-w-0">
-                      <p className="eyebrow">Step 1 · Command check</p>
-                      <h2 className="mt-1.5 h3">Test from terminal or Python</h2>
-                    </div>
-                    <SlidingTabs
-                      ariaLabel="Verification command language"
-                      size="sm"
-                      singleLine
-                      tone="soft"
-                      value={snippetLang}
-                      onChange={setSnippetLang}
-                      options={[
-                        { id: 'curl', label: 'cURL' },
-                        { id: 'python', label: 'Python' },
-                        { id: 'node', label: 'Node.js' },
-                      ]}
-                    />
-                  </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {isCustomLookup ? (
+                <button
+                  type="button"
+                  onClick={resetToVisitorIp}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-500/60 hover:text-ink dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-200"
+                >
+                  ↺ My connection
+                </button>
+              ) : null}
+              <button
+                type="button"
+                onClick={() => void runIpProbe()}
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 font-display text-xs font-semibold text-ink shadow-2xs transition-colors duration-150 hover:border-emerald-500/65 hover:bg-emerald-50/70 hover:text-emerald-900 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-emerald-400/55 dark:hover:bg-[#1E2540]"
+              >
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M13.5 8a5.5 5.5 0 1 1-1.4-3.65M13.5 2.5v2.4h-2.4"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                {probe.status === 'loading' ? 'Running check…' : 'Re-Run Connection Test'}
+              </button>
+            </div>
+          </div>
 
-                  <p className="mt-3 body-sm break-words">
-                    Run this command with the credentials shown on your QuantBridge dashboard to confirm traffic exits through your
-                    dedicated static IP:
-                  </p>
-
-                  <div className="mt-4 w-full min-w-0 max-w-full overflow-hidden rounded-xl border border-slate-800/80 bg-[#050810] text-emerald-300 transition-colors duration-200 group-hover:border-emerald-500/45">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3 py-2.5 sm:gap-3 sm:px-4">
-                      <span className="inline-flex min-w-0 items-center gap-2 font-mono text-[11px] font-medium text-slate-300">
-                        <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
-                        <span className="truncate">{activeSnippet.label} check</span>
-                        <span className="hidden text-slate-500 sm:inline">· api.ipify.org</span>
-                      </span>
-                      <CopyButton
-                        variant="dark"
-                        value={activeSnippet.code}
-                        label="Copy command"
-                        copiedLabel="Copied"
-                        className="shrink-0 text-xs"
-                      />
-                    </div>
-                    <pre key={snippetLang} className="fade-in max-w-full overflow-x-auto p-3 font-mono text-[11.5px] leading-relaxed sm:p-4 sm:text-xs">
-                      <code className="block max-w-full whitespace-pre">
-                        {activeSnippet.code}
-                        <span className="ml-1 inline-block h-3.5 w-1.5 translate-y-[2px] bg-emerald-400/90 animate-pulse" aria-hidden="true" />
-                      </code>
-                    </pre>
-                  </div>
-
-                  <p className="mt-3 small break-words">
-                    Expected output: <span className="font-mono font-semibold text-ink dark:text-slate-100">103.x.x.x</span> (or{' '}
-                    <span className="font-mono font-semibold text-ink dark:text-slate-100">2001:db8::x</span> for IPv6).{' '}
-                    {activeSnippet.note}
-                  </p>
+          {/* Row 1: Dual Side-by-Side IPv4 & IPv6 Protocol Cards */}
+          <div className="grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-2">
+            {/* IPv4 Card */}
+            <article className="fx-card group flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3.5 transition-[border-color,background-color,box-shadow] duration-150 hover:border-emerald-500/65 hover:bg-emerald-50/40 hover:shadow-md dark:border-white/10 dark:bg-[#171A2E] dark:hover:border-emerald-400/60 dark:hover:bg-[#1D233D] sm:p-4">
+              <div className="min-w-0">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+                    IPv4 routing protocol
+                  </span>
+                  <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-slate-700 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200">
+                    Standard
+                  </span>
                 </div>
 
-                <div className="mt-5 border-t border-slate-200/80 pt-5 dark:border-white/10">
-                  <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
-                    Pre-flight verification checklist
-                  </p>
-                  <ul className="mt-3 space-y-2">
-                    {[
-                      'Copy Host, Port, Username, and Password from your dashboard',
-                      'Confirm api.ipify.org returns your leased QuantBridge IP',
-                      'Verify the exact same IP is whitelisted inside your broker API settings',
-                    ].map((label, idx) => {
-                      const done = Boolean(checkedSteps[idx]);
-                      return (
-                        <li key={label}>
-                          <button
-                            type="button"
-                            onClick={() => setCheckedSteps((prev) => ({ ...prev, [idx]: !prev[idx] }))}
-                            aria-pressed={done}
-                            className={cn(
-                              'flex w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm transition-[transform,border-color,background-color] duration-150 ease-out hover:translate-x-0.5',
-                              done
-                                ? 'border-emerald-500/45 bg-emerald-50/75 text-ink hover:bg-emerald-50 dark:border-emerald-400/45 dark:bg-emerald-500/15 dark:text-white dark:hover:bg-emerald-500/20'
-                                : 'border-slate-200/90 bg-slate-50/70 text-slate-700 hover:border-emerald-500/45 hover:bg-emerald-50/40 dark:border-white/10 dark:bg-[#111322] dark:text-slate-300 dark:hover:border-emerald-400/45 dark:hover:bg-[#1A2138]',
-                            )}
-                          >
-                            <span
-                              aria-hidden="true"
-                              className={cn(
-                                'grid h-5 w-5 shrink-0 place-items-center rounded-md border text-xs font-bold transition-colors',
-                                done
-                                  ? 'border-emerald-600 bg-emerald-600 text-white'
-                                  : 'border-slate-300 bg-white dark:border-slate-600 dark:bg-[#171A2E]',
-                              )}
-                            >
-                              {done ? (
-                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                                  <path d="m2.5 6.2 2.4 2.4 4.6-4.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                              ) : (
-                                idx + 1
-                              )}
-                            </span>
-                            <span>{label}</span>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
+                <p className="mt-2 break-all font-mono text-[clamp(1.25rem,1.05rem+0.8vw,1.6rem)] font-bold tracking-tight text-ink dark:text-white num">
+                  {probe.ipv4 ?? (probe.status === 'loading' ? 'Detecting IPv4…' : 'No IPv4 detected')}
+                </p>
               </div>
-            </TiltCard>
-          </Reveal>
 
-          <Reveal delay={80} className="h-full min-w-0 max-w-full">
-            <TiltCard maxTilt={2.6} tone="dark" className="h-full min-w-0 max-w-full">
-              <div className="surface-dark fx-highlight-glow group relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl p-4 text-white transition-[border-color,box-shadow] duration-200 ease-out hover:border-emerald-400/50 sm:p-7">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-emerald-400 via-teal-400 to-lime-400 transition-transform duration-200 ease-out group-hover:scale-x-100"
-                />
-                <div className="min-w-0 max-w-full">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="eyebrow text-emerald-400">Interactive comparison</p>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/90" aria-hidden="true" />
-                      Exit path trace
-                    </span>
-                  </div>
-                  <h2 className="mt-2 h3 text-white">Direct internet vs QuantBridge proxy</h2>
-                  <p className="mt-2 text-sm text-slate-300 break-words">
-                    Select an exit mode to compare what your broker API sees when your home router restarts or switches to a hotspot.
-                  </p>
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-2.5 dark:border-white/10">
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-600 dark:text-slate-300">
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'h-2 w-2 rounded-full',
+                      probe.ipv4 ? 'bg-emerald-500' : 'bg-slate-400',
+                    )}
+                  />
+                  {probe.ipv4 ? 'Connected via IPv4' : 'IPv4 not reported'}
+                </span>
 
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {(
-                      [
-                        '49.36.x.x (Home Wi-Fi)',
-                        '103.x.x.x (QuantBridge IPv4)',
-                        '2001:db8::x (QuantBridge IPv6)',
-                      ] as const
-                    ).map((option) => (
+                <div className="flex items-center gap-2">
+                  {probe.ipv4 ? (
+                    <>
                       <button
-                        key={option}
                         type="button"
-                        onPointerEnter={() => setSimulatedIp(option)}
-                        onClick={() => setSimulatedIp(option)}
-                        aria-pressed={simulatedIp === option}
-                        className={cn(
-                          'max-w-full break-words rounded-lg border px-2.5 py-1.5 text-left font-mono text-[11px] font-medium transition-[transform,border-color,background-color,color] duration-150 ease-out hover:-translate-y-0.5 sm:px-3 sm:text-xs',
-                          simulatedIp === option
-                            ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200 shadow-sm'
-                            : 'border-white/15 bg-white/5 text-slate-300 hover:border-white/30 hover:bg-white/10',
-                        )}
+                        onClick={() => void handleAnalyzeIp(probe.ipv4!)}
+                        className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200"
                       >
-                        {option}
+                        Inspect geo
                       </button>
-                    ))}
-                  </div>
-
-                  <div
-                    key={simulatedIp}
-                    className="fade-in mt-5 w-full min-w-0 max-w-full space-y-3 overflow-hidden rounded-xl border border-white/10 bg-[#050810] p-3 font-mono text-xs transition-colors duration-200 group-hover:border-emerald-500/35 sm:p-4"
-                  >
-                    {/* Animated SVG Packet Telemetry Bar */}
-                    <svg viewBox="0 0 460 44" className="h-auto w-full" fill="none" aria-hidden="true">
-                      <rect x="2" y="8" width="102" height="28" rx="7" fill="rgba(255,255,255,0.06)" stroke="rgba(148,163,184,0.3)" />
-                      <text x="53" y="26" textAnchor="middle" fill="#E2E8F0" fontSize="9.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
-                        ALGO SOCKET
-                      </text>
-
-                      <line x1="104" y1="22" x2="180" y2="22" stroke={isStatic ? '#10B981' : '#F59E0B'} strokeWidth="2" strokeDasharray="4 4" />
-                      <circle cy="22" r="3.5" fill={isStatic ? '#34D399' : '#FBBF24'}>
-                        <animate attributeName="cx" values="108;176" dur="1.4s" repeatCount="indefinite" />
-                      </circle>
-
-                      <rect
-                        x="180"
-                        y="6"
-                        width="110"
-                        height="32"
-                        rx="8"
-                        fill={isStatic ? 'rgba(16,185,129,0.18)' : 'rgba(245,158,11,0.16)'}
-                        stroke={isStatic ? '#34D399' : '#FBBF24'}
+                      <CopyButton
+                        variant="quiet"
+                        value={probe.ipv4}
+                        label="Copy IPv4"
+                        copiedLabel="Copied ✓"
+                        className="shrink-0 px-2.5 py-1 text-xs"
                       />
-                      <text x="235" y="26" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-                        {simulatedIp.startsWith('103.') ? '103.x.x.x' : simulatedIp.startsWith('2001:') ? '2001:db8::x' : '49.36.x.x'}
-                      </text>
-
-                      <line x1="290" y1="22" x2="354" y2="22" stroke={isStatic ? '#10B981' : '#FB7185'} strokeWidth="2" strokeDasharray={isStatic ? 'none' : '3 4'} />
-                      {isStatic ? (
-                        <circle cy="22" r="3.5" fill="#A3E635">
-                          <animate attributeName="cx" values="294;350" dur="1.4s" repeatCount="indefinite" />
-                        </circle>
-                      ) : (
-                        <path d="M318 17l8 10M326 17l-8 10" stroke="#FB7185" strokeWidth="2" strokeLinecap="round" />
-                      )}
-
-                      <rect
-                        x="354"
-                        y="8"
-                        width="104"
-                        height="28"
-                        rx="7"
-                        fill={isStatic ? 'rgba(16,185,129,0.15)' : 'rgba(244,63,94,0.16)'}
-                        stroke={isStatic ? '#34D399' : '#FB7185'}
-                      />
-                      <text
-                        x="406"
-                        y="26"
-                        textAnchor="middle"
-                        fill={isStatic ? '#6EE7B7' : '#FDA4AF'}
-                        fontSize="9.5"
-                        fontWeight="700"
-                        fontFamily="JetBrains Mono, monospace"
-                      >
-                        {isStatic ? 'ALLOW ✓' : 'REJECT ✕'}
-                      </text>
-                    </svg>
-
-                    <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-2.5">
-                      <span className="text-slate-400">Detected exit IP</span>
-                      <span
-                        className={cn(
-                          'font-semibold',
-                          isStatic ? 'text-emerald-300' : 'text-amber-300',
-                        )}
-                      >
-                        {isStatic ? 'Whitelisted match ✓' : 'Unregistered ISP IP'}
-                      </span>
-                    </div>
-                    <p className={cn('text-base font-semibold num', isStatic ? 'text-emerald-300' : 'text-amber-300')}>
-                      {simulatedIp}
-                    </p>
-                    <p className="text-slate-300 leading-relaxed">
-                      {simulatedIp.startsWith('103.')
-                        ? 'Matches your registered IPv4 whitelist across Wi-Fi, hotspot, or VPS switches — compatible with all listed brokers ✓'
-                        : simulatedIp.startsWith('2001:')
-                          ? 'Matches your registered IPv6 whitelist — accepted by Zerodha and IPv6-ready brokers ✓'
-                          : 'Rotates on router restart or mobile tower switch — broker API rejects orders under SEBI static IP rules'}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <ButtonLink to={routes.dashboard} variant="accent" size="md">
-                    Open dashboard to copy credentials
-                  </ButtonLink>
-                  <ButtonLink to={routes.setupGuides} variant="inverse" size="md">
-                    Setup guides →
-                  </ButtonLink>
+                    </>
+                  ) : null}
                 </div>
               </div>
-            </TiltCard>
-          </Reveal>
-        </div>
-      </section>
+            </article>
 
-      <section className="bg-fintech-mint border-b border-slate-200/80 py-12 dark:border-white/10">
-        <div className="shell">
-          <CheckIpTraceDiagram />
+            {/* IPv6 Card */}
+            <article className="fx-card group flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3.5 transition-[border-color,background-color,box-shadow] duration-150 hover:border-emerald-500/65 hover:bg-emerald-50/40 hover:shadow-md dark:border-white/10 dark:bg-[#171A2E] dark:hover:border-emerald-400/60 dark:hover:bg-[#1D233D] sm:p-4">
+              <div className="min-w-0">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+                    IPv6 routing protocol
+                  </span>
+                  <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+                    Next-Gen
+                  </span>
+                </div>
+
+                <p
+                  className={cn(
+                    'mt-2 break-all font-mono font-bold tracking-tight num',
+                    probe.ipv6
+                      ? 'text-[clamp(1.05rem,0.95rem+0.55vw,1.35rem)] text-ink dark:text-white'
+                      : 'text-base text-slate-500 dark:text-slate-400',
+                  )}
+                >
+                  {probe.ipv6 ?? (probe.status === 'loading' ? 'Detecting IPv6…' : 'IPv4-only connection')}
+                </p>
+              </div>
+
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-2.5 dark:border-white/10">
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-600 dark:text-slate-300">
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'h-2 w-2 rounded-full',
+                      probe.ipv6 ? 'bg-emerald-500' : 'bg-amber-400',
+                    )}
+                  />
+                  {probe.ipv6 ? 'Compatible with IPv6 broker APIs' : 'No IPv6 prefix on current ISP link'}
+                </span>
+
+                <div className="flex items-center gap-2">
+                  {probe.ipv6 ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => void handleAnalyzeIp(probe.ipv6!)}
+                        className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200"
+                      >
+                        Inspect geo
+                      </button>
+                      <CopyButton
+                        variant="quiet"
+                        value={probe.ipv6}
+                        label="Copy IPv6"
+                        copiedLabel="Copied ✓"
+                        className="shrink-0 px-2.5 py-1 text-xs"
+                      />
+                    </>
+                  ) : null}
+                </div>
+              </div>
+            </article>
+          </div>
+
+          {/* Row 2: Real OpenStreetMap Interactive Geographic Mapping (Left) + Custom IP Analyzer & Subnet Metadata (Right) */}
+          <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
+            <LiveGeoMap
+              latitude={displayedGeo.latitude}
+              longitude={displayedGeo.longitude}
+              city={displayedGeo.city}
+              region={displayedGeo.region}
+              countryCode={displayedGeo.countryCode}
+              country={displayedGeo.country}
+              timezone={displayedGeo.timezone}
+              isCustomLookup={isCustomLookup}
+              isLoading={displayedGeo.status === 'loading'}
+            />
+
+            {/* Right Stack: Custom IP Lookup Input + Subnet & ISP Metadata Card */}
+            <div className="flex h-full min-w-0 flex-col gap-3">
+              {/* Custom IP Analyzer & Search */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void handleAnalyzeIp(lookupInput);
+                }}
+                className="fx-card min-w-0 rounded-2xl border border-slate-200/90 bg-white p-3.5 dark:border-white/10 dark:bg-[#171A2E] sm:p-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label
+                    htmlFor="custom-ip-lookup"
+                    className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400"
+                  >
+                    Custom IP lookup &amp; analyzer
+                  </label>
+                  <div className="flex flex-wrap gap-1.5 font-mono text-[10.5px]">
+                    <button
+                      type="button"
+                      onClick={() => void handleAnalyzeIp('8.8.8.8')}
+                      className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-slate-600 transition-colors hover:border-emerald-500/60 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-300"
+                    >
+                      8.8.8.8
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleAnalyzeIp('1.1.1.1')}
+                      className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-slate-600 transition-colors hover:border-emerald-500/60 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-300"
+                    >
+                      1.1.1.1
+                    </button>
+                  </div>
+                </div>
+
+                <div className="mt-2 flex flex-col gap-2 min-[400px]:flex-row">
+                  <input
+                    id="custom-ip-lookup"
+                    type="text"
+                    value={lookupInput}
+                    onChange={(e) => {
+                      setLookupInput(e.target.value);
+                      if (lookupError) setLookupError(null);
+                    }}
+                    placeholder="Enter IPv4 or IPv6 (e.g. 8.8.8.8 or 2001:4860:4860::8888)"
+                    className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 font-mono text-xs text-ink placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15 dark:border-white/15 dark:bg-[#0D1324] dark:text-white dark:placeholder:text-slate-500"
+                  />
+                  <Button type="submit" size="sm" className="shrink-0 px-4">
+                    {displayedGeo.status === 'loading' && isCustomLookup ? 'Scanning…' : 'Lookup'}
+                  </Button>
+                </div>
+                {lookupError ? (
+                  <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{lookupError}</p>
+                ) : null}
+                {isCustomLookup && displayedGeo.status === 'unavailable' && displayedGeo.errorMessage ? (
+                  <p className="mt-1.5 text-xs font-medium text-amber-700 dark:text-amber-300">
+                    {displayedGeo.errorMessage}
+                  </p>
+                ) : null}
+              </form>
+
+              {/* Subnet & ISP Metadata Card */}
+              <article className="fx-card flex flex-1 min-w-0 flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-3.5 dark:border-white/10 dark:bg-[#171A2E] sm:p-4">
+                <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 pb-2 dark:border-white/10">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+                    Subnet &amp; ISP metadata
+                  </span>
+                  {displayedGeo.protocolClass ? (
+                    <span className="rounded bg-emerald-50 px-2 py-0.5 font-mono text-[10.5px] font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                      {displayedGeo.protocolClass}
+                    </span>
+                  ) : null}
+                </div>
+
+                <dl className="mt-2 divide-y divide-slate-200/75 text-xs dark:divide-white/10 sm:text-[12.5px]">
+                  {[
+                    ['Checked IP', displayedGeo.checkedIp ?? '—', true],
+                    ['ISP Provider', displayedGeo.isp ?? '—', false],
+                    ['Autonomous System (ASN)', displayedGeo.asn ?? '—', true],
+                    [
+                      'City / Region',
+                      displayedGeo.city && displayedGeo.region
+                        ? `${displayedGeo.city}, ${displayedGeo.region}`
+                        : displayedGeo.city ?? displayedGeo.region ?? '—',
+                      false,
+                    ],
+                    [
+                      'Country / ISO',
+                      displayedGeo.country
+                        ? `${displayedGeo.country}${displayedGeo.countryCode ? ` (${displayedGeo.countryCode})` : ''}`
+                        : '—',
+                      false,
+                    ],
+                    ['Network Timezone', displayedGeo.timezone ?? '—', true],
+                  ].map(([label, val, mono]) => (
+                    <div key={String(label)} className="flex items-center justify-between gap-3 py-1.5 first:pt-0 last:pb-0">
+                      <dt className="shrink-0 text-slate-500 dark:text-slate-400">{label}</dt>
+                      <dd
+                        className={cn(
+                          'min-w-0 truncate text-right font-semibold text-ink dark:text-slate-100',
+                          mono && 'font-mono',
+                        )}
+                        title={String(val)}
+                      >
+                        {val}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            </div>
+          </div>
+
+          {/* Row 3: 4-Card Quick Geolocation & Lookup Reference Strip */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {CHECK_IP_INFO_CARDS.map((card) => (
+              <div
+                key={card.title}
+                className="group rounded-xl border border-slate-200/85 bg-white/90 p-3 transition-colors duration-150 hover:border-emerald-500/60 hover:bg-emerald-50/40 dark:border-white/10 dark:bg-[#171A2E]/90 dark:hover:border-emerald-400/55 dark:hover:bg-[#1D233D]"
+              >
+                <h2 className="font-display text-xs font-semibold text-emerald-700 transition-colors group-hover:text-emerald-800 dark:text-emerald-400 dark:group-hover:text-emerald-300 sm:text-[13px]">
+                  {card.title}
+                </h2>
+                <p className="mt-0.5 text-xs leading-snug text-slate-600 dark:text-slate-300">{card.body}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Clean single action strip without duplicating Setup Guides terminal snippets */}
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white/95 px-5 py-4 dark:border-white/10 dark:bg-[#171A2E] sm:flex-row sm:items-center">
+            <div className="min-w-0">
+              <h2 className="font-display text-base font-semibold text-ink dark:text-slate-100">
+                Need a fixed SEBI-compliant static IP?
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
+                Switch to a dedicated QuantBridge Mumbai exit IP so your broker sees one fixed address across Wi-Fi, hotspot, or VPS changes.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+              <ButtonLink to={routes.setupGuides} variant="outline" size="md">
+                Setup guides →
+              </ButtonLink>
+              <ButtonLink to={routes.getIp} variant="accent" size="md">
+                Get your static IP
+              </ButtonLink>
+            </div>
+          </div>
         </div>
       </section>
     </>
@@ -441,14 +641,14 @@ export function Ipv6GuidePage() {
         }
       />
 
-      <section className="bg-fintech-mint border-b border-slate-200/80 py-7 dark:border-white/10 sm:py-9">
-        <div className="shell space-y-5">
-          <Reveal className="flex flex-col justify-between gap-3 border-b border-emerald-900/12 pb-4 dark:border-white/10 lg:flex-row lg:items-end">
+      <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 py-3.5 dark:border-white/10 sm:py-4">
+        <div className="shell space-y-3">
+          <Reveal className="flex flex-col justify-between gap-2 border-b border-emerald-900/12 pb-2.5 dark:border-white/10 lg:flex-row lg:items-end">
             <div>
               <p className="eyebrow">Cost comparison</p>
-              <h2 className="mt-1 h3">Compare term totals before you choose</h2>
+              <h2 className="mt-0.5 h3">Compare term totals before you choose</h2>
             </div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2">
               <SlidingTabs
                 ariaLabel="Highlight protocol"
                 size="sm"
@@ -471,14 +671,15 @@ export function Ipv6GuidePage() {
             </div>
           </Reveal>
 
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
             {/* IPv6 Card */}
             <Reveal className="h-full">
               <article
+                onPointerEnter={() => setFocusProtocol('ipv6')}
                 onMouseEnter={() => setFocusProtocol('ipv6')}
                 onClick={() => setFocusProtocol('ipv6')}
                 className={cn(
-                  'fx-card group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden p-5 transition-all duration-200 ease-out',
+                  'fx-card group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden p-3.5 transition-all duration-200 ease-out sm:p-4',
                   focusProtocol === 'ipv6'
                     ? 'border-emerald-500/75 ring-1 ring-emerald-500/30 shadow-[0_14px_34px_-14px_rgba(16,185,129,0.28)] dark:border-emerald-400/70 dark:ring-emerald-400/30'
                     : 'hover:border-emerald-500/50 dark:hover:border-emerald-400/45',
@@ -498,8 +699,8 @@ export function Ipv6GuidePage() {
                       {formatInr(ipv6Quote.subtotalInr)} + GST ({selectedMonths} mo)
                     </span>
                   </div>
-                  <h3 className="mt-1.5 h3">Zerodha &amp; IPv6-ready brokers</h3>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600 dark:text-slate-300">
+                  <h3 className="mt-1 h3">Zerodha &amp; IPv6-ready brokers</h3>
+                  <p className="mt-1 text-[13px] leading-snug text-slate-600 dark:text-slate-300">
                     Zerodha accepts both IPv4 and IPv6 static IPs (2001:db8::x). If you trade on Zerodha and want the lowest
                     monthly rate, IPv6 works out of the box and saves{' '}
                     <span key={`sav-txt-${selectedMonths}`} className="qb-digit-roll inline-block font-semibold text-emerald-700 dark:text-emerald-300">
@@ -511,9 +712,9 @@ export function Ipv6GuidePage() {
                   {/* Complete protocol architecture panel */}
                   <div
                     aria-hidden="true"
-                    className="mt-3.5 rounded-xl border border-emerald-500/25 bg-slate-50/90 p-3 dark:border-emerald-400/25 dark:bg-[#0D1324]"
+                    className="mt-2 rounded-xl border border-emerald-500/25 bg-slate-50/90 p-2 dark:border-emerald-400/25 dark:bg-[#0D1324]"
                   >
-                    <svg viewBox="0 0 340 54" className="h-auto w-full" fill="none">
+                    <svg viewBox="0 0 340 54" className="mx-auto h-auto max-h-[50px] w-full" fill="none">
                       <rect x="2" y="4" width="100" height="46" rx="7" fill="var(--diagram-card)" stroke="var(--diagram-mint-border)" />
                       <text x="12" y="21" fill="var(--diagram-emerald)" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
                         128-BIT IPv6
@@ -538,7 +739,7 @@ export function Ipv6GuidePage() {
                         IPv6 Ready ✓
                       </text>
                     </svg>
-                    <div className="mt-2.5 grid grid-cols-1 gap-2 border-t border-emerald-500/15 pt-2 font-mono text-[10.5px] min-[380px]:grid-cols-3">
+                    <div className="mt-1.5 grid grid-cols-1 gap-2 border-t border-emerald-500/15 pt-1.5 font-mono text-[10.5px] min-[380px]:grid-cols-3">
                       <div>
                         <span className="block text-[9.5px] text-slate-500 dark:text-slate-400">Fallback</span>
                         <span className="font-semibold text-ink dark:text-slate-200">None (Strict)</span>
@@ -555,11 +756,11 @@ export function Ipv6GuidePage() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-3.5 dark:border-white/10">
-                  <ButtonLink to={`${routes.getIp}/ipv6?months=${selectedMonths}`} size="md">
+                <div className="mt-2.5 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-2 dark:border-white/10">
+                  <ButtonLink to={`${routes.getIp}/ipv6?months=${selectedMonths}`} size="sm">
                     Get IPv6 (₹150/mo + GST)
                   </ButtonLink>
-                  <SmartLink to={routes.brokers} className="link-underline text-sm">
+                  <SmartLink to={routes.brokers} className="link-underline text-xs font-medium">
                     Check broker support →
                   </SmartLink>
                 </div>
@@ -569,10 +770,11 @@ export function Ipv6GuidePage() {
             {/* IPv4 Card */}
             <Reveal delay={70} className="h-full">
               <article
+                onPointerEnter={() => setFocusProtocol('ipv4')}
                 onMouseEnter={() => setFocusProtocol('ipv4')}
                 onClick={() => setFocusProtocol('ipv4')}
                 className={cn(
-                  'fx-card group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden p-5 transition-all duration-200 ease-out',
+                  'fx-card group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden p-3.5 transition-all duration-200 ease-out sm:p-4',
                   focusProtocol === 'ipv4'
                     ? 'border-sky-500/75 ring-1 ring-sky-500/30 shadow-[0_14px_34px_-14px_rgba(14,165,233,0.25)] dark:border-sky-400/70 dark:ring-sky-400/30'
                     : 'hover:border-sky-500/50 dark:hover:border-sky-400/45',
@@ -592,8 +794,8 @@ export function Ipv6GuidePage() {
                       {formatInr(ipv4Quote.subtotalInr)} + GST ({selectedMonths} mo)
                     </span>
                   </div>
-                  <h3 className="mt-1.5 h3">All listed brokers</h3>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600 dark:text-slate-300">
+                  <h3 className="mt-1 h3">All listed brokers</h3>
+                  <p className="mt-1 text-[13px] leading-snug text-slate-600 dark:text-slate-300">
                     If your broker only accepts IPv4 whitelisting or you aren&apos;t sure yet, choose IPv4 (103.x.x.x). Note that
                     IPv4 traffic never falls back to IPv6, and under Clause 10.6 fees are non-refundable once allotted.
                   </p>
@@ -601,9 +803,9 @@ export function Ipv6GuidePage() {
                   {/* Complete protocol architecture panel */}
                   <div
                     aria-hidden="true"
-                    className="mt-3.5 rounded-xl border border-sky-500/25 bg-slate-50/90 p-3 dark:border-sky-400/25 dark:bg-[#0D1324]"
+                    className="mt-2 rounded-xl border border-sky-500/25 bg-slate-50/90 p-2 dark:border-sky-400/25 dark:bg-[#0D1324]"
                   >
-                    <svg viewBox="0 0 340 54" className="h-auto w-full" fill="none">
+                    <svg viewBox="0 0 340 54" className="mx-auto h-auto max-h-[50px] w-full" fill="none">
                       <rect x="2" y="4" width="100" height="46" rx="7" fill="var(--diagram-card)" stroke="var(--diagram-indigo-border)" />
                       <text x="12" y="21" fill="var(--diagram-indigo-text)" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
                         32-BIT IPv4
@@ -628,7 +830,7 @@ export function Ipv6GuidePage() {
                         7+ Brokers ✓
                       </text>
                     </svg>
-                    <div className="mt-2.5 grid grid-cols-1 gap-2 border-t border-sky-500/15 pt-2 font-mono text-[10.5px] min-[380px]:grid-cols-3">
+                    <div className="mt-1.5 grid grid-cols-1 gap-2 border-t border-sky-500/15 pt-1.5 font-mono text-[10.5px] min-[380px]:grid-cols-3">
                       <div>
                         <span className="block text-[9.5px] text-slate-500 dark:text-slate-400">Fallback</span>
                         <span className="font-semibold text-ink dark:text-slate-200">None (Strict)</span>
@@ -645,11 +847,11 @@ export function Ipv6GuidePage() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-3.5 dark:border-white/10">
-                  <ButtonLink to={`${routes.getIp}/ipv4?months=${selectedMonths}`} variant="outline" size="md">
+                <div className="mt-2.5 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-2 dark:border-white/10">
+                  <ButtonLink to={`${routes.getIp}/ipv4?months=${selectedMonths}`} variant="outline" size="sm">
                     Get IPv4 (₹350/mo + GST)
                   </ButtonLink>
-                  <SmartLink to={`${routes.terms}#clause-10`} className="link-underline text-sm">
+                  <SmartLink to={`${routes.terms}#clause-10`} className="link-underline text-xs font-medium">
                     Read Clause 10.6 →
                   </SmartLink>
                 </div>
@@ -662,299 +864,7 @@ export function Ipv6GuidePage() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Business Accounts                                                  */
-/* ------------------------------------------------------------------ */
-
-const DESK_QUANTITIES = [5, 10, 25, 50] as const;
-
-export function BusinessAccountsPage() {
-  useDocumentMeta({ title: seo.businessAccounts.title, description: seo.home.description });
-  const [protocol, setProtocol] = useState<IpProtocol>('ipv4');
-  const [quantity, setQuantity] = useState<number>(10);
-  const [months, setMonths] = useState<TermMonths>(3);
-  const [extraBrokers, setExtraBrokers] = useState<number>(0);
-
-  const quote = useMemo(
-    () => pricingService.estimate({ protocol, months, quantity, extraBrokers }),
-    [protocol, months, quantity, extraBrokers],
-  );
-  const monthlyDeskInr = quote.monthlyPerIpWithBrokersInr * quote.quantity;
-  const requiresPan = quote.totalInr > pricingConfig.panThresholdInr;
-  const overOrderCap = quantity > pricingConfig.perOrderMaxIps;
-
-  return (
-    <>
-      <PageHeader
-        eyebrow="Business & trading desks"
-        title="As many IPs as you need, with GST input credit"
-        intro={
-          <p>
-            No personal 5-IP cap. Order as many static IPs as you need (subject to stock and per-order capacity), manage
-            bulk renewals in one place, and download GST invoices on every order.
-          </p>
-        }
-        aside={
-          <TiltCard maxTilt={3.2} float tone="dark">
-            <div className="surface-dark relative overflow-hidden rounded-2xl p-5 text-white sm:p-6">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
-              />
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
-                Trading desk highlights
-              </p>
-              <dl className="mt-4 space-y-2.5 text-sm">
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2.5">
-                  <dt className="text-slate-300">Per-account IP cap</dt>
-                  <dd className="font-mono font-semibold text-white">No 5-IP limit</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2.5">
-                  <dt className="text-slate-300">GST input credit</dt>
-                  <dd className="font-mono font-semibold text-emerald-300">18% GSTIN invoice</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2.5">
-                  <dt className="text-slate-300">PAN verification</dt>
-                  <dd className="font-mono text-xs text-slate-200">Invoices &gt; ₹2,00,000</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3 pt-0.5">
-                  <dt className="text-slate-300">Extra brokers</dt>
-                  <dd className="font-mono text-xs text-slate-200 num">₹50/mo · Prorated</dd>
-                </div>
-              </dl>
-            </div>
-          </TiltCard>
-        }
-      />
-
-      {/* Interactive Desk Order & GST/PAN Estimator */}
-      <section className="bg-fintech-mint border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
-        <div className="shell">
-          <Reveal className="max-w-2xl">
-            <p className="eyebrow">Desk order estimator</p>
-            <h2 className="mt-2 h2">Estimate multi-IP cost, GST credit &amp; PAN rules</h2>
-          </Reveal>
-
-          <Reveal delay={70} className="mt-8 grid items-stretch gap-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-            <div className="fx-card flex flex-col justify-between p-6 sm:p-7">
-              <div className="space-y-6">
-                <div>
-                  <p className="mb-2 text-sm font-semibold text-slate-800 dark:text-slate-200">IPv4 or IPv6</p>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    {plans.map((plan) => {
-                      const active = protocol === plan.id;
-                      return (
-                        <button
-                          key={plan.id}
-                          type="button"
-                          onClick={() => setProtocol(plan.id)}
-                          aria-pressed={active}
-                          className={cn(
-                            'rounded-xl border p-4 text-left transition-all duration-150',
-                            active
-                              ? 'border-emerald-600/60 bg-mint/65 ring-1 ring-emerald-600/20 dark:border-emerald-400 dark:bg-emerald-500/15'
-                              : 'border-slate-200 bg-white hover:border-emerald-500/40 dark:border-slate-700 dark:bg-[#111322]',
-                          )}
-                        >
-                          <span className="flex items-center justify-between gap-2">
-                            <span className="font-display font-semibold text-ink dark:text-white">{plan.name}</span>
-                            <span className="font-mono text-sm font-semibold text-ink num dark:text-emerald-300">
-                              {formatInr(plan.monthlyInr)}/mo
-                            </span>
-                          </span>
-                          <span className="mt-1 block text-xs text-slate-600 dark:text-slate-400">{plan.tagline}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <label htmlFor="desk-qty" className="text-sm font-semibold text-slate-800 dark:text-slate-200">
-                      Number of dedicated static IPs
-                    </label>
-                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
-                      Max {pricingConfig.perOrderMaxIps} IPs per order
-                    </span>
-                  </div>
-                  <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                    {DESK_QUANTITIES.map((preset) => (
-                      <button
-                        key={preset}
-                        type="button"
-                        onClick={() => setQuantity(preset)}
-                        aria-pressed={quantity === preset}
-                        className={cn(
-                          'rounded-lg border px-3.5 py-1.5 font-mono text-xs font-semibold transition-all duration-150 num',
-                          quantity === preset
-                            ? 'border-ink bg-ink text-white dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950'
-                            : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-[#111322] dark:text-slate-300',
-                        )}
-                      >
-                        {preset} IPs
-                      </button>
-                    ))}
-                    <input
-                      id="desk-qty"
-                      type="number"
-                      min={1}
-                      max={999}
-                      value={quantity}
-                      onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
-                      className="w-24 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-sm text-ink focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-[#111322] dark:text-white"
-                      aria-label="Custom IP quantity"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <p className="mb-2 text-sm font-semibold text-slate-800 dark:text-slate-200">Lease duration</p>
-                    <SlidingTabs
-                      ariaLabel="Select billing duration"
-                      size="sm"
-                      tone="soft"
-                      value={months}
-                      onChange={setMonths}
-                      options={terms.map((t) => ({ id: t.months, label: `${t.months} mo` }))}
-                    />
-                  </div>
-
-                  <div>
-                    <p className="mb-2 text-sm font-semibold text-slate-800 dark:text-slate-200">Extra brokers / IP</p>
-                    <SlidingTabs
-                      ariaLabel="Extra brokers per IP"
-                      size="sm"
-                      tone="soft"
-                      value={extraBrokers}
-                      onChange={setExtraBrokers}
-                      options={[
-                        { id: 0, label: '0 (1 included)' },
-                        { id: 1, label: '+1 (₹50)' },
-                        { id: 2, label: '+2 (₹100)' },
-                      ]}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-6 border-t border-slate-200/80 pt-4 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
-                15-digit GSTIN and optional company name can be added inside Step 2 of checkout to generate GST tax invoices.
-              </div>
-            </div>
-
-            {/* Right dark obsidian quote panel */}
-            <TiltCard maxTilt={2.6} tone="dark" className="h-full">
-              <div className="surface-dark flex h-full flex-col justify-between rounded-2xl p-6 text-white sm:p-7">
-                <div>
-                  <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3.5">
-                    <span className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
-                      Desk invoice preview
-                    </span>
-                    <span className="font-mono text-xs text-slate-300 num">
-                      {quantity} × {protocol.toUpperCase()} · {months} mo
-                    </span>
-                  </div>
-
-                  <dl className="mt-5 space-y-3 text-sm">
-                    <div className="flex items-center justify-between gap-3">
-                      <dt className="text-slate-300">Monthly desk rate</dt>
-                      <dd key={`m-${monthlyDeskInr}`} className="qb-digit-roll font-mono font-semibold text-white num">
-                        {formatInr(monthlyDeskInr)}/mo
-                      </dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-3">
-                      <dt className="text-slate-300">Taxable subtotal ({months} mo)</dt>
-                      <dd key={`s-${quote.subtotalInr}`} className="qb-digit-roll font-mono font-semibold text-white num">
-                        {formatInr(quote.subtotalInr)}
-                      </dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-3">
-                      <dt className="text-slate-300">18% GST (ITC eligible)</dt>
-                      <dd key={`g-${quote.gstInr}`} className="qb-digit-roll font-mono text-emerald-300 num">
-                        {formatInr(quote.gstInr)}
-                      </dd>
-                    </div>
-                    <div className="flex items-baseline justify-between gap-3 border-t border-white/15 pt-4">
-                      <dt className="font-display text-base font-semibold text-white">Total invoice value</dt>
-                      <dd key={`t-${quote.totalInr}`} className="qb-digit-roll font-mono text-2xl font-bold text-emerald-300 num">
-                        {formatInr(quote.totalInr)}
-                      </dd>
-                    </div>
-                  </dl>
-
-                  {overOrderCap ? (
-                    <div className="mt-5 rounded-xl border border-amber-400/40 bg-amber-500/15 p-3.5 text-xs leading-relaxed text-amber-200">
-                      Orders above {pricingConfig.perOrderMaxIps} IPs can be split across multiple orders or coordinated with support.
-                    </div>
-                  ) : requiresPan ? (
-                    <div className="mt-5 rounded-xl border border-sky-400/40 bg-sky-500/15 p-3.5 text-xs leading-relaxed text-sky-100">
-                      Invoice exceeds ₹2,00,000 (incl. GST): 10-character PAN is required before payment under Clause 12.8.
-                    </div>
-                  ) : (
-                    <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.04] p-3.5 text-xs leading-relaxed text-slate-300">
-                      Includes GST tax invoice download in your dashboard and bulk expiry management across every IP.
-                    </div>
-                  )}
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <ButtonLink
-                    to={`${routes.getIp}/${protocol}?business=1&quantity=${Math.min(quantity, pricingConfig.perOrderMaxIps)}&months=${months}&brokers=${1 + extraBrokers}`}
-                    variant="accent"
-                    size="lg"
-                    full
-                  >
-                    Start a desk order →
-                  </ButtonLink>
-                </div>
-              </div>
-            </TiltCard>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
-        <div className="shell grid gap-6 md:grid-cols-3">
-          {[
-            {
-              num: '01',
-              title: 'Optional GSTIN on every order',
-              body: 'Enter your company name and 15-digit GSTIN in checkout to claim 18% GST input tax credit.',
-            },
-            {
-              num: '02',
-              title: 'PAN rule above ₹2,00,000',
-              body: 'Single invoices over ₹2,00,000 (including GST) require your 10-character PAN before payment.',
-            },
-            {
-              num: '03',
-              title: 'Bulk renewals & multi-broker',
-              body: 'Renew multiple static IPs together in your dashboard. Extra brokers are ₹50/month, prorated.',
-            },
-          ].map((item) => (
-            <article key={item.title} className="fx-card flex flex-col justify-between p-6">
-              <div>
-                <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">{item.num}</span>
-                <h2 className="mt-2 h4">{item.title}</h2>
-                <p className="mt-2 body-sm">{item.body}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="shell mt-8 flex flex-wrap items-center gap-4">
-          <ButtonLink to={`${routes.getIp}?business=1`} size="lg">
-            Start a desk order
-          </ButtonLink>
-          <ButtonLink to={routes.dashboard} variant="outline" size="lg">
-            Open dashboard
-          </ButtonLink>
-        </div>
-      </section>
-    </>
-  );
-}
+/* Business Accounts Estimator moved into /pricing#estimator */
 
 /* ------------------------------------------------------------------ */
 /* Status                                                             */
@@ -966,20 +876,36 @@ export function StatusPage() {
   return (
     <>
       <PageHeader
+        compact
         eyebrow="Status"
         title="Service health & operational transparency"
         intro={<p>{operationalCopy.statusNote}</p>}
+        aside={
+          <div className="surface-dark flex items-center justify-between gap-4 rounded-2xl px-4 py-3.5 text-white">
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
+                Data plane · Mumbai
+              </p>
+              <p className="mt-0.5 text-xs text-slate-300">
+                Control &amp; data planes isolated (6h resilience)
+              </p>
+            </div>
+            <span className="shrink-0 rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+              Operational
+            </span>
+          </div>
+        }
       />
 
-      <section className="bg-fintech-mint border-b border-slate-200/80 py-10 dark:border-white/10">
+      <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
         <div className="shell">
           <StatusTopologyDiagram />
         </div>
       </section>
 
-      <section className="bg-fintech-warm border-b border-slate-200/80 py-10 dark:border-white/10 sm:py-14">
-        <div className="shell grid gap-6 md:grid-cols-2">
-          <div className="surface-dark relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 text-white sm:p-7">
+      <section className="bg-fintech-warm overflow-x-clip border-b border-slate-200/80 py-6 dark:border-white/10 sm:py-8">
+        <div className="shell grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="surface-dark relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 text-white sm:p-6">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
@@ -993,27 +919,27 @@ export function StatusPage() {
                   Active
                 </span>
               </div>
-              <h2 className="mt-2.5 font-display text-xl font-semibold text-white">
+              <h2 className="mt-2 font-display text-lg font-semibold text-white sm:text-xl">
                 Current status &amp; resilience
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-300">{operationalCopy.dataCentreAndCity}</p>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-300">{reliabilityPage.reliability.whereWeRun.uptimeNote}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">{operationalCopy.dataCentreAndCity}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">{reliabilityPage.reliability.whereWeRun.uptimeNote}</p>
             </div>
-            <div className="mt-5 border-t border-white/10 pt-4">
+            <div className="mt-4 border-t border-white/10 pt-3.5">
               <SmartLink to={`${routes.reliability}#reliable`} className="text-sm font-medium text-emerald-300 underline decoration-emerald-300/45 underline-offset-4 hover:text-emerald-200">
                 See how we prevent the five IP failures →
               </SmartLink>
             </div>
           </div>
 
-          <div className="fx-card p-6 transition-[border-color,box-shadow] duration-200 hover:border-emerald-500/60 dark:hover:border-emerald-400/55 sm:p-7">
+          <div className="fx-card p-5 transition-[border-color,box-shadow] duration-200 hover:border-emerald-500/60 dark:hover:border-emerald-400/55 sm:p-6">
             <p className="eyebrow">Account notices</p>
-            <h2 className="mt-2 h3">Renewal &amp; expiry email schedule</h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <h2 className="mt-1.5 h3">Renewal &amp; expiry email schedule</h2>
+            <ul className="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300">
               {postClickCopy.expirySubjects.map((item) => (
                 <li
                   key={item.when}
-                  className="rounded-xl border border-slate-200 bg-slate-50/90 px-4 py-2.5 transition-[border-color,background-color] duration-150 hover:border-emerald-500/60 hover:bg-emerald-50/50 dark:border-slate-700 dark:bg-[#111322] dark:hover:border-emerald-400/55 dark:hover:bg-emerald-500/10"
+                  className="rounded-xl border border-slate-200 bg-slate-50/90 px-3.5 py-2 transition-[border-color,background-color] duration-150 hover:border-emerald-500/60 hover:bg-emerald-50/50 dark:border-slate-700 dark:bg-[#111322] dark:hover:border-emerald-400/55 dark:hover:bg-emerald-500/10"
                 >
                   <span className="block font-mono text-[11px] font-semibold text-emerald-800 dark:text-emerald-300">
                     {item.when}
@@ -1022,7 +948,7 @@ export function StatusPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 font-mono text-xs text-slate-500 dark:text-slate-400">{postClickCopy.emailFooter}</p>
+            <p className="mt-2.5 font-mono text-xs text-slate-500 dark:text-slate-400">{postClickCopy.emailFooter}</p>
           </div>
         </div>
       </section>
@@ -1099,7 +1025,7 @@ function CheckoutPipelinePreview() {
         />
       </div>
 
-      <div role="tablist" aria-label="4-step allotment pipeline" className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div role="tablist" aria-label="4-step allotment pipeline" className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {checkoutStages.map((stage, idx) => {
           const active = idx === stageIdx;
           const completed = idx < stageIdx;
@@ -1210,7 +1136,7 @@ export function AboutPage() {
       />
 
       {/* Interactive Real Product Showcase */}
-      <section className="bg-fintech-mint border-b border-slate-200/80 py-9 dark:border-white/10 sm:py-12">
+      <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 section-band dark:border-white/10">
         <div className="shell">
           <Reveal className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
@@ -1248,13 +1174,13 @@ export function AboutPage() {
                   </ButtonLink>
                 </div>
 
-                <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
-                  <div className="surface-dark rounded-xl p-5 text-white">
+                <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
+                  <div className="surface-dark min-w-0 rounded-xl p-5 text-white">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                       <span className="font-mono text-xs font-semibold text-emerald-300">Active lease · IPv4 static IP</span>
                       <span className="font-mono text-xs text-slate-300 num">Expires 31 Dec 2026</span>
                     </div>
-                    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                    <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div>
                         <p className="text-[11px] uppercase tracking-wider text-slate-400">Assigned Static IP</p>
                         <p className="mt-1 font-mono text-lg font-semibold text-white num">103.x.x.x</p>
@@ -1302,8 +1228,8 @@ export function AboutPage() {
       </section>
 
       {/* Company Governance & Operational Architecture */}
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
-        <div className="shell grid gap-6 lg:grid-cols-2">
+      <section className="bg-fintech-indigo overflow-x-clip border-b border-slate-200/80 section-band dark:border-white/10">
+        <div className="shell grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Reveal className="fx-card flex flex-col justify-between p-6 sm:p-7">
             <div>
               <p className="eyebrow">Legal entity &amp; mission</p>
@@ -1441,8 +1367,8 @@ export function ContactPage() {
         }
       />
 
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
-        <div className="shell grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+      <section className="bg-fintech-indigo overflow-x-clip border-b border-slate-200/80 section-band dark:border-white/10">
+        <div className="shell grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
           <Reveal className="fx-card flex flex-col justify-between p-6 sm:p-7">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1459,7 +1385,7 @@ export function ContactPage() {
                 quick topic below to launch with context:
               </p>
 
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {QUICK_HELP_TOPICS.map((item, idx) => {
                   const iconPath =
                     idx === 0
@@ -1557,6 +1483,39 @@ export function ContactPage() {
 
 export function ReferralPage() {
   useDocumentMeta({ title: seo.referral.title, description: seo.home.description });
+  const [activeCard, setActiveCard] = useState<number | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: PointerEvent) => {
+      if (gridRef.current && !gridRef.current.contains(e.target as Node)) {
+        setActiveCard(null);
+      }
+    };
+    document.addEventListener('pointerdown', handleOutside);
+    return () => document.removeEventListener('pointerdown', handleOutside);
+  }, []);
+
+  const referralSteps = [
+    {
+      step: '01',
+      icon: 'M10 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM4.5 16.5a5.5 5.5 0 0 1 11 0',
+      title: 'Eligible account sign-in',
+      body: 'Referral links and program availability appear inside eligible customer accounts if active on the Platform.',
+    },
+    {
+      step: '02',
+      icon: 'M8.5 11.5 11.5 8.5M7 13a3 3 0 0 1 0-4.2l2-2a3 3 0 0 1 4.2 4.2M13 7a3 3 0 0 1 0 4.2l-2 2a3 3 0 0 1-4.2-4.2',
+      title: 'Direct sign-up attribution',
+      body: 'Referees must sign up directly from an active referral link; codes cannot be added retroactively after registration.',
+    },
+    {
+      step: '03',
+      icon: 'M10 2.5 16 5v4.5c0 3.7-2.6 6.3-6 7.5-3.4-1.2-6-3.8-6-7.5V5l6-2.5Zm-2.5 7 1.8 1.8 3.5-3.6',
+      title: 'Order verification',
+      body: 'Under Clause 22, qualifying activity applies only after an order is paid and active, and reverses on refunds or chargebacks.',
+    },
+  ];
 
   return (
     <>
@@ -1598,53 +1557,92 @@ export function ReferralPage() {
         }
       />
 
-      <section className="bg-fintech-mint border-b border-slate-200/80 py-14 dark:border-white/10 sm:py-16">
+      <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 section-band dark:border-white/10">
         <div className="shell space-y-8">
-          <Reveal className="grid gap-4 md:grid-cols-3">
-            {[
-              {
-                step: '01',
-                icon: 'M10 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM4.5 16.5a5.5 5.5 0 0 1 11 0',
-                title: 'Eligible account sign-in',
-                body: 'Referral links and program availability appear inside eligible customer accounts if active on the Platform.',
-              },
-              {
-                step: '02',
-                icon: 'M8.5 11.5 11.5 8.5M7 13a3 3 0 0 1 0-4.2l2-2a3 3 0 0 1 4.2 4.2M13 7a3 3 0 0 1 0 4.2l-2 2a3 3 0 0 1-4.2-4.2',
-                title: 'Direct sign-up attribution',
-                body: 'Referees must sign up directly from an active referral link; codes cannot be added retroactively after registration.',
-              },
-              {
-                step: '03',
-                icon: 'M10 2.5 16 5v4.5c0 3.7-2.6 6.3-6 7.5-3.4-1.2-6-3.8-6-7.5V5l6-2.5Zm-2.5 7 1.8 1.8 3.5-3.6',
-                title: 'Order verification',
-                body: 'Under Clause 22, qualifying activity applies only after an order is paid and active, and reverses on refunds or chargebacks.',
-              },
-            ].map((item) => (
-              <div key={item.step} className="fx-card flex flex-col justify-between p-5">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">{item.step}</span>
+          <Reveal>
+            <div
+              ref={gridRef}
+              onPointerLeave={() => setActiveCard(null)}
+              className="grid grid-cols-1 gap-4 md:grid-cols-3"
+            >
+              {referralSteps.map((item, idx) => {
+                const isActive = activeCard === idx;
+                return (
+                  <div
+                    key={item.step}
+                    tabIndex={0}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType !== 'touch') setActiveCard(idx);
+                    }}
+                    onFocus={() => setActiveCard(idx)}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                        setActiveCard((prev) => (prev === idx ? null : prev));
+                      }
+                    }}
+                    onClick={() => setActiveCard((prev) => (prev === idx ? null : idx))}
+                    className={cn(
+                      'fx-card group relative flex cursor-pointer flex-col justify-between overflow-hidden p-5 outline-none transition-all duration-200 ease-out focus-visible:ring-2 focus-visible:ring-emerald-500/50',
+                      isActive
+                        ? '-translate-y-0.5 border-emerald-500/75 shadow-[0_14px_30px_-14px_rgba(16,185,129,0.22)] dark:border-emerald-400/70 dark:bg-[#1D233D] dark:shadow-[0_16px_34px_-14px_rgba(16,185,129,0.28)]'
+                        : 'hover:-translate-y-0.5 hover:border-emerald-500/65 hover:shadow-[0_14px_30px_-14px_rgba(16,185,129,0.18)] dark:hover:border-emerald-400/60 dark:hover:bg-[#1D233D]',
+                    )}
+                  >
                     <span
                       aria-hidden="true"
-                      className="grid h-7 w-7 place-items-center rounded-lg border border-emerald-500/25 bg-emerald-50 text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-500/10 dark:text-emerald-300"
-                    >
-                      <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
-                        <path
-                          d={item.icon}
-                          stroke="currentColor"
-                          strokeWidth="1.6"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
+                      className={cn(
+                        'pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left bg-gradient-to-r from-emerald-500 via-teal-400 to-sky-400 transition-transform duration-200 ease-out',
+                        isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
+                      )}
+                    />
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={cn(
+                            'rounded-md border px-2 py-0.5 font-mono text-xs font-semibold transition-colors duration-200',
+                            isActive
+                              ? 'border-emerald-500/40 bg-emerald-50 text-emerald-800 dark:border-emerald-400/45 dark:bg-emerald-500/20 dark:text-emerald-200'
+                              : 'border-slate-200/80 bg-slate-50 text-emerald-700 group-hover:border-emerald-500/35 group-hover:bg-emerald-50 dark:border-white/10 dark:bg-white/[0.04] dark:text-emerald-400 dark:group-hover:border-emerald-400/40 dark:group-hover:bg-emerald-500/15',
+                          )}
+                        >
+                          {item.step}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            'grid h-8 w-8 place-items-center rounded-lg border transition-colors duration-200',
+                            isActive
+                              ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm dark:border-emerald-400 dark:bg-emerald-500 dark:text-[#0B0D18]'
+                              : 'border-emerald-500/25 bg-emerald-50 text-emerald-700 group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/25 dark:bg-emerald-500/10 dark:text-emerald-300 dark:group-hover:border-emerald-400 dark:group-hover:bg-emerald-500 dark:group-hover:text-[#0B0D18]',
+                          )}
+                        >
+                          <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+                            <path
+                              d={item.icon}
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </span>
+                      </div>
+                      <h2
+                        className={cn(
+                          'mt-3 font-display text-base font-semibold transition-colors duration-200',
+                          isActive
+                            ? 'text-emerald-700 dark:text-emerald-300'
+                            : 'text-ink group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300',
+                        )}
+                      >
+                        {item.title}
+                      </h2>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{item.body}</p>
+                    </div>
                   </div>
-                  <h2 className="mt-2.5 font-display text-base font-semibold text-ink dark:text-white">{item.title}</h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{item.body}</p>
-                </div>
-              </div>
-            ))}
+                );
+              })}
+            </div>
           </Reveal>
 
           <Reveal delay={70} className="fx-card p-6 sm:p-7">

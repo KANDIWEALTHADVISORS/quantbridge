@@ -303,7 +303,7 @@ export function PickSetup() {
   return (
     <section
       id="pick-your-setup"
-      className="bg-fintech-sky scroll-mt-[84px] border-b border-slate-200/80 py-10 dark:border-white/10 sm:py-12"
+      className="bg-fintech-sky section-band scroll-mt-[84px] border-b border-slate-200/80 dark:border-white/10"
     >
       <div className="shell">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -322,7 +322,8 @@ export function PickSetup() {
         </div>
 
         <Reveal
-          className="mt-7 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-10"
+          onPointerLeave={() => setIsHovering(false)}
+          className="mt-4 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-7"
         >
           {/* Left selector list — open hairline-divided editorial rows */}
           <div
@@ -351,7 +352,7 @@ export function PickSetup() {
                     onClick={() => selectPersona(index)}
                     onMouseEnter={() => selectPersona(index)}
                     onFocus={() => selectPersona(index)}
-                    className="w-full px-4 py-3 text-left sm:px-5 sm:py-3.5"
+                    className="w-full px-4 py-2.5 text-left sm:px-5 sm:py-3"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <span className="flex min-w-0 items-center gap-3">
@@ -400,7 +401,7 @@ export function PickSetup() {
             <div
               onMouseEnter={() => setIsHovering(true)}
               onMouseLeave={() => setIsHovering(false)}
-              className="surface-dark fx-highlight-glow relative h-full min-w-0 overflow-hidden rounded-2xl p-5 text-white sm:p-6"
+              className="surface-dark fx-highlight-glow relative h-full min-w-0 overflow-hidden rounded-2xl p-4 text-white sm:p-5"
             >
               <div
                 aria-hidden="true"
@@ -414,9 +415,9 @@ export function PickSetup() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
               />
-              <div className="relative flex h-full flex-col justify-between gap-6">
+              <div className="relative flex h-full flex-col justify-between gap-4">
                 <div>
-                  <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-3.5">
+                  <div className="mb-3.5 flex items-center justify-between border-b border-white/10 pb-2.5">
                     <span className="font-display text-[11.5px] font-semibold uppercase tracking-[0.1em] text-emerald-400">
                       Live Setup Preview
                     </span>
@@ -425,10 +426,12 @@ export function PickSetup() {
                     </span>
                   </div>
 
-                  <StageFrame
-                    activeIndex={activeIndex}
-                    onUserInteract={() => setIsHovering(true)}
-                  />
+                  <div className="min-h-[214px]">
+                    <StageFrame
+                      activeIndex={activeIndex}
+                      onUserInteract={() => setIsHovering(true)}
+                    />
+                  </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-4">

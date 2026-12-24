@@ -185,14 +185,7 @@ export function SetupGuidesPage() {
   const [toolModeFlipped, setToolModeFlipped] = useState(false);
   const [hoveredGuideId, setHoveredGuideId] = useState<string | null>(null);
   const [activeCodeId, setActiveCodeId] = useState<string>(codeExamples[0].id);
-  const [copiedIp, setCopiedIp] = useState(false);
   const helpBot = useHelpBot();
-
-  const handleCopyStaticIp = () => {
-    navigator.clipboard?.writeText('103.x.x.x').catch(() => {});
-    setCopiedIp(true);
-    window.setTimeout(() => setCopiedIp(false), 1800);
-  };
 
   const selectedSnippet = codeExamples.find((c) => c.id === activeCodeId) ?? codeExamples[0];
 
@@ -215,12 +208,14 @@ export function SetupGuidesPage() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="Setup guides"
-        title={broker ? broker.name : howItWorks.h2}
-        intro={
-          <div className="space-y-3">
-            {broker ? (
+      {/* Compact broker-specific header ONLY when viewing /setup-guides/:brokerId, keeping main /setup-guides one-view clean */}
+      {broker ? (
+        <PageHeader
+          compact
+          eyebrow="Setup guides"
+          title={broker.name}
+          intro={
+            <div className="space-y-2">
               <p>
                 {broker.protocols
                   ? brokerCheck.foundTemplate(
@@ -229,13 +224,11 @@ export function SetupGuidesPage() {
                     )
                   : brokerCheck.foundWithoutProtocolsTemplate(broker.name)}
               </p>
-            ) : null}
-            <p>{howItWorks.steps[3].body}</p>
-          </div>
-        }
-        aside={
-          broker ? (
-            <TiltCard maxTilt={3.2} float>
+              <p>{howItWorks.steps[3].body}</p>
+            </div>
+          }
+          aside={
+            <TiltCard maxTilt={3.2} float sheen>
               <div className="fx-card p-5">
                 <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
                   Protocols
@@ -265,37 +258,94 @@ export function SetupGuidesPage() {
                 ) : null}
               </div>
             </TiltCard>
-          ) : null
-        }
-      />
+          }
+        />
+      ) : (
+        <PageHeader
+          compact
+          eyebrow="Setup guides"
+          title="From sign-up to your first order in four steps"
+          intro={
+            <p>
+              {howItWorks.steps[3].body} Everything you need — step-by-step walkthrough, copy-paste proxy snippets, and per-broker API settings — starts below.
+            </p>
+          }
+          aside={
+            <TiltCard maxTilt={3.2} float sheen tone="dark">
+              <div className="surface-dark relative overflow-hidden rounded-2xl border border-white/10 p-4 text-white sm:p-5">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+                />
+                <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-emerald-400">
+                  Quick jump
+                </p>
+                <div className="mt-3 grid grid-cols-3 gap-2 text-left">
+                  <a
+                    href="#timeline"
+                    className="rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2 transition-colors hover:border-emerald-400/50 hover:bg-white/[0.08]"
+                  >
+                    <span className="block font-mono text-[10px] text-emerald-400">01</span>
+                    <span className="mt-0.5 block font-display text-xs font-semibold text-white">Four steps</span>
+                  </a>
+                  <a
+                    href="#code"
+                    className="rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2 transition-colors hover:border-emerald-400/50 hover:bg-white/[0.08]"
+                  >
+                    <span className="block font-mono text-[10px] text-emerald-400">02</span>
+                    <span className="mt-0.5 block font-display text-xs font-semibold text-white">Code snippets</span>
+                  </a>
+                  <a
+                    href="#tools"
+                    className="rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2 transition-colors hover:border-emerald-400/50 hover:bg-white/[0.08]"
+                  >
+                    <span className="block font-mono text-[10px] text-emerald-400">03</span>
+                    <span className="mt-0.5 block font-display text-xs font-semibold text-white">Broker guides</span>
+                  </a>
+                </div>
+              </div>
+            </TiltCard>
+          }
+        />
+      )}
 
-      {/* Visual 4-step timeline with synchronized stacked deck & live console preview */}
-      <section className="bg-fintech-mint border-b border-slate-200 py-8 dark:border-white/10 sm:py-10">
+      {/* Visual 4-step timeline with synchronized hover-active 3D stacked deck & live console preview in ONE viewport */}
+      <section id="timeline" className="bg-fintech-mint scroll-mt-[80px] border-b border-slate-200 py-3.5 dark:border-white/10 sm:py-4">
         <div className="shell">
           <Reveal>
-            <div className="mb-5 max-w-2xl">
-              <p className="eyebrow">Step-by-step timeline</p>
-              <h2 className="h2 mt-1.5">From sign-up to registered IP in minutes</h2>
+            <div className="mb-2.5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+              <div className="max-w-2xl">
+                <p className="eyebrow">Setup guides · Step-by-step</p>
+                <h2 className="mt-0.5 font-display text-[clamp(1.32rem,1.08rem+1.1vw,1.82rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink dark:text-slate-50">
+                  {howItWorks.h2}
+                </h2>
+                <p className="mt-1 text-[13px] leading-snug text-slate-600 dark:text-slate-300 sm:text-[13.5px]">
+                  {howItWorks.steps[3].body}
+                </p>
+              </div>
+              <p className="shrink-0 font-mono text-[11px] text-slate-600 dark:text-slate-300">
+                Hover any step or layer to inspect
+              </p>
             </div>
           </Reveal>
 
           <div className="relative">
-            {/* Illuminated horizontal track connecting the 4 step cards on desktop */}
+            {/* Illuminated horizontal track connecting the 4 step cards on desktop (GPU scaleX transform) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-9 hidden h-1 overflow-hidden rounded-full bg-slate-200/90 dark:bg-white/15 lg:block"
+              className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-6 hidden h-1 overflow-hidden rounded-full bg-slate-200/90 dark:bg-white/15 lg:block"
             >
               <div
-                className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 shadow-[0_0_12px_rgba(16,185,129,0.5)] transition-all duration-300 ease-spring"
+                className="h-full w-full origin-left rounded-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 shadow-[0_0_12px_rgba(16,185,129,0.5)] transition-transform duration-300 ease-spring"
                 style={{
-                  width: `${(activeStepIndex / Math.max(1, howItWorks.steps.length - 1)) * 100}%`,
+                  transform: `scaleX(${activeStepIndex / Math.max(1, howItWorks.steps.length - 1)})`,
                 }}
               />
             </div>
 
             <Reveal
               as="ol"
-              className="reveal-stagger relative z-10 grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4"
+              className="reveal-stagger relative z-10 grid grid-cols-1 items-stretch gap-2.5 sm:grid-cols-2 lg:grid-cols-4"
             >
               {howItWorks.steps.map((step, index) => {
                 const selected = activeStepIndex === index;
@@ -304,7 +354,7 @@ export function SetupGuidesPage() {
                   <li key={step.title} className="h-full">
                     <div
                       className={cn(
-                        'group relative flex h-full min-h-[208px] w-full flex-col justify-between overflow-hidden rounded-2xl border p-4 text-left transition-[background-color,border-color,box-shadow] duration-150 ease-out focus-within:ring-2 focus-within:ring-emerald-500/40 sm:p-5',
+                        'group relative flex h-full min-h-[124px] w-full flex-col justify-between overflow-hidden rounded-2xl border p-3 text-left transition-[background-color,border-color,box-shadow] duration-150 ease-out focus-within:ring-2 focus-within:ring-emerald-500/40 sm:p-3.5',
                         selected
                           ? 'border-emerald-500/75 bg-white shadow-sm ring-2 ring-emerald-500/20 dark:border-emerald-400/65 dark:bg-[#171A2E] dark:ring-emerald-400/25'
                           : passed
@@ -314,15 +364,18 @@ export function SetupGuidesPage() {
                     >
                       <button
                         type="button"
+                        onPointerEnter={() => setActiveStepIndex(index)}
+                        onMouseEnter={() => setActiveStepIndex(index)}
+                        onFocus={() => setActiveStepIndex(index)}
                         onClick={() => setActiveStepIndex(index)}
                         aria-pressed={selected}
                         className="relative z-10 flex h-full w-full flex-col justify-between text-left focus:outline-none"
                       >
                         <div>
-                          <div className="flex items-center justify-between gap-3">
+                          <div className="flex items-center justify-between gap-2">
                             <span
                               className={cn(
-                                'grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition-colors duration-150 ease-out',
+                                'grid h-7 w-7 shrink-0 place-items-center rounded-lg border transition-colors duration-150 ease-out',
                                 selected
                                   ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-600/25 dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950'
                                   : passed
@@ -332,7 +385,7 @@ export function SetupGuidesPage() {
                             >
                               <TimelineIcon index={index} />
                             </span>
-                            <div className="flex items-center gap-1.5 font-mono text-xs font-semibold num">
+                            <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold num">
                               <span
                                 className={cn(
                                   selected
@@ -361,13 +414,15 @@ export function SetupGuidesPage() {
                               ) : null}
                             </div>
                           </div>
-                          <h3 className="h4 mt-3">{step.title}</h3>
-                          <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-300">{step.body}</p>
+                          <h3 className="mt-1.5 font-display text-[14.5px] font-bold leading-snug text-ink transition-colors duration-150 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300">
+                            {step.title}
+                          </h3>
+                          <p className="mt-0.5 text-[12px] leading-snug text-slate-600 dark:text-slate-300">{step.body}</p>
                         </div>
 
                         <div
                           className={cn(
-                            'mt-3 flex items-center justify-between border-t pt-2.5 font-mono text-[11px]',
+                            'mt-1.5 flex items-center justify-between border-t pt-1.5 font-mono text-[10px]',
                             selected ? 'border-emerald-200/80 dark:border-emerald-400/25' : 'border-slate-100 dark:border-white/10',
                           )}
                         >
@@ -396,85 +451,6 @@ export function SetupGuidesPage() {
                           </span>
                         </div>
                       </button>
-
-                      {/* Theme-adaptive sliding overlay panel inside card on hover or focus (light in light mode, forest-green in dark mode) */}
-                      <div
-                        className={cn(
-                          'pointer-events-none absolute inset-x-0 bottom-0 top-[76px] z-20 flex translate-y-full flex-col justify-between border-t px-5 py-4 text-ink opacity-0 transition-[transform,opacity] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 dark:text-white',
-                          selected
-                            ? 'border-emerald-200 bg-white dark:border-emerald-400/45 dark:bg-[#102820]'
-                            : 'border-slate-200 bg-white dark:border-emerald-400/30 dark:bg-[#111322]',
-                        )}
-                      >
-                        <div>
-                          <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-emerald-700 dark:text-emerald-300">
-                            {index === 0
-                              ? 'Step 01 · ~45 sec'
-                              : index === 1
-                                ? 'Step 02 · Protocol'
-                                : index === 2
-                                  ? 'Step 03 · Checkout'
-                                  : 'Step 04 · Whitelist'}
-                          </p>
-                          <p className="mt-1.5 font-display text-[15px] font-semibold leading-snug text-ink dark:text-white">
-                            {index === 0
-                              ? 'Google or Email OTP'
-                              : index === 1
-                                ? 'IPv4 (₹350/mo) or IPv6 (₹150/mo)'
-                                : index === 2
-                                  ? 'UPI, Card or Net Banking'
-                                  : 'Paste IP in broker API settings'}
-                          </p>
-                          <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-600 dark:text-slate-200">
-                            {index === 0
-                              ? 'No broker passwords or trading credentials required.'
-                              : index === 1
-                                ? '1, 3, 6 or 12 months · First broker included.'
-                                : index === 2
-                                  ? 'IP, port, username and password appear immediately.'
-                                  : 'Route orders through your single-user exit IP.'}
-                          </p>
-                        </div>
-
-                        <div className="flex items-center justify-between gap-2 border-t border-slate-200 pt-2.5 font-mono text-[11px] dark:border-white/15">
-                          {index === 0 ? (
-                            <>
-                              <span className="text-slate-500 dark:text-slate-300">Email &amp; mobile</span>
-                              <span className="font-semibold text-emerald-700 dark:text-emerald-300">OTP verified ✓</span>
-                            </>
-                          ) : null}
-
-                          {index === 1 ? (
-                            <>
-                              <span className="text-slate-500 dark:text-slate-300">Zerodha · Dhan +</span>
-                              <span className="font-semibold text-emerald-700 dark:text-emerald-300">1 IP = 1 broker</span>
-                            </>
-                          ) : null}
-
-                          {index === 2 ? (
-                            <>
-                              <span className="text-slate-500 dark:text-slate-300">Optional GSTIN</span>
-                              <span className="font-semibold text-emerald-700 dark:text-emerald-300">GST receipt ✓</span>
-                            </>
-                          ) : null}
-
-                          {index === 3 ? (
-                            <>
-                              <div className="flex items-center gap-2">
-                                <span className="font-semibold text-ink dark:text-white">103.x.x.x</span>
-                                <button
-                                  type="button"
-                                  onClick={handleCopyStaticIp}
-                                  className="pointer-events-auto rounded border border-slate-300 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-ink transition-colors duration-150 hover:bg-slate-100 dark:border-white/25 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
-                                >
-                                  {copiedIp ? 'Copied ✓' : 'Copy'}
-                                </button>
-                              </div>
-                              <span className="font-semibold text-emerald-700 dark:text-emerald-300">Whitelisted</span>
-                            </>
-                          ) : null}
-                        </div>
-                      </div>
                     </div>
                   </li>
                 );
@@ -485,7 +461,7 @@ export function SetupGuidesPage() {
           {/* Split Visual-Left (Interactive Stacked Cards) / Live Dynamic Dark Console Preview Right */}
           <Reveal
             delay={90}
-            className="doc-sheet mt-5 grid grid-cols-1 items-center gap-6 bg-white p-4 dark:bg-[#171A2E] sm:p-6 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]"
+            className="doc-sheet mt-2.5 grid grid-cols-1 items-center gap-4 bg-white p-3.5 dark:bg-[#171A2E] sm:p-4 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]"
           >
             <div className="min-w-0">
               <StackedCardDeck
@@ -516,44 +492,44 @@ export function SetupGuidesPage() {
 
             <div key={activeStepIndex} className="min-w-0 fade-in">
               <p className="eyebrow">{activePreview.eyebrow}</p>
-              <h3 className="h3 mt-1.5 text-ink dark:text-slate-100">{activePreview.heading}</h3>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600 dark:text-slate-300">
+              <h3 className="mt-0.5 font-display text-[17px] font-bold tracking-[-0.02em] text-ink dark:text-slate-100">{activePreview.heading}</h3>
+              <p className="mt-0.5 text-[13px] leading-snug text-slate-600 dark:text-slate-300">
                 {activePreview.description}
               </p>
 
-              <TiltCard maxTilt={2.8} className="mt-3.5">
-                <div aria-hidden="true" className="surface-dark relative overflow-hidden rounded-2xl p-4 text-white sm:p-5">
+              <TiltCard maxTilt={2.6} className="mt-2">
+                <div aria-hidden="true" className="surface-dark relative overflow-hidden rounded-2xl p-3.5 text-white">
                   <div
                     aria-hidden="true"
                     className="flow-beam pointer-events-none absolute -top-20 left-0 h-40 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
                   />
-                  <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                    <span className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-emerald-400">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
+                    <span className="font-display text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
                       {activePreview.panelTitle} · Live Preview
                     </span>
-                    <span className="font-mono text-xs text-slate-400 num">
+                    <span className="font-mono text-[11px] text-slate-400 num">
                       Step {String(activeStepIndex + 1).padStart(2, '0')} / 04
                     </span>
                   </div>
-                  <div className="mt-3 space-y-2.5 text-xs">
-                    <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
-                      <span className="block font-mono text-[10.5px] uppercase tracking-wider text-slate-400">
+                  <div className="mt-2 space-y-1.5 text-xs">
+                    <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5">
+                      <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-400">
                         {activePreview.row1Label}
                       </span>
-                      <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-sm font-semibold text-white num">
+                      <div className="mt-0.5 flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-[13px] font-semibold text-white num">
                           {activePreview.row1Value}
                         </span>
-                        <span className="font-mono text-xs font-medium text-emerald-400">
+                        <span className="font-mono text-[11px] font-medium text-emerald-400">
                           {activePreview.row1Status}
                         </span>
                       </div>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
-                      <span className="block font-mono text-[10.5px] uppercase tracking-wider text-slate-400">
+                    <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5">
+                      <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-400">
                         {activePreview.row2Label}
                       </span>
-                      <span className="mt-1 block font-mono text-xs text-slate-300">
+                      <span className="mt-0.5 block font-mono text-[11.5px] text-slate-300">
                         {activePreview.row2Value}
                       </span>
                     </div>
@@ -565,7 +541,7 @@ export function SetupGuidesPage() {
         </div>
       </section>
 
-      <section id="code" className="bg-fintech-indigo scroll-mt-[88px] border-b border-slate-200 py-14 dark:border-white/10 sm:py-16">
+      <section id="code" className="bg-fintech-indigo section-band scroll-mt-[88px] border-b border-slate-200 dark:border-white/10">
         <Reveal className="shell grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           <div className="min-w-0 lg:col-span-5">
             <TiltCard maxTilt={2.2}>
@@ -641,9 +617,10 @@ export function SetupGuidesPage() {
               label={selectedSnippet.lang}
               copyLabel={howItWorks.developerTab.copyLabel}
               copiedLabel={howItWorks.developerTab.copiedLabel}
+              preClassName="min-h-[212px]"
             />
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="doc-sheet bg-white p-5 dark:bg-[#171A2E]">
                 <p className="eyebrow text-emerald-700 dark:text-emerald-400">Test your setup</p>
                 <p className="mt-1.5 text-sm font-medium text-ink dark:text-slate-100">
@@ -683,7 +660,7 @@ export function SetupGuidesPage() {
         </Reveal>
       </section>
 
-      <section id="tools" className="bg-fintech-warm scroll-mt-[88px] py-14 sm:py-16">
+      <section id="tools" className="bg-fintech-warm section-band scroll-mt-[88px]">
         <div className="shell">
           <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -709,6 +686,7 @@ export function SetupGuidesPage() {
               key={filter}
               className="flow-marquee pop-in mt-6 py-4"
               aria-label="Broker setup guides"
+              onPointerLeave={() => setHoveredGuideId(null)}
               onMouseLeave={() => setHoveredGuideId(null)}
             >
               <div className="flow-marquee-track flow-marquee-track--slow">
@@ -729,10 +707,12 @@ export function SetupGuidesPage() {
                         <li
                           key={`${copyIdx}-${item.id}`}
                           id={copyIdx === 0 ? item.id : undefined}
+                          onPointerEnter={() => setHoveredGuideId(item.id)}
                           onMouseEnter={() => setHoveredGuideId(item.id)}
-                          onMouseLeave={() => setHoveredGuideId(null)}
+                          onPointerLeave={() => setHoveredGuideId((prev) => (prev === item.id ? null : prev))}
+                          onMouseLeave={() => setHoveredGuideId((prev) => (prev === item.id ? null : prev))}
                           onFocus={() => setHoveredGuideId(item.id)}
-                          onBlur={() => setHoveredGuideId(null)}
+                          onBlur={() => setHoveredGuideId((prev) => (prev === item.id ? null : prev))}
                           className={cn(
                             'group flex w-[300px] shrink-0 scroll-mt-[88px] flex-col justify-between rounded-2xl border p-6 text-left transition-[background-color,border-color,color,opacity,box-shadow,transform] duration-150 ease-out sm:w-[335px]',
                             isHovered

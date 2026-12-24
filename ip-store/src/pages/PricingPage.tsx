@@ -1,14 +1,15 @@
 import { useNavigate, useParams } from 'react-router-dom';
-import { pricingCopy, seo } from '@/config/siteConfig';
-import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { PricingSection } from '@/components/home/PricingSection';
+import { ComparePreview } from '@/components/home/ComparePreview';
 import { TiltCard } from '@/components/ui/Card3D';
-import { pricingConfig, terms } from '@/config/pricing';
 import { formatInr } from '@/lib/pricing';
+import { pricingConfig, terms } from '@/config/pricing';
+import { pricingCopy, seo } from '@/config/siteConfig';
+import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import type { TermMonths } from '@/types';
 
-/** /pricing and /pricing/:term — the term lives in the URL, so it is shareable. */
+/** /pricing and /pricing/:term — compact dark rate-summary header + single-view plan stage + ComparePreview + Figma-aligned Order Estimator. */
 export function PricingPage() {
   useDocumentMeta({ title: seo.pricing.title, description: seo.home.description });
   const { term } = useParams();
@@ -24,19 +25,13 @@ export function PricingPage() {
         eyebrow={pricingCopy.eyebrow}
         title={pricingCopy.h2}
         intro={
-          <div className="space-y-3">
-            <p>{pricingCopy.sub}</p>
-            <p className="text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
-              {pricingCopy.moreBrokers}
-            </p>
-            <p className="font-mono text-xs text-slate-600 dark:text-slate-300">
-              Pay by UPI, card or net banking · Instant details after payment · 18% GST invoice
-            </p>
-          </div>
+          <p>
+            {pricingCopy.sub} Flip either plan card for a GST &amp; broker-slot breakdown, or build your exact multi-IP quote below.
+          </p>
         }
         aside={
-          <TiltCard maxTilt={3.8} float tone="dark" className="w-full min-w-0">
-            <div className="surface-dark relative w-full min-w-0 overflow-hidden rounded-2xl p-5 text-white sm:p-6">
+          <TiltCard maxTilt={3.2} float sheen tone="dark">
+            <div className="surface-dark relative overflow-hidden rounded-2xl border border-white/10 p-4 text-white sm:p-5">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
@@ -45,45 +40,43 @@ export function PricingPage() {
                 aria-hidden="true"
                 className="flow-beam pointer-events-none absolute -top-20 left-0 h-44 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
               />
-              <div className="min-w-0 depth-layer-1">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
-                    At a glance
-                  </p>
-                  <span className="font-mono text-[11px] text-slate-400">INR · Transparent rates</span>
-                </div>
-                <dl className="mt-4 space-y-2.5 text-sm">
-                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-white/10 pb-2.5">
-                    <dt className="text-slate-300">IPv4 static IP</dt>
-                    <dd className="font-mono font-semibold text-white num">₹350/mo + GST</dd>
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-white/10 pb-2.5">
-                    <dt className="text-slate-300">IPv6 static IP</dt>
-                    <dd className="font-mono font-semibold text-emerald-300 num">₹150/mo + GST</dd>
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-white/10 pb-2.5">
-                    <dt className="text-slate-300">Extra / switch broker</dt>
-                    <dd className="font-mono font-medium text-white num">
-                      {formatInr(pricingConfig.extraBrokerMonthlyInr)}/mo extra · {formatInr(pricingConfig.extraBrokerMonthlyInr)}/mo switch (prorated)
-                    </dd>
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 pt-0.5">
-                    <dt className="text-slate-300">Tax</dt>
-                    <dd className="font-mono text-xs text-slate-300 num">
-                      {pricingConfig.gstPercent}% GST invoice
-                    </dd>
-                  </div>
-                </dl>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-emerald-400">
+                  Flat rate card
+                </span>
+                <span className="font-mono text-[11px] text-slate-400">Mumbai DC · Excl. {pricingConfig.gstPercent}% GST</span>
               </div>
+              <dl className="mt-3 grid grid-cols-3 gap-2 border-t border-white/10 pt-3">
+                <div>
+                  <dt className="text-[11px] text-slate-400">IPv4 Static</dt>
+                  <dd className="mt-0.5 font-mono text-base font-bold text-white num">
+                    {formatInr(350)}<span className="text-[11px] font-normal text-slate-400">/mo</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] text-slate-400">IPv6 Static</dt>
+                  <dd className="mt-0.5 font-mono text-base font-bold text-emerald-400 num">
+                    {formatInr(150)}<span className="text-[11px] font-normal text-slate-400">/mo</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] text-slate-400">Extra broker</dt>
+                  <dd className="mt-0.5 font-mono text-base font-bold text-white num">
+                    +{formatInr(pricingConfig.extraBrokerMonthlyInr)}<span className="text-[11px] font-normal text-slate-400">/mo</span>
+                  </dd>
+                </div>
+              </dl>
             </div>
           </TiltCard>
         }
       />
+
       <PricingSection
         showHeading={false}
         months={months}
         onMonthsChange={(next) => navigate(`/pricing/${next}`, { replace: true })}
       />
+      <ComparePreview />
     </>
   );
 }

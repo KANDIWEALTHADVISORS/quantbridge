@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { AuthProvider } from '@/context/AuthContext';
 import { ThemeProvider } from '@/context/ThemeContext';
@@ -17,7 +17,6 @@ import { LoginPage } from '@/pages/LoginPage';
 import { DashboardPage } from '@/pages/DashboardPage';
 import {
   AboutPage,
-  BusinessAccountsPage,
   CheckMyIpPage,
   ContactPage,
   Ipv6GuidePage,
@@ -26,9 +25,7 @@ import {
 } from '@/pages/SupportingPages';
 import {
   AcceptableUsePage,
-  GraceSuspensionPage,
   PrivacyPage,
-  RefundsPage,
   TermsPage,
 } from '@/pages/LegalPages';
 import { NotFoundPage } from '@/pages/NotFoundPage';
@@ -66,16 +63,16 @@ export function App() {
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/check-my-ip" element={<CheckMyIpPage />} />
               <Route path="/ipv6-guide" element={<Ipv6GuidePage />} />
-              <Route path="/business-accounts" element={<BusinessAccountsPage />} />
+              <Route path="/business-accounts" element={<Navigate to="/pricing#estimator" replace />} />
               <Route path="/status" element={<StatusPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/referral" element={<ReferralPage />} />
               <Route path="/terms" element={<TermsPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
-              <Route path="/refunds" element={<RefundsPage />} />
+              <Route path="/refunds" element={<Navigate to="/terms#clause-15" replace />} />
               <Route path="/acceptable-use" element={<AcceptableUsePage />} />
-              <Route path="/grace-and-suspension" element={<GraceSuspensionPage />} />
+              <Route path="/grace-and-suspension" element={<Navigate to="/terms#clause-11" replace />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

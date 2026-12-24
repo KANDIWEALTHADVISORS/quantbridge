@@ -112,20 +112,34 @@ export function GetIpPage() {
     const search = query.toString();
     navigate(`/get-ip/${next}${search ? `?${search}` : ''}`, { replace: true });
   };
+  const fromEstimator = params.get('from') === 'estimator';
   const [months, setMonths] = useState<TermMonths>(() => {
     const parsed = Number(params.get('months'));
     return ([1, 3, 6, 12] as number[]).includes(parsed) ? (parsed as TermMonths) : 1;
   });
   const [quantity, setQuantity] = useState(() => Math.max(1, Number(params.get('quantity') ?? 1)));
-  const [primaryBrokerId, setPrimaryBrokerId] = useState(brokers[0].id);
+  const [primaryBrokerId, setPrimaryBrokerId] = useState(() => {
+    const paramBroker = params.get('primaryBroker');
+    return paramBroker && brokers.some((b) => b.id === paramBroker) ? paramBroker : brokers[0].id;
+  });
   const [extraBrokerIds, setExtraBrokerIds] = useState<string[]>(() => {
-    const requested = Math.max(1, Math.min(brokers.length, Math.trunc(Number(params.get('brokers') ?? 1)) || 1));
-    return requested > 1 ? brokers.slice(1, requested).map((b) => b.id) : [];
+    const raw = params.get('extraBrokers');
+    if (!raw) return [];
+    const primaryParam = params.get('primaryBroker') ?? brokers[0].id;
+    const validIds = new Set(brokers.map((b) => b.id));
+    return Array.from(
+      new Set(
+        raw
+          .split(',')
+          .map((item) => item.trim())
+          .filter((id) => validIds.has(id) && id !== primaryParam),
+      ),
+    );
   });
   const [gstOptionalOpen, setGstOptionalOpen] = useState(
-    params.get('business') === '1' || Boolean(params.get('gstin')),
+    params.get('business') === '1' || Boolean(params.get('gstin')) || Boolean(params.get('businessName')),
   );
-  const [businessName, setBusinessName] = useState('');
+  const [businessName, setBusinessName] = useState(params.get('businessName') ?? '');
   const [gstin, setGstin] = useState(params.get('gstin') ?? '');
   const [pan, setPan] = useState('');
   const [configError, setConfigError] = useState<string | undefined>();
@@ -330,7 +344,7 @@ export function GetIpPage() {
   const selectedBrokerName = brokerName(primaryBrokerId);
 
   return (
-    <section className="bg-fintech-hero bg-fintech-grid-light relative overflow-hidden py-12 sm:py-16">
+    <section className="bg-fintech-hero bg-fintech-grid-light relative overflow-hidden section-band">
       <div
         aria-hidden="true"
         className="ambient-glow drift-aura -left-24 -top-20 h-72 w-72 bg-emerald-400/20"
@@ -466,8 +480,19 @@ export function GetIpPage() {
             ) : null}
 
             {step === 2 ? (
-              <div className="fade-in grid gap-7 lg:grid-cols-[minmax(0,1fr)_330px] lg:items-start">
+              <div className="fade-in grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1fr)_330px] lg:items-start">
                 <div className="min-w-0">
+                  {fromEstimator ? (
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200/90 bg-emerald-50/80 px-4 py-2.5 text-sm text-emerald-950 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-100">
+                      <span className="text-xs sm:text-sm">
+                        Loaded from your Order Estimator — confirm below or continue directly to payment.
+                      </span>
+                      <Button type="button" size="sm" onClick={goToPayment}>
+                        Continue to payment →
+                      </Button>
+                    </div>
+                  ) : null}
+
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="h3">{checkoutCopy.config.title}</h2>
                     <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
@@ -479,7 +504,7 @@ export function GetIpPage() {
                     <p className="mb-2 text-[14px] font-medium text-ink-700 dark:text-slate-200">
                       {checkoutCopy.config.protocolLabel}
                     </p>
-                    <div className="grid gap-2.5 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                       {plans.map((plan) => {
                         const isSelected = protocol === plan.id;
                         return (
@@ -526,7 +551,7 @@ export function GetIpPage() {
                     </div>
                   </div>
 
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <SelectField
                     label={checkoutCopy.config.brokerLabel}
                     value={primaryBrokerId}
@@ -587,7 +612,7 @@ export function GetIpPage() {
                   </div>
                 </div>
 
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Field
                     label={checkoutCopy.config.quantityLabel}
                     type="number"
@@ -612,7 +637,7 @@ export function GetIpPage() {
                 </div>
 
                 {gstOptionalOpen ? (
-                  <div className="mt-3 grid gap-3 sm:grid-cols-2 fade-in">
+                  <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 fade-in">
                     <Field
                       label={checkoutCopy.config.businessNameLabel}
                       value={businessName}
@@ -809,7 +834,7 @@ export function GetIpPage() {
                   <p className="mb-2 text-[14px] font-medium text-ink-700 dark:text-slate-200">
                     {checkoutCopy.payment.methodLabel}
                   </p>
-                  <div className="grid gap-2.5 sm:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                     {checkoutCopy.payment.methods.map((method) => (
                       <button
                         key={method.id}
@@ -937,7 +962,7 @@ export function GetIpPage() {
                         </div>
                       </div>
 
-                      <dl className="mt-5 grid gap-3 border-t border-white/15 pt-4 sm:grid-cols-2">
+                      <dl className="mt-5 grid grid-cols-1 gap-3 border-t border-white/15 pt-4 sm:grid-cols-2">
                         {(
                           [
                             ['host', order.subscriptions[0].credential.host],

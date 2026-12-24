@@ -163,7 +163,7 @@ export function WhyYouNeed() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="why-you-need-one" className="bg-fintech-mint scroll-mt-[84px] border-b border-slate-200/80 py-10 dark:border-white/10 sm:py-14">
+    <section id="why-you-need-one" className="bg-fintech-mint section-band scroll-mt-[84px] border-b border-slate-200/80 dark:border-white/10">
       <div className="shell">
         <Reveal className="min-w-0 max-w-3xl">
           <p className="eyebrow">{whyYouNeed.eyebrow}</p>
@@ -177,7 +177,7 @@ export function WhyYouNeed() {
               href={officialDocuments.sebiCircular2025.url}
               target="_blank"
               rel="noreferrer noopener"
-              className="break-anywhere text-blue-700 underline decoration-blue-700/35 underline-offset-2 transition-colors duration-150 ease-smooth hover:text-blue-900 hover:decoration-blue-900 dark:text-blue-400 dark:decoration-blue-400/45 dark:hover:text-blue-300"
+              className="break-anywhere font-semibold text-blue-700 underline decoration-blue-700/50 underline-offset-2 transition-colors duration-150 ease-smooth hover:text-blue-900 hover:decoration-blue-900 dark:text-blue-400 dark:decoration-blue-400/60 dark:hover:text-blue-300"
             >
               {whyYouNeed.sourceCitation}
             </a>
@@ -185,11 +185,14 @@ export function WhyYouNeed() {
         </Reveal>
 
         <ScrollableRail
-          className="mt-7 py-2 md:overflow-visible"
+          className="mt-5 py-1.5 md:overflow-visible"
           ariaLabel="Why static IP rules matter"
           hint="Swipe points"
         >
-          <Reveal className="reveal-stagger flex items-stretch snap-x snap-mandatory gap-4 md:grid md:grid-cols-3 md:gap-5">
+          <Reveal
+            onPointerLeave={() => setOpenIndex(null)}
+            className="reveal-stagger flex items-stretch snap-x snap-mandatory gap-4 md:grid md:grid-cols-3 md:gap-5"
+          >
             {whyYouNeed.cards.map((card, index) => {
               const isOpen = openIndex === index;
               return (
@@ -209,11 +212,10 @@ export function WhyYouNeed() {
                         setOpenIndex((prev) => (prev === index ? null : prev));
                       }
                     }}
-                    onTouchStart={() => setOpenIndex(index)}
                     onMouseLeave={() => {
                       if (isOpen) setOpenIndex(null);
                     }}
-                    className="fx-card group relative flex h-full min-h-[226px] w-full flex-col justify-between overflow-hidden p-4 sm:min-h-[246px] sm:p-6"
+                    className="fx-card group relative flex h-full min-h-[218px] w-full flex-col justify-between overflow-hidden p-4 sm:min-h-[234px] sm:p-5"
                   >
                     {/* Resting clean white card: text alone across all 3 cards */}
                     <div className="flex h-full flex-col justify-between">
@@ -226,11 +228,11 @@ export function WhyYouNeed() {
                             {index === 0 ? 'IP Consistency' : index === 1 ? 'Rule · Traceable' : 'Limit · 1 / week'}
                           </span>
                         </div>
-                        <h3 className="h3 mt-3.5 sm:mt-4">{card.title}</h3>
-                        <p className="mt-1.5 body-sm sm:mt-2">{card.body}</p>
+                        <h3 className="h3 mt-3 sm:mt-3.5">{card.title}</h3>
+                        <p className="mt-1.5 body-sm">{card.body}</p>
                       </div>
 
-                      <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 dark:border-white/10 sm:mt-5 sm:pt-3">
+                      <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 dark:border-white/10 sm:mt-4 sm:pt-3">
                         <span className="font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
                           Hover to view diagram
                         </span>
@@ -252,10 +254,10 @@ export function WhyYouNeed() {
                     {/* Theme-adaptive sliding diagram overlay (pure white in light mode, forest-green in dark mode) */}
                     <div
                       className={cn(
-                        'pointer-events-none absolute inset-0 z-20 flex flex-col justify-between bg-white p-4 text-ink transition-[transform,opacity] duration-200 ease-out dark:bg-[#102820] dark:text-white sm:p-5',
+                        'pointer-events-none absolute inset-0 z-20 flex flex-col justify-between bg-white p-4 text-ink transition-[transform,opacity] duration-250 ease-out dark:bg-[#102820] dark:text-white sm:p-5',
                         isOpen
                           ? 'pointer-events-auto translate-y-0 opacity-100'
-                          : 'translate-y-full opacity-0 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100',
+                          : 'translate-y-4 opacity-0 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100',
                       )}
                     >
                       <div className="flex items-center justify-between gap-2 border-b border-slate-200 pb-2 dark:border-white/15">
@@ -267,7 +269,6 @@ export function WhyYouNeed() {
                         {isOpen ? (
                           <button
                             type="button"
-                            onTouchStart={(event) => event.stopPropagation()}
                             onClick={(event) => {
                               event.stopPropagation();
                               setOpenIndex(null);
@@ -279,7 +280,7 @@ export function WhyYouNeed() {
                         ) : null}
                       </div>
 
-                      <div className="mt-2.5 flex-1">
+                      <div className="mt-2 flex-1">
                         <WhyOverlayDiagram index={index} />
                       </div>
                     </div>
@@ -292,7 +293,7 @@ export function WhyYouNeed() {
 
         <SmartLink
           to={whyYouNeed.link.to}
-          className="link-underline mt-6 inline-flex text-[15px] font-semibold"
+          className="link-underline mt-5 text-[15px]"
         >
           {whyYouNeed.link.label}
         </SmartLink>

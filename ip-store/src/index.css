@@ -18,6 +18,8 @@
      * Update these tokens in one place when applying the team palette.
      * ================================================================ */
     --bg-page-body: #f8fafc;
+    --section-py: clamp(2rem, 1.4rem + 2.2vw, 3.5rem);
+    --container-max: 1280px;
 
     /* Deep Obsidian-Emerald Anchor Tokens (#05070D to #0D2B26) */
     --bg-hero-obsidian-base: #05070d;
@@ -332,7 +334,12 @@
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-[1280px] px-4 text-left sm:px-8 lg:px-10;
+    @apply mx-auto w-full px-4 text-left sm:px-8 lg:px-10;
+    max-width: var(--container-max);
+  }
+
+  .section-band {
+    padding-block: var(--section-py);
   }
 
   /* ---------------- type roles ---------------- */
@@ -1490,10 +1497,10 @@
 
 @media (max-width: 640px) {
   .h1 {
-    font-size: clamp(2.125rem, 8.5vw, 2.65rem);
+    font-size: clamp(1.75rem, 6.8vw, 2.45rem);
   }
   .h2 {
-    font-size: clamp(1.5rem, 6.2vw, 1.875rem);
+    font-size: clamp(1.45rem, 5.2vw, 1.85rem);
   }
   .doc-table thead th:first-child,
   .doc-table tbody th,
@@ -1526,8 +1533,13 @@
     transform: none !important;
   }
   .fx-card:hover,
+  .fx-card:active,
   .fx-card-dark:hover,
+  .fx-card-dark:active,
+  .fx-highlight-glow:hover,
+  .fx-highlight-glow:active,
   .dark .fx-highlight-glow:hover,
+  .dark .fx-highlight-glow:active,
   .tilt-hover-float:hover,
   .tilt-hover-float[data-lifted='true'],
   .pricing-card-lift:hover,
