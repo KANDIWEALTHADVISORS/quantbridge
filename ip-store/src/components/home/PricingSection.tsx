@@ -206,7 +206,7 @@ const PlanCard = memo(function PlanCard({
   const frontFace = (
     <article
       className={cn(
-        'group relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl p-3.5 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 sm:p-4',
+        'group relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl p-3 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 sm:p-3.5',
         isMint
           ? 'border border-emerald-200/85 border-t-[3px] border-t-emerald-600 bg-[#EFFCF6] shadow-[0_6px_18px_-12px_rgba(16,185,129,0.12)] hover:border-emerald-500/75 hover:shadow-[0_14px_30px_-14px_rgba(16,185,129,0.22)] dark:border-emerald-400/25 dark:border-t-emerald-400 dark:bg-[#102523] dark:shadow-[0_8px_22px_-14px_rgba(0,0,0,0.42)] dark:hover:border-emerald-400/70'
           : 'border border-slate-200/85 border-t-[3px] border-t-ink bg-white shadow-[0_6px_18px_-12px_rgba(15,23,42,0.06)] hover:border-emerald-500/65 hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.14)] dark:border-white/10 dark:border-t-slate-200 dark:bg-[#171A2E] dark:shadow-[0_8px_22px_-14px_rgba(0,0,0,0.42)] dark:hover:border-emerald-400/65',
@@ -1177,14 +1177,19 @@ export function PricingSection({
     <>
       <section
         id="pricing"
-        className="bg-fintech-pricing bg-fintech-grid-light relative scroll-mt-[72px] overflow-hidden border-b border-slate-200/80 py-6 dark:border-white/10 sm:scroll-mt-[84px] sm:py-7"
+        className={cn(
+          'bg-fintech-pricing bg-fintech-grid-light relative scroll-mt-[72px] overflow-hidden border-b border-slate-200/80 dark:border-white/10 sm:scroll-mt-[84px]',
+          showHeading
+            ? 'py-6 sm:py-7'
+            : 'flex min-h-[calc(100svh-72px)] flex-col justify-center pb-6 pt-8 sm:pb-8 sm:pt-10',
+        )}
       >
         <div
           aria-hidden="true"
           className="ambient-glow -left-20 top-8 h-64 w-64 bg-emerald-400/14"
         />
         <div className="shell relative">
-          <div className="space-y-2 border-b border-slate-200/80 pb-2.5 dark:border-white/10">
+          <div className="space-y-1.5 border-b border-slate-200/80 pb-3 dark:border-white/10">
             {showHeading ? (
               <div className="flex flex-col gap-2.5 lg:flex-row lg:items-end lg:justify-between">
                 <div className="max-w-xl">
@@ -1205,32 +1210,30 @@ export function PricingSection({
             )}
           </div>
 
-          {/* Fast GPU-composited Flip Plan Stage */}
-          <div className="mx-auto mt-3 grid max-w-5xl grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:gap-5">
+          {/* Fast GPU-composited Flip Plan Stage — aligned flush with title & container */}
+          <div className="mt-4 grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-2 lg:gap-4">
             <PlanCard protocol="ipv4" months={months} highlighted={highlighted} />
             <PlanCard protocol="ipv6" months={months} highlighted={highlighted} />
           </div>
 
           {/* All 3 key rules visible side-by-side in the same view */}
-          <div className="mx-auto max-w-5xl">
-            <PricingNotesStrip />
-          </div>
+          <PricingNotesStrip />
         </div>
       </section>
 
       {renderBetweenPlansAndEstimator}
 
-      {/* Soft Sky Atmospheric Studio Section for Per-IP Order Estimator */}
+      {/* Soft Sky Atmospheric Studio Section for Per-IP Order Estimator (own clean viewport before Compare) */}
       <section
         id="estimator"
-        className="bg-fintech-sky scroll-mt-[84px] border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5"
+        className="bg-fintech-sky flex min-h-[calc(100svh-72px)] scroll-mt-[84px] flex-col justify-center border-b border-slate-200/80 py-8 dark:border-white/10 sm:py-10"
       >
         <div className="shell">
           <Reveal>
             <OrderCalculator months={months} onMonthsChange={setMonths} />
           </Reveal>
 
-          <div className="mt-3 grid grid-cols-1 gap-2.5 border-t border-slate-200/80 pt-2.5 text-[11.5px] leading-snug text-slate-500 dark:border-white/10 dark:text-slate-400 sm:grid-cols-2 sm:gap-6">
+          <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-slate-200/80 pt-3 text-[11.5px] leading-snug text-slate-500 dark:border-white/10 dark:text-slate-400 sm:grid-cols-2 sm:gap-6">
             <p>{pricingCopy.moreBrokers}</p>
             <p>{pricingCopy.smallPrint}</p>
           </div>

@@ -248,10 +248,10 @@ export function CheckMyIpPage() {
   return (
     <>
       {/* Hero + Live Connection & Custom Geo Diagnostic */}
-      <section className="bg-fintech-indigo bg-fintech-grid-light overflow-x-clip border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
-        <div className="shell space-y-3.5">
+      <section className="bg-fintech-indigo bg-fintech-grid-light flex min-h-[calc(100svh-72px)] flex-col justify-center overflow-x-clip border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
+        <div className="shell space-y-4 sm:space-y-5">
           {/* Header Bar */}
-          <div className="flex flex-col justify-between gap-3 border-b border-slate-200/80 pb-3 dark:border-white/10 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-3 border-b border-slate-200/80 pb-3.5 dark:border-white/10 lg:flex-row lg:items-end">
             <div className="min-w-0 max-w-2xl">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="eyebrow">Network diagnostics</span>
@@ -260,13 +260,15 @@ export function CheckMyIpPage() {
                   {probe.status === 'loading' ? 'Checking link' : 'Live IP & Geo'}
                 </span>
               </div>
-              <h1 className="mt-1 h1">IP Connection &amp; Geo Diagnostic</h1>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+              <h1 className="mt-0.5 font-display text-[clamp(1.45rem,1.2rem+1vw,1.95rem)] font-bold leading-[1.12] tracking-[-0.025em] text-ink dark:text-white">
+                IP Connection &amp; Geo Diagnostic
+              </h1>
+              <p className="mt-0.5 text-[13px] leading-snug text-slate-600 dark:text-slate-300">
                 Inspect your live IPv4/IPv6 identity, test any IP address with geo &amp; ASN lookup, and locate subnet coordinates on the map.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               {isCustomLookup ? (
                 <button
                   type="button"
@@ -279,7 +281,7 @@ export function CheckMyIpPage() {
               <button
                 type="button"
                 onClick={() => void runIpProbe()}
-                className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 font-display text-xs font-semibold text-ink shadow-2xs transition-colors duration-150 hover:border-emerald-500/65 hover:bg-emerald-50/70 hover:text-emerald-900 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-emerald-400/55 dark:hover:bg-[#1E2540]"
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-display text-xs font-semibold text-ink shadow-2xs transition-colors duration-150 hover:border-emerald-500/65 hover:bg-emerald-50/70 hover:text-emerald-900 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-emerald-400/55 dark:hover:bg-[#1E2540]"
               >
                 <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path
@@ -296,26 +298,26 @@ export function CheckMyIpPage() {
           </div>
 
           {/* Row 1: Dual Side-by-Side IPv4 & IPv6 Protocol Cards */}
-          <div className="grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-2">
+          <div className="grid grid-cols-1 items-stretch gap-2.5 md:grid-cols-2">
             {/* IPv4 Card */}
-            <article className="fx-card group flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3.5 transition-[border-color,background-color,box-shadow] duration-150 hover:border-emerald-500/65 hover:bg-emerald-50/40 hover:shadow-md dark:border-white/10 dark:bg-[#171A2E] dark:hover:border-emerald-400/60 dark:hover:bg-[#1D233D] sm:p-4">
+            <article className="fx-card group flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3 transition-[border-color,background-color,box-shadow] duration-150 hover:border-emerald-500/65 hover:bg-emerald-50/40 hover:shadow-md dark:border-white/10 dark:bg-[#171A2E] dark:hover:border-emerald-400/60 dark:hover:bg-[#1D233D] sm:p-3.5">
               <div className="min-w-0">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
                     IPv4 routing protocol
                   </span>
-                  <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-slate-700 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200">
+                  <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-700 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200">
                     Standard
                   </span>
                 </div>
 
-                <p className="mt-2 break-all font-mono text-[clamp(1.25rem,1.05rem+0.8vw,1.6rem)] font-bold tracking-tight text-ink dark:text-white num">
+                <p className="mt-1.5 break-all font-mono text-[clamp(1.15rem,0.98rem+0.7vw,1.45rem)] font-bold tracking-tight text-ink dark:text-white num">
                   {probe.ipv4 ?? (probe.status === 'loading' ? 'Detecting IPv4…' : 'No IPv4 detected')}
                 </p>
               </div>
 
-              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-2.5 dark:border-white/10">
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-600 dark:text-slate-300">
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-2 dark:border-white/10">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11.5px] text-slate-600 dark:text-slate-300">
                   <span
                     aria-hidden="true"
                     className={cn(
@@ -332,7 +334,7 @@ export function CheckMyIpPage() {
                       <button
                         type="button"
                         onClick={() => void handleAnalyzeIp(probe.ipv4!)}
-                        className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200"
+                        className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200"
                       >
                         Inspect geo
                       </button>
@@ -341,7 +343,7 @@ export function CheckMyIpPage() {
                         value={probe.ipv4}
                         label="Copy IPv4"
                         copiedLabel="Copied ✓"
-                        className="shrink-0 px-2.5 py-1 text-xs"
+                        className="shrink-0 px-2.5 py-0.5 text-xs"
                       />
                     </>
                   ) : null}
@@ -350,31 +352,31 @@ export function CheckMyIpPage() {
             </article>
 
             {/* IPv6 Card */}
-            <article className="fx-card group flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3.5 transition-[border-color,background-color,box-shadow] duration-150 hover:border-emerald-500/65 hover:bg-emerald-50/40 hover:shadow-md dark:border-white/10 dark:bg-[#171A2E] dark:hover:border-emerald-400/60 dark:hover:bg-[#1D233D] sm:p-4">
+            <article className="fx-card group flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3 transition-[border-color,background-color,box-shadow] duration-150 hover:border-emerald-500/65 hover:bg-emerald-50/40 hover:shadow-md dark:border-white/10 dark:bg-[#171A2E] dark:hover:border-emerald-400/60 dark:hover:bg-[#1D233D] sm:p-3.5">
               <div className="min-w-0">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
                     IPv6 routing protocol
                   </span>
-                  <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+                  <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300">
                     Next-Gen
                   </span>
                 </div>
 
                 <p
                   className={cn(
-                    'mt-2 break-all font-mono font-bold tracking-tight num',
+                    'mt-1.5 break-all font-mono font-bold tracking-tight num',
                     probe.ipv6
-                      ? 'text-[clamp(1.05rem,0.95rem+0.55vw,1.35rem)] text-ink dark:text-white'
-                      : 'text-base text-slate-500 dark:text-slate-400',
+                      ? 'text-[clamp(1rem,0.9rem+0.5vw,1.25rem)] text-ink dark:text-white'
+                      : 'text-[15px] text-slate-500 dark:text-slate-400',
                   )}
                 >
                   {probe.ipv6 ?? (probe.status === 'loading' ? 'Detecting IPv6…' : 'IPv4-only connection')}
                 </p>
               </div>
 
-              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-2.5 dark:border-white/10">
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-600 dark:text-slate-300">
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-2 dark:border-white/10">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11.5px] text-slate-600 dark:text-slate-300">
                   <span
                     aria-hidden="true"
                     className={cn(
@@ -391,7 +393,7 @@ export function CheckMyIpPage() {
                       <button
                         type="button"
                         onClick={() => void handleAnalyzeIp(probe.ipv6!)}
-                        className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200"
+                        className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200"
                       >
                         Inspect geo
                       </button>
@@ -400,7 +402,7 @@ export function CheckMyIpPage() {
                         value={probe.ipv6}
                         label="Copy IPv6"
                         copiedLabel="Copied ✓"
-                        className="shrink-0 px-2.5 py-1 text-xs"
+                        className="shrink-0 px-2.5 py-0.5 text-xs"
                       />
                     </>
                   ) : null}
@@ -410,7 +412,7 @@ export function CheckMyIpPage() {
           </div>
 
           {/* Row 2: Real OpenStreetMap Interactive Geographic Mapping (Left) + Custom IP Analyzer & Subnet Metadata (Right) */}
-          <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
+          <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
             <LiveGeoMap
               latitude={displayedGeo.latitude}
               longitude={displayedGeo.longitude}
@@ -424,19 +426,19 @@ export function CheckMyIpPage() {
             />
 
             {/* Right Stack: Custom IP Lookup Input + Subnet & ISP Metadata Card */}
-            <div className="flex h-full min-w-0 flex-col gap-3">
+            <div className="flex h-full min-w-0 flex-col gap-2.5">
               {/* Custom IP Analyzer & Search */}
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   void handleAnalyzeIp(lookupInput);
                 }}
-                className="fx-card min-w-0 rounded-2xl border border-slate-200/90 bg-white p-3.5 dark:border-white/10 dark:bg-[#171A2E] sm:p-4"
+                className="fx-card min-w-0 rounded-2xl border border-slate-200/90 bg-white p-3 dark:border-white/10 dark:bg-[#171A2E]"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label
                     htmlFor="custom-ip-lookup"
-                    className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400"
+                    className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400"
                   >
                     Custom IP lookup &amp; analyzer
                   </label>
@@ -458,7 +460,7 @@ export function CheckMyIpPage() {
                   </div>
                 </div>
 
-                <div className="mt-2 flex flex-col gap-2 min-[400px]:flex-row">
+                <div className="mt-1.5 flex flex-col gap-2 min-[400px]:flex-row">
                   <input
                     id="custom-ip-lookup"
                     type="text"
@@ -475,29 +477,29 @@ export function CheckMyIpPage() {
                   </Button>
                 </div>
                 {lookupError ? (
-                  <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{lookupError}</p>
+                  <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{lookupError}</p>
                 ) : null}
                 {isCustomLookup && displayedGeo.status === 'unavailable' && displayedGeo.errorMessage ? (
-                  <p className="mt-1.5 text-xs font-medium text-amber-700 dark:text-amber-300">
+                  <p className="mt-1 text-xs font-medium text-amber-700 dark:text-amber-300">
                     {displayedGeo.errorMessage}
                   </p>
                 ) : null}
               </form>
 
               {/* Subnet & ISP Metadata Card */}
-              <article className="fx-card flex flex-1 min-w-0 flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-3.5 dark:border-white/10 dark:bg-[#171A2E] sm:p-4">
-                <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 pb-2 dark:border-white/10">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+              <article className="fx-card flex flex-1 min-w-0 flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-3 dark:border-white/10 dark:bg-[#171A2E]">
+                <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 pb-1.5 dark:border-white/10">
+                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
                     Subnet &amp; ISP metadata
                   </span>
                   {displayedGeo.protocolClass ? (
-                    <span className="rounded bg-emerald-50 px-2 py-0.5 font-mono text-[10.5px] font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                    <span className="rounded bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
                       {displayedGeo.protocolClass}
                     </span>
                   ) : null}
                 </div>
 
-                <dl className="mt-2 divide-y divide-slate-200/75 text-xs dark:divide-white/10 sm:text-[12.5px]">
+                <dl className="mt-1.5 divide-y divide-slate-200/75 text-xs dark:divide-white/10">
                   {[
                     ['Checked IP', displayedGeo.checkedIp ?? '—', true],
                     ['ISP Provider', displayedGeo.isp ?? '—', false],
@@ -518,7 +520,7 @@ export function CheckMyIpPage() {
                     ],
                     ['Network Timezone', displayedGeo.timezone ?? '—', true],
                   ].map(([label, val, mono]) => (
-                    <div key={String(label)} className="flex items-center justify-between gap-3 py-1.5 first:pt-0 last:pb-0">
+                    <div key={String(label)} className="flex items-center justify-between gap-3 py-1 first:pt-0 last:pb-0">
                       <dt className="shrink-0 text-slate-500 dark:text-slate-400">{label}</dt>
                       <dd
                         className={cn(
@@ -536,22 +538,26 @@ export function CheckMyIpPage() {
             </div>
           </div>
 
-          {/* Row 3: 4-Card Quick Geolocation & Lookup Reference Strip */}
+        </div>
+      </section>
+
+      {/* Reference notes & action strip on their own clean band below the fold */}
+      <section className="bg-fintech-mint border-b border-slate-200/80 py-6 dark:border-white/10 sm:py-8">
+        <div className="shell space-y-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {CHECK_IP_INFO_CARDS.map((card) => (
               <div
                 key={card.title}
-                className="group rounded-xl border border-slate-200/85 bg-white/90 p-3 transition-colors duration-150 hover:border-emerald-500/60 hover:bg-emerald-50/40 dark:border-white/10 dark:bg-[#171A2E]/90 dark:hover:border-emerald-400/55 dark:hover:bg-[#1D233D]"
+                className="group rounded-xl border border-slate-200/85 bg-white/95 p-4 transition-colors duration-150 hover:border-emerald-500/60 hover:bg-emerald-50/40 dark:border-white/10 dark:bg-[#171A2E]/95 dark:hover:border-emerald-400/55 dark:hover:bg-[#1D233D]"
               >
                 <h2 className="font-display text-xs font-semibold text-emerald-700 transition-colors group-hover:text-emerald-800 dark:text-emerald-400 dark:group-hover:text-emerald-300 sm:text-[13px]">
                   {card.title}
                 </h2>
-                <p className="mt-0.5 text-xs leading-snug text-slate-600 dark:text-slate-300">{card.body}</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{card.body}</p>
               </div>
             ))}
           </div>
 
-          {/* Clean single action strip without duplicating Setup Guides terminal snippets */}
           <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white/95 px-5 py-4 dark:border-white/10 dark:bg-[#171A2E] sm:flex-row sm:items-center">
             <div className="min-w-0">
               <h2 className="font-display text-base font-semibold text-ink dark:text-slate-100">
@@ -875,33 +881,35 @@ export function StatusPage() {
 
   return (
     <>
-      <PageHeader
-        compact
-        eyebrow="Status"
-        title="Service health & operational transparency"
-        intro={<p>{operationalCopy.statusNote}</p>}
-        aside={
-          <div className="surface-dark flex items-center justify-between gap-4 rounded-2xl px-4 py-3.5 text-white">
-            <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
-                Data plane · Mumbai
-              </p>
-              <p className="mt-0.5 text-xs text-slate-300">
-                Control &amp; data planes isolated (6h resilience)
-              </p>
+      <div className="flex min-h-[calc(100svh-72px)] flex-col">
+        <PageHeader
+          compact
+          eyebrow="Status"
+          title="Service health & operational transparency"
+          intro={<p>{operationalCopy.statusNote}</p>}
+          aside={
+            <div className="surface-dark flex items-center justify-between gap-4 rounded-2xl px-4 py-3.5 text-white">
+              <div>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
+                  Data plane · Mumbai
+                </p>
+                <p className="mt-0.5 text-xs text-slate-300">
+                  Control &amp; data planes isolated (6h resilience)
+                </p>
+              </div>
+              <span className="shrink-0 rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+                Operational
+              </span>
             </div>
-            <span className="shrink-0 rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
-              Operational
-            </span>
-          </div>
-        }
-      />
+          }
+        />
 
-      <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
-        <div className="shell">
-          <StatusTopologyDiagram />
-        </div>
-      </section>
+        <section className="bg-fintech-mint flex flex-1 flex-col justify-center overflow-x-clip border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
+          <div className="shell">
+            <StatusTopologyDiagram />
+          </div>
+        </section>
+      </div>
 
       <section className="bg-fintech-warm overflow-x-clip border-b border-slate-200/80 py-6 dark:border-white/10 sm:py-8">
         <div className="shell grid grid-cols-1 gap-5 md:grid-cols-2">

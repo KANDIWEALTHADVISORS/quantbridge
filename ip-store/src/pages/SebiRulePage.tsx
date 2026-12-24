@@ -589,16 +589,24 @@ export function SebiRulePage() {
             </div>
           </Reveal>
 
-          <div className="mt-4 grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-5">
+          <div className="mt-4 grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:gap-5">
             {/* Left: All 10 rules visible at once in one-view rail alongside the right interactive diagram & explanation panel */}
             <ol
               key={clauseGroup}
-              className="rule-panel-enter flex min-w-0 flex-col justify-between gap-1"
+              className="rule-panel-enter flex min-w-0 flex-col justify-start gap-1.5"
             >
               {indexedPoints.map(({ item, originalIndex }) => {
                 const isActive = activePoint?.originalIndex === originalIndex;
                 const isFamilyAnchor = item.title === 'For you and your family only';
                 const visual = ruleMotionMeta[originalIndex] ?? ruleMotionMeta[0];
+                const compactTitle =
+                  originalIndex === 5
+                    ? 'Own algos above speed limit'
+                    : originalIndex === 1
+                      ? 'Unique API key & static IP'
+                      : originalIndex === 9
+                        ? 'Mandatory from 1 April 2026'
+                        : item.title;
                 const badgeAnimClass =
                   visual.motion === 'pulse'
                     ? 'sebi-anim-pulse'
@@ -616,6 +624,7 @@ export function SebiRulePage() {
                     <button
                       type="button"
                       data-active={isActive}
+                      title={item.title}
                       onPointerEnter={() => setActiveRuleIndex(originalIndex)}
                       onMouseEnter={() => setActiveRuleIndex(originalIndex)}
                       onFocus={() => setActiveRuleIndex(originalIndex)}
@@ -659,7 +668,7 @@ export function SebiRulePage() {
                                 isActive ? 'text-white' : 'text-slate-100 group-hover:text-white',
                               )}
                             >
-                              {item.title}
+                              {compactTitle}
                             </h3>
                           </div>
                           <span

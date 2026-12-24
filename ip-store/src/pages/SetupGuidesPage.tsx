@@ -262,67 +262,31 @@ export function SetupGuidesPage() {
         />
       ) : (
         <PageHeader
-          compact
           eyebrow="Setup guides"
           title="From sign-up to your first order in four steps"
           intro={
-            <p>
+            <p className="max-w-2xl">
               {howItWorks.steps[3].body} Everything you need — step-by-step walkthrough, copy-paste proxy snippets, and per-broker API settings — starts below.
             </p>
-          }
-          aside={
-            <TiltCard maxTilt={3.2} float sheen tone="dark">
-              <div className="surface-dark relative overflow-hidden rounded-2xl border border-white/10 p-4 text-white sm:p-5">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
-                />
-                <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-emerald-400">
-                  Quick jump
-                </p>
-                <div className="mt-3 grid grid-cols-3 gap-2 text-left">
-                  <a
-                    href="#timeline"
-                    className="rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2 transition-colors hover:border-emerald-400/50 hover:bg-white/[0.08]"
-                  >
-                    <span className="block font-mono text-[10px] text-emerald-400">01</span>
-                    <span className="mt-0.5 block font-display text-xs font-semibold text-white">Four steps</span>
-                  </a>
-                  <a
-                    href="#code"
-                    className="rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2 transition-colors hover:border-emerald-400/50 hover:bg-white/[0.08]"
-                  >
-                    <span className="block font-mono text-[10px] text-emerald-400">02</span>
-                    <span className="mt-0.5 block font-display text-xs font-semibold text-white">Code snippets</span>
-                  </a>
-                  <a
-                    href="#tools"
-                    className="rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2 transition-colors hover:border-emerald-400/50 hover:bg-white/[0.08]"
-                  >
-                    <span className="block font-mono text-[10px] text-emerald-400">03</span>
-                    <span className="mt-0.5 block font-display text-xs font-semibold text-white">Broker guides</span>
-                  </a>
-                </div>
-              </div>
-            </TiltCard>
           }
         />
       )}
 
-      {/* Visual 4-step timeline with synchronized hover-active 3D stacked deck & live console preview in ONE viewport */}
-      <section id="timeline" className="bg-fintech-mint scroll-mt-[80px] border-b border-slate-200 py-3.5 dark:border-white/10 sm:py-4">
+      {/* Visual 4-step timeline with synchronized hover-active 3D stacked deck & live console preview in ONE clean viewport */}
+      <section id="timeline" className="bg-fintech-mint flex min-h-[calc(100svh-72px)] flex-col justify-center scroll-mt-[72px] border-b border-slate-200 py-5 dark:border-white/10 sm:py-6">
         <div className="shell">
           <Reveal>
-            <div className="mb-2.5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-              <div className="max-w-2xl">
-                <p className="eyebrow">Setup guides · Step-by-step</p>
-                <h2 className="mt-0.5 font-display text-[clamp(1.32rem,1.08rem+1.1vw,1.82rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink dark:text-slate-50">
-                  {howItWorks.h2}
-                </h2>
-                <p className="mt-1 text-[13px] leading-snug text-slate-600 dark:text-slate-300 sm:text-[13.5px]">
-                  {howItWorks.steps[3].body}
-                </p>
-              </div>
+            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+              {broker ? (
+                <div className="max-w-2xl">
+                  <p className="eyebrow">Setup guides · Step-by-step</p>
+                  <h2 className="mt-0.5 font-display text-[clamp(1.32rem,1.08rem+1.1vw,1.82rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink dark:text-slate-50">
+                    {howItWorks.h2}
+                  </h2>
+                </div>
+              ) : (
+                <p className="eyebrow">Step-by-step timeline · 01 — 04</p>
+              )}
               <p className="shrink-0 font-mono text-[11px] text-slate-600 dark:text-slate-300">
                 Hover any step or layer to inspect
               </p>

@@ -337,7 +337,7 @@ export function SafeguardPipelineDiagram({ className }: { className?: string }) 
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className={cn('surface-dark relative overflow-hidden rounded-2xl p-4 text-white sm:p-5', className)}
+      className={cn('surface-dark relative w-full overflow-hidden rounded-2xl p-4 text-white sm:p-5', className)}
     >
       <div
         aria-hidden="true"
@@ -481,8 +481,8 @@ export function SafeguardPipelineDiagram({ className }: { className?: string }) 
             End-to-end encrypted straight to exchange APIs
           </text>
           <rect x="514" y="112" width="272" height="26" rx="6" fill="rgba(5,8,17,0.75)" stroke="rgba(52,211,153,0.38)" />
-          <text x="526" y="129" fill="#6EE7B7" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace">
-            TLS Payloads Unreadable · Broker Allowlisted ✓
+          <text x="650" y="129" textAnchor="middle" fill="#6EE7B7" fontSize="9.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+            E2E Encrypted · Broker Allowlisted ✓
           </text>
         </svg>
       </div>
@@ -645,7 +645,7 @@ export function StatusTopologyDiagram({ className }: { className?: string }) {
   const current = nodes[selectedIdx];
 
   return (
-    <div className={cn('surface-dark relative overflow-hidden rounded-2xl p-5 text-white sm:p-6', className)}>
+    <div className={cn('surface-dark relative w-full overflow-hidden rounded-2xl p-5 text-white sm:p-6', className)}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
@@ -756,7 +756,7 @@ export function StatusTopologyDiagram({ className }: { className?: string }) {
               independently from website or billing state
             </text>
             <rect x="514" y="117" width="272" height="25" rx="6" fill="rgba(5,8,17,0.75)" stroke="rgba(52,211,153,0.35)" />
-            <text x="526" y="133.5" fill="#6EE7B7" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+            <text x="650" y="133.5" textAnchor="middle" fill="#6EE7B7" fontSize="9.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
               Egress: 103.x.x.x · Active Routing ✓
             </text>
           </g>
@@ -909,37 +909,37 @@ export function CompareArchitectureVisual({ className }: { className?: string })
   const paths = {
     qb: {
       title: 'QuantBridge Static Proxy',
-      badge: 'From ₹150/mo + GST · Ready in minutes',
-      summary: 'Your laptop, desktop, or VPS dials out through a Mumbai data-center proxy exit — switch Wi-Fi or 5G mid-market and your broker still sees the exact same whitelisted static IP.',
+      badge: 'From ₹150/mo + GST · Ready in min',
+      summary: 'Your laptop, desktop, or VPS dials out through a Mumbai exit — switch Wi-Fi or 5G and your broker sees the same static IP.',
       effort: 'Paste 4 credentials · Zero OS maintenance',
-      failover: 'Hotspot / secondary fiber seamless',
+      failover: 'Hotspot / fiber seamless',
     },
     cloud: {
       title: 'AWS / Cloud Server (VPS)',
-      badge: '₹700–1,000+/mo · Server setup required',
-      summary: 'Requires renting a VM, configuring firewall rules, securing SSH, migrating your algo scripts, and patching OS updates yourself.',
+      badge: '₹700–1,000+/mo · Self-managed',
+      summary: 'Rent a VM, configure firewall & SSH, migrate your algo scripts, and patch OS updates yourself on a remote machine.',
       effort: 'Full cloud setup & daemon monitoring',
-      failover: 'Algo runs remotely (no local execution)',
+      failover: 'Remote VM only (no local)',
     },
     isp: {
       title: 'Home Broadband Static IP',
-      badge: '₹250–300 add-on + broadband · Single-line locked',
-      summary: 'Tied to one physical fiber router. If home fiber drops or power trips, switching to a 5G hotspot changes your IP and fails the broker whitelist check.',
+      badge: '₹250–300 + plan · Fiber locked',
+      summary: 'Tied to one physical fiber router. Switching to a 5G hotspot during an outage changes your IP and breaks the allowlist.',
       effort: 'Customer care request & router dependency',
-      failover: 'Breaks on mobile hotspot switch',
+      failover: 'Breaks on hotspot switch',
     },
   } as const;
 
   const current = paths[selectedPath];
 
   return (
-    <div className={cn('surface-dark relative overflow-hidden rounded-2xl p-3.5 text-white sm:p-4', className)}>
+    <div className={cn('surface-dark relative w-full overflow-hidden rounded-2xl p-4 text-white sm:p-5', className)}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
       />
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
-        <div>
+      <div className="flex flex-col justify-between gap-2 border-b border-white/10 pb-2.5 sm:flex-row sm:items-center">
+        <div className="min-w-0">
           <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
             Routing Architecture Comparison
           </p>
@@ -947,22 +947,22 @@ export function CompareArchitectureVisual({ className }: { className?: string })
             Hover or click any network route below to trace how orders reach your broker
           </p>
         </div>
-        <span className="rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+        <span className="shrink-0 whitespace-nowrap rounded-md border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-center font-mono text-[11px] font-semibold text-emerald-300 sm:min-w-[238px]">
           {current.badge}
         </span>
       </div>
 
       {/* Multi-hop animated SVG network topology */}
-      <div className="mt-2.5 overflow-hidden rounded-xl border border-white/10 bg-[#050811] p-2.5 sm:p-3">
-        <svg viewBox="0 0 840 198" className="mx-auto h-auto max-h-[192px] w-full" fill="none">
+      <div className="mt-2.5 overflow-hidden rounded-xl border border-white/10 bg-[#050811] p-2 sm:p-2.5">
+        <svg viewBox="0 0 840 188" className="mx-auto h-auto max-h-[205px] w-full" fill="none">
           {/* Column headers */}
-          <text x="86" y="13" textAnchor="middle" fill="#64748B" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+          <text x="90" y="13" textAnchor="middle" fill="#64748B" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
             1. ORIGIN DEVICE
           </text>
-          <text x="382" y="13" textAnchor="middle" fill="#64748B" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+          <text x="415" y="13" textAnchor="middle" fill="#64748B" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
             2. STATIC EGRESS HOP
           </text>
-          <text x="720" y="13" textAnchor="middle" fill="#64748B" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+          <text x="730" y="13" textAnchor="middle" fill="#64748B" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
             3. BROKER ALLOWLIST
           </text>
 
@@ -977,53 +977,62 @@ export function CompareArchitectureVisual({ className }: { className?: string })
             className="cursor-pointer"
           >
             <rect
-              x="12"
+              x="4"
               y="22"
-              width="816"
-              height="50"
+              width="832"
+              height="48"
               rx="10"
               fill={selectedPath === 'qb' ? 'rgba(16,185,129,0.14)' : 'rgba(255,255,255,0.025)'}
-              stroke={selectedPath === 'qb' ? '#34D399' : 'rgba(148,163,184,0.2)'}
-              strokeWidth={selectedPath === 'qb' ? '1.8' : '1'}
+              stroke={selectedPath === 'qb' ? '#34D399' : 'rgba(148,163,184,0.22)'}
+              strokeWidth="1.5"
+              style={{ transition: 'fill 180ms ease, stroke 180ms ease' }}
             />
             {/* Origin box */}
-            <rect x="22" y="30" width="132" height="34" rx="7" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.4)" />
-            <text x="88" y="45" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+            <rect x="14" y="29" width="152" height="34" rx="7" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.42)" />
+            <text x="90" y="44" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
               Laptop / VPS Algo
             </text>
-            <text x="88" y="57" textAnchor="middle" fill="#7DD3FC" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            <text x="90" y="56" textAnchor="middle" fill="#7DD3FC" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
               Wi-Fi ⇄ 5G Hotspot
             </text>
 
             {/* Connector 1 -> 2 */}
-            <line x1="158" y1="47" x2="262" y2="47" stroke={selectedPath === 'qb' ? '#34D399' : 'rgba(148,163,184,0.3)'} strokeWidth="2" />
+            <line x1="170" y1="46" x2="288" y2="46" stroke={selectedPath === 'qb' ? '#34D399' : 'rgba(148,163,184,0.3)'} strokeWidth="2" />
             {selectedPath === 'qb' ? (
-              <line x1="158" y1="47" x2="262" y2="47" stroke="#6EE7B7" strokeWidth="2" className="signal-rail" />
+              <line x1="170" y1="46" x2="288" y2="46" stroke="#6EE7B7" strokeWidth="2" className="signal-rail" />
             ) : null}
-            <circle cx="174" cy="47" r="3" fill="#34D399" className="packet-pulse-x" />
+            <circle cx="186" cy="46" r="3" fill="#34D399" className="packet-pulse-x" />
+            <rect x="192" y="31" width="74" height="12" rx="4" fill="#0B1B22" stroke="rgba(52,211,153,0.35)" />
+            <text x="229" y="39.5" textAnchor="middle" fill="#6EE7B7" fontSize="7" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+              TLS 1.3 CONNECT
+            </text>
 
             {/* Middle exit node */}
-            <rect x="266" y="29" width="234" height="36" rx="8" fill="#0B2223" stroke="#34D399" strokeOpacity={selectedPath === 'qb' ? '0.9' : '0.45'} />
-            <text x="383" y="45" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+            <rect x="292" y="28" width="246" height="36" rx="8" fill="#0B2223" stroke="#34D399" strokeOpacity={selectedPath === 'qb' ? '0.92' : '0.45'} />
+            <text x="415" y="44" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
               QuantBridge Mumbai Exit
             </text>
-            <text x="383" y="58" textAnchor="middle" fill="#6EE7B7" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-              103.x.x.x · Same IP on any net
+            <text x="415" y="57" textAnchor="middle" fill="#6EE7B7" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+              SNAT 103.x.x.x · Same IP on any net
             </text>
 
             {/* Connector 2 -> 3 */}
-            <line x1="504" y1="47" x2="616" y2="47" stroke={selectedPath === 'qb' ? '#34D399' : 'rgba(148,163,184,0.3)'} strokeWidth="2" />
+            <line x1="542" y1="46" x2="626" y2="46" stroke={selectedPath === 'qb' ? '#34D399' : 'rgba(148,163,184,0.3)'} strokeWidth="2" />
             {selectedPath === 'qb' ? (
-              <line x1="504" y1="47" x2="616" y2="47" stroke="#6EE7B7" strokeWidth="2" className="signal-rail" />
+              <line x1="542" y1="46" x2="626" y2="46" stroke="#6EE7B7" strokeWidth="2" className="signal-rail" />
             ) : null}
-            <circle cx="520" cy="47" r="3" fill="#34D399" className="packet-pulse-x packet-pulse-delay" />
+            <circle cx="556" cy="46" r="3" fill="#34D399" className="packet-pulse-x packet-pulse-delay" />
+            <rect x="556" y="31" width="56" height="12" rx="4" fill="#0B1B22" stroke="rgba(52,211,153,0.35)" />
+            <text x="584" y="39.5" textAnchor="middle" fill="#6EE7B7" fontSize="7" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+              MATCH IP
+            </text>
 
             {/* Broker target */}
-            <rect x="620" y="30" width="196" height="34" rx="7" fill="rgba(16,185,129,0.2)" stroke="#34D399" />
-            <text x="718" y="45" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+            <rect x="630" y="29" width="196" height="34" rx="7" fill="rgba(16,185,129,0.2)" stroke="#34D399" />
+            <text x="728" y="44" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
               Broker API Whitelist
             </text>
-            <text x="718" y="58" textAnchor="middle" fill="#6EE7B7" fontSize="9" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+            <text x="728" y="57" textAnchor="middle" fill="#6EE7B7" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
               ₹150–350/mo · Hotspot-safe ✓
             </text>
           </g>
@@ -1039,38 +1048,44 @@ export function CompareArchitectureVisual({ className }: { className?: string })
             className="cursor-pointer"
           >
             <rect
-              x="12"
-              y="80"
-              width="816"
-              height="50"
+              x="4"
+              y="76"
+              width="832"
+              height="48"
               rx="10"
               fill={selectedPath === 'cloud' ? 'rgba(99,102,241,0.16)' : 'rgba(255,255,255,0.025)'}
-              stroke={selectedPath === 'cloud' ? '#818CF8' : 'rgba(148,163,184,0.2)'}
-              strokeWidth={selectedPath === 'cloud' ? '1.8' : '1'}
+              stroke={selectedPath === 'cloud' ? '#818CF8' : 'rgba(148,163,184,0.22)'}
+              strokeWidth="1.5"
+              style={{ transition: 'fill 180ms ease, stroke 180ms ease' }}
             />
-            <rect x="22" y="88" width="132" height="34" rx="7" fill="rgba(255,255,255,0.04)" stroke="rgba(148,163,184,0.28)" />
-            <text x="88" y="103" textAnchor="middle" fill="#E2E8F0" fontSize="10" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
+            <rect x="14" y="83" width="152" height="34" rx="7" fill="rgba(255,255,255,0.04)" stroke="rgba(148,163,184,0.28)" />
+            <text x="90" y="98" textAnchor="middle" fill="#E2E8F0" fontSize="10.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
               Remote SSH Code
             </text>
-            <text x="88" y="115" textAnchor="middle" fill="#94A3B8" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            <text x="90" y="110" textAnchor="middle" fill="#94A3B8" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
               Must host on VM
             </text>
 
-            <line x1="158" y1="105" x2="262" y2="105" stroke="rgba(129,140,248,0.45)" strokeWidth="1.8" strokeDasharray="4 4" />
-            <rect x="266" y="87" width="234" height="36" rx="8" fill="#131936" stroke="rgba(129,140,248,0.55)" />
-            <text x="383" y="103" textAnchor="middle" fill="#E0E7FF" fontSize="10.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+            <line x1="170" y1="100" x2="288" y2="100" stroke="rgba(129,140,248,0.45)" strokeWidth="1.8" strokeDasharray="4 4" />
+            <rect x="192" y="85" width="74" height="12" rx="4" fill="#131936" stroke="rgba(129,140,248,0.35)" />
+            <text x="229" y="93.5" textAnchor="middle" fill="#A5B4FC" fontSize="7" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+              SSH / VM ONLY
+            </text>
+
+            <rect x="292" y="82" width="246" height="36" rx="8" fill="#131936" stroke="rgba(129,140,248,0.55)" />
+            <text x="415" y="98" textAnchor="middle" fill="#E0E7FF" fontSize="10.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
               AWS / Cloud VM + Elastic IP
             </text>
-            <text x="383" y="116" textAnchor="middle" fill="#A5B4FC" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            <text x="415" y="111" textAnchor="middle" fill="#A5B4FC" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
               Linux, firewall &amp; OS patches
             </text>
 
-            <line x1="504" y1="105" x2="616" y2="105" stroke="rgba(129,140,248,0.45)" strokeWidth="1.8" strokeDasharray="4 4" />
-            <rect x="620" y="88" width="196" height="34" rx="7" fill="rgba(99,102,241,0.12)" stroke="rgba(129,140,248,0.4)" />
-            <text x="718" y="103" textAnchor="middle" fill="#E0E7FF" fontSize="10" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
+            <line x1="542" y1="100" x2="626" y2="100" stroke="rgba(129,140,248,0.45)" strokeWidth="1.8" strokeDasharray="4 4" />
+            <rect x="630" y="83" width="196" height="34" rx="7" fill="rgba(99,102,241,0.12)" stroke="rgba(129,140,248,0.4)" />
+            <text x="728" y="98" textAnchor="middle" fill="#E0E7FF" fontSize="10.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
               Broker API Whitelist
             </text>
-            <text x="718" y="116" textAnchor="middle" fill="#A5B4FC" fontSize="9" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+            <text x="728" y="111" textAnchor="middle" fill="#A5B4FC" fontSize="8.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
               ₹700–1,000+/mo · DevOps setup
             </text>
           </g>
@@ -1086,56 +1101,62 @@ export function CompareArchitectureVisual({ className }: { className?: string })
             className="cursor-pointer"
           >
             <rect
-              x="12"
-              y="138"
-              width="816"
-              height="50"
+              x="4"
+              y="130"
+              width="832"
+              height="48"
               rx="10"
               fill={selectedPath === 'isp' ? 'rgba(244,63,94,0.14)' : 'rgba(255,255,255,0.025)'}
-              stroke={selectedPath === 'isp' ? '#FB7185' : 'rgba(148,163,184,0.2)'}
-              strokeWidth={selectedPath === 'isp' ? '1.8' : '1'}
+              stroke={selectedPath === 'isp' ? '#FB7185' : 'rgba(148,163,184,0.22)'}
+              strokeWidth="1.5"
+              style={{ transition: 'fill 180ms ease, stroke 180ms ease' }}
             />
-            <rect x="22" y="146" width="132" height="34" rx="7" fill="rgba(255,255,255,0.04)" stroke="rgba(148,163,184,0.28)" />
-            <text x="88" y="161" textAnchor="middle" fill="#E2E8F0" fontSize="10" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
+            <rect x="14" y="137" width="152" height="34" rx="7" fill="rgba(255,255,255,0.04)" stroke="rgba(148,163,184,0.28)" />
+            <text x="90" y="152" textAnchor="middle" fill="#E2E8F0" fontSize="10.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
               Home PC Only
             </text>
-            <text x="88" y="173" textAnchor="middle" fill="#94A3B8" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            <text x="90" y="164" textAnchor="middle" fill="#94A3B8" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
               No hotspot failover
             </text>
 
-            <line x1="158" y1="163" x2="262" y2="163" stroke="rgba(251,113,133,0.45)" strokeWidth="1.8" strokeDasharray="3 4" />
-            <rect x="266" y="145" width="234" height="36" rx="8" fill="#23121B" stroke="rgba(251,113,133,0.45)" />
-            <text x="383" y="161" textAnchor="middle" fill="#FECDD3" fontSize="10.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+            <line x1="170" y1="154" x2="288" y2="154" stroke="rgba(251,113,133,0.45)" strokeWidth="1.8" strokeDasharray="3 4" />
+            <rect x="192" y="139" width="74" height="12" rx="4" fill="#23121B" stroke="rgba(251,113,133,0.4)" />
+            <text x="229" y="147.5" textAnchor="middle" fill="#FDA4AF" fontSize="7" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+              FIBER LOCKED
+            </text>
+
+            <rect x="292" y="136" width="246" height="36" rx="8" fill="#23121B" stroke="rgba(251,113,133,0.45)" />
+            <text x="415" y="152" textAnchor="middle" fill="#FECDD3" fontSize="10.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
               Home Broadband Router IP
             </text>
-            <text x="383" y="174" textAnchor="middle" fill="#FDA4AF" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            <text x="415" y="165" textAnchor="middle" fill="#FDA4AF" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
               Single-line fiber locked
             </text>
 
-            <line x1="504" y1="163" x2="616" y2="163" stroke="rgba(251,113,133,0.45)" strokeWidth="1.8" strokeDasharray="3 4" />
-            <circle cx="560" cy="163" r="8" fill="#3B1220" stroke="#FB7185" />
-            <text x="560" y="166.5" textAnchor="middle" fill="#FDA4AF" fontSize="9.5" fontWeight="700" fontFamily="DM Sans, sans-serif">
+            <line x1="542" y1="154" x2="626" y2="154" stroke="rgba(251,113,133,0.45)" strokeWidth="1.8" strokeDasharray="3 4" />
+            <circle cx="584" cy="154" r="8" fill="#3B1220" stroke="#FB7185" />
+            <text x="584" y="157.5" textAnchor="middle" fill="#FDA4AF" fontSize="9.5" fontWeight="700" fontFamily="DM Sans, sans-serif">
               !
             </text>
 
-            <rect x="620" y="146" width="196" height="34" rx="7" fill="rgba(244,63,94,0.12)" stroke="rgba(251,113,133,0.45)" />
-            <text x="718" y="161" textAnchor="middle" fill="#FECDD3" fontSize="10" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
+            <rect x="630" y="137" width="196" height="34" rx="7" fill="rgba(244,63,94,0.12)" stroke="rgba(251,113,133,0.45)" />
+            <text x="728" y="152" textAnchor="middle" fill="#FECDD3" fontSize="10.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
               Stops if Fiber Drops
             </text>
-            <text x="718" y="174" textAnchor="middle" fill="#FDA4AF" fontSize="9" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+            <text x="728" y="165" textAnchor="middle" fill="#FDA4AF" fontSize="8.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
               ₹250–300 + plan · Outage halt
             </text>
           </g>
         </svg>
       </div>
 
-      {/* Interactive readout strip */}
-      <div className="mt-2 flex flex-col justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs sm:flex-row sm:items-center">
-        <div className="min-w-0">
+      {/* Interactive readout strip — locked min-height for zero layout jump on hover */}
+      <div className="mt-2.5 flex min-h-[52px] flex-col justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs sm:flex-row sm:items-center">
+        <div className="min-w-0 leading-snug">
           <span className="font-mono font-bold text-emerald-300">{current.title}:</span>{' '}
           <span className="text-slate-200">{current.summary}</span>
         </div>
-        <span className="shrink-0 font-mono text-[11px] font-semibold text-slate-300">
+        <span className="shrink-0 whitespace-nowrap font-mono text-[11px] font-semibold text-slate-300 sm:min-w-[168px] sm:text-right">
           {current.failover}
         </span>
       </div>

@@ -12,23 +12,11 @@ export function HowItWorks() {
   return (
     <section id="how-it-works" className="bg-fintech-mint scroll-mt-[84px] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
       <div className="shell">
-        <Reveal className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <p className="eyebrow">{howItWorks.eyebrow}</p>
-            <h2 className="mt-1 font-display text-[clamp(1.45rem,1.15rem+1.3vw,2.1rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink dark:text-slate-50">
-              {howItWorks.h2}
-            </h2>
-          </div>
-          <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
-            <span className="small">{withPlaceholder.supportHours()}</span>
-            <button
-              type="button"
-              onClick={() => helpBot.open()}
-              className="link-underline text-xs font-medium sm:text-sm"
-            >
-              Open Help Bot →
-            </button>
-          </div>
+        <Reveal className="max-w-2xl">
+          <p className="eyebrow">{howItWorks.eyebrow}</p>
+          <h2 className="mt-1 font-display text-[clamp(1.45rem,1.15rem+1.3vw,2.1rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink dark:text-slate-50">
+            {howItWorks.h2}
+          </h2>
         </Reveal>
 
         {/* Open horizontal step track with oversized numerals & connecting hairline rail */}
@@ -83,6 +71,20 @@ export function HowItWorks() {
             copyLabel={howItWorks.developerTab.copyLabel}
             copiedLabel={howItWorks.developerTab.copiedLabel}
           />
+        </Reveal>
+
+        <Reveal
+          delay={110}
+          className="mt-3 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-slate-200/85 bg-white/80 px-4 py-2.5 text-xs dark:border-white/10 dark:bg-[#171A2E]/80 sm:text-[13px]"
+        >
+          <span className="text-slate-600 dark:text-slate-300">{withPlaceholder.supportHours()}</span>
+          <button
+            type="button"
+            onClick={() => helpBot.open()}
+            className="link-underline shrink-0 font-semibold"
+          >
+            Open Help Bot →
+          </button>
         </Reveal>
       </div>
     </section>

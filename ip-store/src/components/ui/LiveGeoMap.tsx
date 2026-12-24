@@ -140,7 +140,7 @@ export function LiveGeoMap({
   return (
     <article
       className={cn(
-        'fx-card flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3.5 transition-[border-color,box-shadow] duration-150 hover:border-emerald-500/65 dark:border-white/10 dark:bg-[#171A2E] dark:hover:border-emerald-400/60 sm:p-4',
+        'fx-card flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3 transition-[border-color,box-shadow] duration-150 hover:border-emerald-500/65 dark:border-white/10 dark:bg-[#171A2E] dark:hover:border-emerald-400/60 sm:p-3.5',
         className,
       )}
     >
@@ -157,19 +157,19 @@ export function LiveGeoMap({
               />
             </svg>
           </span>
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-700 dark:text-slate-200">
+          <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-700 dark:text-slate-200">
             Interactive geographic mapping
           </span>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-slate-50 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-slate-600 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-300">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-slate-50 px-2.5 py-0.5 font-mono text-[10px] font-medium text-slate-600 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-300">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
           OSM Live Radar
         </span>
       </div>
 
       {/* Real OpenStreetMap Leaflet Viewport */}
-      <div className="relative mt-2.5 h-[220px] w-full overflow-hidden rounded-xl border border-slate-200/90 bg-slate-100 dark:border-white/15 dark:bg-[#0B111E] sm:h-[242px]">
+      <div className="relative mt-2 h-[186px] w-full overflow-hidden rounded-xl border border-slate-200/90 bg-slate-100 dark:border-white/15 dark:bg-[#0B111E] sm:h-[202px]">
         <div ref={containerRef} className="h-full w-full z-0" aria-label="Interactive OpenStreetMap geolocation map" />
 
         {/* Top-right Leaflet style zoom & recenter controls */}
@@ -179,7 +179,7 @@ export function LiveGeoMap({
             aria-label="Zoom in map"
             onClick={() => mapRef.current?.zoomIn()}
             disabled={zoom >= 18}
-            className="grid h-8 w-8 place-items-center border-b border-slate-200 text-sm font-bold text-slate-800 transition-colors hover:bg-emerald-50 hover:text-emerald-700 disabled:opacity-35 dark:border-white/15 dark:text-slate-100 dark:hover:bg-white/10"
+            className="grid h-7 w-7 place-items-center border-b border-slate-200 text-sm font-bold text-slate-800 transition-colors hover:bg-emerald-50 hover:text-emerald-700 disabled:opacity-35 dark:border-white/15 dark:text-slate-100 dark:hover:bg-white/10"
           >
             +
           </button>
@@ -188,7 +188,7 @@ export function LiveGeoMap({
             aria-label="Zoom out map"
             onClick={() => mapRef.current?.zoomOut()}
             disabled={zoom <= 2}
-            className="grid h-8 w-8 place-items-center border-b border-slate-200 text-sm font-bold text-slate-800 transition-colors hover:bg-emerald-50 hover:text-emerald-700 disabled:opacity-35 dark:border-white/15 dark:text-slate-100 dark:hover:bg-white/10"
+            className="grid h-7 w-7 place-items-center border-b border-slate-200 text-sm font-bold text-slate-800 transition-colors hover:bg-emerald-50 hover:text-emerald-700 disabled:opacity-35 dark:border-white/15 dark:text-slate-100 dark:hover:bg-white/10"
           >
             −
           </button>
@@ -200,27 +200,27 @@ export function LiveGeoMap({
               const targetZoom = isCustomLookup ? 11 : 10;
               mapRef.current?.setView([lat, lon], targetZoom, { animate: true });
             }}
-            className="grid h-8 w-8 place-items-center font-mono text-xs font-semibold text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-200 dark:hover:bg-white/10"
+            className="grid h-7 w-7 place-items-center font-mono text-xs font-semibold text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-200 dark:hover:bg-white/10"
           >
             ⌖
           </button>
         </div>
 
         {/* Bottom-left GPS Coordinates Pill Overlay (matches OSM Radar reference) */}
-        <div className="pointer-events-none absolute bottom-3 left-3 z-[400] max-w-[235px] rounded-xl border border-slate-200/95 bg-white/95 px-3 py-2 shadow-lg backdrop-blur-sm dark:border-white/15 dark:bg-[#0D1324]/95">
+        <div className="pointer-events-none absolute bottom-2.5 left-2.5 z-[400] max-w-[225px] rounded-xl border border-slate-200/95 bg-white/95 px-2.5 py-1.5 shadow-lg backdrop-blur-sm dark:border-white/15 dark:bg-[#0D1324]/95">
           <div className="flex items-center gap-1.5">
             <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
-            <p className="truncate font-mono text-[11px] font-semibold text-ink dark:text-white num">
+            <p className="truncate font-mono text-[10.5px] font-semibold text-ink dark:text-white num">
               GPS: {lat.toFixed(4)}, {lon.toFixed(4)}
             </p>
           </div>
-          <p className="mt-0.5 truncate pl-3.5 font-sans text-[11px] text-slate-600 dark:text-slate-300">
+          <p className="mt-0.5 truncate pl-3.5 font-sans text-[10.5px] text-slate-600 dark:text-slate-300">
             {isCustomLookup ? locationHeadline : locationSub}
           </p>
         </div>
       </div>
 
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-2 font-mono text-[11px] text-slate-600 dark:border-white/10 dark:text-slate-300">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-1.5 font-mono text-[10.5px] text-slate-600 dark:border-white/10 dark:text-slate-300">
         <span>{isCustomLookup ? `Inspected target: ${locationHeadline}` : 'QuantBridge Exit Node: Mumbai (IN)'}</span>
         <span className="font-semibold text-emerald-700 dark:text-emerald-300">{timezone ?? 'Asia/Kolkata'}</span>
       </div>

@@ -603,25 +603,26 @@ function LegalCard({
       id={id}
       data-active={isActive || undefined}
       className={cn(
-        'doc-sheet group relative scroll-mt-[88px] overflow-hidden p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald-500/75 hover:shadow-[0_0_0_1px_rgba(16,185,129,0.2),0_16px_34px_-14px_rgba(16,185,129,0.18)] dark:hover:border-emerald-400/70 dark:hover:shadow-[0_0_0_1px_rgba(52,211,153,0.28),0_18px_38px_-14px_rgba(16,185,129,0.24)]',
-        isActive &&
-          'border-emerald-500/80 bg-emerald-50/20 ring-1 ring-emerald-500/30 shadow-[0_0_0_1px_rgba(16,185,129,0.24),0_18px_36px_-16px_rgba(16,185,129,0.22)] dark:border-emerald-400/75 dark:bg-emerald-500/[0.06] dark:ring-emerald-400/35 dark:shadow-[0_0_0_1px_rgba(52,211,153,0.34),0_18px_40px_-14px_rgba(16,185,129,0.26)]',
+        'doc-sheet relative scroll-mt-[88px] overflow-hidden p-6 transition-[border-color,background-color,box-shadow] duration-200 ease-out',
+        isActive
+          ? 'border-emerald-500/80 bg-emerald-50/20 shadow-[0_0_0_1px_rgba(16,185,129,0.24),0_16px_32px_-16px_rgba(16,185,129,0.2)] dark:border-emerald-400/75 dark:bg-emerald-500/[0.06] dark:shadow-[0_0_0_1px_rgba(52,211,153,0.3),0_16px_36px_-14px_rgba(16,185,129,0.24)]'
+          : 'hover:border-slate-300/90 dark:hover:border-white/25',
       )}
     >
-      {/* Top gradient highlight bar (sweeps on hover or holds when active) */}
+      {/* Top gradient highlight bar — strictly on the single active card */}
       <span
         aria-hidden="true"
         className={cn(
-          'pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left bg-gradient-to-r from-emerald-500 via-teal-400 to-sky-400 transition-transform duration-250 ease-out',
-          isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
+          'pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left bg-gradient-to-r from-emerald-500 via-teal-400 to-sky-400 transition-transform duration-200 ease-out',
+          isActive ? 'scale-x-100' : 'scale-x-0',
         )}
       />
-      {/* Subtle left border accent indicator */}
+      {/* Left border accent indicator — strictly on the single active card */}
       <span
         aria-hidden="true"
         className={cn(
-          'pointer-events-none absolute inset-y-4 left-0 w-[3px] origin-center rounded-r-full bg-gradient-to-b from-emerald-500 to-teal-400 transition-all duration-200 ease-out',
-          isActive ? 'scale-y-100 opacity-100' : 'scale-y-50 opacity-0 group-hover:scale-y-100 group-hover:opacity-80',
+          'pointer-events-none absolute inset-y-4 left-0 w-[3px] origin-center rounded-r-full bg-gradient-to-b from-emerald-500 to-teal-400 transition-[opacity,transform] duration-200 ease-out',
+          isActive ? 'scale-y-100 opacity-100' : 'scale-y-50 opacity-0',
         )}
       />
       {children}
@@ -707,13 +708,13 @@ function PolicyShell({
         .filter((el): el is HTMLElement => el !== null);
       if (elements.length === 0) return;
 
-      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
       if (atBottom) {
         setActiveSafe(elements[elements.length - 1].id);
         return;
       }
 
-      const thresholdY = 160;
+      const thresholdY = Math.min(240, Math.max(150, window.innerHeight * 0.28));
       let activeEl = elements[0];
       for (const el of elements) {
         if (el.getBoundingClientRect().top <= thresholdY) {
@@ -746,18 +747,20 @@ function PolicyShell({
     if (!list || !currentActiveId) return;
     const activeBtn = list.querySelector<HTMLElement>(`[data-toc-id="${currentActiveId}"]`);
     if (!activeBtn) return;
-    // Instant internal sidebar scroll clamping — avoids queuing competing smooth scroll animations when scrolling fast
-    const btnTop = activeBtn.offsetTop - list.offsetTop;
+    const listRect = list.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    const btnTop = btnRect.top - listRect.top + list.scrollTop;
     const btnBottom = btnTop + activeBtn.offsetHeight;
-    if (btnTop < list.scrollTop) {
-      list.scrollTop = Math.max(0, btnTop - 4);
-    } else if (btnBottom > list.scrollTop + list.clientHeight) {
-      list.scrollTop = btnBottom - list.clientHeight + 4;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (btnTop < list.scrollTop + 6) {
+      list.scrollTo({ top: Math.max(0, btnTop - 12), behavior: reduced ? 'auto' : 'smooth' });
+    } else if (btnBottom > list.scrollTop + list.clientHeight - 6) {
+      list.scrollTo({ top: btnBottom - list.clientHeight + 12, behavior: reduced ? 'auto' : 'smooth' });
     }
   }, [currentActiveId]);
 
   const jumpToSection = (id: string) => {
-    jumpLockUntilRef.current = performance.now() + 550;
+    jumpLockUntilRef.current = performance.now() + 700;
     setActiveSafe(id);
     window.requestAnimationFrame(() => {
       const target = document.getElementById(id);
@@ -976,7 +979,7 @@ function PolicyShell({
                     </div>
                     <ul
                       ref={tocListRef}
-                      className="mt-2 max-h-[36vh] space-y-1 overflow-y-auto border-l border-slate-200/90 pl-2.5 pr-1 dark:border-white/10"
+                      className="relative mt-2 max-h-[36vh] space-y-1 overflow-y-auto border-l border-slate-200/90 pl-2.5 pr-1 dark:border-white/10"
                     >
                       {sections.map((sec) => {
                         const active = currentActiveId === sec.id;
@@ -1133,7 +1136,7 @@ export function TermsPage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-100 bg-gradient-to-r from-emerald-500 via-teal-400 to-sky-400"
         />
-        <p className="body-sm text-slate-700 dark:text-slate-300">
+        <p className="body-sm text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto">
           By registering for an account, placing an order, accepting these Terms, making payment or using any IP address provided by the Company, the Customer agrees to be legally bound by this Agreement. Where the Customer is an entity, the accepting individual represents and warrants authority to bind that entity.
         </p>
         <div className="mt-4 flex flex-wrap gap-3 text-xs font-medium">
@@ -1223,20 +1226,20 @@ export function TermsPage() {
             {clause.items.map((item, idx) => (
               <div key={`${clause.id}-${idx}`} className="space-y-1.5">
                 {item.code ? (
-                  <div className="grid grid-cols-[3.25rem_minmax(0,1fr)] items-baseline gap-2.5">
+                  <div className="grid grid-cols-[3.25rem_minmax(0,1fr)] items-baseline gap-3">
                     <span className="font-mono text-xs font-semibold text-emerald-800 dark:text-emerald-300 num">
                       {item.code}
                     </span>
-                    <p className="leading-relaxed">{item.text}</p>
+                    <p className="text-left leading-relaxed sm:text-justify sm:hyphens-auto">{item.text}</p>
                   </div>
                 ) : (
-                  <p className="leading-relaxed">{item.text}</p>
+                  <p className="text-left leading-relaxed sm:text-justify sm:hyphens-auto">{item.text}</p>
                 )}
                 {item.bullets ? (
                   <ul
                     className={cn(
-                      'space-y-1.5 leading-relaxed text-slate-700 dark:text-slate-300',
-                      item.code ? 'pl-[3.875rem]' : 'pl-4',
+                      'space-y-1.5 text-left leading-relaxed text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto',
+                      item.code ? 'pl-[4rem]' : 'pl-4',
                     )}
                   >
                     {item.bullets.map((bullet) => (
@@ -1262,29 +1265,29 @@ export function TermsPage() {
             </div>
             <SectionLinkButton sectionId="schedule-1" />
           </div>
-          <div className="mt-4 space-y-4 body-sm text-slate-700 dark:text-slate-300">
+          <div className="mt-4 space-y-4 body-sm text-left text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto">
             <div>
-              <h3 className="font-display font-semibold text-ink dark:text-slate-100">A. General principles</h3>
-              <p className="mt-1">A.1. All IP addresses must be used in a lawful, responsible and technically appropriate manner.</p>
-              <p className="mt-1">A.2. The Customer shall ensure all activities undertaken through the IP addresses are authorised and compliant with applicable laws and network requirements.</p>
-              <p className="mt-1">A.3. The Customer shall not use the IP addresses in a manner compromising internet or connected network security, stability, availability or reputation.</p>
+              <h3 className="text-left font-display font-semibold text-ink dark:text-slate-100">A. General principles</h3>
+              <p className="mt-1 leading-relaxed">A.1. All IP addresses must be used in a lawful, responsible and technically appropriate manner.</p>
+              <p className="mt-1 leading-relaxed">A.2. The Customer shall ensure all activities undertaken through the IP addresses are authorised and compliant with applicable laws and network requirements.</p>
+              <p className="mt-1 leading-relaxed">A.3. The Customer shall not use the IP addresses in a manner compromising internet or connected network security, stability, availability or reputation.</p>
             </div>
             <div>
-              <h3 className="font-display font-semibold text-ink dark:text-slate-100">B. Prohibited activities (items 1–15)</h3>
-              <ul className="mt-1.5 space-y-1">
+              <h3 className="text-left font-display font-semibold text-ink dark:text-slate-100">B. Prohibited activities (items 1–15)</h3>
+              <ul className="mt-1.5 space-y-1 leading-relaxed">
                 {scheduleOneProhibited.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
             <div>
-              <h3 className="font-display font-semibold text-ink dark:text-slate-100">C. Abuse complaints</h3>
-              <p className="mt-1">C.1–C.4. The Customer must promptly investigate abuse complaints, furnish requested logs/information, immediately stop abusive/unauthorised activity, and cooperate in remediation.</p>
-              <p className="mt-1">C.5. The Customer shall acknowledge abuse-related communications from the Company within twenty-four (24) hours, or any shorter period required by an Upstream Provider or competent authority.</p>
+              <h3 className="text-left font-display font-semibold text-ink dark:text-slate-100">C. Abuse complaints</h3>
+              <p className="mt-1 leading-relaxed">C.1–C.4. The Customer must promptly investigate abuse complaints, furnish requested logs/information, immediately stop abusive/unauthorised activity, and cooperate in remediation.</p>
+              <p className="mt-1 leading-relaxed">C.5. The Customer shall acknowledge abuse-related communications from the Company within twenty-four (24) hours, or any shorter period required by an Upstream Provider or competent authority.</p>
             </div>
             <div>
-              <h3 className="font-display font-semibold text-ink dark:text-slate-100">D. Enforcement</h3>
-              <p className="mt-1">D.1–D.3. Any AUP breach constitutes a breach of the Master Agreement. Depending on severity, the Company may warn, restrict ports/protocols, temporarily suspend, immediately terminate without advance cure period where urgent, report to Upstream Providers or authorities, recover reasonable costs, or suspend the account.</p>
+              <h3 className="text-left font-display font-semibold text-ink dark:text-slate-100">D. Enforcement</h3>
+              <p className="mt-1 leading-relaxed">D.1–D.3. Any AUP breach constitutes a breach of the Master Agreement. Depending on severity, the Company may warn, restrict ports/protocols, temporarily suspend, immediately terminate without advance cure period where urgent, report to Upstream Providers or authorities, recover reasonable costs, or suspend the account.</p>
             </div>
           </div>
         </LegalCard>
@@ -1297,7 +1300,7 @@ export function TermsPage() {
             <h2 className="h4 text-ink dark:text-slate-100">Schedule II — Upstream Provider Requirements</h2>
             <SectionLinkButton sectionId="schedule-2" />
           </div>
-          <div className="mt-3 space-y-3 body-sm text-slate-700 dark:text-slate-300">
+          <div className="mt-3 space-y-3 body-sm text-left leading-relaxed text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto">
             <p>
               <span className="mr-1.5 font-mono text-xs font-semibold text-ink dark:text-slate-100">1.</span>
               <strong>Incorporation of upstream requirements.</strong> IP addresses may be obtained from one or more Upstream Providers (as at the Effective Date, including bulk IP address leasing marketplaces/platforms such as IPXO and similar providers across varying subnet sizes including /24, /23, /22 and /21). The Company may add, replace or discontinue providers and block sizes at any time.
@@ -1323,7 +1326,7 @@ export function TermsPage() {
             <h2 className="h4 text-ink dark:text-slate-100">Schedule III — Record of Customer Acceptance</h2>
             <SectionLinkButton sectionId="schedule-3" />
           </div>
-          <p className="mt-2 body-sm text-slate-700 dark:text-slate-300">
+          <p className="mt-2 body-sm text-left leading-relaxed text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto">
             This Agreement is accepted electronically at account creation and, where amended, upon re-acceptance at next login (Clause 23.5). Acceptance applies to all Lease Orders placed under the account:
           </p>
           <div className="mt-4 overflow-x-auto">
@@ -1353,16 +1356,16 @@ export function TermsPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 body-sm text-slate-700 dark:text-slate-300">
+          <p className="mt-4 body-sm text-left leading-relaxed text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto">
             By accepting, the Customer confirms review and acceptance of:
           </p>
-          <ol className="mt-2.5 list-decimal space-y-1 pl-5 body-sm text-slate-700 dark:text-slate-300">
+          <ol className="mt-2.5 list-decimal space-y-1 pl-5 body-sm text-left leading-relaxed text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto">
             <li>The Master IP Address Leasing Agreement.</li>
             <li>Schedule I — Acceptable Use Policy.</li>
             <li>Schedule II — Upstream Provider Requirements.</li>
             <li>The Privacy Policy published on the Platform.</li>
           </ol>
-          <p className="mt-3 body-sm text-slate-700 dark:text-slate-300">
+          <p className="mt-3 body-sm text-left leading-relaxed text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto">
             The commercial and technical particulars of each purchase (IP addresses, subnet, designated Brokers, lease period, fees and taxes) are recorded in the relevant Lease Order and tax invoice on the Platform (Clause 11.1), and do not form part of this acceptance record.
           </p>
           <p className="mt-5 border-t border-slate-200/80 pt-3 text-center font-mono text-xs font-semibold tracking-[0.18em] text-slate-500 dark:border-white/10 dark:text-slate-400">
@@ -1423,7 +1426,7 @@ export function PrivacyPage() {
             <h2 className="h4">{block.title}</h2>
             <SectionLinkButton sectionId={block.id} />
           </div>
-          <p className="mt-2.5 body-sm">{block.body}</p>
+          <p className="mt-2.5 body-sm sm:text-justify sm:hyphens-auto">{block.body}</p>
         </LegalCard>
       ))}
     </PolicyShell>
@@ -1457,7 +1460,7 @@ export function AcceptableUsePage() {
           <h2 className="h4">Designated broker &amp; family boundaries (Clauses 5.2(m), 6 &amp; 10.2–10.4)</h2>
           <SectionLinkButton sectionId="aup-boundaries" />
         </div>
-        <p className="mt-2.5 body-sm">
+        <p className="mt-2.5 body-sm sm:text-justify sm:hyphens-auto">
           Leased IP addresses are restricted technically and contractually to the Broker(s) designated on your account for trading by you and your immediate family (self, spouse, dependent children, dependent parents). Using or attempting to use an IP with an undesignated broker or service, or reselling/sub-leasing/sharing with third parties, is a material breach resulting in suspension or termination without refund.
         </p>
       </LegalCard>
@@ -1467,7 +1470,7 @@ export function AcceptableUsePage() {
           <h2 className="h4">Prohibited activities (Schedule I, Part B, items 1–15)</h2>
           <SectionLinkButton sectionId="aup-prohibited" />
         </div>
-        <ul className="mt-3 space-y-1.5 body-sm text-slate-700 dark:text-slate-300">
+        <ul className="mt-3 space-y-1.5 body-sm text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto">
           {scheduleOneProhibited.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -1479,7 +1482,7 @@ export function AcceptableUsePage() {
           <h2 className="h4">24-hour abuse response SLA &amp; enforcement (Clauses 7.7 &amp; 13, Schedule I Part C–D)</h2>
           <SectionLinkButton sectionId="aup-sla" />
         </div>
-        <p className="mt-2.5 body-sm">
+        <p className="mt-2.5 body-sm sm:text-justify sm:hyphens-auto">
           Customers must acknowledge and respond to any abuse notice or investigation request from QuantBridge within 24 hours (or sooner if required by an Upstream Provider or competent authority), bear reasonable remediation/delisting costs where attributable, and note that urgent threats may result in immediate suspension without prior notice.
         </p>
         <div className="mt-4 flex flex-wrap gap-4 border-t border-slate-200/80 pt-3.5 text-sm dark:border-white/10">

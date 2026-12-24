@@ -113,6 +113,7 @@ export function GetIpPage() {
     navigate(`/get-ip/${next}${search ? `?${search}` : ''}`, { replace: true });
   };
   const fromEstimator = params.get('from') === 'estimator';
+  const [editingConfig, setEditingConfig] = useState(!fromEstimator);
   const [months, setMonths] = useState<TermMonths>(() => {
     const parsed = Number(params.get('months'));
     return ([1, 3, 6, 12] as number[]).includes(parsed) ? (parsed as TermMonths) : 1;
@@ -482,22 +483,96 @@ export function GetIpPage() {
             {step === 2 ? (
               <div className="fade-in grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1fr)_330px] lg:items-start">
                 <div className="min-w-0">
-                  {fromEstimator ? (
-                    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200/90 bg-emerald-50/80 px-4 py-2.5 text-sm text-emerald-950 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-100">
-                      <span className="text-xs sm:text-sm">
-                        Loaded from your Order Estimator — confirm below or continue directly to payment.
-                      </span>
-                      <Button type="button" size="sm" onClick={goToPayment}>
-                        Continue to payment →
-                      </Button>
+                  {fromEstimator && !editingConfig ? (
+                    <div className="mb-5 rounded-2xl border border-emerald-200/90 bg-emerald-50/75 p-5 dark:border-emerald-400/30 dark:bg-emerald-500/10">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200/80 pb-3 dark:border-emerald-400/20">
+                        <div>
+                          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-700 dark:text-emerald-300">
+                            Ready from Order Estimator
+                          </p>
+                          <h2 className="h3 mt-0.5 text-ink dark:text-slate-100">Confirm your pre-configured order</h2>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setEditingConfig(true)}
+                          className="rounded-lg border border-slate-300/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-500/60 hover:text-ink dark:border-white/20 dark:bg-[#171A2E] dark:text-slate-200"
+                        >
+                          Edit configuration
+                        </button>
+                      </div>
+                      <dl className="mt-3.5 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+                        <div>
+                          <dt className="text-xs text-slate-600 dark:text-slate-400">IP family</dt>
+                          <dd className="mt-0.5 font-mono font-semibold text-ink dark:text-white">{protocol.toUpperCase()}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs text-slate-600 dark:text-slate-400">Quantity</dt>
+                          <dd className="mt-0.5 font-mono font-semibold text-ink dark:text-white num">
+                            {quantity} IP{quantity > 1 ? 's' : ''}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs text-slate-600 dark:text-slate-400">Duration</dt>
+                          <dd className="mt-0.5 font-mono font-semibold text-ink dark:text-white num">
+                            {months} {months === 1 ? 'month' : 'months'}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs text-slate-600 dark:text-slate-400">Brokers</dt>
+                          <dd className="mt-0.5 font-medium text-ink dark:text-white">
+                            {[primaryBrokerId, ...extraBrokerIds].map((id) => brokerName(id)).join(', ')}
+                          </dd>
+                        </div>
+                      </dl>
+                      {gstin || businessName ? (
+                        <p className="mt-3 font-mono text-xs text-slate-600 dark:text-slate-300">
+                          GST Invoice: {[businessName, gstin].filter(Boolean).join(' · ')}
+                        </p>
+                      ) : null}
+                      {requiresPan ? (
+                        <div className="mt-4">
+                          <Field
+                            label={checkoutCopy.config.panLabel}
+                            value={pan}
+                            onChange={(event) => setPan(event.target.value.toUpperCase())}
+                            placeholder="ABCDE1234F"
+                            maxLength={10}
+                          />
+                        </div>
+                      ) : null}
+                      {configError ? (
+                        <p className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-200">
+                          {configError}
+                        </p>
+                      ) : null}
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-emerald-200/80 pt-3.5 dark:border-emerald-400/20">
+                        <span className="font-mono text-xs text-slate-600 dark:text-slate-300">
+                          {availableStock} {protocol.toUpperCase()} available in stock
+                        </span>
+                        <Button type="button" size="lg" onClick={goToPayment}>
+                          Continue to payment →
+                        </Button>
+                      </div>
                     </div>
                   ) : null}
 
+                  <div className={cn(fromEstimator && !editingConfig && 'hidden')}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="h3">{checkoutCopy.config.title}</h2>
-                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
-                      {availableStock} {protocol.toUpperCase()} available
-                    </span>
+                    <div className="flex items-center gap-3">
+                      {fromEstimator ? (
+                        <button
+                          type="button"
+                          onClick={() => setEditingConfig(false)}
+                          className="text-xs font-semibold text-emerald-700 underline underline-offset-4 dark:text-emerald-300"
+                        >
+                          Done editing
+                        </button>
+                      ) : null}
+                      <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                        {availableStock} {protocol.toUpperCase()} available
+                      </span>
+                    </div>
                   </div>
 
                   <div className="mt-5">
@@ -708,6 +783,7 @@ export function GetIpPage() {
                     <Button size="lg" onClick={goToPayment}>
                       {checkoutCopy.config.next}
                     </Button>
+                  </div>
                   </div>
                 </div>
 

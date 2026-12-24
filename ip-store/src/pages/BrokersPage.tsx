@@ -148,11 +148,11 @@ export function BrokersPage() {
                 ),
               },
             ].map((step) => (
-              <TiltCard key={step.num} maxTilt={3} className="h-full">
-                <div className="fx-card group relative flex h-full flex-col justify-between overflow-hidden p-5 transition-[border-color,box-shadow] duration-200 hover:border-emerald-500/70 hover:shadow-md dark:hover:border-emerald-400/65 sm:p-5">
+              <div key={step.num} className="h-full">
+                <div className="fx-card group relative flex h-full min-h-[184px] flex-col justify-between overflow-hidden p-5 transition-[border-color,box-shadow,background-color] duration-150 ease-out hover:border-emerald-500/70 hover:shadow-md dark:hover:border-emerald-400/65">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-500/70 via-teal-400/40 to-transparent opacity-60 transition-opacity duration-200 group-hover:opacity-100"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-500/70 via-teal-400/40 to-transparent opacity-60 transition-opacity duration-150 group-hover:opacity-100"
                   />
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -171,7 +171,7 @@ export function BrokersPage() {
                     <span className="text-emerald-700 dark:text-emerald-400">Step {step.num}</span>
                   </div>
                 </div>
-              </TiltCard>
+              </div>
             ))}
           </Reveal>
 
@@ -200,18 +200,18 @@ export function BrokersPage() {
                         aria-selected={active}
                         onClick={() => setRouteMode(mode.id)}
                         className={cn(
-                          'flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-all duration-200 ease-smooth sm:px-4 sm:py-3',
+                          'flex min-h-[52px] w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-[background-color,border-color,color,box-shadow] duration-150 ease-out sm:px-4',
                           active
                             ? mode.allowed
-                              ? 'border-emerald-600 bg-gradient-to-r from-[#ECFDF5] to-[#EEF2FF]/60 ring-2 ring-emerald-500/25 dark:border-emerald-400 dark:from-emerald-950/60 dark:to-indigo-950/40'
-                              : 'border-rose-400 bg-rose-50/70 ring-2 ring-rose-400/20 dark:border-rose-400/70 dark:bg-rose-950/45'
+                              ? 'border-emerald-600 bg-gradient-to-r from-[#ECFDF5] to-[#EEF2FF]/60 shadow-[inset_0_0_0_1px_rgba(16,185,129,0.3)] dark:border-emerald-400 dark:from-emerald-950/60 dark:to-indigo-950/40 dark:shadow-[inset_0_0_0_1px_rgba(52,211,153,0.35)]'
+                              : 'border-rose-400 bg-rose-50/70 shadow-[inset_0_0_0_1px_rgba(251,113,133,0.3)] dark:border-rose-400/70 dark:bg-rose-950/45 dark:shadow-[inset_0_0_0_1px_rgba(251,113,133,0.3)]'
                             : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/25 dark:hover:bg-white/[0.06]',
                         )}
                       >
                         <span className="min-w-0 font-display text-sm font-semibold text-ink dark:text-slate-100">{mode.label}</span>
                         <span
                           className={cn(
-                            'shrink-0 font-mono text-xs font-medium num',
+                            'shrink-0 whitespace-nowrap font-mono text-xs font-medium num',
                             mode.allowed ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300',
                           )}
                         >
@@ -223,8 +223,8 @@ export function BrokersPage() {
                 </div>
               </div>
 
-              <TiltCard maxTilt={2.2} tone="dark" className="min-w-0">
-                <div className="surface-dark relative overflow-hidden rounded-2xl p-5 text-white sm:p-6">
+              <div className="min-w-0">
+                <div className="surface-dark relative flex min-h-[268px] flex-col justify-between overflow-hidden rounded-2xl p-5 text-white sm:p-6">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent"
@@ -304,7 +304,7 @@ export function BrokersPage() {
                     <p className="text-sm leading-relaxed text-slate-300">{activeRoute.detail}</p>
                   </div>
                 </div>
-              </TiltCard>
+              </div>
             </div>
           </Reveal>
         </div>

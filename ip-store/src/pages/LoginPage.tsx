@@ -5,7 +5,6 @@ import { checkoutCopy, postClickCopy, routes, seo } from '@/config/siteConfig';
 import { useAuth } from '@/context/AuthContext';
 import { Logo } from '@/components/layout/Logo';
 import { Button } from '@/components/ui/Button';
-import { TiltCard } from '@/components/ui/Card3D';
 import { Field } from '@/components/ui/Field';
 import { Reveal } from '@/components/ui/Reveal';
 import { SmartLink } from '@/components/ui/SmartLink';
@@ -91,7 +90,7 @@ export function LoginPage() {
   };
 
   return (
-    <section className="bg-fintech-hero bg-fintech-grid-light relative overflow-hidden pb-16 pt-8 sm:pb-20 sm:pt-12 lg:pt-14">
+    <section className="bg-fintech-hero bg-fintech-grid-light relative flex min-h-[calc(100svh-72px)] items-center justify-center overflow-hidden py-10 sm:py-12">
       <div
         aria-hidden="true"
         className="ambient-glow drift-aura -left-24 -top-16 h-72 w-72 bg-emerald-400/20"
@@ -101,23 +100,29 @@ export function LoginPage() {
         className="ambient-glow drift-aura bottom-0 right-10 h-72 w-72 bg-sky-400/18"
         style={{ animationDelay: '-10s' }}
       />
-      <div className="shell relative">
-        <Reveal className="w-full max-w-[540px] text-left">
-          <Logo variant="app" size="md" className="mb-5" />
-
-          {referralCode ? (
-            <div className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200">
-              {postClickCopy.referralArrival(inviterName)}
+      <div className="shell relative flex justify-center">
+        <Reveal className="mx-auto w-full max-w-[420px]">
+          <div className="text-center">
+            <div className="mb-4 flex justify-center">
+              <Logo variant="app" size="md" />
             </div>
-          ) : null}
 
-          <h1 className="h1">{needsProfileCompletion ? 'One more step' : 'Log in'}</h1>
-          <p className="mt-3 body-lg">
-            {needsProfileCompletion ? postClickCopy.googleProfileStep : postClickCopy.signIn}
-          </p>
+            {referralCode ? (
+              <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-left text-xs text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200">
+                {postClickCopy.referralArrival(inviterName)}
+              </div>
+            ) : null}
 
-          <TiltCard maxTilt={2.5} className="mt-7">
-            <div className="fx-card p-6 sm:p-7">
+            <h1 className="font-display text-2xl font-bold tracking-[-0.025em] text-ink dark:text-white sm:text-[28px]">
+              {needsProfileCompletion ? 'One more step' : 'Log in'}
+            </h1>
+            <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+              {needsProfileCompletion ? postClickCopy.googleProfileStep : postClickCopy.signIn}
+            </p>
+          </div>
+
+          <div className="mt-6">
+            <div className="fx-card p-5 shadow-[0_16px_40px_-20px_rgba(15,23,42,0.16)] sm:p-6">
               {needsProfileCompletion ? (
                 <form onSubmit={handleCompleteProfile} className="space-y-4">
                   <Field
@@ -229,9 +234,9 @@ export function LoginPage() {
                 </>
               )}
             </div>
-          </TiltCard>
+          </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 pt-5 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
+          <div className="mt-6 flex flex-col items-center gap-1 text-center text-[11px] text-slate-500 dark:text-slate-400">
             <span className="font-mono">K&amp;I Wealth Tech Private Limited</span>
             <span className="font-display font-semibold uppercase tracking-[0.09em]">COMPLIANT. RELIABLE. SECURE. FAST.</span>
           </div>

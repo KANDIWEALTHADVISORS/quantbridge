@@ -61,20 +61,22 @@ export function ComparePage() {
 
   return (
     <>
-      <PageHeader
-        compact
-        eyebrow="Compare"
-        title={comparePage.h1}
-        intro={<p>{comparePage.intro}</p>}
-      />
+      <div className="flex min-h-[calc(100svh-72px)] flex-col">
+        <PageHeader
+          compact
+          eyebrow="Compare"
+          title={comparePage.h1}
+          intro={<p>{comparePage.intro}</p>}
+        />
 
-      <section className="bg-fintech-mint border-b border-slate-200 py-4 dark:border-white/10 sm:py-5">
-        <Reveal className="shell">
-          <CompareArchitectureVisual />
-        </Reveal>
-      </section>
+        <section className="bg-fintech-mint flex flex-1 flex-col justify-center border-b border-slate-200 py-5 dark:border-white/10 sm:py-6">
+          <Reveal className="shell">
+            <CompareArchitectureVisual />
+          </Reveal>
+        </section>
+      </div>
 
-      <section className="bg-fintech-warm border-b border-slate-200/80 py-6 dark:border-white/10 sm:py-8">
+      <section className="bg-fintech-warm flex min-h-[calc(100svh-72px)] flex-col justify-center border-b border-slate-200/80 py-8 dark:border-white/10 sm:py-10">
         <div className="shell">
           <Reveal>
             <h2 className="h2">{comparePage.whichIsRight.title}</h2>
