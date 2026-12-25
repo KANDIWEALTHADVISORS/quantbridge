@@ -121,11 +121,11 @@ export function SlidingTabs<T extends string | number>({
               'relative z-10 inline-flex items-center whitespace-nowrap shrink-0 rounded-lg font-medium transition-colors duration-200 ease-smooth active:scale-[0.98]',
               singleLine
                 ? size === 'md'
-                  ? 'px-2.5 py-1.5 text-[11.5px] sm:px-3.5 sm:py-2 sm:text-sm'
-                  : 'px-2 py-1 text-[11px] sm:px-3 sm:py-1.5 sm:text-xs'
+                  ? 'min-h-[38px] px-2.5 py-1.5 text-[11.5px] sm:px-3.5 sm:py-2 sm:text-sm'
+                  : 'min-h-[36px] px-2.5 py-1 text-[11px] sm:px-3 sm:py-1.5 sm:text-xs'
                 : size === 'md'
-                  ? 'px-3.5 py-2 text-sm'
-                  : 'px-3 py-1.5 text-xs',
+                  ? 'min-h-[38px] px-3.5 py-1.5 text-sm'
+                  : 'min-h-[36px] px-3 py-1.5 text-xs',
               active
                 ? tone === 'soft'
                   ? 'text-ink font-semibold dark:text-white'

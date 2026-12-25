@@ -345,7 +345,7 @@ export function GetIpPage() {
   const selectedBrokerName = brokerName(primaryBrokerId);
 
   return (
-    <section className="bg-fintech-hero bg-fintech-grid-light relative flex min-h-[calc(100svh-68px)] flex-col justify-center overflow-hidden py-4 sm:py-5">
+    <section className="bg-fintech-hero bg-fintech-grid-light relative flex min-h-[calc(100svh-var(--navbar-height))] flex-col justify-center overflow-hidden py-4 sm:py-5">
       <div
         aria-hidden="true"
         className="ambient-glow drift-aura -left-24 -top-20 h-72 w-72 bg-emerald-400/20"
@@ -485,7 +485,7 @@ export function GetIpPage() {
             ) : null}
 
             {step === 2 ? (
-              <div className="fade-in grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_310px] lg:items-start">
+              <div className="fade-in grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,310px)] lg:items-start">
                 <div className="min-w-0">
                   {fromEstimator && !editingConfig ? (
                     <div className="mb-4 rounded-2xl border border-emerald-200/90 bg-emerald-50/75 p-4 dark:border-emerald-400/30 dark:bg-emerald-500/10">
@@ -499,7 +499,7 @@ export function GetIpPage() {
                         <button
                           type="button"
                           onClick={() => setEditingConfig(true)}
-                          className="rounded-lg border border-slate-300/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-500/60 hover:text-ink dark:border-white/20 dark:bg-[#171A2E] dark:text-slate-200"
+                          className="min-h-[36px] shrink-0 whitespace-nowrap rounded-lg border border-slate-300/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-500/60 hover:text-ink dark:border-white/20 dark:bg-[#171A2E] dark:text-slate-200"
                         >
                           Edit configuration
                         </button>
@@ -792,7 +792,7 @@ export function GetIpPage() {
                 </div>
 
                 {/* Live Obsidian Order Summary updating without page reload */}
-                <aside className="surface-dark relative overflow-hidden rounded-2xl p-4 text-white lg:sticky lg:top-20">
+                <aside className="surface-dark relative overflow-hidden rounded-2xl p-4 text-white lg:sticky lg:top-[calc(var(--navbar-height)+1rem)]">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"

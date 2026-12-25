@@ -12,12 +12,12 @@ export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="bg-fintech-mint scroll-mt-[84px] border-b border-slate-200/80 py-3.5 dark:border-white/10 sm:py-4 lg:flex lg:min-h-[calc(100svh-68px)] lg:flex-col lg:justify-center"
+      className="bg-fintech-mint viewport-section scroll-mt-[calc(var(--navbar-height)+0.5rem)] border-b border-slate-200/80 dark:border-white/10"
     >
       <div className="shell">
         <Reveal className="max-w-2xl">
           <p className="eyebrow">{howItWorks.eyebrow}</p>
-          <h2 className="mt-0.5 font-display text-[clamp(1.35rem,1.05rem+1.25vw,2rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink dark:text-slate-50">
+          <h2 className="mt-0.5 font-display text-[clamp(1.6rem,2.5vw,2.3rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink dark:text-slate-50">
             {howItWorks.h2}
           </h2>
         </Reveal>

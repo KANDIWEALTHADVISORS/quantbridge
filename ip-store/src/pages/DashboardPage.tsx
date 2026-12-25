@@ -567,7 +567,7 @@ export function DashboardPage() {
                             </span>
                             <IconButton
                               label={copied[subscription.id] === 'ip' ? dashboardCopy.actions.copied : dashboardCopy.actions.copyIp}
-                              className="h-6 w-6 shrink-0"
+                              className="shrink-0"
                               onClick={() => handlers.onCopyIp(subscription)}
                             >
                               {copied[subscription.id] === 'ip' ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
@@ -602,7 +602,7 @@ export function DashboardPage() {
                             <button
                               type="button"
                               onClick={() => handlers.onBroker(subscription)}
-                              className="rounded-md border border-dashed border-line px-1.5 py-0.5 text-[11px] font-medium text-muted transition-colors hover:border-slate-400 hover:text-ink dark:border-slate-700 dark:text-slate-400 dark:hover:border-slate-500 dark:hover:text-slate-200"
+                              className="min-h-[36px] whitespace-nowrap rounded-md border border-dashed border-line px-2 py-1 text-[11px] font-medium text-muted transition-colors hover:border-slate-400 hover:text-ink dark:border-slate-700 dark:text-slate-400 dark:hover:border-slate-500 dark:hover:text-slate-200"
                             >
                               + Add / Switch
                             </button>
@@ -657,7 +657,7 @@ export function DashboardPage() {
                             </span>
                             <IconButton
                               label={copied[subscription.id] === 'ip' ? dashboardCopy.actions.copied : dashboardCopy.actions.copyIp}
-                              className="h-6 w-6 shrink-0"
+                              className="shrink-0"
                               onClick={() => handlers.onCopyIp(subscription)}
                             >
                               {copied[subscription.id] === 'ip' ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
@@ -679,7 +679,7 @@ export function DashboardPage() {
                             <button
                               type="button"
                               onClick={() => handlers.onBroker(subscription)}
-                              className="rounded-md border border-dashed border-line px-1.5 py-0.5 text-[11px] font-medium text-muted transition-colors hover:border-slate-400 hover:text-ink dark:border-slate-700 dark:text-slate-400 dark:hover:border-slate-500 dark:hover:text-slate-200"
+                              className="min-h-[36px] whitespace-nowrap rounded-md border border-dashed border-line px-2 py-1 text-[11px] font-medium text-muted transition-colors hover:border-slate-400 hover:text-ink dark:border-slate-700 dark:text-slate-400 dark:hover:border-slate-500 dark:hover:text-slate-200"
                             >
                               + Add / Switch
                             </button>
@@ -808,7 +808,7 @@ export function DashboardPage() {
               <button
                 type="button"
                 onClick={() => setInvoicePreview(null)}
-                className="text-xs font-medium text-slate-500 hover:text-slate-900"
+                className="min-h-[36px] rounded-md px-2.5 text-xs font-medium text-slate-500 hover:text-slate-900"
               >
                 Close
               </button>
@@ -890,7 +890,7 @@ export function DashboardPage() {
                 onClick={() => setBrokerTarget((current) => (current ? { ...current, mode } : current))}
                 aria-pressed={brokerTarget?.mode === mode}
                 className={cn(
-                  'rounded-md px-3 py-1.5 text-[14px] font-medium transition-colors duration-200 ease-smooth',
+                  'min-h-[36px] rounded-md px-3 py-1.5 text-[14px] font-medium transition-colors duration-200 ease-smooth',
                   brokerTarget?.mode === mode
                     ? 'bg-white text-ink shadow-sm dark:bg-emerald-500 dark:text-slate-950'
                     : 'text-muted dark:text-slate-400',

@@ -13,8 +13,8 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: 'h-8 w-8',
-  md: 'h-9 w-9',
+  sm: 'h-9 w-9',
+  md: 'h-10 w-10',
 };
 
 export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

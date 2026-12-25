@@ -74,7 +74,7 @@ export function ComparePage() {
         </Reveal>
       </section>
 
-      <section className="bg-fintech-warm border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-7">
+      <section className="bg-fintech-warm viewport-section border-b border-slate-200/80 dark:border-white/10">
         <div className="shell">
           <Reveal>
             <h2 className="h2">{comparePage.whichIsRight.title}</h2>
@@ -214,7 +214,7 @@ export function ComparePage() {
         </div>
       </section>
 
-      <section className="bg-fintech-sky border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-7">
+      <section className="bg-fintech-sky viewport-section border-b border-slate-200/80 dark:border-white/10">
         <div className="shell">
           <Reveal>
             <h2 className="h2">{comparePage.whatEachInvolves.title}</h2>
@@ -235,7 +235,7 @@ export function ComparePage() {
                             <button
                               type="button"
                               onClick={() => toggleOptionFlip(option.title, true)}
-                              className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300"
+                              className="min-h-[36px] whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300"
                             >
                               Summary ↻
                             </button>
@@ -261,7 +261,7 @@ export function ComparePage() {
                             <button
                               type="button"
                               onClick={() => toggleOptionFlip(option.title, false)}
-                              className="whitespace-nowrap shrink-0 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-white/20"
+                              className="min-h-[36px] whitespace-nowrap shrink-0 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-white/20"
                             >
                               ← Steps
                             </button>

@@ -30,7 +30,7 @@ export function Modal({ open, title, description, onClose, children, footer, cla
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
         className="absolute inset-0 bg-ink/45 backdrop-blur-[2px] dark:bg-black/65"
         onClick={onClose}
@@ -42,12 +42,12 @@ export function Modal({ open, title, description, onClose, children, footer, cla
         aria-label={title}
         tabIndex={-1}
         className={cn(
-          'relative z-10 w-full max-w-lg rounded-t-2xl border border-line bg-white p-6 shadow-lift fade-in dark:border-white/15 dark:bg-[#171A2E] sm:rounded-2xl',
+          'relative z-10 flex max-h-[90svh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-line bg-white p-5 shadow-lift fade-in dark:border-white/15 dark:bg-[#171A2E] sm:p-6',
           className,
         )}
       >
-        <div className="mb-4 flex items-start justify-between gap-4">
-          <div>
+        <div className="mb-4 flex shrink-0 items-start justify-between gap-4">
+          <div className="min-w-0">
             <h2 className="h3">{title}</h2>
             {description ? <p className="mt-1 small">{description}</p> : null}
           </div>
@@ -55,15 +55,15 @@ export function Modal({ open, title, description, onClose, children, footer, cla
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-md p-1.5 text-muted transition-colors duration-200 ease-smooth hover:bg-ink/5 hover:text-ink dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted transition-colors duration-200 ease-smooth hover:bg-ink/5 hover:text-ink dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
           >
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
           </button>
         </div>
-        <div>{children}</div>
-        {footer ? <div className="mt-6 flex justify-end gap-2">{footer}</div> : null}
+        <div className="min-h-0 flex-1 overflow-y-auto pr-0.5">{children}</div>
+        {footer ? <div className="mt-5 flex shrink-0 flex-wrap justify-end gap-2">{footer}</div> : null}
       </div>
     </div>
   );

@@ -104,13 +104,16 @@ const PRICING_NOTES = [
   },
 ] as const;
 
-const PricingNotesStrip = memo(function PricingNotesStrip() {
+const PricingNotesStrip = memo(function PricingNotesStrip({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-2.5">
+    <div className={cn('grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-2.5', compact ? 'mt-1.5' : 'mt-2')}>
       {PRICING_NOTES.map((note) => (
         <div
           key={note.id}
-          className="group flex h-full flex-col justify-start rounded-xl border border-slate-200/85 bg-white/90 px-3 py-1.5 transition-[border-color,background-color] duration-150 ease-out hover:border-emerald-500/55 hover:bg-emerald-50/40 dark:border-white/10 dark:bg-[#171A2E]/90 dark:hover:border-emerald-400/50 dark:hover:bg-[#1D233D]"
+          className={cn(
+            'group flex h-full flex-col justify-start rounded-xl border border-slate-200/85 bg-white/90 px-3 transition-[border-color,background-color] duration-150 ease-out hover:border-emerald-500/55 hover:bg-emerald-50/40 dark:border-white/10 dark:bg-[#171A2E]/90 dark:hover:border-emerald-400/50 dark:hover:bg-[#1D233D]',
+            compact ? 'py-1' : 'py-1.5',
+          )}
         >
           <div className="flex items-center gap-1.5">
             <span className="font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400 num">
@@ -350,13 +353,13 @@ const PlanCard = memo(function PlanCard({
         </ul>
       </div>
 
-      <div className="relative mt-2.5 flex min-w-0 flex-col gap-1">
+      <div className="relative mt-2 flex min-w-0 flex-col gap-1">
         <ButtonLink
           to={`/get-ip/${plan.id}?months=${months}`}
           variant={isMint ? 'accent' : 'primary'}
           size="md"
           full
-          className="py-1.5 text-[13px]"
+          className="min-h-[38px] py-1.5 text-[13px]"
         >
           {plan.cta}
         </ButtonLink>
@@ -757,13 +760,13 @@ const OrderCalculator = memo(function OrderCalculator({
               type="button"
               onClick={addIpRow}
               disabled={quantity >= maxQuantity}
-              className="inline-flex items-center gap-1 rounded-lg border border-emerald-600/35 bg-emerald-50 px-2.5 py-1 font-display text-xs font-semibold text-emerald-800 transition-colors duration-150 hover:border-emerald-600 hover:bg-emerald-600 hover:text-white disabled:opacity-40 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-200 dark:hover:bg-emerald-500 dark:hover:text-slate-950"
+              className="inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap rounded-lg border border-emerald-600/35 bg-emerald-50 px-2.5 py-1 font-display text-xs font-semibold text-emerald-800 transition-colors duration-150 hover:border-emerald-600 hover:bg-emerald-600 hover:text-white disabled:opacity-40 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-200 dark:hover:bg-emerald-500 dark:hover:text-slate-950"
             >
               + Add IP ({quantity}/{maxQuantity})
             </button>
           </div>
 
-          <div className="mt-2 max-h-[144px] space-y-1.5 overflow-y-auto pr-1">
+          <div className="mt-2 max-h-[156px] space-y-1.5 overflow-y-auto pr-1">
             {ipRows.map((row, idx) => {
               const confirmedExtraCount = row.extraBrokerIds.filter(Boolean).length;
               const slotCount = 1 + row.extraBrokerIds.length;
@@ -775,8 +778,8 @@ const OrderCalculator = memo(function OrderCalculator({
                   key={row.id}
                   className="rounded-xl border border-slate-200/90 bg-slate-50/75 px-3 py-1.5 dark:border-white/10 dark:bg-[#0D1324]/75"
                 >
-                  <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[auto_188px_1fr_auto_auto]">
-                    <span className="w-fit rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-ink dark:border-white/10 dark:bg-[#171A2E] dark:text-slate-100 num">
+                  <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[auto_minmax(0,188px)_minmax(0,1fr)_auto_auto]">
+                    <span className="w-fit rounded-md border border-slate-200 bg-white px-2 py-1 font-mono text-[11px] font-bold text-ink dark:border-white/10 dark:bg-[#171A2E] dark:text-slate-100 num">
                       {ipCode}
                     </span>
 
@@ -785,7 +788,7 @@ const OrderCalculator = memo(function OrderCalculator({
                       value={row.primaryBrokerId}
                       onChange={(e) => updateIpPrimaryBroker(row.id, e.target.value)}
                       style={SELECT_CHEVRON_STYLE}
-                      className="w-full min-w-0 appearance-none rounded-lg border border-slate-300 bg-white bg-[length:11px] py-1 pl-2.5 pr-7 text-xs font-medium text-ink focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/15 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100"
+                      className="min-h-[36px] w-full min-w-0 appearance-none rounded-lg border border-slate-300 bg-white bg-[length:11px] py-1 pl-2.5 pr-7 text-xs font-medium text-ink focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/15 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100"
                     >
                       {brokers.map((broker) => (
                         <option key={broker.id} value={broker.id}>
@@ -808,7 +811,7 @@ const OrderCalculator = memo(function OrderCalculator({
                           aria-label={`Decrease brokers for ${ipCode}`}
                           onClick={() => updateIpBrokerCount(row.id, slotCount - 1)}
                           disabled={slotCount <= 1}
-                          className="grid h-6 w-6 place-items-center rounded-md border border-slate-300 bg-white text-xs text-ink transition-colors hover:border-emerald-500/60 hover:bg-emerald-50/60 disabled:opacity-35 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100"
+                          className="grid h-8 w-8 place-items-center rounded-md border border-slate-300 bg-white text-xs text-ink transition-colors hover:border-emerald-500/60 hover:bg-emerald-50/60 disabled:opacity-35 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100"
                         >
                           −
                         </button>
@@ -820,7 +823,7 @@ const OrderCalculator = memo(function OrderCalculator({
                           aria-label={`Add extra broker slot for ${ipCode}`}
                           onClick={() => updateIpBrokerCount(row.id, slotCount + 1)}
                           disabled={slotCount >= maxBrokers}
-                          className="grid h-6 w-6 place-items-center rounded-md border border-slate-300 bg-white text-xs text-ink transition-colors hover:border-emerald-500/60 hover:bg-emerald-50/60 disabled:opacity-35 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100"
+                          className="grid h-8 w-8 place-items-center rounded-md border border-slate-300 bg-white text-xs text-ink transition-colors hover:border-emerald-500/60 hover:bg-emerald-50/60 disabled:opacity-35 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100"
                         >
                           +
                         </button>
@@ -1004,7 +1007,7 @@ const OrderCalculator = memo(function OrderCalculator({
       </div>
 
       {/* Right: Sticky Dark Order Summary Receipt fitted cleanly inside same 1-view frame */}
-      <div className="w-full min-w-0 lg:sticky lg:top-20">
+      <div className="w-full min-w-0 lg:sticky lg:top-[calc(var(--navbar-height)+1rem)]">
         <div className="surface-dark relative flex w-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/10 p-3.5 text-white transition-colors duration-150 hover:border-emerald-400/50 sm:p-4">
           <div
             aria-hidden="true"
@@ -1177,10 +1180,10 @@ export function PricingSection({
       <section
         id="pricing"
         className={cn(
-          'bg-fintech-pricing bg-fintech-grid-light relative scroll-mt-[72px] overflow-hidden border-b border-slate-200/80 dark:border-white/10 sm:scroll-mt-[84px]',
+          'bg-fintech-pricing bg-fintech-grid-light relative scroll-mt-[calc(var(--navbar-height)+0.5rem)] overflow-hidden border-b border-slate-200/80 dark:border-white/10',
           showHeading
-            ? 'py-4 sm:py-5 lg:py-6'
-            : 'py-4 sm:py-5 lg:py-6',
+            ? 'viewport-section'
+            : 'py-[clamp(0.45rem,1vh,0.9rem)]',
         )}
       >
         <div
@@ -1188,35 +1191,35 @@ export function PricingSection({
           className="ambient-glow -left-20 top-8 h-64 w-64 bg-emerald-400/14"
         />
         <div className="shell relative">
-          <div className="space-y-1 border-b border-slate-200/80 pb-2 dark:border-white/10">
+          <div className={cn('border-b border-slate-200/80 dark:border-white/10', showHeading ? 'space-y-1 pb-2' : 'pb-1.5')}>
             {showHeading ? (
               <div className="flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between">
                 <div className="max-w-xl">
                   <p className="eyebrow">{pricingCopy.eyebrow}</p>
-                  <h2 className="mt-0.5 font-display text-[clamp(1.45rem,1.15rem+1.35vw,2.15rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink dark:text-slate-50">
+                  <h2 className="mt-0.5 font-display text-[clamp(1.6rem,2.5vw,2.3rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink dark:text-slate-50">
                     {pricingCopy.h2}
                   </h2>
-                  <p className="mt-0.5 text-[13px] text-slate-600 dark:text-slate-300 sm:text-sm">{pricingCopy.sub}</p>
+                  <p className="mt-0.5 text-[clamp(0.875rem,0.95vw,0.975rem)] leading-[1.45] text-slate-600 dark:text-slate-300">{pricingCopy.sub}</p>
                 </div>
-                <div id="pricing-term-selector" className="scroll-mt-[84px] sm:scroll-mt-[96px]">
+                <div id="pricing-term-selector" className="scroll-mt-[calc(var(--navbar-height)+0.5rem)]">
                   <TermSelector value={months} onChange={setMonths} align="end" />
                 </div>
               </div>
             ) : (
-              <div id="pricing-term-selector" className="scroll-mt-[84px] sm:scroll-mt-[96px]">
+              <div id="pricing-term-selector" className="scroll-mt-[calc(var(--navbar-height)+0.5rem)]">
                 <TermSelector value={months} onChange={setMonths} align="start" />
               </div>
             )}
           </div>
 
           {/* Fast GPU-composited Flip Plan Stage — aligned flush with title & container */}
-          <div className="mt-2.5 grid grid-cols-1 items-stretch gap-3 md:grid-cols-2 lg:gap-4">
+          <div className={cn('grid grid-cols-1 items-stretch gap-3 md:grid-cols-2 lg:gap-4', showHeading ? 'mt-2.5' : 'mt-1.5')}>
             <PlanCard protocol="ipv4" months={months} highlighted={highlighted} />
             <PlanCard protocol="ipv6" months={months} highlighted={highlighted} />
           </div>
 
           {/* All 3 key rules visible side-by-side in the same view */}
-          <PricingNotesStrip />
+          <PricingNotesStrip compact={!showHeading} />
         </div>
       </section>
 
@@ -1225,7 +1228,7 @@ export function PricingSection({
       {/* Soft Sky Atmospheric Studio Section for Per-IP Order Estimator */}
       <section
         id="estimator"
-        className="bg-fintech-sky scroll-mt-[84px] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-7"
+        className="bg-fintech-sky viewport-section scroll-mt-[calc(var(--navbar-height)+0.5rem)] border-b border-slate-200/80 dark:border-white/10"
       >
         <div className="shell">
           <Reveal>

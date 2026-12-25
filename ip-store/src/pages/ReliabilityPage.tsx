@@ -203,7 +203,7 @@ export function ReliabilityPage() {
 
       <section
         id="reliable"
-        className="bg-fintech-warm scroll-mt-[76px] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6"
+        className="bg-fintech-warm viewport-section scroll-mt-[calc(var(--navbar-height)+0.5rem)] border-b border-slate-200/80 dark:border-white/10"
       >
         <div className="shell">
           <Reveal className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
@@ -370,7 +370,7 @@ export function ReliabilityPage() {
 
       <section
         id="secure"
-        className="bg-fintech-mint scroll-mt-[76px] py-5 sm:py-7"
+        className="bg-fintech-mint viewport-section scroll-mt-[calc(var(--navbar-height)+0.5rem)]"
       >
         <div className="shell">
           <Reveal className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">

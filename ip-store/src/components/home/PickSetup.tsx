@@ -303,7 +303,7 @@ export function PickSetup() {
   return (
     <section
       id="pick-your-setup"
-      className="bg-fintech-sky section-band scroll-mt-[84px] border-b border-slate-200/80 dark:border-white/10"
+      className="bg-fintech-sky viewport-section scroll-mt-[calc(var(--navbar-height)+0.5rem)] border-b border-slate-200/80 dark:border-white/10"
     >
       <div className="shell">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -315,7 +315,7 @@ export function PickSetup() {
           <button
             type="button"
             onClick={() => setManualPause((p) => !p)}
-            className="inline-flex items-center gap-2 self-start rounded-full border border-slate-300/80 bg-white/85 px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-emerald-500/50 hover:text-ink dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:border-emerald-400/50 dark:hover:text-white sm:self-auto"
+            className="inline-flex min-h-[36px] items-center gap-2 self-start whitespace-nowrap rounded-full border border-slate-300/80 bg-white/85 px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-emerald-500/50 hover:text-ink dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:border-emerald-400/50 dark:hover:text-white sm:self-auto"
           >
             {manualPause ? 'Paused · Resume loop' : 'Looping · Pause'}
           </button>

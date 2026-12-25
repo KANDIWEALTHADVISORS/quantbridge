@@ -138,7 +138,7 @@ export function HelpPage() {
                   handleSelectTopic('all');
                   setSearchQuery('');
                 }}
-                className="whitespace-nowrap shrink-0 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors duration-200 ease-smooth hover:border-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-slate-800"
+                className="min-h-[36px] whitespace-nowrap shrink-0 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors duration-200 ease-smooth hover:border-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-slate-800"
               >
                 Show all {faqs.length} questions
               </button>
@@ -252,7 +252,7 @@ export function HelpPage() {
                     handleSelectTopic('all');
                     setSearchQuery('');
                   }}
-                  className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition-colors duration-200 ease-smooth hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-white/5"
+                  className="min-h-[36px] whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition-colors duration-200 ease-smooth hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-white/5"
                 >
                   Clear filters
                 </button>
@@ -262,7 +262,7 @@ export function HelpPage() {
         </div>
       </section>
 
-      <section id="faq-list" className="bg-fintech-indigo section-band scroll-mt-[84px]">
+      <section id="faq-list" className="bg-fintech-indigo section-band scroll-mt-[calc(var(--navbar-height)+0.5rem)]">
         <div className="shell grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:gap-10">
           <div className="min-w-0 space-y-4">
             <SlidingTabs<TopicId>
@@ -310,7 +310,7 @@ export function HelpPage() {
                     setSearchQuery('');
                     handleSelectTopic('all');
                   }}
-                  className="mt-4 rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
+                  className="mt-4 min-h-[36px] rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
                 >
                   Reset search
                 </button>
@@ -319,7 +319,7 @@ export function HelpPage() {
             </div>
           </div>
 
-          <TiltCard maxTilt={3.2} float className="lg:sticky lg:top-24">
+          <TiltCard maxTilt={3.2} float className="lg:sticky lg:top-[calc(var(--navbar-height)+1rem)]">
             <aside className="surface-dark relative overflow-hidden rounded-2xl p-6 text-white">
               <div
                 aria-hidden="true"

@@ -248,7 +248,7 @@ export function CheckMyIpPage() {
   return (
     <>
       {/* Hero + Live Connection & Custom Geo Diagnostic */}
-      <section className="bg-fintech-indigo bg-fintech-grid-light flex min-h-[calc(100svh-72px)] flex-col justify-center overflow-x-clip border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
+      <section className="bg-fintech-indigo bg-fintech-grid-light flex min-h-[calc(100svh-var(--navbar-height))] flex-col justify-center overflow-x-clip border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
         <div className="shell space-y-4 sm:space-y-5">
           {/* Header Bar */}
           <div className="flex flex-col justify-between gap-3 border-b border-slate-200/80 pb-3.5 dark:border-white/10 lg:flex-row lg:items-end">
@@ -273,7 +273,7 @@ export function CheckMyIpPage() {
                 <button
                   type="button"
                   onClick={resetToVisitorIp}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-500/60 hover:text-ink dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-200"
+                  className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-500/60 hover:text-ink dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-200"
                 >
                   ↺ My connection
                 </button>
@@ -281,7 +281,7 @@ export function CheckMyIpPage() {
               <button
                 type="button"
                 onClick={() => void runIpProbe()}
-                className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-display text-xs font-semibold text-ink shadow-2xs transition-colors duration-150 hover:border-emerald-500/65 hover:bg-emerald-50/70 hover:text-emerald-900 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-emerald-400/55 dark:hover:bg-[#1E2540]"
+                className="inline-flex min-h-[36px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-display text-xs font-semibold text-ink shadow-2xs transition-colors duration-150 hover:border-emerald-500/65 hover:bg-emerald-50/70 hover:text-emerald-900 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-100 dark:hover:border-emerald-400/55 dark:hover:bg-[#1E2540]"
               >
                 <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path
@@ -1142,7 +1142,7 @@ export function AboutPage() {
       />
 
       {/* Interactive Real Product Showcase */}
-      <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
+      <section className="bg-fintech-mint viewport-section overflow-x-clip border-b border-slate-200/80 dark:border-white/10">
         <div className="shell">
           <Reveal className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div className="max-w-2xl">

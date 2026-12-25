@@ -18,8 +18,9 @@
      * Update these tokens in one place when applying the team palette.
      * ================================================================ */
     --bg-page-body: #f8fafc;
-    --section-py: clamp(1.75rem, 1.2rem + 1.8vw, 3.25rem);
-    --container-max: 1280px;
+    --navbar-height: 64px;
+    --section-py: clamp(0.75rem, 2vh, 2rem);
+    --container-max: 1200px;
 
     /* Deep Obsidian-Emerald Anchor Tokens (#05070D to #0D2B26) */
     --bg-hero-obsidian-base: #05070d;
@@ -274,13 +275,20 @@
     box-sizing: border-box;
   }
 
+  @media (min-width: 640px) {
+    :root {
+      --navbar-height: 68px;
+    }
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-family: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scrollbar-gutter: stable;
     scroll-behavior: smooth;
-    scroll-padding-top: 84px;
+    scroll-padding-top: calc(var(--navbar-height) + 0.5rem);
     max-width: 100%;
     overflow-x: hidden;
     overflow-x: clip;
@@ -328,46 +336,68 @@
 
   section[id],
   [id^='why-'] {
-    scroll-margin-top: 84px;
+    scroll-margin-top: calc(var(--navbar-height) + 0.5rem);
   }
 }
 
 @layer components {
   .shell {
-    @apply mx-auto w-full px-4 text-left sm:px-8 lg:px-10;
+    width: 100%;
     max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2.5vw, 2rem);
+    text-align: left;
   }
 
   .section-band {
     padding-block: var(--section-py);
   }
 
+  .viewport-section {
+    padding-block: clamp(0.75rem, 2vh, 2rem);
+  }
+
+  @media (min-width: 1024px) {
+    .viewport-section {
+      min-height: calc(100svh - var(--navbar-height));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+
   /* ---------------- type roles ---------------- */
 
   .h1 {
-    @apply font-display font-bold leading-[1.06] tracking-[-0.03em] text-ink dark:text-slate-50;
-    font-size: clamp(1.85rem, 1.2rem + 2.85vw, 3.65rem);
+    @apply font-display font-bold tracking-[-0.03em] text-ink dark:text-slate-50;
+    font-size: clamp(1.9rem, 3.4vw, 3.15rem);
+    line-height: 1.12;
     overflow-wrap: break-word;
     word-wrap: break-word;
     text-wrap: balance;
   }
 
   .h2 {
-    @apply font-display font-bold leading-[1.15] tracking-[-0.025em] text-ink dark:text-slate-50;
-    font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.35rem);
+    @apply font-display font-bold tracking-[-0.025em] text-ink dark:text-slate-50;
+    font-size: clamp(1.6rem, 2.5vw, 2.3rem);
+    line-height: 1.15;
     overflow-wrap: break-word;
     word-wrap: break-word;
     text-wrap: balance;
   }
 
   .h3 {
-    @apply font-display text-lg font-semibold leading-snug tracking-[-0.015em] text-ink dark:text-slate-50 sm:text-[20px];
+    @apply font-display font-semibold tracking-[-0.015em] text-ink dark:text-slate-50;
+    font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+    line-height: 1.25;
     overflow-wrap: break-word;
     word-wrap: break-word;
   }
 
   .h4 {
-    @apply font-display text-[17px] font-semibold leading-snug tracking-[-0.01em] text-ink dark:text-slate-100 sm:text-[18px];
+    @apply font-display font-semibold tracking-[-0.01em] text-ink dark:text-slate-100;
+    font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+    line-height: 1.25;
   }
 
   .eyebrow {
@@ -380,15 +410,21 @@
   }
 
   .body-lg {
-    @apply text-base leading-[1.65] text-slate-600 dark:text-slate-300 sm:text-[17px];
+    @apply text-slate-600 dark:text-slate-300;
+    font-size: clamp(0.95rem, 1.1vw, 1.0625rem);
+    line-height: 1.5;
   }
 
   .body {
-    @apply text-[15.5px] leading-[1.65] text-slate-600 dark:text-slate-300;
+    @apply text-slate-600 dark:text-slate-300;
+    font-size: clamp(0.875rem, 0.95vw, 0.975rem);
+    line-height: 1.45;
   }
 
   .body-sm {
-    @apply text-[15px] leading-[1.6] text-slate-600 dark:text-slate-300;
+    @apply text-slate-600 dark:text-slate-300;
+    font-size: clamp(0.875rem, 0.95vw, 0.975rem);
+    line-height: 1.45;
   }
 
   .small {
@@ -1496,12 +1532,6 @@
 }
 
 @media (max-width: 640px) {
-  .h1 {
-    font-size: clamp(1.75rem, 6.8vw, 2.45rem);
-  }
-  .h2 {
-    font-size: clamp(1.45rem, 5.2vw, 1.85rem);
-  }
   .doc-table thead th:first-child,
   .doc-table tbody th,
   .compare-table thead th:first-child,

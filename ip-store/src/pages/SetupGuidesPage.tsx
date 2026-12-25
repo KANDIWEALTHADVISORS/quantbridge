@@ -274,7 +274,7 @@ export function SetupGuidesPage() {
       )}
 
       {/* Visual 4-step timeline with synchronized hover-active 3D stacked deck & live console preview in ONE clean viewport */}
-      <section id="timeline" className="bg-fintech-mint scroll-mt-[68px] border-b border-slate-200 py-5 dark:border-white/10 sm:py-6">
+      <section id="timeline" className="bg-fintech-mint viewport-section scroll-mt-[calc(var(--navbar-height)+0.5rem)] border-b border-slate-200 dark:border-white/10">
         <div className="shell">
           <Reveal>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -506,7 +506,7 @@ export function SetupGuidesPage() {
         </div>
       </section>
 
-      <section id="code" className="bg-fintech-indigo section-band scroll-mt-[88px] border-b border-slate-200 dark:border-white/10">
+      <section id="code" className="bg-fintech-indigo viewport-section scroll-mt-[calc(var(--navbar-height)+0.5rem)] border-b border-slate-200 dark:border-white/10">
         <Reveal className="shell grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           <div className="min-w-0 lg:col-span-5">
             <TiltCard maxTilt={2.2}>
@@ -520,7 +520,7 @@ export function SetupGuidesPage() {
                         <button
                           type="button"
                           onClick={() => setToolModeFlipped(true)}
-                          className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300"
+                          className="min-h-[36px] whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300"
                         >
                           Using an algo tool? ↻
                         </button>
@@ -543,7 +543,7 @@ export function SetupGuidesPage() {
                         <button
                           type="button"
                           onClick={() => setToolModeFlipped(false)}
-                          className="whitespace-nowrap shrink-0 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-white/20"
+                          className="min-h-[36px] whitespace-nowrap shrink-0 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-white/20"
                         >
                           ← Self-coder code
                         </button>
@@ -567,7 +567,7 @@ export function SetupGuidesPage() {
                   type="button"
                   onClick={() => setActiveCodeId(snippet.id)}
                   className={cn(
-                    'rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition-colors',
+                    'min-h-[36px] rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition-colors',
                     activeCodeId === snippet.id
                       ? 'border-emerald-600 bg-emerald-600 text-white'
                       : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-200 dark:hover:border-white/30',
@@ -625,7 +625,7 @@ export function SetupGuidesPage() {
         </Reveal>
       </section>
 
-      <section id="tools" className="bg-fintech-warm section-band scroll-mt-[88px]">
+      <section id="tools" className="bg-fintech-warm viewport-section scroll-mt-[calc(var(--navbar-height)+0.5rem)]">
         <div className="shell">
           <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -679,7 +679,7 @@ export function SetupGuidesPage() {
                           onFocus={() => setHoveredGuideId(item.id)}
                           onBlur={() => setHoveredGuideId((prev) => (prev === item.id ? null : prev))}
                           className={cn(
-                            'group flex w-[300px] shrink-0 scroll-mt-[88px] flex-col justify-between rounded-2xl border p-6 text-left transition-[background-color,border-color,color,opacity,box-shadow,transform] duration-150 ease-out sm:w-[335px]',
+                            'group flex w-[300px] shrink-0 scroll-mt-[calc(var(--navbar-height)+0.5rem)] flex-col justify-between rounded-2xl border p-6 text-left transition-[background-color,border-color,color,opacity,box-shadow,transform] duration-150 ease-out sm:w-[335px]',
                             isHovered
                               ? 'z-10 -translate-y-1 border-emerald-500/70 bg-white text-ink shadow-[0_18px_38px_-16px_rgba(16,185,129,0.2)] dark:border-emerald-400/60 dark:bg-[#1B223C] dark:text-white dark:shadow-[0_18px_40px_-14px_rgba(16,185,129,0.22)]'
                               : hasHover

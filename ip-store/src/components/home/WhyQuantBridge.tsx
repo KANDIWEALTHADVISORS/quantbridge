@@ -325,16 +325,16 @@ export function WhyQuantBridge() {
   return (
     <section
       id="why-quantbridge"
-      className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5 lg:flex lg:min-h-[calc(100svh-68px)] lg:flex-col lg:justify-center"
+      className="bg-fintech-indigo viewport-section scroll-mt-[calc(var(--navbar-height)+0.5rem)] border-b border-slate-200/80 dark:border-white/10"
     >
       <div className="shell">
         <Reveal className="flex flex-col justify-between gap-1 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <p className="eyebrow">{whyQuantBridge.eyebrow}</p>
-            <h2 className="mt-0.5 font-display text-[clamp(1.35rem,1.05rem+1.25vw,2rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink dark:text-slate-50">
+            <h2 className="mt-0.5 font-display text-[clamp(1.6rem,2.5vw,2.3rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink dark:text-slate-50">
               {whyQuantBridge.h2}
             </h2>
-            <p className="mt-0.5 text-[13px] text-slate-600 dark:text-slate-300 sm:text-sm">{whyQuantBridge.sub}</p>
+            <p className="mt-0.5 text-[clamp(0.875rem,0.95vw,0.975rem)] leading-[1.45] text-slate-600 dark:text-slate-300">{whyQuantBridge.sub}</p>
           </div>
           <span className="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400 num">01 — 04</span>
         </Reveal>

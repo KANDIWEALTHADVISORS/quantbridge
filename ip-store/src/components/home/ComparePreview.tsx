@@ -14,7 +14,7 @@ export function ComparePreview() {
   const [view, setView] = useState<CompareView>('table');
 
   return (
-    <section id="compare" className="bg-fintech-mint scroll-mt-[84px] border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
+    <section id="compare" className="bg-fintech-mint viewport-section scroll-mt-[calc(var(--navbar-height)+0.5rem)] border-b border-slate-200/80 dark:border-white/10">
       <div className="shell">
         <Reveal className="flex flex-col justify-between gap-2.5 lg:flex-row lg:items-end">
           <div className="max-w-2xl">

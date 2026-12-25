@@ -578,7 +578,7 @@ function SectionLinkButton({ sectionId }: { sectionId: string }) {
       onClick={() => void handleCopy()}
       aria-label={`Copy link to ${sectionId}`}
       className={cn(
-        'shrink-0 rounded-md border px-2 py-1 font-mono text-[11px] font-medium transition-all duration-150',
+        'min-h-[36px] shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-all duration-150',
         copied
           ? 'border-emerald-500/60 bg-emerald-50 text-emerald-800 dark:border-emerald-400/60 dark:bg-emerald-500/20 dark:text-emerald-200'
           : 'border-slate-200/90 bg-slate-50/80 text-slate-500 opacity-90 hover:border-emerald-500/50 hover:bg-emerald-50/50 hover:text-emerald-800 group-hover:opacity-100 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-400 dark:hover:border-emerald-400/50 dark:hover:text-emerald-200',
@@ -603,7 +603,7 @@ function LegalCard({
       id={id}
       data-active={isActive || undefined}
       className={cn(
-        'doc-sheet relative scroll-mt-[88px] overflow-hidden p-6 transition-[border-color,background-color,box-shadow] duration-200 ease-out',
+        'doc-sheet relative scroll-mt-[calc(var(--navbar-height)+0.5rem)] overflow-hidden p-6 transition-[border-color,background-color,box-shadow] duration-200 ease-out',
         isActive
           ? 'border-emerald-500/80 bg-emerald-50/20 shadow-[0_0_0_1px_rgba(16,185,129,0.24),0_16px_32px_-16px_rgba(16,185,129,0.2)] dark:border-emerald-400/75 dark:bg-emerald-500/[0.06] dark:shadow-[0_0_0_1px_rgba(52,211,153,0.3),0_16px_36px_-14px_rgba(16,185,129,0.24)]'
           : 'hover:border-slate-300/90 dark:hover:border-white/25',
@@ -798,7 +798,7 @@ function PolicyShell({
       {/* Subtle compositor-only scroll progress indicator */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 right-0 top-[58px] z-30 h-[2.5px] bg-transparent sm:top-[68px]"
+        className="pointer-events-none fixed left-0 right-0 top-[var(--navbar-height)] z-30 h-[2.5px] bg-transparent"
       >
         <div
           className="h-full origin-left bg-gradient-to-r from-emerald-500 via-teal-400 to-sky-400 transition-transform duration-100 ease-out"
@@ -849,7 +849,7 @@ function PolicyShell({
                 to={doc.to}
                 className={({ isActive }) =>
                   cn(
-                    'whitespace-nowrap shrink-0 rounded-lg border px-3 py-1.5 text-xs font-medium transition-all duration-150',
+                    'flex min-h-[36px] shrink-0 items-center whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-medium transition-all duration-150',
                     isActive
                       ? 'border-emerald-600/65 bg-emerald-50 text-emerald-900 shadow-sm dark:border-emerald-400/60 dark:bg-emerald-500/20 dark:text-emerald-200'
                       : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-500/45 dark:border-white/15 dark:bg-[#171A2E] dark:text-slate-300',
@@ -861,9 +861,9 @@ function PolicyShell({
             ))}
           </div>
 
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[308px_minmax(0,1fr)] lg:gap-10">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,308px)_minmax(0,1fr)] lg:gap-10">
             {/* Integrated Desktop Sticky Legal Sidebar */}
-            <aside className="hidden lg:sticky lg:top-24 lg:block">
+            <aside className="hidden lg:sticky lg:top-[calc(var(--navbar-height)+1rem)] lg:block">
               <div className="doc-sheet relative overflow-hidden border-slate-200/95 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] dark:border-white/15 dark:shadow-[0_18px_40px_-16px_rgba(0,0,0,0.68)]">
                 {/* Top luminous border accent */}
                 <div
@@ -1224,7 +1224,7 @@ export function TermsPage() {
             {clause.items.map((item, idx) => (
               <div key={`${clause.id}-${idx}`} className="space-y-1.5">
                 {item.code ? (
-                  <div className="grid grid-cols-[3.25rem_minmax(0,1fr)] items-baseline gap-3">
+                  <div className="grid grid-cols-[minmax(0,3.25rem)_minmax(0,1fr)] items-baseline gap-3">
                     <span className="font-mono text-xs font-semibold text-emerald-800 dark:text-emerald-300 num">
                       {item.code}
                     </span>

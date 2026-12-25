@@ -34,24 +34,24 @@ export function DashboardPreview() {
   return (
     <section
       id="dashboard-preview"
-      className="bg-fintech-dark-band bg-fintech-grid-dark section-band relative scroll-mt-[84px] overflow-x-clip text-white"
+      className="bg-fintech-dark-band bg-fintech-grid-dark viewport-section relative scroll-mt-[calc(var(--navbar-height)+0.5rem)] overflow-x-clip text-white"
     >
       <div className="shell relative">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
           <Reveal className="min-w-0">
             <p className="eyebrow text-emerald-400">{dashboardPreview.eyebrow}</p>
-            <h2 className="mt-3 h2 text-white">
+            <h2 className="mt-2.5 h2 text-white">
               {dashboardPreview.h2}
             </h2>
-            <p className="mt-4 w-full max-w-md text-[16px] leading-relaxed text-slate-300">
+            <p className="mt-3 w-full max-w-md body-lg text-slate-300">
               {dashboardPreview.sub}
             </p>
 
-            <ul className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {dashboardPreview.callouts.map((callout, index) => (
                 <li
                   key={callout}
-                  className="fx-card-dark flex min-w-0 items-center gap-3 px-3.5 py-3"
+                  className="fx-card-dark flex min-w-0 items-center gap-3 px-3.5 py-2.5"
                 >
                   <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-emerald-500/15 text-emerald-400">
                     <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -64,12 +64,12 @@ export function DashboardPreview() {
                       />
                     </svg>
                   </span>
-                  <span className="text-[14.5px] font-medium text-slate-100">{callout}</span>
+                  <span className="text-[14px] font-medium text-slate-100">{callout}</span>
                 </li>
               ))}
             </ul>
 
-            <ButtonLink to={dashboardPreview.cta.to} variant="accent" size="lg" className="mt-8">
+            <ButtonLink to={dashboardPreview.cta.to} variant="accent" size="lg" className="mt-6">
               {dashboardPreview.cta.label}
             </ButtonLink>
           </Reveal>

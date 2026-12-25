@@ -36,13 +36,13 @@ export function PageHeader({ eyebrow, title, intro, aside, compact = false, clas
       <div
         className={cn(
           'shell relative',
-          compact ? 'pb-3.5 pt-3.5 sm:pb-4 sm:pt-4' : 'section-band',
+          compact ? 'py-[clamp(0.75rem,1.5vh,1.25rem)]' : 'section-band',
         )}
       >
         <div
           className={cn(
             'grid grid-cols-1 lg:items-center',
-            compact ? 'gap-4 lg:gap-6' : 'gap-8 lg:gap-9',
+            compact ? 'gap-4 lg:gap-6' : 'gap-6 lg:gap-8',
             aside ? 'lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]' : '',
           )}
         >
@@ -51,12 +51,12 @@ export function PageHeader({ eyebrow, title, intro, aside, compact = false, clas
             <h1
               className={cn(
                 'h1 mt-1 max-w-[24ch]',
-                (compact || isLongTitle) && 'text-[clamp(1.45rem,1.05rem+1.65vw,2.35rem)] leading-[1.12]',
+                (compact || isLongTitle) && 'text-[clamp(1.6rem,2.5vw,2.3rem)] leading-[1.15]',
               )}
             >
               {title}
             </h1>
-            <div className={cn('body-lg max-w-3xl', compact ? 'mt-1.5 text-[14.5px] leading-snug' : 'mt-4')}>{intro}</div>
+            <div className={cn('body-lg max-w-3xl', compact ? 'mt-1.5 text-[clamp(0.875rem,0.95vw,0.975rem)] leading-[1.45]' : 'mt-3')}>{intro}</div>
           </div>
           {aside ? (
             <div

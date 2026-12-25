@@ -163,7 +163,7 @@ export function WhyYouNeed() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="why-you-need-one" className="bg-fintech-mint section-band flex min-h-[calc(100svh-72px)] flex-col justify-center scroll-mt-[84px] border-b border-slate-200/90 dark:border-white/10">
+    <section id="why-you-need-one" className="bg-fintech-mint viewport-section scroll-mt-[calc(var(--navbar-height)+0.5rem)] border-b border-slate-200/90 dark:border-white/10">
       <div className="shell">
         <Reveal className="min-w-0 max-w-3xl">
           <p className="eyebrow">{whyYouNeed.eyebrow}</p>

@@ -90,7 +90,7 @@ export function LoginPage() {
   };
 
   return (
-    <section className="bg-fintech-hero bg-fintech-grid-light relative flex min-h-[calc(100svh-68px)] items-center justify-center overflow-hidden py-4 sm:py-6">
+    <section className="bg-fintech-hero bg-fintech-grid-light relative flex min-h-[calc(100svh-var(--navbar-height))] items-center justify-center overflow-hidden py-4 sm:py-6">
       <div
         aria-hidden="true"
         className="ambient-glow drift-aura -left-24 -top-16 h-72 w-72 bg-emerald-400/20"

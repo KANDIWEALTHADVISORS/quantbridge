@@ -178,7 +178,7 @@ export function BrokersPage() {
       </section>
 
       {/* Interactive Route Simulator */}
-      <section className="bg-fintech-mint border-b border-slate-200 py-5 dark:border-white/10 sm:py-7">
+      <section className="bg-fintech-mint viewport-section border-b border-slate-200 dark:border-white/10">
         <div className="shell">
           <Reveal delay={60} className="fx-card bg-white p-4 dark:bg-[#171A2E] sm:p-5">
             <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-5">
@@ -324,7 +324,7 @@ export function BrokersPage() {
         </div>
       </section>
 
-      <section className="bg-fintech-warm section-band border-b border-slate-200/80 dark:border-white/10">
+      <section className="bg-fintech-warm viewport-section border-b border-slate-200/80 dark:border-white/10">
         <div className="shell">
           <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>

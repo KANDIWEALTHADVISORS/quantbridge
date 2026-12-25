@@ -19,9 +19,9 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: 'px-3.5 py-2 text-[13.5px]',
-  md: 'px-4 py-2.5 text-[14.5px]',
-  lg: 'px-6 py-3 text-[15px]',
+  sm: 'min-h-[36px] px-3.5 py-1.5 text-[13.5px]',
+  md: 'min-h-[40px] px-4 py-2 text-[14.5px]',
+  lg: 'min-h-[44px] px-6 py-2.5 text-[15px]',
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

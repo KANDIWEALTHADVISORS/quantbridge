@@ -28,7 +28,7 @@ export function Hero() {
     : { lead: '', accent: headline.line2 };
 
   return (
-    <section className="relative isolate flex flex-col items-center justify-between overflow-hidden bg-[#060913] text-white lg:min-h-[clamp(550px,calc(100svh-66px),820px)] lg:justify-start">
+    <section className="relative isolate flex flex-col items-center justify-between overflow-hidden bg-[#060913] text-white lg:min-h-[calc(100svh-var(--navbar-height))] lg:justify-start">
       {/* Subtle emerald ambient glow across upper canopy */}
       <div
         aria-hidden="true"
@@ -56,10 +56,10 @@ export function Hero() {
       />
 
       {/* Centered Upper-Aligned Copy, CTAs, and Core Pillars below buttons */}
-      <div className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-2 pt-5 text-center sm:px-6 sm:pb-4 sm:pt-7 lg:pb-[clamp(7.25rem,19.5svh,13.25rem)] lg:pt-[clamp(0.85rem,2svh,2rem)]">
+      <div className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-2 pt-[clamp(0.75rem,2vh,1.75rem)] text-center sm:px-6 sm:pb-4 lg:pb-[clamp(6.5rem,17svh,12rem)] lg:pt-[clamp(0.75rem,2vh,1.75rem)]">
         <Reveal className="flex flex-col items-center">
           {/* Bold Display Headline with QuantBridge logo bridge-green gradient on accent phrase */}
-          <h1 className="font-display text-[clamp(1.65rem,1.05rem+2.25vw,3.3rem)] font-bold leading-[1.07] tracking-[-0.03em] text-white">
+          <h1 className="font-display text-[clamp(1.9rem,3.4vw,3.15rem)] font-bold leading-[1.12] tracking-[-0.03em] text-white">
             <span className="block">{headline.line1}</span>
             <span className="mt-1 block sm:mt-1.5">
               {line2Parts.lead ? <span className="text-white">{line2Parts.lead} </span> : null}
@@ -78,14 +78,14 @@ export function Hero() {
           <div className="mt-3 flex w-full max-w-[300px] flex-col items-stretch justify-center gap-2.5 sm:mt-4 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
             <Link
               to={hero.primaryCta.to}
-              className="inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-emerald-500 px-6 py-2.5 text-center text-[14px] font-semibold text-slate-950 shadow-[0_12px_28px_-10px_rgba(16,185,129,0.55)] transition-[background-color,transform] duration-200 ease-smooth hover:bg-emerald-400 active:translate-y-px sm:px-7 sm:py-2.5 sm:text-[15px]"
+              className="inline-flex min-h-[42px] max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-emerald-500 px-6 py-2.5 text-center text-[14px] font-semibold text-slate-950 shadow-[0_12px_28px_-10px_rgba(16,185,129,0.55)] transition-[background-color,transform] duration-200 ease-smooth hover:bg-emerald-400 active:translate-y-px sm:px-7 sm:text-[15px]"
             >
               {hero.primaryCta.label}
             </Link>
             <a
               href={hero.secondaryCta.to}
               onClick={(event) => scrollToAndHighlight(event, hero.secondaryCta.to.slice(1))}
-              className="inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/25 bg-[#0B1221]/90 px-6 py-2.5 text-center text-[14px] font-medium text-slate-100 shadow-sm backdrop-blur-md transition-[background-color,border-color,transform] duration-200 ease-smooth hover:border-emerald-400/55 hover:bg-white/[0.14] active:translate-y-px sm:px-7 sm:py-2.5 sm:text-[15px]"
+              className="inline-flex min-h-[42px] max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/25 bg-[#0B1221]/90 px-6 py-2.5 text-center text-[14px] font-medium text-slate-100 shadow-sm backdrop-blur-md transition-[background-color,border-color,transform] duration-200 ease-smooth hover:border-emerald-400/55 hover:bg-white/[0.14] active:translate-y-px sm:px-7 sm:text-[15px]"
             >
               {hero.secondaryCta.label}
             </a>

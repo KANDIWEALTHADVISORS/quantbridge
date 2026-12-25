@@ -292,7 +292,7 @@ export function SebiRulePage() {
       {/* Sticky side-scrollable chapter summary rail */}
       <nav
         aria-label="SEBI guide sections"
-        className="sticky top-[62px] z-20 border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-[#0D1120]/95 sm:top-[68px]"
+        className="sticky top-[var(--navbar-height)] z-20 border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-[#0D1120]/95"
       >
         <div className="shell">
           <div className="flex items-center gap-1.5 overflow-x-auto py-2 no-scrollbar">
@@ -306,7 +306,7 @@ export function SebiRulePage() {
               <a
                 key={chapter.id}
                 href={`#${chapter.id}`}
-                className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200/80 bg-slate-50/80 px-3 py-1.5 font-mono text-[11.5px] font-medium text-slate-700 transition-colors duration-150 hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-200"
+                className="inline-flex min-h-[36px] shrink-0 items-center whitespace-nowrap rounded-lg border border-slate-200/80 bg-slate-50/80 px-3 py-1.5 font-mono text-[11.5px] font-medium text-slate-700 transition-colors duration-150 hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-200"
               >
                 {chapter.label}
               </a>
@@ -316,7 +316,7 @@ export function SebiRulePage() {
       </nav>
 
       {/* Chapter 2: Mint-emerald compliance canvas — 3D stacked deck + hairline numbered list + connected timeline */}
-      <section id="why-it-matters" className="bg-fintech-mint scroll-mt-[112px] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
+      <section id="why-it-matters" className="bg-fintech-mint scroll-mt-[calc(var(--navbar-height)+3.25rem)] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
         <div className="shell">
           <div>
             <Reveal>
@@ -485,7 +485,7 @@ export function SebiRulePage() {
       </section>
 
       {/* Chapter 3: Indigo-slate Band — Official Circulars */}
-      <section id="official-circulars" className="bg-fintech-indigo scroll-mt-[112px] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-7">
+      <section id="official-circulars" className="bg-fintech-indigo scroll-mt-[calc(var(--navbar-height)+3.25rem)] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-7">
         <div className="shell">
           <Reveal>
             <div className="max-w-2xl">
@@ -554,7 +554,7 @@ export function SebiRulePage() {
       </section>
 
       {/* Chapter 4: Deep Obsidian Compliance Stage — Locked One-View Dual-Pane (All 10 rules left + Active Rule Diagram Right) */}
-      <section id="visual-rule-guide" className="surface-dark bg-fintech-grid-dark relative scroll-mt-[112px] overflow-x-clip border-y border-white/10 py-4 text-white sm:py-6">
+      <section id="visual-rule-guide" className="surface-dark bg-fintech-grid-dark viewport-section relative scroll-mt-[calc(var(--navbar-height)+3.25rem)] overflow-x-clip border-y border-white/10 text-white">
         <div
           aria-hidden="true"
           className="ambient-glow drift-aura -left-24 top-10 h-80 w-80 bg-emerald-400/20"
@@ -626,7 +626,7 @@ export function SebiRulePage() {
                   <li
                     key={item.title}
                     id={isFamilyAnchor ? 'family-accounts' : undefined}
-                    className="min-w-0 scroll-mt-[88px]"
+                    className="min-w-0 scroll-mt-[calc(var(--navbar-height)+3.25rem)]"
                   >
                     <button
                       type="button"
@@ -769,7 +769,7 @@ export function SebiRulePage() {
                                     (activePointPosition - 1 + indexedPoints.length) % indexedPoints.length;
                                   setActiveRuleIndex(indexedPoints[prevIdx].originalIndex);
                                 }}
-                                className="grid h-6 w-6 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-800 transition-colors duration-[200ms] ease-smooth hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300"
+                                className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-800 transition-colors duration-[200ms] ease-smooth hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300"
                               >
                                 ←
                               </button>
@@ -780,7 +780,7 @@ export function SebiRulePage() {
                                   const nextIdx = (activePointPosition + 1) % indexedPoints.length;
                                   setActiveRuleIndex(indexedPoints[nextIdx].originalIndex);
                                 }}
-                                className="grid h-6 w-6 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-800 transition-colors duration-[200ms] ease-smooth hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300"
+                                className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-800 transition-colors duration-[200ms] ease-smooth hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300"
                               >
                                 →
                               </button>
@@ -843,7 +843,7 @@ export function SebiRulePage() {
       </section>
 
       {/* Chapter 5: Warm Slate — Morph-Expanding Decision Matrix (no checklist card grid) */}
-      <section id="quick-check" className="bg-fintech-warm section-band scroll-mt-[114px] border-b border-slate-200/80 dark:border-white/10">
+      <section id="quick-check" className="bg-fintech-warm viewport-section scroll-mt-[calc(var(--navbar-height)+3.25rem)] border-b border-slate-200/80 dark:border-white/10">
         <div className="shell">
           <Reveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -940,7 +940,7 @@ export function SebiRulePage() {
       </section>
 
       {/* Chapter 6: Sky Blue Compliance Mapping & Open Architectural Boundaries (no box-in-box) */}
-      <section id="compliance-mapping" className="bg-fintech-sky scroll-mt-[112px] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
+      <section id="compliance-mapping" className="bg-fintech-sky scroll-mt-[calc(var(--navbar-height)+3.25rem)] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
         <div className="shell space-y-8">
           <div>
             <Reveal>

@@ -90,7 +90,7 @@ export function BrokerCheck() {
   return (
     <section
       id="brokers"
-      className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-6 dark:border-white/10 sm:py-8"
+      className="bg-fintech-indigo viewport-section scroll-mt-[calc(var(--navbar-height)+0.5rem)] border-b border-slate-200/80 dark:border-white/10"
     >
       <div className="shell">
         <Reveal className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-10">
@@ -142,7 +142,7 @@ export function BrokerCheck() {
                         onClick={() => handleBrokerSelect(broker)}
                         aria-pressed={isActive}
                         className={cn(
-                          'inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-sm font-medium transition-[background-color,border-color,color] duration-150 ease-out',
+                          'inline-flex min-h-[36px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-sm font-medium transition-[background-color,border-color,color] duration-150 ease-out',
                           isActive
                             ? 'border-ink bg-ink text-white shadow-xs dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950'
                             : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-500/50 hover:bg-emerald-50/60 hover:text-ink dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/15 dark:hover:text-white',
