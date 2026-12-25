@@ -14,13 +14,13 @@ export function ComparePreview() {
   const [view, setView] = useState<CompareView>('table');
 
   return (
-    <section id="compare" className="bg-fintech-mint scroll-mt-[84px] border-b border-slate-200/80 py-6 dark:border-white/10 sm:py-8">
+    <section id="compare" className="bg-fintech-mint scroll-mt-[84px] border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
       <div className="shell">
-        <Reveal className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
+        <Reveal className="flex flex-col justify-between gap-2.5 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="eyebrow">{comparePreview.eyebrow}</p>
-            <h2 className="mt-1.5 h2">{comparePreview.h2}</h2>
-            <p className="mt-1 body">{comparePreview.sub}</p>
+            <h2 className="mt-1 h2">{comparePreview.h2}</h2>
+            <p className="mt-0.5 body">{comparePreview.sub}</p>
           </div>
 
           <SlidingTabs
@@ -37,38 +37,38 @@ export function ComparePreview() {
         {view === 'table' ? (
           <div
             key="compare-table"
-            className="fade-in mt-4 max-w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] dark:border-white/10 dark:bg-[#171A2E] dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.45)]"
+            className="fade-in mt-3 max-w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] dark:border-white/10 dark:bg-[#171A2E] dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.45)]"
           >
             <ScrollableRail
               ariaLabel="Compare options table"
               hint="Scroll table horizontally"
               controlsClassName="mb-0 border-b border-slate-200 bg-slate-50 px-4 py-1.5 dark:border-white/10 dark:bg-white/[0.04]"
             >
-              <table className="compare-table w-full min-w-[720px] border-collapse text-left text-[14px]">
+              <table className="compare-table w-full min-w-[720px] border-collapse text-left text-[13.5px]">
                 <thead>
                   <tr className="bg-slate-50/90 dark:bg-white/[0.03]">
-                    <th scope="col" className="w-[180px] px-3.5 py-2.5" />
+                    <th scope="col" className="w-[180px] px-3.5 py-2" />
                     <th
                       scope="col"
-                      className="border-l border-t-2 border-l-slate-200 border-t-emerald-600 bg-emerald-50/40 px-3.5 py-2.5 dark:border-l-white/10 dark:border-t-emerald-400 dark:bg-emerald-950/35"
+                      className="border-l border-t-2 border-l-slate-200 border-t-emerald-600 bg-emerald-50/40 px-3.5 py-2 dark:border-l-white/10 dark:border-t-emerald-400 dark:bg-emerald-950/35"
                     >
-                      <span className="block font-display text-[14.5px] font-semibold text-emerald-800 dark:text-emerald-300">
+                      <span className="block font-display text-[14px] font-semibold text-emerald-800 dark:text-emerald-300">
                         {comparePreview.columns.product}
                       </span>
                       <span className="mt-0.5 block text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
                         Dedicated
                       </span>
                     </th>
-                    <th scope="col" className="border-l border-slate-200 px-3.5 py-2.5 dark:border-white/10">
-                      <span className="block font-display text-[14.5px] font-semibold text-ink dark:text-slate-100">
+                    <th scope="col" className="border-l border-slate-200 px-3.5 py-2 dark:border-white/10">
+                      <span className="block font-display text-[14px] font-semibold text-ink dark:text-slate-100">
                         {comparePreview.columns.cloud}
                       </span>
                       <span className="mt-0.5 block text-[11px] font-medium text-slate-500 dark:text-slate-400">
                         Self-managed
                       </span>
                     </th>
-                    <th scope="col" className="border-l border-slate-200 px-3.5 py-2.5 dark:border-white/10">
-                      <span className="block font-display text-[14.5px] font-semibold text-ink dark:text-slate-100">
+                    <th scope="col" className="border-l border-slate-200 px-3.5 py-2 dark:border-white/10">
+                      <span className="block font-display text-[14px] font-semibold text-ink dark:text-slate-100">
                         {comparePreview.columns.isp}
                       </span>
                       <span className="mt-0.5 block text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -85,17 +85,17 @@ export function ComparePreview() {
                     >
                       <th
                         scope="row"
-                        className="bg-slate-50/40 px-3.5 py-2.5 align-top font-display text-[13.5px] font-semibold text-slate-700 dark:bg-white/[0.02] dark:text-slate-200"
+                        className="bg-slate-50/40 px-3.5 py-2 align-top font-display text-[13px] font-semibold text-slate-700 dark:bg-white/[0.02] dark:text-slate-200"
                       >
                         {row.label}
                       </th>
-                      <td className="border-l border-slate-200 bg-emerald-50/25 px-3.5 py-2.5 align-top font-medium text-ink dark:border-white/10 dark:bg-emerald-950/20 dark:text-slate-100 num">
+                      <td className="border-l border-slate-200 bg-emerald-50/25 px-3.5 py-2 align-top font-medium text-ink dark:border-white/10 dark:bg-emerald-950/20 dark:text-slate-100 num">
                         {row.product}
                       </td>
-                      <td className="border-l border-slate-200 px-3.5 py-2.5 align-top text-slate-600 dark:border-white/10 dark:text-slate-300 num">
+                      <td className="border-l border-slate-200 px-3.5 py-2 align-top text-slate-600 dark:border-white/10 dark:text-slate-300 num">
                         {row.cloud}
                       </td>
-                      <td className="border-l border-slate-200 px-3.5 py-2.5 align-top text-slate-600 dark:border-white/10 dark:text-slate-300 num">
+                      <td className="border-l border-slate-200 px-3.5 py-2 align-top text-slate-600 dark:border-white/10 dark:text-slate-300 num">
                         {row.isp}
                       </td>
                     </tr>
@@ -186,16 +186,16 @@ export function ComparePreview() {
           </div>
         )}
 
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl body-sm">{comparePreview.guidance}</p>
           <ButtonLink to={comparePreview.cta.to} size="md" className="shrink-0 self-start sm:self-auto">
             {comparePreview.cta.label}
           </ButtonLink>
         </div>
 
-        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-3 dark:border-white/10">
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-200/80 pt-2.5 dark:border-white/10">
           <p className="footnote">{withPlaceholder.priceFootnote()}</p>
-          <SmartLink to={comparePreview.link.to} className="link-underline text-[14px]">
+          <SmartLink to={comparePreview.link.to} className="link-underline text-[13.5px]">
             {comparePreview.link.label}
           </SmartLink>
         </div>

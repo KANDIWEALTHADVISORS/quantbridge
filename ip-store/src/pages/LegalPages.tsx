@@ -1179,27 +1179,25 @@ export function TermsPage() {
               {clause.title}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={() => handleJump('schedule-1')}
-            className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 transition-all duration-150 hover:-translate-y-px hover:border-emerald-500/60 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
-          >
-            Schedule I · AUP
-          </button>
-          <button
-            type="button"
-            onClick={() => handleJump('schedule-2')}
-            className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 transition-all duration-150 hover:-translate-y-px hover:border-emerald-500/60 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
-          >
-            Schedule II · Upstream
-          </button>
-          <button
-            type="button"
-            onClick={() => handleJump('schedule-3')}
-            className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 transition-all duration-150 hover:-translate-y-px hover:border-emerald-500/60 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
-          >
-            Schedule III · Acceptance
-          </button>
+          {[
+            { id: 'schedule-1', label: 'Schedule I · AUP' },
+            { id: 'schedule-2', label: 'Schedule II · Upstream' },
+            { id: 'schedule-3', label: 'Schedule III · Acceptance' },
+          ].map((schedule) => (
+            <button
+              key={schedule.id}
+              type="button"
+              onClick={() => handleJump(schedule.id)}
+              className={cn(
+                'rounded-lg border px-2.5 py-1 text-xs font-medium transition-all duration-150 hover:-translate-y-px',
+                activeClauseId === schedule.id
+                  ? 'border-emerald-600/75 bg-emerald-50 text-emerald-950 shadow-sm dark:border-emerald-400/65 dark:bg-emerald-500/20 dark:text-emerald-200'
+                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800 dark:border-slate-700 dark:bg-[#111322] dark:text-slate-300 dark:hover:border-emerald-400/55 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-200',
+              )}
+            >
+              {schedule.label}
+            </button>
+          ))}
         </div>
       </div>
 

@@ -188,24 +188,22 @@ export function ReliabilityPage() {
 
   return (
     <>
-      <div className="flex min-h-[calc(100svh-68px)] flex-col">
-        <PageHeader
-          compact
-          eyebrow="Reliability and security"
-          title={reliabilityPage.h1}
-          intro={<p>{reliabilityPage.intro}</p>}
-        />
+      <PageHeader
+        compact
+        eyebrow="Reliability and security"
+        title={reliabilityPage.h1}
+        intro={<p>{reliabilityPage.intro}</p>}
+      />
 
-        <section className="bg-fintech-indigo flex flex-1 flex-col justify-center border-b border-slate-200/80 py-3 dark:border-white/10 sm:py-4">
-          <Reveal className="shell">
-            <SafeguardPipelineDiagram />
-          </Reveal>
-        </section>
-      </div>
+      <section className="bg-fintech-indigo border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
+        <Reveal className="shell">
+          <SafeguardPipelineDiagram />
+        </Reveal>
+      </section>
 
       <section
         id="reliable"
-        className="bg-fintech-warm flex min-h-[calc(100svh-68px)] scroll-mt-[76px] flex-col justify-center border-b border-slate-200/80 py-3 dark:border-white/10 sm:py-4"
+        className="bg-fintech-warm scroll-mt-[76px] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6"
       >
         <div className="shell">
           <Reveal className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
@@ -372,7 +370,7 @@ export function ReliabilityPage() {
 
       <section
         id="secure"
-        className="bg-fintech-mint flex min-h-[calc(100svh-68px)] scroll-mt-[76px] flex-col justify-center py-4 sm:py-5"
+        className="bg-fintech-mint scroll-mt-[76px] py-5 sm:py-7"
       >
         <div className="shell">
           <Reveal className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
@@ -388,7 +386,7 @@ export function ReliabilityPage() {
           <div
             onPointerLeave={() => setActiveSecurity(null)}
             onMouseLeave={() => setActiveSecurity(null)}
-            className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12"
+            className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:auto-rows-fr lg:grid-cols-12 lg:auto-rows-fr"
           >
             {reliabilityPage.security.items.map((item, index) => {
               const isHovered = activeSecurity === index;
@@ -403,19 +401,33 @@ export function ReliabilityPage() {
                   onFocus={() => setActiveSecurity(index)}
                   onBlur={() => setActiveSecurity((prev) => (prev === index ? null : prev))}
                   className={cn(
-                    'group relative flex h-full min-h-[144px] flex-col justify-start rounded-2xl border p-3.5 outline-none transition-[border-color,box-shadow,background-color] duration-150 ease-out sm:p-4',
+                    'group relative flex h-full min-h-[164px] flex-col justify-start overflow-hidden rounded-2xl border p-4 outline-none transition-[border-color,box-shadow,background-color,color] duration-200 ease-out sm:p-4',
                     colClass,
                     isHovered
-                      ? 'border-emerald-500/75 bg-white shadow-[0_12px_28px_-14px_rgba(16,185,129,0.22),inset_0_0_0_1px_rgba(16,185,129,0.18)] dark:border-emerald-400/70 dark:bg-[#1B223C] dark:shadow-[0_12px_28px_-14px_rgba(16,185,129,0.26),inset_0_0_0_1px_rgba(52,211,153,0.24)]'
+                      ? 'border-emerald-400/75 bg-[#0B1222] text-white shadow-[0_16px_34px_-14px_rgba(16,185,129,0.3)] ring-1 ring-emerald-400/25'
                       : 'border-slate-200/85 bg-white/95 shadow-2xs dark:border-white/10 dark:bg-[#171A2E]/95',
                   )}
                 >
-                  <div className="flex items-start justify-between gap-2">
+                  <div
+                    aria-hidden="true"
+                    className={cn(
+                      'flow-beam pointer-events-none absolute -top-12 left-0 h-24 w-3/4 bg-gradient-to-r from-transparent via-emerald-400/20 to-transparent blur-xl transition-opacity duration-300',
+                      isHovered ? 'opacity-100' : 'opacity-0',
+                    )}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className={cn(
+                      'pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400 transition-opacity duration-200',
+                      isHovered ? 'opacity-100' : 'opacity-0',
+                    )}
+                  />
+                  <div className="relative flex items-start justify-between gap-2">
                     <span
                       className={cn(
-                        'grid h-8 w-8 shrink-0 place-items-center rounded-xl border transition-[border-color,background-color,color] duration-150 ease-out',
+                        'grid h-8 w-8 shrink-0 place-items-center rounded-xl border transition-[border-color,background-color,color] duration-200 ease-out',
                         isHovered
-                          ? 'border-emerald-600 bg-emerald-600 text-white dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950'
+                          ? 'border-emerald-400/60 bg-emerald-500 text-slate-950 shadow-sm'
                           : 'border-emerald-200/85 bg-emerald-50/75 text-emerald-700 dark:border-white/15 dark:bg-[#0D1324] dark:text-emerald-300',
                       )}
                     >
@@ -431,23 +443,28 @@ export function ReliabilityPage() {
                     </span>
                     <span
                       className={cn(
-                        'shrink-0 font-mono text-[11px] font-semibold num transition-colors duration-150',
-                        isHovered ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-400 dark:text-slate-500',
+                        'shrink-0 font-mono text-[11px] font-semibold num transition-colors duration-200',
+                        isHovered ? 'text-emerald-300' : 'text-slate-400 dark:text-slate-500',
                       )}
                     >
                       {String(index + 1).padStart(2, '0')} / 07
                     </span>
                   </div>
-                  <div className="mt-2.5 min-w-0">
+                  <div className="relative mt-2.5 min-w-0">
                     <h3
                       className={cn(
-                        'font-display text-[14.5px] font-bold leading-snug transition-colors duration-150',
-                        isHovered ? 'text-emerald-800 dark:text-emerald-300' : 'text-ink dark:text-slate-100',
+                        'font-display text-[14.5px] font-bold leading-snug transition-colors duration-200',
+                        isHovered ? 'text-white' : 'text-ink dark:text-slate-100',
                       )}
                     >
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-[12.5px] leading-snug text-slate-600 dark:text-slate-300">
+                    <p
+                      className={cn(
+                        'mt-1 text-[12.5px] leading-snug transition-colors duration-200',
+                        isHovered ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300',
+                      )}
+                    >
                       {item.body}
                     </p>
                   </div>

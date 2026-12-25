@@ -28,35 +28,35 @@ export function Hero() {
     : { lead: '', accent: headline.line2 };
 
   return (
-    <section className="relative isolate flex flex-col items-center justify-between overflow-hidden bg-[#060913] text-white lg:min-h-[min(calc(100svh-66px),840px)] lg:justify-start">
+    <section className="relative isolate flex flex-col items-center justify-between overflow-hidden bg-[#060913] text-white lg:min-h-[clamp(550px,calc(100svh-66px),820px)] lg:justify-start">
       {/* Subtle emerald ambient glow across upper canopy */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[340px] bg-[radial-gradient(ellipse_85%_60%_at_50%_0%,rgba(16,185,129,0.14),rgba(20,184,166,0.05)_55%,transparent_85%)]"
       />
 
-      {/* Desktop full-bleed background GIF animation shifted gently downward so beams pass cleanly beneath CTAs & pillars */}
+      {/* Desktop full-bleed background GIF animation aligned cleanly beneath CTAs & pillars across 16:9 & 16:10 viewports */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 top-6 z-0 hidden overflow-hidden lg:top-8 lg:block"
+        className="pointer-events-none absolute inset-x-0 bottom-0 top-4 z-0 hidden overflow-hidden lg:top-4 lg:block"
         style={{
           WebkitMaskImage:
-            'radial-gradient(ellipse 92% 86% at 50% 72%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.88) 72%, rgba(0,0,0,0.18) 95%, rgba(0,0,0,0) 100%)',
+            'radial-gradient(ellipse 96% 90% at 50% 66%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.92) 76%, rgba(0,0,0,0.22) 96%, rgba(0,0,0,0) 100%)',
           maskImage:
-            'radial-gradient(ellipse 92% 86% at 50% 72%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.88) 72%, rgba(0,0,0,0.18) 95%, rgba(0,0,0,0) 100%)',
+            'radial-gradient(ellipse 96% 90% at 50% 66%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.92) 76%, rgba(0,0,0,0.22) 96%, rgba(0,0,0,0) 100%)',
         }}
       >
         <HeroAnimationSlot />
       </div>
 
-      {/* Desktop wide smooth readability scrim protecting headline, CTAs, and pillar strip */}
+      {/* Desktop wide smooth readability scrim protecting headline, CTAs, and pillar strip without dimming the lower fiber bridge */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 hidden bg-[linear-gradient(180deg,rgba(6,9,19,0.92)_0%,rgba(6,9,19,0.78)_36%,rgba(6,9,19,0.44)_54%,rgba(6,9,19,0.1)_74%,rgba(6,9,19,0.38)_100%)] lg:block"
+        className="pointer-events-none absolute inset-0 z-10 hidden bg-[linear-gradient(180deg,rgba(6,9,19,0.9)_0%,rgba(6,9,19,0.72)_34%,rgba(6,9,19,0.34)_50%,rgba(6,9,19,0.06)_72%,rgba(6,9,19,0.24)_100%)] lg:block"
       />
 
       {/* Centered Upper-Aligned Copy, CTAs, and Core Pillars below buttons */}
-      <div className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-2 pt-5 text-center sm:px-6 sm:pb-4 sm:pt-7 lg:pb-[clamp(8.5rem,23svh,14rem)] lg:pt-[clamp(0.95rem,2.3svh,2.2rem)]">
+      <div className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-2 pt-5 text-center sm:px-6 sm:pb-4 sm:pt-7 lg:pb-[clamp(7.25rem,19.5svh,13.25rem)] lg:pt-[clamp(0.85rem,2svh,2rem)]">
         <Reveal className="flex flex-col items-center">
           {/* Bold Display Headline with QuantBridge logo bridge-green gradient on accent phrase */}
           <h1 className="font-display text-[clamp(1.65rem,1.05rem+2.25vw,3.3rem)] font-bold leading-[1.07] tracking-[-0.03em] text-white">

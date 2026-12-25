@@ -647,7 +647,7 @@ export function Ipv6GuidePage() {
         }
       />
 
-      <section className="bg-fintech-mint flex min-h-[calc(100svh-68px)] flex-col justify-center overflow-x-clip border-b border-slate-200/80 py-3 dark:border-white/10 sm:py-4">
+      <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-6">
         <div className="shell space-y-2.5">
           <Reveal className="flex flex-col justify-between gap-2 border-b border-emerald-900/12 pb-2 dark:border-white/10 lg:flex-row lg:items-end">
             <div>
@@ -881,37 +881,35 @@ export function StatusPage() {
 
   return (
     <>
-      <div className="flex min-h-[calc(100svh-68px)] flex-col">
-        <PageHeader
-          compact
-          eyebrow="Status"
-          title="Service health & operational transparency"
-          intro={<p>{operationalCopy.statusNote}</p>}
-          aside={
-            <div className="surface-dark flex items-center justify-between gap-4 rounded-2xl px-4 py-3 text-white">
-              <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
-                  Data plane · Mumbai
-                </p>
-                <p className="mt-0.5 text-xs text-slate-300">
-                  Control &amp; data planes isolated (6h resilience)
-                </p>
-              </div>
-              <span className="shrink-0 rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
-                Operational
-              </span>
+      <PageHeader
+        compact
+        eyebrow="Status"
+        title="Service health & operational transparency"
+        intro={<p>{operationalCopy.statusNote}</p>}
+        aside={
+          <div className="surface-dark flex items-center justify-between gap-4 rounded-2xl px-4 py-3 text-white">
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
+                Data plane · Mumbai
+              </p>
+              <p className="mt-0.5 text-xs text-slate-300">
+                Control &amp; data planes isolated (6h resilience)
+              </p>
             </div>
-          }
-        />
-
-        <section className="bg-fintech-mint flex flex-1 flex-col justify-center overflow-x-clip border-b border-slate-200/80 py-3 dark:border-white/10 sm:py-4">
-          <div className="shell">
-            <StatusTopologyDiagram />
+            <span className="shrink-0 rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+              Operational
+            </span>
           </div>
-        </section>
-      </div>
+        }
+      />
 
-      <section className="bg-fintech-warm flex min-h-[calc(100svh-68px)] flex-col justify-center overflow-x-clip border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
+      <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
+        <div className="shell">
+          <StatusTopologyDiagram />
+        </div>
+      </section>
+
+      <section className="bg-fintech-warm overflow-x-clip border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
         <div className="shell grid grid-cols-1 gap-5 md:grid-cols-2">
           <div className="surface-dark relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 text-white sm:p-6">
             <div
@@ -1143,8 +1141,8 @@ export function AboutPage() {
         }
       />
 
-      {/* Interactive Real Product Showcase — fitted to one viewport across Dashboard, Checkout, and Routing tabs */}
-      <section className="bg-fintech-mint flex min-h-[calc(100svh-68px)] flex-col justify-center overflow-x-clip border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
+      {/* Interactive Real Product Showcase */}
+      <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
         <div className="shell">
           <Reveal className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
@@ -1334,12 +1332,13 @@ export function ContactPage() {
   return (
     <>
       <PageHeader
+        compact
         eyebrow="Contact"
         title="Support & Help Bot"
         intro={<p>{withPlaceholder.supportHours()}</p>}
         aside={
           <TiltCard maxTilt={3.2} float tone="dark">
-            <div className="surface-dark relative overflow-hidden rounded-2xl p-5 text-white sm:p-6">
+            <div className="surface-dark relative overflow-hidden rounded-2xl p-4 text-white sm:p-5">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
@@ -1347,8 +1346,8 @@ export function ContactPage() {
               <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
                 Support desk
               </p>
-              <dl className="mt-4 space-y-3 text-sm">
-                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-white/10 pb-3 sm:items-center">
+              <dl className="mt-3 space-y-2.5 text-sm">
+                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-white/10 pb-2.5 sm:items-center">
                   <dt className="shrink-0 text-slate-300">Email</dt>
                   <dd className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2">
                     <span className="break-all font-mono text-[12.5px] text-white sm:text-sm">{operationalCopy.supportEmail}</span>
@@ -1361,7 +1360,7 @@ export function ContactPage() {
                     />
                   </dd>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
                   <dt className="text-slate-300">Support window</dt>
                   <dd className="text-right font-mono text-xs text-emerald-300">{operationalCopy.supportHoursWindow}</dd>
                 </div>
@@ -1375,25 +1374,25 @@ export function ContactPage() {
         }
       />
 
-      <section className="bg-fintech-indigo overflow-x-clip border-b border-slate-200/80 section-band dark:border-white/10">
-        <div className="shell grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-          <Reveal className="fx-card flex flex-col justify-between p-6 sm:p-7">
+      <section className="bg-fintech-indigo overflow-x-clip border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-6">
+        <div className="shell grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+          <Reveal className="fx-card flex flex-col justify-between p-4 sm:p-5">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="eyebrow">Instant assistance</p>
-                  <h2 className="mt-1.5 h3">QuantBridge Help Bot</h2>
+                  <h2 className="mt-1 h3">QuantBridge Help Bot</h2>
                 </div>
-                <Button type="button" size="md" onClick={() => helpBot.open()}>
+                <Button type="button" size="sm" onClick={() => helpBot.open()}>
                   Open Help Bot
                 </Button>
               </div>
-              <p className="mt-3 body-sm">
+              <p className="mt-2.5 body-sm">
                 Get immediate answers on setup, brokers, pricing, and renewals, or raise a support query directly. Choose a
                 quick topic below to launch with context:
               </p>
 
-              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {QUICK_HELP_TOPICS.map((item, idx) => {
                   const iconPath =
                     idx === 0
@@ -1408,15 +1407,15 @@ export function ContactPage() {
                       key={item.topic}
                       type="button"
                       onClick={() => helpBot.open(item.topic)}
-                      className="group rounded-xl border border-slate-200/90 bg-slate-50/80 p-4 text-left transition-colors duration-150 hover:border-emerald-500/60 hover:bg-white dark:border-white/10 dark:bg-[#111322] dark:hover:border-emerald-400/50 dark:hover:bg-[#171A2E]"
+                      className="group rounded-xl border border-slate-200/90 bg-slate-50/80 p-3 text-left transition-colors duration-150 hover:border-emerald-500/60 hover:bg-white dark:border-white/10 dark:bg-[#111322] dark:hover:border-emerald-400/50 dark:hover:bg-[#171A2E]"
                     >
                       <span className="flex items-center justify-between gap-2 font-display text-sm font-semibold text-ink group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300">
-                        <span className="flex items-center gap-2.5">
+                        <span className="flex items-center gap-2">
                           <span
                             aria-hidden="true"
-                            className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-emerald-700 dark:border-white/15 dark:bg-[#171A2E] dark:text-emerald-300"
+                            className="grid h-6 w-6 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-emerald-700 dark:border-white/15 dark:bg-[#171A2E] dark:text-emerald-300"
                           >
-                            <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+                            <svg width="13" height="13" viewBox="0 0 20 20" fill="none">
                               <path
                                 d={iconPath}
                                 stroke="currentColor"
@@ -1432,7 +1431,7 @@ export function ContactPage() {
                           →
                         </span>
                       </span>
-                      <span className="mt-2 block text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                      <span className="mt-1.5 block text-xs leading-snug text-slate-600 dark:text-slate-400">
                         {item.summary}
                       </span>
                     </button>
@@ -1442,32 +1441,32 @@ export function ContactPage() {
             </div>
           </Reveal>
 
-          <Reveal delay={80} className="fx-card flex flex-col justify-between p-6 sm:p-7">
+          <Reveal delay={80} className="fx-card flex flex-col justify-between p-4 sm:p-5">
             <div>
               <p className="eyebrow">Corporate &amp; statutory</p>
-              <h2 className="mt-1.5 h3">Company &amp; billing details</h2>
-              <dl className="mt-4 divide-y divide-slate-200/80 text-sm text-slate-700 dark:divide-white/10 dark:text-slate-300">
-                <div className="py-3 first:pt-0">
+              <h2 className="mt-1 h3">Company &amp; billing details</h2>
+              <dl className="mt-3 divide-y divide-slate-200/80 text-sm text-slate-700 dark:divide-white/10 dark:text-slate-300">
+                <div className="py-2 first:pt-0">
                   <dt className="font-semibold text-ink dark:text-slate-100">Legal entity</dt>
                   <dd className="mt-0.5">K&amp;I Wealth Tech Private Limited</dd>
                 </div>
-                <div className="py-3">
+                <div className="py-2">
                   <dt className="font-semibold text-ink dark:text-slate-100">Support email &amp; hours</dt>
                   <dd className="mt-0.5 font-mono text-xs sm:text-sm">
                     {operationalCopy.supportEmail} ({operationalCopy.supportHoursWindow})
                   </dd>
                 </div>
-                <div className="py-3">
+                <div className="py-2">
                   <dt className="font-semibold text-ink dark:text-slate-100">Billing &amp; tax invoice</dt>
                   <dd className="mt-0.5">GST tax invoices generated per order (downloadable from your dashboard)</dd>
                 </div>
-                <div className="py-3 last:pb-0">
+                <div className="py-2 last:pb-0">
                   <dt className="font-semibold text-ink dark:text-slate-100">Jurisdiction</dt>
                   <dd className="mt-0.5">Mumbai, Maharashtra, India</dd>
                 </div>
               </dl>
             </div>
-            <div className="mt-6 flex flex-wrap gap-4 border-t border-slate-200/80 pt-5 text-sm dark:border-white/10">
+            <div className="mt-4 flex flex-wrap gap-4 border-t border-slate-200/80 pt-4 text-sm dark:border-white/10">
               <SmartLink to={routes.status} className="link-underline">
                 Service status →
               </SmartLink>
@@ -1528,6 +1527,7 @@ export function ReferralPage() {
   return (
     <>
       <PageHeader
+        compact
         eyebrow="Referral"
         title="Share QuantBridge with friends who trade via broker APIs"
         intro={
@@ -1538,7 +1538,7 @@ export function ReferralPage() {
         }
         aside={
           <TiltCard maxTilt={3.2} float tone="dark">
-            <div className="surface-dark relative overflow-hidden rounded-2xl p-5 text-white sm:p-6">
+            <div className="surface-dark relative overflow-hidden rounded-2xl p-4 text-white sm:p-5">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
@@ -1546,12 +1546,12 @@ export function ReferralPage() {
               <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
                 Clause 22 rules
               </p>
-              <dl className="mt-4 space-y-2.5 text-sm">
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2.5">
+              <dl className="mt-3 space-y-2 text-sm">
+                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
                   <dt className="text-slate-300">Attribution window</dt>
                   <dd className="font-mono text-xs text-emerald-300">Sign-up link only</dd>
                 </div>
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2.5">
+                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
                   <dt className="text-slate-300">Retroactive code edits</dt>
                   <dd className="font-mono text-xs text-slate-200">Not permitted</dd>
                 </div>
@@ -1565,8 +1565,8 @@ export function ReferralPage() {
         }
       />
 
-      <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 section-band dark:border-white/10">
-        <div className="shell space-y-8">
+      <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-6">
+        <div className="shell space-y-4">
           <Reveal>
             <div
               ref={gridRef}
@@ -1590,7 +1590,7 @@ export function ReferralPage() {
                     }}
                     onClick={() => setActiveCard((prev) => (prev === idx ? null : idx))}
                     className={cn(
-                      'fx-card group relative flex cursor-pointer flex-col justify-between overflow-hidden p-5 outline-none transition-all duration-200 ease-out focus-visible:ring-2 focus-visible:ring-emerald-500/50',
+                      'fx-card group relative flex cursor-pointer flex-col justify-between overflow-hidden p-4 outline-none transition-all duration-200 ease-out focus-visible:ring-2 focus-visible:ring-emerald-500/50',
                       isActive
                         ? '-translate-y-0.5 border-emerald-500/75 shadow-[0_14px_30px_-14px_rgba(16,185,129,0.22)] dark:border-emerald-400/70 dark:bg-[#1D233D] dark:shadow-[0_16px_34px_-14px_rgba(16,185,129,0.28)]'
                         : 'hover:-translate-y-0.5 hover:border-emerald-500/65 hover:shadow-[0_14px_30px_-14px_rgba(16,185,129,0.18)] dark:hover:border-emerald-400/60 dark:hover:bg-[#1D233D]',
@@ -1637,7 +1637,7 @@ export function ReferralPage() {
                       </div>
                       <h2
                         className={cn(
-                          'mt-3 font-display text-base font-semibold transition-colors duration-200',
+                          'mt-2.5 font-display text-base font-semibold transition-colors duration-200',
                           isActive
                             ? 'text-emerald-700 dark:text-emerald-300'
                             : 'text-ink group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300',
@@ -1645,7 +1645,7 @@ export function ReferralPage() {
                       >
                         {item.title}
                       </h2>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{item.body}</p>
+                      <p className="mt-1 text-sm leading-snug text-slate-600 dark:text-slate-300">{item.body}</p>
                     </div>
                   </div>
                 );
@@ -1653,12 +1653,12 @@ export function ReferralPage() {
             </div>
           </Reveal>
 
-          <Reveal delay={70} className="fx-card p-6 sm:p-7">
+          <Reveal delay={70} className="fx-card p-4 sm:p-5">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div className="max-w-2xl">
                 <p className="eyebrow">Program status</p>
-                <h2 className="mt-1.5 h3">No active referral rewards are live yet</h2>
-                <p className="mt-2 body-sm">
+                <h2 className="mt-1 h3">No active referral rewards are live yet</h2>
+                <p className="mt-1.5 body-sm">
                   This page outlines the governing rules under Clause 22. Sign in to your dashboard to manage static IP
                   orders, brokers, and GST invoices.
                 </p>

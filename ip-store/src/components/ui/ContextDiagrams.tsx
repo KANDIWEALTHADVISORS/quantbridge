@@ -82,121 +82,115 @@ export function BrokerVerifyDiagram({ className }: { className?: string }) {
         </span>
       </div>
 
-      {/* Connected SVG optical fiber schematic */}
-      <div className="mt-2.5 overflow-hidden rounded-xl border border-white/10 bg-[#060B16] p-2.5 sm:p-3">
-        <svg viewBox="0 0 760 108" className="mx-auto h-auto max-h-[96px] w-full" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="qb-broker-fiber" x1="60" y1="59" x2="700" y2="59" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#38BDF8" />
-              <stop offset="50%" stopColor="#10B981" />
-              <stop offset="100%" stopColor="#84CC16" />
-            </linearGradient>
-          </defs>
-
-          {/* Base circuit rails symmetrically placed around centered Node 2 (206->277 and 483->554) */}
-          <path
-            d="M206 56 L277 56"
-            stroke="rgba(148,163,184,0.22)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M206 56 L277 56"
-            stroke="url(#qb-broker-fiber)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            opacity={active >= 1 ? 0.92 : 0.4}
-          />
-          <circle cx="241.5" cy="56" r="4" fill="#34D399" opacity={active >= 1 ? 1 : 0.45}>
-            <animate attributeName="cx" values="212;271" dur="1.6s" repeatCount="indefinite" />
-          </circle>
-
-          <path
-            d="M483 56 L554 56"
-            stroke="rgba(148,163,184,0.22)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M483 56 L554 56"
-            stroke="url(#qb-broker-fiber)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            opacity={active === 2 ? 0.95 : 0.45}
-          />
-          <circle cx="518.5" cy="56" r="4" fill="#A3E635" opacity={active === 2 ? 1 : 0.45}>
-            <animate attributeName="cx" values="489;548" dur="1.6s" repeatCount="indefinite" />
-          </circle>
-
-          {/* Node 1: Broker Console */}
-          <g>
-            <rect
-              x="16"
-              y="20"
-              width="190"
-              height="72"
-              rx="12"
-              fill={active === 0 ? 'rgba(16,185,129,0.18)' : 'rgba(255,255,255,0.04)'}
-              stroke={active === 0 ? '#34D399' : 'rgba(148,163,184,0.28)'}
-              strokeWidth={active === 0 ? '1.8' : '1.2'}
-            />
-            <text x="34" y="44" fill="#34D399" fontSize="10" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+      {/* Full-width responsive optical verification schematic */}
+      <div className="mt-2.5 overflow-hidden rounded-xl border border-white/10 bg-[#060B16] p-3 sm:p-4">
+        <div className="grid grid-cols-1 items-center gap-2.5 md:grid-cols-[minmax(0,1fr)_56px_minmax(0,1.15fr)_56px_minmax(0,1fr)] md:gap-0">
+          {/* Node 01: Broker Console */}
+          <button
+            type="button"
+            onMouseEnter={() => setActive(0)}
+            onFocus={() => setActive(0)}
+            onClick={() => setActive(0)}
+            className={cn(
+              'w-full rounded-xl border px-4 py-3 text-left transition-all duration-150',
+              active === 0
+                ? 'border-emerald-400 bg-emerald-500/15 shadow-[0_0_24px_-8px_rgba(16,185,129,0.45)]'
+                : 'border-white/15 bg-[#0D1426] hover:border-white/30',
+            )}
+          >
+            <span className="block font-mono text-[10.5px] font-bold tracking-wider text-emerald-400">
               01 · ALLOWLIST
-            </text>
-            <text x="34" y="64" fill="#FFFFFF" fontSize="13.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
+            </span>
+            <span className="mt-1 block font-display text-sm font-semibold text-white">
               Broker API Key
-            </text>
-            <text x="34" y="81" fill="#94A3B8" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+            </span>
+            <span className="mt-0.5 block font-mono text-[11px] text-slate-400">
               103.x.x.x saved once
-            </text>
-          </g>
+            </span>
+          </button>
 
-          {/* Node 2: Mumbai Proxy (strictly centered at x=380 inside viewBox 760) */}
-          <g>
-            <rect
-              x="277"
-              y="14"
-              width="206"
-              height="84"
-              rx="14"
-              fill={active === 1 ? 'rgba(16,185,129,0.2)' : 'rgba(15,23,42,0.92)'}
-              stroke={active === 1 ? '#34D399' : 'rgba(52,211,153,0.45)'}
-              strokeWidth={active === 1 ? '2' : '1.3'}
-            />
-            <text x="380" y="38" textAnchor="middle" fill="#6EE7B7" fontSize="10" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+          {/* Optical Connector 1 -> 2 */}
+          <div aria-hidden="true" className="hidden items-center justify-center md:flex">
+            <svg viewBox="0 0 64 16" className="h-4 w-full" fill="none">
+              <defs>
+                <linearGradient id="qb-fiber-1" x1="0" y1="8" x2="64" y2="8" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#38BDF8" />
+                  <stop offset="100%" stopColor="#10B981" />
+                </linearGradient>
+              </defs>
+              <line x1="2" y1="8" x2="62" y2="8" stroke="rgba(148,163,184,0.22)" strokeWidth="2.5" strokeLinecap="round" />
+              <line x1="2" y1="8" x2="62" y2="8" stroke="url(#qb-fiber-1)" strokeWidth="2.5" strokeLinecap="round" opacity={active >= 1 ? 0.95 : 0.4} />
+              <circle cx="32" cy="8" r="3.5" fill="#34D399" opacity={active >= 1 ? 1 : 0.45}>
+                <animate attributeName="cx" values="8;56" dur="1.5s" repeatCount="indefinite" />
+              </circle>
+            </svg>
+          </div>
+
+          {/* Node 02: QuantBridge Mumbai Proxy */}
+          <button
+            type="button"
+            onMouseEnter={() => setActive(1)}
+            onFocus={() => setActive(1)}
+            onClick={() => setActive(1)}
+            className={cn(
+              'w-full rounded-xl border px-4 py-3.5 text-center transition-all duration-150',
+              active === 1
+                ? 'border-emerald-400 bg-emerald-500/20 shadow-[0_0_26px_-8px_rgba(16,185,129,0.5)]'
+                : 'border-emerald-400/45 bg-[#0B172A] hover:border-emerald-400/75',
+            )}
+          >
+            <span className="block font-mono text-[10.5px] font-bold tracking-wider text-emerald-300">
               02 · QUANTBRIDGE NODE
-            </text>
-            <text x="380" y="60" textAnchor="middle" fill="#FFFFFF" fontSize="14.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+            </span>
+            <span className="mt-1 block font-display text-[15px] font-bold text-white">
               Dedicated Static Exit
-            </text>
-            <text x="380" y="80" textAnchor="middle" fill="#94A3B8" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+            </span>
+            <span className="mt-0.5 block font-mono text-[11px] text-slate-300">
               Mumbai · End-to-End TLS
-            </text>
-          </g>
+            </span>
+          </button>
 
-          {/* Node 3: Exchange Gateway */}
-          <g>
-            <rect
-              x="554"
-              y="20"
-              width="190"
-              height="72"
-              rx="12"
-              fill={active === 2 ? 'rgba(16,185,129,0.2)' : 'rgba(255,255,255,0.04)'}
-              stroke={active === 2 ? '#84CC16' : 'rgba(148,163,184,0.28)'}
-              strokeWidth={active === 2 ? '1.8' : '1.2'}
-            />
-            <text x="572" y="44" fill="#A3E635" fontSize="10" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+          {/* Optical Connector 2 -> 3 */}
+          <div aria-hidden="true" className="hidden items-center justify-center md:flex">
+            <svg viewBox="0 0 64 16" className="h-4 w-full" fill="none">
+              <defs>
+                <linearGradient id="qb-fiber-2" x1="0" y1="8" x2="64" y2="8" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#10B981" />
+                  <stop offset="100%" stopColor="#84CC16" />
+                </linearGradient>
+              </defs>
+              <line x1="2" y1="8" x2="62" y2="8" stroke="rgba(148,163,184,0.22)" strokeWidth="2.5" strokeLinecap="round" />
+              <line x1="2" y1="8" x2="62" y2="8" stroke="url(#qb-fiber-2)" strokeWidth="2.5" strokeLinecap="round" opacity={active === 2 ? 0.95 : 0.45} />
+              <circle cx="32" cy="8" r="3.5" fill="#A3E635" opacity={active === 2 ? 1 : 0.45}>
+                <animate attributeName="cx" values="8;56" dur="1.5s" repeatCount="indefinite" />
+              </circle>
+            </svg>
+          </div>
+
+          {/* Node 03: Broker Order Gate */}
+          <button
+            type="button"
+            onMouseEnter={() => setActive(2)}
+            onFocus={() => setActive(2)}
+            onClick={() => setActive(2)}
+            className={cn(
+              'w-full rounded-xl border px-4 py-3 text-left transition-all duration-150',
+              active === 2
+                ? 'border-lime-400 bg-emerald-500/20 shadow-[0_0_24px_-8px_rgba(132,204,22,0.45)]'
+                : 'border-white/15 bg-[#0D1426] hover:border-white/30',
+            )}
+          >
+            <span className="block font-mono text-[10.5px] font-bold tracking-wider text-lime-300">
               03 · MATCH CHECK
-            </text>
-            <text x="572" y="64" fill="#FFFFFF" fontSize="13.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
+            </span>
+            <span className="mt-1 block font-display text-sm font-semibold text-white">
               Broker Order Gate
-            </text>
-            <text x="572" y="81" fill="#6EE7B7" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+            </span>
+            <span className="mt-0.5 block font-mono text-[11px] text-emerald-300">
               Remote IP Verified ✓
-            </text>
-          </g>
-        </svg>
+            </span>
+          </button>
+        </div>
 
         {/* Interactive stage selector tabs right under schematic */}
         <div role="tablist" aria-label="Broker verification stages" className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -357,134 +351,84 @@ export function SafeguardPipelineDiagram({ className }: { className?: string }) 
         </span>
       </div>
 
-      {/* Symmetrical Split-Plane Gateway Topology centered at x=410 in viewBox 820 */}
-      <div className="mt-2 overflow-hidden rounded-xl border border-white/10 bg-[#050811] p-2.5 sm:p-3">
-        <svg viewBox="0 0 820 162" className="mx-auto h-auto max-h-[150px] w-full" fill="none">
-          {/* Left Zone: Auth, Rate & Owner Controls (14..356) */}
-          <rect x="14" y="8" width="342" height="146" rx="14" fill="rgba(255,255,255,0.025)" stroke="rgba(148,163,184,0.22)" />
-          <text x="28" y="25" fill="#94A3B8" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-            AUTH, ABUSE &amp; ISOLATION PLANE
-          </text>
+      {/* Full-width Split-Plane Gateway Topology aligned flush with card container */}
+      <div className="mt-2.5 rounded-xl border border-white/10 bg-[#050811] p-3 sm:p-4">
+        <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[minmax(0,1fr)_110px_minmax(0,1fr)] lg:gap-0">
+          {/* Left Zone: Auth, Abuse & Isolation Controls */}
+          <div className="rounded-xl border border-white/15 bg-white/[0.025] p-3 sm:p-3.5">
+            <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
+              Auth, abuse &amp; isolation plane
+            </p>
+            <div className="mt-2.5 space-y-2">
+              {controls.map((gate) => {
+                const isSelected = activeCode === gate.code;
+                return (
+                  <button
+                    key={gate.code}
+                    type="button"
+                    aria-label={`${gate.code}: ${gate.label}`}
+                    onClick={() => setActiveCode(gate.code)}
+                    onPointerEnter={() => setActiveCode(gate.code)}
+                    onMouseEnter={() => setActiveCode(gate.code)}
+                    onFocus={() => setActiveCode(gate.code)}
+                    className={cn(
+                      'flex w-full items-center justify-between gap-2.5 rounded-lg border px-3 py-2 text-left transition-colors duration-150',
+                      isSelected
+                        ? 'border-emerald-400 bg-emerald-500/20 text-white'
+                        : 'border-white/12 bg-white/[0.035] text-slate-200 hover:border-white/30 hover:bg-white/[0.06]',
+                    )}
+                  >
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span className="shrink-0 font-mono text-[11px] font-bold text-emerald-400">
+                        {gate.code}
+                      </span>
+                      <span className="truncate font-display text-[13px] font-semibold">
+                        {gate.label}
+                      </span>
+                    </div>
+                    <span className="shrink-0 font-mono text-[10.5px] font-semibold text-emerald-300">
+                      {gate.clause}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-          {/* Isolation Barrier Wall symmetrically centered at x=410 (8px gaps: 356..364 and 456..464) */}
-          <line x1="410" y1="14" x2="410" y2="148" stroke="rgba(52,211,153,0.45)" strokeWidth="2" strokeDasharray="5 5" />
-          <rect x="364" y="65" width="92" height="30" rx="8" fill="#0B1B22" stroke="#34D399" />
-          <text x="410" y="84" textAnchor="middle" fill="#6EE7B7" fontSize="9" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-            E2E TLS GATE
-          </text>
+          {/* Center Isolation Barrier */}
+          <div className="relative flex flex-row items-center justify-center gap-2 lg:flex-col">
+            <div
+              aria-hidden="true"
+              className="hidden h-full border-l-2 border-dashed border-emerald-400/40 lg:block"
+            />
+            <div className="relative z-10 flex items-center gap-2 lg:absolute lg:flex-col lg:gap-1.5">
+              <span className="whitespace-nowrap rounded-lg border border-emerald-400/75 bg-[#0B1B22] px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-wider text-emerald-300 shadow-[0_0_18px_-4px_rgba(52,211,153,0.45)]">
+                E2E TLS GATE
+              </span>
+              <span className="hidden h-2 w-2 rounded-full bg-emerald-400 packet-pulse-x lg:block" />
+            </div>
+          </div>
 
-          {/* Sync bus connecting left nodes cleanly through barrier to Mumbai Static Exit */}
-          <path d="M344 47 H 364" stroke="rgba(52,211,153,0.38)" strokeWidth="1.4" />
-          <path d="M344 78 H 364" stroke="rgba(52,211,153,0.38)" strokeWidth="1.4" />
-          <path d="M344 109 H 364" stroke="rgba(52,211,153,0.38)" strokeWidth="1.4" />
-          <path d="M456 80 H 464" stroke="#34D399" strokeWidth="2" />
-          <circle cx="460" cy="80" r="3" fill="#34D399" className="packet-pulse-x" />
-
-          {/* Interactive Left Control Rows */}
-          {controls.slice(0, 3).map((gate, rowIdx) => {
-            const y = 34 + rowIdx * 31;
-            const isSelected = activeCode === gate.code;
-            return (
-              <g
-                key={gate.code}
-                role="button"
-                tabIndex={0}
-                aria-label={`${gate.code}: ${gate.label}`}
-                onClick={() => setActiveCode(gate.code)}
-                onPointerEnter={() => setActiveCode(gate.code)}
-                onMouseEnter={() => setActiveCode(gate.code)}
-                onFocus={() => setActiveCode(gate.code)}
-                style={{ cursor: 'pointer' }}
-              >
-                <rect
-                  x="26"
-                  y={y}
-                  width="318"
-                  height="26"
-                  rx="7"
-                  fill={isSelected ? 'rgba(16,185,129,0.18)' : 'rgba(255,255,255,0.04)'}
-                  stroke={isSelected ? '#34D399' : 'rgba(148,163,184,0.25)'}
-                  strokeWidth={isSelected ? '1.6' : '1'}
-                />
-                <text x="38" y={y + 16.5} fill="#34D399" fontSize="10" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-                  {gate.code}
-                </text>
-                <text x="84" y={y + 16.5} fill={isSelected ? '#FFFFFF' : '#CBD5E1'} fontSize="11" fontWeight="600" fontFamily="DM Sans, sans-serif">
-                  {gate.label}
-                </text>
-                <text x="332" y={y + 16.5} textAnchor="end" fill="#6EE7B7" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-                  {gate.clause}
-                </text>
-              </g>
-            );
-          })}
-
-          {/* 4th Interactive Row spanning bottom left */}
-          {(() => {
-            const gate = controls[3];
-            const isSelected = activeCode === gate.code;
-            return (
-              <g
-                role="button"
-                tabIndex={0}
-                aria-label={`${gate.code}: ${gate.label}`}
-                onClick={() => setActiveCode(gate.code)}
-                onPointerEnter={() => setActiveCode(gate.code)}
-                onMouseEnter={() => setActiveCode(gate.code)}
-                onFocus={() => setActiveCode(gate.code)}
-                style={{ cursor: 'pointer' }}
-              >
-                <rect
-                  x="26"
-                  y="126"
-                  width="318"
-                  height="22"
-                  rx="6"
-                  fill={isSelected ? 'rgba(16,185,129,0.18)' : 'rgba(255,255,255,0.04)'}
-                  stroke={isSelected ? '#34D399' : 'rgba(148,163,184,0.25)'}
-                  strokeWidth={isSelected ? '1.6' : '1'}
-                />
-                <text x="38" y="140.5" fill="#34D399" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-                  {gate.code}
-                </text>
-                <text x="84" y="140.5" fill={isSelected ? '#FFFFFF' : '#CBD5E1'} fontSize="10.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
-                  {gate.label}
-                </text>
-                <text x="332" y="140.5" textAnchor="end" fill="#6EE7B7" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-                  {gate.clause}
-                </text>
-              </g>
-            );
-          })()}
-
-          {/* Right Zone: Mumbai Static Exit & Broker Gate (464..806, exact mirror of 14..356) */}
-          <rect
-            x="464"
-            y="8"
-            width="342"
-            height="146"
-            rx="14"
-            fill="rgba(16,185,129,0.09)"
-            stroke="rgba(52,211,153,0.48)"
-            strokeWidth="1.5"
-          />
-          <text x="484" y="30" fill="#34D399" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-            MUMBAI STATIC EXIT · ISOLATED EGRESS
-          </text>
-          <text x="484" y="56" fill="#FFFFFF" fontSize="15.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
-            1-to-1 Broker TLS Tunnel
-          </text>
-          <text x="484" y="78" fill="#CBD5E1" fontSize="11.5" fontFamily="DM Sans, sans-serif">
-            Static IPv4 / IPv6 bound only to your account
-          </text>
-          <text x="484" y="95" fill="#CBD5E1" fontSize="11.5" fontFamily="DM Sans, sans-serif">
-            End-to-end encrypted straight to exchange APIs
-          </text>
-          <rect x="484" y="112" width="302" height="26" rx="6" fill="rgba(5,8,17,0.75)" stroke="rgba(52,211,153,0.38)" />
-          <text x="635" y="129" textAnchor="middle" fill="#6EE7B7" fontSize="9.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
-            E2E Encrypted · Broker Allowlisted ✓
-          </text>
-        </svg>
+          {/* Right Zone: Mumbai Static Exit & Broker Gate */}
+          <div className="flex flex-col justify-between rounded-xl border border-emerald-400/45 bg-emerald-500/[0.08] p-3.5 sm:p-4">
+            <div>
+              <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-emerald-400">
+                Mumbai static exit · isolated egress
+              </p>
+              <h3 className="mt-2 font-display text-lg font-bold tracking-[-0.02em] text-white sm:text-xl">
+                1-to-1 Broker TLS Tunnel
+              </h3>
+              <ul className="mt-2.5 space-y-1.5 text-[13px] leading-snug text-slate-200">
+                <li>· Static IPv4 / IPv6 bound solely to your account</li>
+                <li>· End-to-end encrypted straight to exchange APIs</li>
+                <li>· Zero API key, token, or order payload inspection</li>
+              </ul>
+            </div>
+            <div className="mt-3 rounded-lg border border-emerald-400/40 bg-[#050811]/85 px-3 py-2 text-center font-mono text-[11px] font-semibold text-emerald-300">
+              E2E Encrypted · Broker Allowlisted ✓
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Key-free Synchronized Readout */}
@@ -664,103 +608,89 @@ export function StatusTopologyDiagram({ className }: { className?: string }) {
         </span>
       </div>
 
-      {/* True Symmetrical Split-Plane SVG Architectural Topology (centered at x=410 in viewBox 820) */}
-      <div className="mt-2.5 overflow-hidden rounded-xl border border-white/10 bg-[#050811] p-2.5 sm:p-3">
-        <svg viewBox="0 0 820 164" className="mx-auto h-auto max-h-[150px] w-full" fill="none">
-          {/* Left Zone: Website & Billing Control Plane (14..356) */}
-          <rect x="14" y="10" width="342" height="144" rx="14" fill="rgba(255,255,255,0.025)" stroke="rgba(148,163,184,0.22)" />
-          <text x="30" y="29" fill="#94A3B8" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-            WEBSITE &amp; BILLING PLANE
-          </text>
+      {/* Full-width Split-Plane Architectural Topology aligned edge-to-edge */}
+      <div className="mt-2.5 rounded-xl border border-white/10 bg-[#050811] p-3 sm:p-4">
+        <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[minmax(0,1fr)_110px_minmax(0,1fr)] lg:gap-0">
+          {/* Left Zone: Website & Billing Control Plane */}
+          <div className="rounded-xl border border-white/15 bg-white/[0.025] p-3 sm:p-3.5">
+            <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
+              Website &amp; billing plane
+            </p>
+            <div className="mt-2.5 space-y-2">
+              {[0, 1, 3].map((nodeIdx) => {
+                const node = nodes[nodeIdx];
+                const active = selectedIdx === nodeIdx;
+                return (
+                  <button
+                    key={node.name}
+                    type="button"
+                    onClick={() => setSelectedIdx(nodeIdx)}
+                    onPointerEnter={() => setSelectedIdx(nodeIdx)}
+                    onMouseEnter={() => setSelectedIdx(nodeIdx)}
+                    onFocus={() => setSelectedIdx(nodeIdx)}
+                    className={cn(
+                      'flex w-full items-center justify-between gap-2.5 rounded-lg border px-3 py-2 text-left transition-colors duration-150',
+                      active
+                        ? 'border-emerald-400 bg-emerald-500/20 text-white'
+                        : 'border-white/12 bg-white/[0.035] text-slate-200 hover:border-white/30 hover:bg-white/[0.06]',
+                    )}
+                  >
+                    <span className="truncate font-display text-[13px] font-semibold">
+                      {node.name}
+                    </span>
+                    <span className="shrink-0 font-mono text-[10.5px] font-semibold text-emerald-300">
+                      OK ✓
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-          {/* Isolation Barrier Wall symmetrically centered at x=410 (8px gap each side) */}
-          <line x1="410" y1="16" x2="410" y2="148" stroke="rgba(52,211,153,0.45)" strokeWidth="2" strokeDasharray="5 5" />
-          <rect x="364" y="66" width="92" height="30" rx="8" fill="#0B1B22" stroke="#34D399" />
-          <text x="410" y="85" textAnchor="middle" fill="#6EE7B7" fontSize="9" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-            6H ISOLATION
-          </text>
+          {/* Center 6h Isolation Barrier */}
+          <div className="relative flex flex-row items-center justify-center gap-2 lg:flex-col">
+            <div
+              aria-hidden="true"
+              className="hidden h-full border-l-2 border-dashed border-emerald-400/40 lg:block"
+            />
+            <div className="relative z-10 flex items-center gap-2 lg:absolute lg:flex-col lg:gap-1.5">
+              <span className="whitespace-nowrap rounded-lg border border-emerald-400/75 bg-[#0B1B22] px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-wider text-emerald-300 shadow-[0_0_18px_-4px_rgba(52,211,153,0.45)]">
+                6H ISOLATION
+              </span>
+              <span className="hidden h-2 w-2 rounded-full bg-emerald-400 packet-pulse-x lg:block" />
+            </div>
+          </div>
 
-          {/* Sync bus connecting left nodes cleanly through isolation wall to Data Plane */}
-          <path d="M342 54 H 364" stroke="rgba(52,211,153,0.4)" strokeWidth="1.5" />
-          <path d="M342 92 H 364" stroke="rgba(52,211,153,0.4)" strokeWidth="1.5" />
-          <path d="M342 130 H 364" stroke="rgba(52,211,153,0.4)" strokeWidth="1.5" />
-          <path d="M456 81 H 464" stroke="#34D399" strokeWidth="2" />
-          <circle cx="460" cy="81" r="3" fill="#34D399" className="packet-pulse-x" />
-
-          {/* Interactive Left Plane Nodes */}
-          {[0, 1, 3].map((nodeIdx, rowPos) => {
-            const node = nodes[nodeIdx];
-            const y = 39 + rowPos * 37;
-            const active = selectedIdx === nodeIdx;
-            return (
-              <g
-                key={node.name}
-                role="button"
-                tabIndex={0}
-                onClick={() => setSelectedIdx(nodeIdx)}
-                onPointerEnter={() => setSelectedIdx(nodeIdx)}
-                onMouseEnter={() => setSelectedIdx(nodeIdx)}
-                onFocus={() => setSelectedIdx(nodeIdx)}
-                style={{ cursor: 'pointer' }}
-              >
-                <rect
-                  x="28"
-                  y={y}
-                  width="314"
-                  height="30"
-                  rx="8"
-                  fill={active ? 'rgba(16,185,129,0.18)' : 'rgba(255,255,255,0.04)'}
-                  stroke={active ? '#34D399' : 'rgba(148,163,184,0.25)'}
-                  strokeWidth={active ? '1.6' : '1'}
-                />
-                <text x="42" y={y + 19} fill={active ? '#FFFFFF' : '#CBD5E1'} fontSize="11.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
-                  {node.name}
-                </text>
-                <text x="328" y={y + 19} textAnchor="end" fill="#6EE7B7" fontSize="10" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-                  OK ✓
-                </text>
-              </g>
-            );
-          })}
-
-          {/* Right Zone: Decoupled Data Plane (464..806, exact mirror of 14..356) */}
-          <g
-            role="button"
-            tabIndex={0}
+          {/* Right Zone: Decoupled Data Plane */}
+          <button
+            type="button"
             onClick={() => setSelectedIdx(2)}
             onPointerEnter={() => setSelectedIdx(2)}
             onMouseEnter={() => setSelectedIdx(2)}
             onFocus={() => setSelectedIdx(2)}
-            style={{ cursor: 'pointer' }}
+            className={cn(
+              'flex w-full flex-col justify-between rounded-xl border p-3.5 text-left transition-all duration-150 sm:p-4',
+              selectedIdx === 2
+                ? 'border-emerald-400 bg-emerald-500/[0.16] shadow-[0_0_24px_-8px_rgba(16,185,129,0.45)]'
+                : 'border-emerald-400/45 bg-emerald-500/[0.08] hover:border-emerald-400/75',
+            )}
           >
-            <rect
-              x="464"
-              y="10"
-              width="342"
-              height="144"
-              rx="14"
-              fill={selectedIdx === 2 ? 'rgba(16,185,129,0.18)' : 'rgba(16,185,129,0.08)'}
-              stroke={selectedIdx === 2 ? '#34D399' : 'rgba(52,211,153,0.45)'}
-              strokeWidth={selectedIdx === 2 ? '2' : '1.4'}
-            />
-            <text x="484" y="33" fill="#34D399" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-              ISOLATED DATA PLANE · MUMBAI
-            </text>
-            <text x="484" y="61" fill="#FFFFFF" fontSize="16" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
-              Proxy Forwarding Cluster
-            </text>
-            <text x="484" y="83" fill="#CBD5E1" fontSize="11.5" fontFamily="DM Sans, sans-serif">
-              Routes active IPv4 &amp; IPv6 broker sessions
-            </text>
-            <text x="484" y="100" fill="#CBD5E1" fontSize="11.5" fontFamily="DM Sans, sans-serif">
-              independently from website or billing state
-            </text>
-            <rect x="484" y="117" width="302" height="25" rx="6" fill="rgba(5,8,17,0.75)" stroke="rgba(52,211,153,0.35)" />
-            <text x="635" y="133.5" textAnchor="middle" fill="#6EE7B7" fontSize="9.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+            <div>
+              <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-emerald-400">
+                Isolated data plane · Mumbai
+              </p>
+              <h3 className="mt-2 font-display text-lg font-bold tracking-[-0.02em] text-white sm:text-xl">
+                Proxy Forwarding Cluster
+              </h3>
+              <p className="mt-2 text-[13px] leading-relaxed text-slate-200">
+                Routes active IPv4 &amp; IPv6 broker sessions independently from website or billing state.
+              </p>
+            </div>
+            <div className="mt-3 rounded-lg border border-emerald-400/35 bg-[#050811]/85 px-3 py-2 text-center font-mono text-[11px] font-semibold text-emerald-300">
               Egress: 103.x.x.x · Active Routing ✓
-            </text>
-          </g>
-        </svg>
+            </div>
+          </button>
+        </div>
       </div>
 
       {/* Synchronized Boundary Inspection Strip */}
@@ -837,42 +767,97 @@ export function ProductSnapshotDiagram({ className }: { className?: string }) {
         </span>
       </div>
 
-      {/* Animated SVG Multi-Plane Flow */}
-      <div className="mt-3 overflow-hidden rounded-xl border border-slate-800/70 bg-[#060B16] p-3 text-white sm:p-3.5">
-        <svg viewBox="0 0 820 112" className="mx-auto h-auto max-h-[96px] w-full" fill="none" aria-hidden="true">
-          <line x1="120" y1="56" x2="700" y2="56" stroke="rgba(148,163,184,0.25)" strokeWidth="2.5" strokeLinecap="round" />
-          <line x1="120" y1="56" x2="700" y2="56" stroke="#10B981" strokeOpacity="0.65" strokeWidth="2.5" strokeLinecap="round" />
-          <circle cx="195" cy="56" r="3.6" fill="#34D399" className="packet-pulse-x" />
-          <circle cx="485" cy="56" r="3.6" fill="#84CC16" className="packet-pulse-x packet-pulse-delay" />
+      {/* Full-width Multi-Plane Flow with fiber tracks ONLY between opaque cards (zero line behind text) */}
+      <div className="mt-3 rounded-xl border border-slate-800/70 bg-[#060B16] p-3 text-white sm:p-4">
+        <div className="grid grid-cols-1 items-center gap-2.5 md:grid-cols-[minmax(0,1fr)_52px_minmax(0,1fr)_52px_minmax(0,1fr)] md:gap-0">
+          {/* Card 1: Billing Plane (index 1) */}
+          <button
+            type="button"
+            onMouseEnter={() => setActivePlane(1)}
+            onFocus={() => setActivePlane(1)}
+            onClick={() => setActivePlane(1)}
+            className={cn(
+              'w-full rounded-xl border px-4 py-3 text-left transition-colors duration-150',
+              activePlane === 1
+                ? 'border-emerald-400 bg-[#0E2A26] shadow-[0_0_24px_-8px_rgba(16,185,129,0.45)]'
+                : 'border-slate-700/80 bg-[#0E1629] hover:border-emerald-400/50',
+            )}
+          >
+            <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+              {planes[1].label}
+            </span>
+            <span className="mt-1 block font-display text-[15px] font-bold text-white">
+              {planes[1].value}
+            </span>
+            <span className="mt-0.5 block font-mono text-[11px] text-slate-400">
+              {planes[1].badge}
+            </span>
+          </button>
 
-          {planes.map((plane, idx) => {
-            const boxX = idx === 0 ? 290 : idx === 1 ? 26 : 554;
-            const active = activePlane === idx;
-            return (
-              <g key={plane.label}>
-                <rect
-                  x={boxX}
-                  y="18"
-                  width="240"
-                  height="76"
-                  rx="12"
-                  fill={active ? 'rgba(16,185,129,0.2)' : '#0E1629'}
-                  stroke={active ? '#34D399' : 'rgba(148,163,184,0.3)'}
-                  strokeWidth={active ? '1.8' : '1.2'}
-                />
-                <text x={boxX + 18} y="42" fill="#34D399" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-                  {plane.label.toUpperCase()}
-                </text>
-                <text x={boxX + 18} y="65" fill="#FFFFFF" fontSize="14" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
-                  {plane.value}
-                </text>
-                <text x={boxX + 18} y="82" fill="#94A3B8" fontSize="10" fontFamily="JetBrains Mono, monospace">
-                  {plane.badge}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
+          {/* Optical Fiber Connector 1 -> 2 */}
+          <div aria-hidden="true" className="hidden items-center justify-center md:flex">
+            <svg viewBox="0 0 60 14" className="h-3.5 w-full" fill="none">
+              <line x1="2" y1="7" x2="58" y2="7" stroke="rgba(16,185,129,0.65)" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx="14" cy="7" r="3.5" fill="#34D399" className="packet-pulse-x" />
+            </svg>
+          </div>
+
+          {/* Card 2: Data Plane · Mumbai (index 0) */}
+          <button
+            type="button"
+            onMouseEnter={() => setActivePlane(0)}
+            onFocus={() => setActivePlane(0)}
+            onClick={() => setActivePlane(0)}
+            className={cn(
+              'w-full rounded-xl border px-4 py-3 text-left transition-colors duration-150',
+              activePlane === 0
+                ? 'border-emerald-400 bg-[#0E2A26] shadow-[0_0_24px_-8px_rgba(16,185,129,0.45)]'
+                : 'border-slate-700/80 bg-[#0E1629] hover:border-emerald-400/50',
+            )}
+          >
+            <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+              {planes[0].label}
+            </span>
+            <span className="mt-1 block font-display text-[15px] font-bold text-white">
+              {planes[0].value}
+            </span>
+            <span className="mt-0.5 block font-mono text-[11px] text-slate-400">
+              {planes[0].badge}
+            </span>
+          </button>
+
+          {/* Optical Fiber Connector 2 -> 3 */}
+          <div aria-hidden="true" className="hidden items-center justify-center md:flex">
+            <svg viewBox="0 0 60 14" className="h-3.5 w-full" fill="none">
+              <line x1="2" y1="7" x2="58" y2="7" stroke="rgba(16,185,129,0.65)" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx="14" cy="7" r="3.5" fill="#84CC16" className="packet-pulse-x packet-pulse-delay" />
+            </svg>
+          </div>
+
+          {/* Card 3: Control Plane · Portal (index 2) */}
+          <button
+            type="button"
+            onMouseEnter={() => setActivePlane(2)}
+            onFocus={() => setActivePlane(2)}
+            onClick={() => setActivePlane(2)}
+            className={cn(
+              'w-full rounded-xl border px-4 py-3 text-left transition-colors duration-150',
+              activePlane === 2
+                ? 'border-emerald-400 bg-[#0E2A26] shadow-[0_0_24px_-8px_rgba(16,185,129,0.45)]'
+                : 'border-slate-700/80 bg-[#0E1629] hover:border-emerald-400/50',
+            )}
+          >
+            <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+              {planes[2].label}
+            </span>
+            <span className="mt-1 block font-display text-[15px] font-bold text-white">
+              {planes[2].value}
+            </span>
+            <span className="mt-0.5 block font-mono text-[11px] text-slate-400">
+              {planes[2].badge}
+            </span>
+          </button>
+        </div>
       </div>
 
       {/* Interactive selector + detail bar */}
@@ -952,202 +937,158 @@ export function CompareArchitectureVisual({ className }: { className?: string })
         </span>
       </div>
 
-      {/* Multi-hop animated SVG network topology — strictly centered symmetrically around x=420 */}
-      <div className="mt-2 overflow-hidden rounded-xl border border-white/10 bg-[#050811] p-2">
-        <svg viewBox="0 0 840 188" className="mx-auto h-auto max-h-[164px] w-full" fill="none">
-          {/* Column headers aligned strictly over box centers (98, 420, 742) */}
-          <text x="98" y="13" textAnchor="middle" fill="#64748B" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-            1. ORIGIN DEVICE
-          </text>
-          <text x="420" y="13" textAnchor="middle" fill="#64748B" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-            2. STATIC EGRESS HOP
-          </text>
-          <text x="742" y="13" textAnchor="middle" fill="#64748B" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-            3. BROKER ALLOWLIST
-          </text>
+      {/* Full-width edge-to-edge Multi-Hop Network Topology */}
+      <div className="mt-2.5 rounded-xl border border-white/10 bg-[#050811] p-2.5 sm:p-3">
+        {/* Desktop aligned column headers */}
+        <div className="mb-2 hidden grid-cols-[minmax(0,1fr)_96px_minmax(0,1.28fr)_84px_minmax(0,1fr)] items-center px-2 font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400 md:grid">
+          <span className="text-center">1. Origin device</span>
+          <span />
+          <span className="text-center">2. Static egress hop</span>
+          <span />
+          <span className="text-center">3. Broker allowlist</span>
+        </div>
 
-          {/* Lane 1: QuantBridge Proxy */}
-          <g
-            role="button"
-            tabIndex={0}
+        <div className="space-y-2">
+          {/* Lane 1: QuantBridge Static Proxy */}
+          <button
+            type="button"
             onClick={() => setSelectedPath('qb')}
             onPointerEnter={() => setSelectedPath('qb')}
             onMouseEnter={() => setSelectedPath('qb')}
             onFocus={() => setSelectedPath('qb')}
-            className="cursor-pointer"
+            className={cn(
+              'grid w-full grid-cols-1 items-center gap-2 rounded-xl border p-2 text-left transition-colors duration-150 md:grid-cols-[minmax(0,1fr)_96px_minmax(0,1.28fr)_84px_minmax(0,1fr)] md:gap-0',
+              selectedPath === 'qb'
+                ? 'border-emerald-400 bg-emerald-500/[0.14]'
+                : 'border-white/12 bg-white/[0.025] hover:border-emerald-400/50',
+            )}
           >
-            <rect
-              x="4"
-              y="22"
-              width="832"
-              height="48"
-              rx="10"
-              fill={selectedPath === 'qb' ? 'rgba(16,185,129,0.14)' : 'rgba(255,255,255,0.025)'}
-              stroke={selectedPath === 'qb' ? '#34D399' : 'rgba(148,163,184,0.22)'}
-              strokeWidth="1.5"
-              style={{ transition: 'fill 180ms ease, stroke 180ms ease' }}
-            />
-            {/* Origin box (14..182, center 98) */}
-            <rect x="14" y="29" width="168" height="34" rx="7" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.42)" />
-            <text x="98" y="44" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
-              Laptop / VPS Algo
-            </text>
-            <text x="98" y="56" textAnchor="middle" fill="#7DD3FC" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-              Wi-Fi ⇄ 5G Hotspot
-            </text>
+            <div className="rounded-lg border border-sky-400/40 bg-sky-400/10 px-3 py-1.5 text-center">
+              <span className="block font-display text-[13px] font-bold text-white">Laptop / VPS Algo</span>
+              <span className="block font-mono text-[10.5px] text-sky-300">Wi-Fi ⇄ 5G Hotspot</span>
+            </div>
 
-            {/* Connector 1 -> 2 (182..297, mid 239.5) */}
-            <line x1="182" y1="46" x2="297" y2="46" stroke={selectedPath === 'qb' ? '#34D399' : 'rgba(148,163,184,0.3)'} strokeWidth="2" />
-            {selectedPath === 'qb' ? (
-              <line x1="182" y1="46" x2="297" y2="46" stroke="#6EE7B7" strokeWidth="2" className="signal-rail" />
-            ) : null}
-            <circle cx="196" cy="46" r="3" fill="#34D399" className="packet-pulse-x" />
-            <rect x="202" y="31" width="75" height="12" rx="4" fill="#0B1B22" stroke="rgba(52,211,153,0.35)" />
-            <text x="239.5" y="39.5" textAnchor="middle" fill="#6EE7B7" fontSize="7" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-              TLS 1.3 CONNECT
-            </text>
+            <div aria-hidden="true" className="hidden flex-col items-center justify-center px-1.5 md:flex">
+              <span className="mb-1 rounded border border-emerald-400/35 bg-[#0B1B22] px-1.5 py-0.5 font-mono text-[8.5px] font-bold text-emerald-300">
+                TLS 1.3 CONNECT
+              </span>
+              <div className="relative h-0.5 w-full bg-emerald-400/45">
+                <span className="packet-pulse-x absolute -top-[3px] left-1 h-2 w-2 rounded-full bg-emerald-400" />
+              </div>
+            </div>
 
-            {/* Middle exit node (297..543, center 420) */}
-            <rect x="297" y="28" width="246" height="36" rx="8" fill="#0B2223" stroke="#34D399" strokeOpacity={selectedPath === 'qb' ? '0.92' : '0.45'} />
-            <text x="420" y="44" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
-              QuantBridge Mumbai Exit
-            </text>
-            <text x="420" y="57" textAnchor="middle" fill="#6EE7B7" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-              SNAT 103.x.x.x · Same IP on any net
-            </text>
+            <div
+              className={cn(
+                'rounded-lg border bg-[#0B2223] px-3 py-1.5 text-center',
+                selectedPath === 'qb' ? 'border-emerald-400' : 'border-emerald-400/45',
+              )}
+            >
+              <span className="block font-display text-[13px] font-bold text-white">QuantBridge Mumbai Exit</span>
+              <span className="block font-mono text-[10.5px] text-emerald-300">SNAT 103.x.x.x · Same IP on any net</span>
+            </div>
 
-            {/* Connector 2 -> 3 (543..658, mid 600.5) */}
-            <line x1="543" y1="46" x2="658" y2="46" stroke={selectedPath === 'qb' ? '#34D399' : 'rgba(148,163,184,0.3)'} strokeWidth="2" />
-            {selectedPath === 'qb' ? (
-              <line x1="543" y1="46" x2="658" y2="46" stroke="#6EE7B7" strokeWidth="2" className="signal-rail" />
-            ) : null}
-            <circle cx="556" cy="46" r="3" fill="#34D399" className="packet-pulse-x packet-pulse-delay" />
-            <rect x="570" y="31" width="61" height="12" rx="4" fill="#0B1B22" stroke="rgba(52,211,153,0.35)" />
-            <text x="600.5" y="39.5" textAnchor="middle" fill="#6EE7B7" fontSize="7" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-              MATCH IP
-            </text>
+            <div aria-hidden="true" className="hidden flex-col items-center justify-center px-1.5 md:flex">
+              <span className="mb-1 rounded border border-emerald-400/35 bg-[#0B1B22] px-1.5 py-0.5 font-mono text-[8.5px] font-bold text-emerald-300">
+                MATCH IP
+              </span>
+              <div className="relative h-0.5 w-full bg-emerald-400/45">
+                <span className="packet-pulse-x packet-pulse-delay absolute -top-[3px] left-1 h-2 w-2 rounded-full bg-emerald-400" />
+              </div>
+            </div>
 
-            {/* Broker target (658..826, center 742) */}
-            <rect x="658" y="29" width="168" height="34" rx="7" fill="rgba(16,185,129,0.2)" stroke="#34D399" />
-            <text x="742" y="44" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
-              Broker API Whitelist
-            </text>
-            <text x="742" y="57" textAnchor="middle" fill="#6EE7B7" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-              ₹150–350/mo · Hotspot-safe ✓
-            </text>
-          </g>
+            <div className="rounded-lg border border-emerald-400 bg-emerald-500/20 px-3 py-1.5 text-center">
+              <span className="block font-display text-[13px] font-bold text-white">Broker API Whitelist</span>
+              <span className="block font-mono text-[10.5px] font-bold text-emerald-300">₹150–350/mo · Hotspot-safe ✓</span>
+            </div>
+          </button>
 
-          {/* Lane 2: Cloud VPS */}
-          <g
-            role="button"
-            tabIndex={0}
+          {/* Lane 2: AWS / Cloud VM */}
+          <button
+            type="button"
             onClick={() => setSelectedPath('cloud')}
             onPointerEnter={() => setSelectedPath('cloud')}
             onMouseEnter={() => setSelectedPath('cloud')}
             onFocus={() => setSelectedPath('cloud')}
-            className="cursor-pointer"
+            className={cn(
+              'grid w-full grid-cols-1 items-center gap-2 rounded-xl border p-2 text-left transition-colors duration-150 md:grid-cols-[minmax(0,1fr)_96px_minmax(0,1.28fr)_84px_minmax(0,1fr)] md:gap-0',
+              selectedPath === 'cloud'
+                ? 'border-indigo-400 bg-indigo-500/[0.16]'
+                : 'border-white/12 bg-white/[0.025] hover:border-indigo-400/50',
+            )}
           >
-            <rect
-              x="4"
-              y="76"
-              width="832"
-              height="48"
-              rx="10"
-              fill={selectedPath === 'cloud' ? 'rgba(99,102,241,0.16)' : 'rgba(255,255,255,0.025)'}
-              stroke={selectedPath === 'cloud' ? '#818CF8' : 'rgba(148,163,184,0.22)'}
-              strokeWidth="1.5"
-              style={{ transition: 'fill 180ms ease, stroke 180ms ease' }}
-            />
-            <rect x="14" y="83" width="168" height="34" rx="7" fill="rgba(255,255,255,0.04)" stroke="rgba(148,163,184,0.28)" />
-            <text x="98" y="98" textAnchor="middle" fill="#E2E8F0" fontSize="10.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
-              Remote SSH Code
-            </text>
-            <text x="98" y="110" textAnchor="middle" fill="#94A3B8" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-              Must host on VM
-            </text>
+            <div className="rounded-lg border border-slate-400/30 bg-white/[0.04] px-3 py-1.5 text-center">
+              <span className="block font-display text-[13px] font-semibold text-slate-100">Remote SSH Code</span>
+              <span className="block font-mono text-[10.5px] text-slate-400">Must host on VM</span>
+            </div>
 
-            <line x1="182" y1="100" x2="297" y2="100" stroke="rgba(129,140,248,0.45)" strokeWidth="1.8" strokeDasharray="4 4" />
-            <rect x="202" y="85" width="75" height="12" rx="4" fill="#131936" stroke="rgba(129,140,248,0.35)" />
-            <text x="239.5" y="93.5" textAnchor="middle" fill="#A5B4FC" fontSize="7" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-              SSH / VM ONLY
-            </text>
+            <div aria-hidden="true" className="hidden flex-col items-center justify-center px-1.5 md:flex">
+              <span className="mb-1 rounded border border-indigo-400/35 bg-[#131936] px-1.5 py-0.5 font-mono text-[8.5px] font-bold text-indigo-300">
+                SSH / VM ONLY
+              </span>
+              <div className="w-full border-t-2 border-dashed border-indigo-400/45" />
+            </div>
 
-            <rect x="297" y="82" width="246" height="36" rx="8" fill="#131936" stroke="rgba(129,140,248,0.55)" />
-            <text x="420" y="98" textAnchor="middle" fill="#E0E7FF" fontSize="10.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
-              AWS / Cloud VM + Elastic IP
-            </text>
-            <text x="420" y="111" textAnchor="middle" fill="#A5B4FC" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-              Linux, firewall &amp; OS patches
-            </text>
+            <div className="rounded-lg border border-indigo-400/55 bg-[#131936] px-3 py-1.5 text-center">
+              <span className="block font-display text-[13px] font-bold text-indigo-100">AWS / Cloud VM + Elastic IP</span>
+              <span className="block font-mono text-[10.5px] text-indigo-300">Linux, firewall &amp; OS patches</span>
+            </div>
 
-            <line x1="543" y1="100" x2="658" y2="100" stroke="rgba(129,140,248,0.45)" strokeWidth="1.8" strokeDasharray="4 4" />
-            <rect x="658" y="83" width="168" height="34" rx="7" fill="rgba(99,102,241,0.12)" stroke="rgba(129,140,248,0.4)" />
-            <text x="742" y="98" textAnchor="middle" fill="#E0E7FF" fontSize="10.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
-              Broker API Whitelist
-            </text>
-            <text x="742" y="111" textAnchor="middle" fill="#A5B4FC" fontSize="8.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
-              ₹700–1,000+/mo · DevOps
-            </text>
-          </g>
+            <div aria-hidden="true" className="hidden items-center justify-center px-1.5 md:flex">
+              <div className="w-full border-t-2 border-dashed border-indigo-400/45" />
+            </div>
+
+            <div className="rounded-lg border border-indigo-400/40 bg-indigo-500/12 px-3 py-1.5 text-center">
+              <span className="block font-display text-[13px] font-semibold text-indigo-100">Broker API Whitelist</span>
+              <span className="block font-mono text-[10.5px] font-semibold text-indigo-300">₹700–1,000+/mo · DevOps</span>
+            </div>
+          </button>
 
           {/* Lane 3: Home ISP Static IP */}
-          <g
-            role="button"
-            tabIndex={0}
+          <button
+            type="button"
             onClick={() => setSelectedPath('isp')}
             onPointerEnter={() => setSelectedPath('isp')}
             onMouseEnter={() => setSelectedPath('isp')}
             onFocus={() => setSelectedPath('isp')}
-            className="cursor-pointer"
+            className={cn(
+              'grid w-full grid-cols-1 items-center gap-2 rounded-xl border p-2 text-left transition-colors duration-150 md:grid-cols-[minmax(0,1fr)_96px_minmax(0,1.28fr)_84px_minmax(0,1fr)] md:gap-0',
+              selectedPath === 'isp'
+                ? 'border-rose-400 bg-rose-500/[0.14]'
+                : 'border-white/12 bg-white/[0.025] hover:border-rose-400/50',
+            )}
           >
-            <rect
-              x="4"
-              y="130"
-              width="832"
-              height="48"
-              rx="10"
-              fill={selectedPath === 'isp' ? 'rgba(244,63,94,0.14)' : 'rgba(255,255,255,0.025)'}
-              stroke={selectedPath === 'isp' ? '#FB7185' : 'rgba(148,163,184,0.22)'}
-              strokeWidth="1.5"
-              style={{ transition: 'fill 180ms ease, stroke 180ms ease' }}
-            />
-            <rect x="14" y="137" width="168" height="34" rx="7" fill="rgba(255,255,255,0.04)" stroke="rgba(148,163,184,0.28)" />
-            <text x="98" y="152" textAnchor="middle" fill="#E2E8F0" fontSize="10.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
-              Home PC Only
-            </text>
-            <text x="98" y="164" textAnchor="middle" fill="#94A3B8" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-              No hotspot failover
-            </text>
+            <div className="rounded-lg border border-slate-400/30 bg-white/[0.04] px-3 py-1.5 text-center">
+              <span className="block font-display text-[13px] font-semibold text-slate-100">Home PC Only</span>
+              <span className="block font-mono text-[10.5px] text-slate-400">No hotspot failover</span>
+            </div>
 
-            <line x1="182" y1="154" x2="297" y2="154" stroke="rgba(251,113,133,0.45)" strokeWidth="1.8" strokeDasharray="3 4" />
-            <rect x="202" y="139" width="75" height="12" rx="4" fill="#23121B" stroke="rgba(251,113,133,0.4)" />
-            <text x="239.5" y="147.5" textAnchor="middle" fill="#FDA4AF" fontSize="7" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-              FIBER LOCKED
-            </text>
+            <div aria-hidden="true" className="hidden flex-col items-center justify-center px-1.5 md:flex">
+              <span className="mb-1 rounded border border-rose-400/40 bg-[#23121B] px-1.5 py-0.5 font-mono text-[8.5px] font-bold text-rose-300">
+                FIBER LOCKED
+              </span>
+              <div className="w-full border-t-2 border-dotted border-rose-400/50" />
+            </div>
 
-            <rect x="297" y="136" width="246" height="36" rx="8" fill="#23121B" stroke="rgba(251,113,133,0.45)" />
-            <text x="420" y="152" textAnchor="middle" fill="#FECDD3" fontSize="10.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
-              Home Broadband Router IP
-            </text>
-            <text x="420" y="165" textAnchor="middle" fill="#FDA4AF" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-              Single-line fiber locked
-            </text>
+            <div className="rounded-lg border border-rose-400/45 bg-[#23121B] px-3 py-1.5 text-center">
+              <span className="block font-display text-[13px] font-bold text-rose-100">Home Broadband Router IP</span>
+              <span className="block font-mono text-[10.5px] text-rose-300">Single-line fiber locked</span>
+            </div>
 
-            <line x1="543" y1="154" x2="658" y2="154" stroke="rgba(251,113,133,0.45)" strokeWidth="1.8" strokeDasharray="3 4" />
-            <circle cx="600.5" cy="154" r="8" fill="#3B1220" stroke="#FB7185" />
-            <text x="600.5" y="157.5" textAnchor="middle" fill="#FDA4AF" fontSize="9.5" fontWeight="700" fontFamily="DM Sans, sans-serif">
-              !
-            </text>
+            <div aria-hidden="true" className="hidden flex-col items-center justify-center px-1.5 md:flex">
+              <div className="relative flex w-full items-center justify-center">
+                <div className="w-full border-t-2 border-dotted border-rose-400/50" />
+                <span className="absolute grid h-4 w-4 place-items-center rounded-full border border-rose-400 bg-[#3B1220] text-[10px] font-bold text-rose-300">
+                  !
+                </span>
+              </div>
+            </div>
 
-            <rect x="658" y="137" width="168" height="34" rx="7" fill="rgba(244,63,94,0.12)" stroke="rgba(251,113,133,0.45)" />
-            <text x="742" y="152" textAnchor="middle" fill="#FECDD3" fontSize="10.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
-              Stops if Fiber Drops
-            </text>
-            <text x="742" y="165" textAnchor="middle" fill="#FDA4AF" fontSize="8.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
-              ₹250–300 + plan · Halt
-            </text>
-          </g>
-        </svg>
+            <div className="rounded-lg border border-rose-400/45 bg-rose-500/12 px-3 py-1.5 text-center">
+              <span className="block font-display text-[13px] font-semibold text-rose-100">Stops if Fiber Drops</span>
+              <span className="block font-mono text-[10.5px] font-semibold text-rose-300">₹250–300 + plan · Halt</span>
+            </div>
+          </button>
+        </div>
       </div>
 
       {/* Interactive readout strip — locked min-height for zero layout jump on hover */}

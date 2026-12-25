@@ -107,7 +107,7 @@ export function BrokersPage() {
         }
       />
 
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
+      <section className="bg-fintech-indigo border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
         <div className="shell">
           <Reveal className="reveal-stagger grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-3">
             {[
@@ -149,7 +149,7 @@ export function BrokersPage() {
               },
             ].map((step) => (
               <div key={step.num} className="h-full">
-                <div className="fx-card group relative flex h-full min-h-[154px] flex-col justify-between overflow-hidden p-4 transition-[border-color,box-shadow,background-color] duration-150 ease-out hover:border-emerald-500/70 hover:shadow-md dark:hover:border-emerald-400/65">
+                <div className="fx-card group relative flex h-full min-h-[164px] flex-col justify-between overflow-hidden p-4 transition-[border-color,box-shadow,background-color] duration-150 ease-out hover:border-emerald-500/70 hover:shadow-md dark:hover:border-emerald-400/65 sm:p-5">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-500/70 via-teal-400/40 to-transparent opacity-60 transition-opacity duration-150 group-hover:opacity-100"
@@ -177,8 +177,8 @@ export function BrokersPage() {
         </div>
       </section>
 
-      {/* Separate dedicated 1-view band for Interactive Route Simulator */}
-      <section className="bg-fintech-mint flex min-h-[calc(100svh-68px)] flex-col justify-center border-b border-slate-200 py-4 dark:border-white/10 sm:py-6">
+      {/* Interactive Route Simulator */}
+      <section className="bg-fintech-mint border-b border-slate-200 py-5 dark:border-white/10 sm:py-7">
         <div className="shell">
           <Reveal delay={60} className="fx-card bg-white p-4 dark:bg-[#171A2E] sm:p-5">
             <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-5">
@@ -316,7 +316,7 @@ export function BrokersPage() {
 
       <BrokerCheck />
 
-      <section className="bg-fintech-indigo flex min-h-[calc(100svh-68px)] flex-col justify-center border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
+      <section className="bg-fintech-indigo border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-7">
         <div className="shell">
           <Reveal>
             <BrokerVerifyDiagram />

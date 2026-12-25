@@ -262,6 +262,7 @@ export function SetupGuidesPage() {
         />
       ) : (
         <PageHeader
+          compact
           eyebrow="Setup guides"
           title="From sign-up to your first order in four steps"
           intro={
@@ -273,7 +274,7 @@ export function SetupGuidesPage() {
       )}
 
       {/* Visual 4-step timeline with synchronized hover-active 3D stacked deck & live console preview in ONE clean viewport */}
-      <section id="timeline" className="bg-fintech-mint flex min-h-[calc(100svh-68px)] flex-col justify-center scroll-mt-[68px] border-b border-slate-200 py-3 dark:border-white/10 sm:py-4">
+      <section id="timeline" className="bg-fintech-mint scroll-mt-[68px] border-b border-slate-200 py-5 dark:border-white/10 sm:py-6">
         <div className="shell">
           <Reveal>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">

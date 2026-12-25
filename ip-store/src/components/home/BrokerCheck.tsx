@@ -90,7 +90,7 @@ export function BrokerCheck() {
   return (
     <section
       id="brokers"
-      className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-6 dark:border-white/10 sm:py-8 lg:flex lg:min-h-[calc(100svh-76px)] lg:flex-col lg:justify-center lg:py-6"
+      className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-6 dark:border-white/10 sm:py-8"
     >
       <div className="shell">
         <Reveal className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-10">

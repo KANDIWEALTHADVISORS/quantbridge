@@ -318,7 +318,7 @@ export function SebiRulePage() {
       {/* Chapter 2: Mint-emerald compliance canvas — 3D stacked deck + hairline numbered list + connected timeline */}
       <section id="why-it-matters" className="bg-fintech-mint scroll-mt-[112px] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
         <div className="shell">
-          <div className="flex min-h-[calc(100svh-124px)] flex-col justify-center">
+          <div>
             <Reveal>
               <div className="max-w-2xl">
                 <p className="eyebrow">At a glance</p>
@@ -409,8 +409,8 @@ export function SebiRulePage() {
             </Reveal>
           </div>
 
-          {/* True Horizontal Connected Regulatory Timeline inside clean full-view band */}
-          <Reveal delay={80} className="mt-5 flex min-h-[calc(100svh-124px)] flex-col justify-center border-t border-emerald-900/10 py-6 dark:border-white/10">
+          {/* True Horizontal Connected Regulatory Timeline */}
+          <Reveal delay={80} className="mt-6 border-t border-emerald-900/10 pt-6 dark:border-white/10">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <span className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-slate-600 dark:text-slate-300">
                 Regulatory timeline · Select any milestone
@@ -484,8 +484,8 @@ export function SebiRulePage() {
         </div>
       </section>
 
-      {/* Chapter 3: Indigo-slate Band — Official Circulars in dedicated 1-view frame */}
-      <section id="official-circulars" className="bg-fintech-indigo flex min-h-[calc(100svh-112px)] flex-col justify-center scroll-mt-[112px] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
+      {/* Chapter 3: Indigo-slate Band — Official Circulars */}
+      <section id="official-circulars" className="bg-fintech-indigo scroll-mt-[112px] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-7">
         <div className="shell">
           <Reveal>
             <div className="max-w-2xl">
@@ -554,7 +554,7 @@ export function SebiRulePage() {
       </section>
 
       {/* Chapter 4: Deep Obsidian Compliance Stage — Locked One-View Dual-Pane (All 10 rules left + Active Rule Diagram Right) */}
-      <section id="visual-rule-guide" className="surface-dark bg-fintech-grid-dark relative flex min-h-[calc(100svh-112px)] flex-col justify-center scroll-mt-[112px] overflow-x-clip border-y border-white/10 py-3.5 text-white sm:py-4">
+      <section id="visual-rule-guide" className="surface-dark bg-fintech-grid-dark relative scroll-mt-[112px] overflow-x-clip border-y border-white/10 py-4 text-white sm:py-6">
         <div
           aria-hidden="true"
           className="ambient-glow drift-aura -left-24 top-10 h-80 w-80 bg-emerald-400/20"
@@ -942,7 +942,7 @@ export function SebiRulePage() {
       {/* Chapter 6: Sky Blue Compliance Mapping & Open Architectural Boundaries (no box-in-box) */}
       <section id="compliance-mapping" className="bg-fintech-sky scroll-mt-[112px] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
         <div className="shell space-y-8">
-          <div className="flex min-h-[calc(100svh-124px)] flex-col justify-center">
+          <div>
             <Reveal>
               <p className="eyebrow">Compliance mapping</p>
               <h2 className="mt-1 font-display text-[clamp(1.4rem,1.1rem+1.25vw,2.05rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink dark:text-slate-50">
