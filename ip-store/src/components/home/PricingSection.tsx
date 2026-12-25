@@ -416,27 +416,27 @@ const PlanCard = memo(function PlanCard({
         </div>
 
         <dl className="mt-2 space-y-1 text-[12px] sm:text-[12.5px]">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
-            <dt className="text-slate-400">Monthly rate (1 broker)</dt>
-            <dd className="font-mono font-medium text-white num">{formatInr(monthly)} / mo</dd>
+          <div className="flex items-baseline justify-between gap-x-3 gap-y-0.5">
+            <dt className="shrink-0 text-slate-400">Monthly rate (1 broker)</dt>
+            <dd className="text-right font-mono font-medium text-white num">{formatInr(monthly)} / mo</dd>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
-            <dt className="text-slate-400">
+          <div className="flex items-baseline justify-between gap-x-3 gap-y-0.5">
+            <dt className="shrink-0 text-slate-400">
               Term subtotal ({months} {months === 1 ? 'month' : 'months'})
             </dt>
-            <dd className="font-mono font-medium text-white num">
+            <dd className="text-right font-mono font-medium text-white num">
               {formatInr(quote.subtotalInr)}
             </dd>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
-            <dt className="text-slate-400">GST ({pricingConfig.gstPercent}%)</dt>
-            <dd className="font-mono font-medium text-emerald-400 num">
+          <div className="flex items-baseline justify-between gap-x-3 gap-y-0.5">
+            <dt className="shrink-0 text-slate-400">GST ({pricingConfig.gstPercent}%)</dt>
+            <dd className="text-right font-mono font-medium text-emerald-400 num">
               + {formatInr(quote.gstInr)}
             </dd>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-t border-white/10 pt-1 font-semibold text-white">
-            <dt>Estimated total (1 IP)</dt>
-            <dd className="font-mono text-[15px] text-white num sm:text-base">
+          <div className="flex items-baseline justify-between gap-x-3 gap-y-0.5 border-t border-white/10 pt-1 font-semibold text-white">
+            <dt className="shrink-0">Estimated total (1 IP)</dt>
+            <dd className="text-right font-mono text-[15px] text-white num sm:text-base">
               {formatInr(quote.totalInr)}
             </dd>
           </div>
@@ -1060,20 +1060,20 @@ const OrderCalculator = memo(function OrderCalculator({
             </div>
 
             <dl className="mt-2.5 space-y-1 border-t border-white/10 pt-2 text-[12.5px]">
-              <div className="flex min-h-[18px] items-center justify-between gap-3">
-                <dt className="text-slate-300">Billing term</dt>
+              <div className="flex min-h-[18px] items-baseline justify-between gap-3">
+                <dt className="shrink-0 text-slate-300">Billing term</dt>
                 <dd className="whitespace-nowrap text-right font-mono font-medium text-white num">
                   {TERM_LABELS[months]} ({months} {months === 1 ? 'mo' : 'mos'})
                 </dd>
               </div>
-              <div className="flex min-h-[18px] items-center justify-between gap-3">
-                <dt className="text-slate-300">Extra broker slots</dt>
+              <div className="flex min-h-[18px] items-baseline justify-between gap-3">
+                <dt className="shrink-0 text-slate-300">Extra broker slots</dt>
                 <dd className="whitespace-nowrap text-right font-mono font-medium text-white num">
                   {orderSummary.totalExtraSlots}
                 </dd>
               </div>
-              <div className="flex min-h-[18px] items-center justify-between gap-3">
-                <dt className="text-slate-300">{pricingCopy.calculator.subtotalLabel}</dt>
+              <div className="flex min-h-[18px] items-baseline justify-between gap-3">
+                <dt className="shrink-0 text-slate-300">{pricingCopy.calculator.subtotalLabel}</dt>
                 <dd
                   key={`calc-sub-${quoteKey}`}
                   className="qb-digit-roll whitespace-nowrap text-right font-mono font-medium text-white num"
@@ -1081,8 +1081,8 @@ const OrderCalculator = memo(function OrderCalculator({
                   {formatInr(orderSummary.subtotalInr)}
                 </dd>
               </div>
-              <div className="flex min-h-[18px] items-center justify-between gap-3">
-                <dt className="text-slate-300">{pricingCopy.calculator.gstLabel}</dt>
+              <div className="flex min-h-[18px] items-baseline justify-between gap-3">
+                <dt className="shrink-0 text-slate-300">{pricingCopy.calculator.gstLabel}</dt>
                 <dd
                   key={`calc-gst-${quoteKey}`}
                   className="qb-digit-roll whitespace-nowrap text-right font-mono font-medium text-emerald-400 num"
@@ -1090,8 +1090,8 @@ const OrderCalculator = memo(function OrderCalculator({
                   + {formatInr(orderSummary.gstInr)}
                 </dd>
               </div>
-              <div className="flex min-h-[28px] items-center justify-between gap-3 border-t border-white/10 pt-1.5 font-semibold text-white">
-                <dt>Final payable</dt>
+              <div className="flex min-h-[28px] items-baseline justify-between gap-3 border-t border-white/10 pt-1.5 font-semibold text-white">
+                <dt className="shrink-0">Final payable</dt>
                 <dd
                   key={`calc-final-${quoteKey}`}
                   className="qb-digit-roll whitespace-nowrap text-right font-mono text-lg num"

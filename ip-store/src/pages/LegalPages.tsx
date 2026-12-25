@@ -825,11 +825,11 @@ function PolicyShell({
                   <div
                     key={row.label}
                     className={cn(
-                      'flex items-center justify-between gap-3',
+                      'flex items-baseline justify-between gap-3',
                       idx < summaryRows.length - 1 ? 'border-b border-white/10 pb-2.5' : 'pt-0.5',
                     )}
                   >
-                    <dt className="text-slate-300">{row.label}</dt>
+                    <dt className="shrink-0 text-slate-300">{row.label}</dt>
                     <dd className="text-right font-mono text-xs font-medium text-white">{row.value}</dd>
                   </div>
                 ))}
@@ -1136,7 +1136,7 @@ export function TermsPage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-100 bg-gradient-to-r from-emerald-500 via-teal-400 to-sky-400"
         />
-        <p className="body-sm text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto">
+        <p className="body-sm text-left text-slate-700 dark:text-slate-300">
           By registering for an account, placing an order, accepting these Terms, making payment or using any IP address provided by the Company, the Customer agrees to be legally bound by this Agreement. Where the Customer is an entity, the accepting individual represents and warrants authority to bind that entity.
         </p>
         <div className="mt-4 flex flex-wrap gap-3 text-xs font-medium">
@@ -1228,15 +1228,15 @@ export function TermsPage() {
                     <span className="font-mono text-xs font-semibold text-emerald-800 dark:text-emerald-300 num">
                       {item.code}
                     </span>
-                    <p className="text-left leading-relaxed sm:text-justify sm:hyphens-auto">{item.text}</p>
+                    <p className="text-left leading-relaxed">{item.text}</p>
                   </div>
                 ) : (
-                  <p className="text-left leading-relaxed sm:text-justify sm:hyphens-auto">{item.text}</p>
+                  <p className="text-left leading-relaxed">{item.text}</p>
                 )}
                 {item.bullets ? (
                   <ul
                     className={cn(
-                      'space-y-1.5 text-left leading-relaxed text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto',
+                      'space-y-1.5 text-left leading-relaxed text-slate-700 dark:text-slate-300',
                       item.code ? 'pl-[4rem]' : 'pl-4',
                     )}
                   >
@@ -1263,7 +1263,7 @@ export function TermsPage() {
             </div>
             <SectionLinkButton sectionId="schedule-1" />
           </div>
-          <div className="mt-4 space-y-4 body-sm text-left text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto">
+          <div className="mt-4 space-y-4 body-sm text-left text-slate-700 dark:text-slate-300">
             <div>
               <h3 className="text-left font-display font-semibold text-ink dark:text-slate-100">A. General principles</h3>
               <p className="mt-1 leading-relaxed">A.1. All IP addresses must be used in a lawful, responsible and technically appropriate manner.</p>
@@ -1298,7 +1298,7 @@ export function TermsPage() {
             <h2 className="h4 text-ink dark:text-slate-100">Schedule II — Upstream Provider Requirements</h2>
             <SectionLinkButton sectionId="schedule-2" />
           </div>
-          <div className="mt-3 space-y-3 body-sm text-left leading-relaxed text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto">
+          <div className="mt-3 space-y-3 body-sm text-left leading-relaxed text-slate-700 dark:text-slate-300">
             <p>
               <span className="mr-1.5 font-mono text-xs font-semibold text-ink dark:text-slate-100">1.</span>
               <strong>Incorporation of upstream requirements.</strong> IP addresses may be obtained from one or more Upstream Providers (as at the Effective Date, including bulk IP address leasing marketplaces/platforms such as IPXO and similar providers across varying subnet sizes including /24, /23, /22 and /21). The Company may add, replace or discontinue providers and block sizes at any time.
@@ -1324,7 +1324,7 @@ export function TermsPage() {
             <h2 className="h4 text-ink dark:text-slate-100">Schedule III — Record of Customer Acceptance</h2>
             <SectionLinkButton sectionId="schedule-3" />
           </div>
-          <p className="mt-2 body-sm text-left leading-relaxed text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto">
+          <p className="mt-2 body-sm text-left leading-relaxed text-slate-700 dark:text-slate-300">
             This Agreement is accepted electronically at account creation and, where amended, upon re-acceptance at next login (Clause 23.5). Acceptance applies to all Lease Orders placed under the account:
           </p>
           <div className="mt-4 overflow-x-auto">
@@ -1354,16 +1354,16 @@ export function TermsPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 body-sm text-left leading-relaxed text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto">
+          <p className="mt-4 body-sm text-left leading-relaxed text-slate-700 dark:text-slate-300">
             By accepting, the Customer confirms review and acceptance of:
           </p>
-          <ol className="mt-2.5 list-decimal space-y-1 pl-5 body-sm text-left leading-relaxed text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto">
+          <ol className="mt-2.5 list-decimal space-y-1 pl-5 body-sm text-left leading-relaxed text-slate-700 dark:text-slate-300">
             <li>The Master IP Address Leasing Agreement.</li>
             <li>Schedule I — Acceptable Use Policy.</li>
             <li>Schedule II — Upstream Provider Requirements.</li>
             <li>The Privacy Policy published on the Platform.</li>
           </ol>
-          <p className="mt-3 body-sm text-left leading-relaxed text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto">
+          <p className="mt-3 body-sm text-left leading-relaxed text-slate-700 dark:text-slate-300">
             The commercial and technical particulars of each purchase (IP addresses, subnet, designated Brokers, lease period, fees and taxes) are recorded in the relevant Lease Order and tax invoice on the Platform (Clause 11.1), and do not form part of this acceptance record.
           </p>
           <p className="mt-5 border-t border-slate-200/80 pt-3 text-center font-mono text-xs font-semibold tracking-[0.18em] text-slate-500 dark:border-white/10 dark:text-slate-400">
@@ -1424,7 +1424,7 @@ export function PrivacyPage() {
             <h2 className="h4">{block.title}</h2>
             <SectionLinkButton sectionId={block.id} />
           </div>
-          <p className="mt-2.5 body-sm sm:text-justify sm:hyphens-auto">{block.body}</p>
+          <p className="mt-2.5 body-sm text-left">{block.body}</p>
         </LegalCard>
       ))}
     </PolicyShell>
@@ -1458,7 +1458,7 @@ export function AcceptableUsePage() {
           <h2 className="h4">Designated broker &amp; family boundaries (Clauses 5.2(m), 6 &amp; 10.2–10.4)</h2>
           <SectionLinkButton sectionId="aup-boundaries" />
         </div>
-        <p className="mt-2.5 body-sm sm:text-justify sm:hyphens-auto">
+        <p className="mt-2.5 body-sm text-left">
           Leased IP addresses are restricted technically and contractually to the Broker(s) designated on your account for trading by you and your immediate family (self, spouse, dependent children, dependent parents). Using or attempting to use an IP with an undesignated broker or service, or reselling/sub-leasing/sharing with third parties, is a material breach resulting in suspension or termination without refund.
         </p>
       </LegalCard>
@@ -1468,7 +1468,7 @@ export function AcceptableUsePage() {
           <h2 className="h4">Prohibited activities (Schedule I, Part B, items 1–15)</h2>
           <SectionLinkButton sectionId="aup-prohibited" />
         </div>
-        <ul className="mt-3 space-y-1.5 body-sm text-slate-700 dark:text-slate-300 sm:text-justify sm:hyphens-auto">
+        <ul className="mt-3 space-y-1.5 body-sm text-left text-slate-700 dark:text-slate-300">
           {scheduleOneProhibited.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -1480,7 +1480,7 @@ export function AcceptableUsePage() {
           <h2 className="h4">24-hour abuse response SLA &amp; enforcement (Clauses 7.7 &amp; 13, Schedule I Part C–D)</h2>
           <SectionLinkButton sectionId="aup-sla" />
         </div>
-        <p className="mt-2.5 body-sm sm:text-justify sm:hyphens-auto">
+        <p className="mt-2.5 body-sm text-left">
           Customers must acknowledge and respond to any abuse notice or investigation request from QuantBridge within 24 hours (or sooner if required by an Upstream Provider or competent authority), bear reasonable remediation/delisting costs where attributable, and note that urgent threats may result in immediate suspension without prior notice.
         </p>
         <div className="mt-4 flex flex-wrap gap-4 border-t border-slate-200/80 pt-3.5 text-sm dark:border-white/10">

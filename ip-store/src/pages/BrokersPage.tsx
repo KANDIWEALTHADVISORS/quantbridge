@@ -90,17 +90,17 @@ export function BrokersPage() {
                   Quick Compatibility Snapshot
                 </p>
                 <dl className="mt-3 space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
-                    <dt className="text-slate-300">IPv4 static IP (₹350/mo + GST)</dt>
-                    <dd className="font-mono font-semibold text-emerald-300">All listed brokers</dd>
+                  <div className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-1.5">
+                    <dt className="shrink-0 text-slate-300">IPv4 static IP (₹350/mo + GST)</dt>
+                    <dd className="text-right font-mono font-semibold text-emerald-300">All listed brokers</dd>
                   </div>
-                  <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
-                    <dt className="text-slate-300">IPv6 static IP (₹150/mo + GST)</dt>
-                    <dd className="font-mono font-semibold text-slate-200">IPv6-ready brokers</dd>
+                  <div className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-1.5">
+                    <dt className="shrink-0 text-slate-300">IPv6 static IP (₹150/mo + GST)</dt>
+                    <dd className="text-right font-mono font-semibold text-slate-200">IPv6-ready brokers</dd>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <dt className="text-slate-300">Extra or switch broker</dt>
-                    <dd className="font-mono font-semibold text-slate-200 num">₹50/mo (prorated)</dd>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <dt className="shrink-0 text-slate-300">Extra or switch broker</dt>
+                    <dd className="text-right font-mono font-semibold text-slate-200 num">₹50/mo (prorated)</dd>
                   </div>
                 </dl>
               </div>

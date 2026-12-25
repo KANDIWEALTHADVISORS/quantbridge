@@ -321,7 +321,16 @@
     @apply font-display font-semibold text-ink dark:text-slate-50;
     overflow-wrap: break-word;
     word-wrap: break-word;
+  }
+
+  h1,
+  h2 {
     text-wrap: balance;
+  }
+
+  h3,
+  h4 {
+    text-wrap: pretty;
   }
 
   p {

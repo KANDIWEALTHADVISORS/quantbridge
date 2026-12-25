@@ -254,19 +254,19 @@ function StageFrame({
       </div>
 
       <div className="space-y-3 rounded-lg border border-white/10 bg-[#050810] p-4 text-xs num">
-        <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2.5">
+        <div className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-2.5">
           <span className="text-slate-300">
             {deskQuote.quantity}× IPv4 static IP ({deskQuote.months} month)
           </span>
-          <span className="font-mono font-medium text-white">{formatInr(deskQuote.subtotalInr)}</span>
+          <span className="shrink-0 text-right font-mono font-medium text-white">{formatInr(deskQuote.subtotalInr)}</span>
         </div>
-        <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2.5">
+        <div className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-2.5">
           <span className="text-slate-300">GST 18% · input credit</span>
-          <span className="font-mono font-medium text-emerald-400">+ {formatInr(deskQuote.gstInr)}</span>
+          <span className="shrink-0 text-right font-mono font-medium text-emerald-400">+ {formatInr(deskQuote.gstInr)}</span>
         </div>
-        <div className="flex items-center justify-between gap-3 pt-0.5 font-semibold text-white">
-          <span>Total</span>
-          <span className="font-mono text-sm">{formatInr(deskQuote.totalInr)}</span>
+        <div className="flex items-baseline justify-between gap-3 pt-0.5 font-semibold text-white">
+          <span className="shrink-0">Total</span>
+          <span className="shrink-0 text-right font-mono text-sm">{formatInr(deskQuote.totalInr)}</span>
         </div>
       </div>
 

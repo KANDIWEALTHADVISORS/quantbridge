@@ -92,7 +92,7 @@ export function BrokerVerifyDiagram({ className }: { className?: string }) {
             onFocus={() => setActive(0)}
             onClick={() => setActive(0)}
             className={cn(
-              'w-full rounded-xl border px-4 py-3 text-left transition-all duration-150',
+              'w-full rounded-xl border px-4 py-3 text-center transition-all duration-150',
               active === 0
                 ? 'border-emerald-400 bg-emerald-500/15 shadow-[0_0_24px_-8px_rgba(16,185,129,0.45)]'
                 : 'border-white/15 bg-[#0D1426] hover:border-white/30',
@@ -174,7 +174,7 @@ export function BrokerVerifyDiagram({ className }: { className?: string }) {
             onFocus={() => setActive(2)}
             onClick={() => setActive(2)}
             className={cn(
-              'w-full rounded-xl border px-4 py-3 text-left transition-all duration-150',
+              'w-full rounded-xl border px-4 py-3 text-center transition-all duration-150',
               active === 2
                 ? 'border-lime-400 bg-emerald-500/20 shadow-[0_0_24px_-8px_rgba(132,204,22,0.45)]'
                 : 'border-white/15 bg-[#0D1426] hover:border-white/30',
@@ -224,8 +224,8 @@ export function BrokerVerifyDiagram({ className }: { className?: string }) {
 
       {/* Live readout strip */}
       <div key={current.id} className="fade-in mt-2 flex flex-col justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs sm:flex-row sm:items-center">
-        <span className="font-mono font-semibold text-emerald-300">{current.endpoint}</span>
-        <span className="text-slate-300">{current.detail}</span>
+        <span className="shrink-0 font-mono font-semibold text-emerald-300">{current.endpoint}</span>
+        <span className="text-slate-300 sm:text-right">{current.detail}</span>
       </div>
     </div>
   );
@@ -439,7 +439,7 @@ export function SafeguardPipelineDiagram({ className }: { className?: string }) 
           </span>{' '}
           <span className="text-slate-200">{selected.detail}</span>
         </div>
-        <span className="shrink-0 font-mono text-[11px] font-semibold text-emerald-400">
+        <span className="shrink-0 font-mono text-[11px] font-semibold text-emerald-400 sm:text-right">
           {selected.clause}
         </span>
       </div>
@@ -702,7 +702,7 @@ export function StatusTopologyDiagram({ className }: { className?: string }) {
           <span className="font-mono font-bold text-emerald-300">{current.name}:</span>{' '}
           <span className="text-slate-200">{current.scope}</span>
         </div>
-        <span className="shrink-0 font-mono text-[11px] font-semibold text-emerald-400">{current.plane}</span>
+        <span className="shrink-0 font-mono text-[11px] font-semibold text-emerald-400 sm:text-right">{current.plane}</span>
       </div>
     </div>
   );

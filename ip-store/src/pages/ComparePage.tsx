@@ -285,19 +285,19 @@ export function ComparePage() {
                           </div>
                           <dl className="mt-3 space-y-2 text-[13px]">
                             <div className="flex items-baseline justify-between gap-3">
-                              <dt className="text-slate-400">Monthly cost</dt>
-                              <dd className="font-mono font-medium text-emerald-300 num">
+                              <dt className="shrink-0 text-slate-400">Monthly cost</dt>
+                              <dd className="text-right font-mono font-medium text-emerald-300 num">
                                 {comparePage.table.rows[0][colKey]}
                               </dd>
                             </div>
                             <div className="flex items-baseline justify-between gap-3">
-                              <dt className="text-slate-400">Setup effort</dt>
+                              <dt className="shrink-0 text-slate-400">Setup effort</dt>
                               <dd className="text-right font-medium text-white">
                                 {comparePage.table.rows[3][colKey]}
                               </dd>
                             </div>
                             <div className="flex items-baseline justify-between gap-3">
-                              <dt className="text-slate-400">Home outage</dt>
+                              <dt className="shrink-0 text-slate-400">Home outage</dt>
                               <dd className="text-right text-slate-200">
                                 {comparePage.table.rows[6][colKey]}
                               </dd>

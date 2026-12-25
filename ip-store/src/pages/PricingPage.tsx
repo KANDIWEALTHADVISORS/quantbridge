@@ -47,27 +47,27 @@ export function PricingPage() {
                   <span className="font-mono text-[10.5px] text-slate-400">INR · Transparent rates</span>
                 </div>
                 <dl className="divide-y divide-white/10 text-[12px]">
-                  <div className="flex items-center justify-between gap-4 py-0.5">
-                    <dt className="text-slate-300">IPv4 static IP</dt>
-                    <dd className="whitespace-nowrap font-mono font-semibold text-white num">
+                  <div className="flex items-baseline justify-between gap-3 py-0.5">
+                    <dt className="shrink-0 text-slate-300">IPv4 static IP</dt>
+                    <dd className="whitespace-nowrap text-right font-mono font-semibold text-white num">
                       {formatInr(350)}/mo + GST
                     </dd>
                   </div>
-                  <div className="flex items-center justify-between gap-4 py-0.5">
-                    <dt className="text-slate-300">IPv6 static IP</dt>
-                    <dd className="whitespace-nowrap font-mono font-semibold text-emerald-400 num">
+                  <div className="flex items-baseline justify-between gap-3 py-0.5">
+                    <dt className="shrink-0 text-slate-300">IPv6 static IP</dt>
+                    <dd className="whitespace-nowrap text-right font-mono font-semibold text-emerald-400 num">
                       {formatInr(150)}/mo + GST
                     </dd>
                   </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 py-0.5">
-                    <dt className="text-slate-300">Extra / switch broker</dt>
-                    <dd className="font-mono text-[11px] font-semibold text-white num">
+                  <div className="flex items-baseline justify-between gap-3 py-0.5">
+                    <dt className="shrink-0 text-slate-300">Extra / switch broker</dt>
+                    <dd className="text-right font-mono text-[11px] font-semibold text-white num">
                       {formatInr(pricingConfig.extraBrokerMonthlyInr)}/mo extra · {formatInr(pricingConfig.extraBrokerMonthlyInr)}/mo switch
                     </dd>
                   </div>
-                  <div className="flex items-center justify-between gap-4 pt-0.5">
-                    <dt className="text-slate-300">Tax</dt>
-                    <dd className="whitespace-nowrap font-mono font-medium text-white num">
+                  <div className="flex items-baseline justify-between gap-3 pt-0.5">
+                    <dt className="shrink-0 text-slate-300">Tax</dt>
+                    <dd className="whitespace-nowrap text-right font-mono font-medium text-white num">
                       {pricingConfig.gstPercent}% GST invoice
                     </dd>
                   </div>

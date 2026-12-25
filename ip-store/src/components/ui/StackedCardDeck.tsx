@@ -169,7 +169,7 @@ export function StackedCardDeck({
                   <span className={cn('font-medium', styles.badge)}>
                     {item.highlight ?? (isSelected ? 'Currently selected' : 'Click to select')}
                   </span>
-                  <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                  <span className="shrink-0 whitespace-nowrap text-right font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                     {isSelected ? 'Active ●' : 'Select →'}
                   </span>
                 </div>
@@ -321,7 +321,7 @@ export function StackedCardDeck({
                     <span className={cn('font-medium', styles.badge)}>
                       {item.highlight ?? 'Click card for next →'}
                     </span>
-                    <span className="font-mono text-slate-500 dark:text-slate-400">
+                    <span className="shrink-0 whitespace-nowrap text-right font-mono text-slate-500 dark:text-slate-400">
                       {isFront ? 'Next →' : ''}
                     </span>
                   </div>

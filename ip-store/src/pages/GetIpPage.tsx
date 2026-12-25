@@ -813,45 +813,45 @@ export function GetIpPage() {
                   </div>
 
                   <dl className="mt-2.5 space-y-2 text-[13px]">
-                    <div className="flex items-center justify-between gap-3">
-                      <dt className="text-slate-300">Address family</dt>
-                      <dd key={`plan-${protocol}`} className="qb-digit-roll font-medium text-white">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <dt className="shrink-0 text-slate-300">Address family</dt>
+                      <dd key={`plan-${protocol}`} className="qb-digit-roll text-right font-medium text-white">
                         {quote.planName}
                       </dd>
                     </div>
-                    <div className="flex items-center justify-between gap-3">
-                      <dt className="text-slate-300">Primary broker</dt>
-                      <dd className="font-medium text-white">{selectedBrokerName}</dd>
+                    <div className="flex items-baseline justify-between gap-3">
+                      <dt className="shrink-0 text-slate-300">Primary broker</dt>
+                      <dd className="text-right font-medium text-white">{selectedBrokerName}</dd>
                     </div>
-                    <div className="flex items-center justify-between gap-3">
-                      <dt className="text-slate-300">Brokers per IP</dt>
-                      <dd className="font-mono text-slate-200 num">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <dt className="shrink-0 text-slate-300">Brokers per IP</dt>
+                      <dd className="text-right font-mono text-slate-200 num">
                         {1 + extraBrokerIds.length} ({extraBrokerIds.length} extra)
                       </dd>
                     </div>
-                    <div className="flex items-center justify-between gap-3">
-                      <dt className="text-slate-300">Duration &amp; qty</dt>
-                      <dd className="font-mono text-slate-200 num">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <dt className="shrink-0 text-slate-300">Duration &amp; qty</dt>
+                      <dd className="text-right font-mono text-slate-200 num">
                         {months} mo × {quantity} IP{quantity > 1 ? 's' : ''}
                       </dd>
                     </div>
-                    <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-2">
-                      <dt className="text-slate-300">Subtotal</dt>
-                      <dd key={`sub-${quote.subtotalInr}`} className="qb-digit-roll font-mono text-white num">
+                    <div className="flex items-baseline justify-between gap-3 border-t border-white/10 pt-2">
+                      <dt className="shrink-0 text-slate-300">Subtotal</dt>
+                      <dd key={`sub-${quote.subtotalInr}`} className="qb-digit-roll text-right font-mono text-white num">
                         {formatInr(quote.subtotalInr)}
                       </dd>
                     </div>
-                    <div className="flex items-center justify-between gap-3">
-                      <dt className="text-slate-300">GST (18%)</dt>
-                      <dd key={`gst-${quote.gstInr}`} className="qb-digit-roll font-mono text-slate-200 num">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <dt className="shrink-0 text-slate-300">GST (18%)</dt>
+                      <dd key={`gst-${quote.gstInr}`} className="qb-digit-roll text-right font-mono text-slate-200 num">
                         {formatInr(quote.gstInr)}
                       </dd>
                     </div>
                     <div className="flex items-baseline justify-between gap-3 border-t border-white/10 pt-2.5">
-                      <dt className="font-display font-semibold text-white">Total</dt>
+                      <dt className="shrink-0 font-display font-semibold text-white">Total</dt>
                       <dd
                         key={`tot-${quote.totalInr}`}
-                        className="qb-digit-roll font-mono text-lg font-bold text-emerald-300 num"
+                        className="qb-digit-roll text-right font-mono text-lg font-bold text-emerald-300 num"
                       >
                         {formatInr(quote.totalInr)}
                       </dd>
@@ -879,36 +879,36 @@ export function GetIpPage() {
 
                 <div className="mt-3 rounded-xl border border-line bg-paper/50 p-3.5 dark:border-slate-700 dark:bg-[#111322]/80">
                   <dl className="space-y-2 text-sm">
-                    <div className="flex items-center justify-between gap-4">
-                      <dt className="text-muted dark:text-slate-400">{checkoutCopy.payment.lines.plan}</dt>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <dt className="shrink-0 text-muted dark:text-slate-400">{checkoutCopy.payment.lines.plan}</dt>
                       <dd className="text-right font-medium text-ink dark:text-slate-100">
                         {displayedQuote.planName} · {displayedQuote.months} month
                         {displayedQuote.months > 1 ? 's' : ''}
                       </dd>
                     </div>
-                    <div className="flex items-center justify-between gap-4">
-                      <dt className="text-muted dark:text-slate-400">{checkoutCopy.payment.lines.brokers}</dt>
-                      <dd className="num text-ink dark:text-slate-100">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <dt className="shrink-0 text-muted dark:text-slate-400">{checkoutCopy.payment.lines.brokers}</dt>
+                      <dd className="text-right font-mono text-ink num dark:text-slate-100">
                         {extraBrokerIds.length === 0
                           ? '1'
                           : `${1 + extraBrokerIds.length} (${extraBrokerIds.length} extra)`}
                       </dd>
                     </div>
-                    <div className="flex items-center justify-between gap-4">
-                      <dt className="text-muted dark:text-slate-400">{checkoutCopy.payment.lines.quantity}</dt>
-                      <dd className="num text-ink dark:text-slate-100">{displayedQuote.quantity}</dd>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <dt className="shrink-0 text-muted dark:text-slate-400">{checkoutCopy.payment.lines.quantity}</dt>
+                      <dd className="text-right font-mono text-ink num dark:text-slate-100">{displayedQuote.quantity}</dd>
                     </div>
-                    <div className="flex items-center justify-between gap-4 border-t border-line pt-2 dark:border-slate-700">
-                      <dt className="text-muted dark:text-slate-400">{checkoutCopy.payment.lines.subtotal}</dt>
-                      <dd className="num text-ink dark:text-slate-100">{formatInr(displayedQuote.subtotalInr)}</dd>
+                    <div className="flex items-baseline justify-between gap-4 border-t border-line pt-2 dark:border-slate-700">
+                      <dt className="shrink-0 text-muted dark:text-slate-400">{checkoutCopy.payment.lines.subtotal}</dt>
+                      <dd className="text-right font-mono text-ink num dark:text-slate-100">{formatInr(displayedQuote.subtotalInr)}</dd>
                     </div>
-                    <div className="flex items-center justify-between gap-4">
-                      <dt className="text-muted dark:text-slate-400">{checkoutCopy.payment.lines.gst}</dt>
-                      <dd className="num text-ink dark:text-slate-100">{formatInr(displayedQuote.gstInr)}</dd>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <dt className="shrink-0 text-muted dark:text-slate-400">{checkoutCopy.payment.lines.gst}</dt>
+                      <dd className="text-right font-mono text-ink num dark:text-slate-100">{formatInr(displayedQuote.gstInr)}</dd>
                     </div>
-                    <div className="flex items-center justify-between gap-4 border-t border-line pt-2 h4 dark:border-slate-700">
-                      <dt>{checkoutCopy.payment.lines.total}</dt>
-                      <dd className="num">{formatInr(displayedQuote.totalInr)}</dd>
+                    <div className="flex items-baseline justify-between gap-4 border-t border-line pt-2 h4 dark:border-slate-700">
+                      <dt className="shrink-0">{checkoutCopy.payment.lines.total}</dt>
+                      <dd className="text-right font-mono num">{formatInr(displayedQuote.totalInr)}</dd>
                     </div>
                   </dl>
                 </div>
@@ -925,7 +925,7 @@ export function GetIpPage() {
                         onClick={() => setPaymentMethod(method.id)}
                         aria-pressed={paymentMethod === method.id}
                         className={cn(
-                          'rounded-lg border px-3 py-2.5 text-sm font-medium transition-all duration-200 ease-smooth',
+                          'rounded-lg border px-3 py-2.5 text-center text-sm font-medium transition-all duration-200 ease-smooth',
                           paymentMethod === method.id
                             ? 'border-green-700/40 bg-mint/60 text-green-700 dark:border-emerald-400/50 dark:bg-emerald-500/15 dark:text-emerald-300'
                             : 'border-line bg-white text-body hover:border-ink/25 dark:border-slate-700 dark:bg-[#111322] dark:text-slate-200 dark:hover:border-slate-500',

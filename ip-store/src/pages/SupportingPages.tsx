@@ -638,13 +638,13 @@ export function Ipv6GuidePage() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400/75 to-transparent"
               />
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
                   {focusProtocol === 'ipv6' ? 'Selected · IPv6 plan' : 'Selected · IPv4 plan'} ({activeMonths} mo)
                 </p>
                 <span
                   key={`sav-top-${focusProtocol}-${activeMonths}`}
-                  className="qb-digit-roll rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-300 num"
+                  className="qb-digit-roll shrink-0 rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-300 num"
                 >
                   {focusProtocol === 'ipv6'
                     ? `Save ${formatInr(ipv6SavingsInr)} vs IPv4`
@@ -652,23 +652,23 @@ export function Ipv6GuidePage() {
                 </span>
               </div>
               <dl className="mt-3 space-y-2 text-xs sm:text-sm">
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
-                  <dt className="text-slate-300">
+                <div className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-2">
+                  <dt className="shrink-0 text-slate-300">
                     {focusProtocol.toUpperCase()} ({activeMonths} mo)
                   </dt>
-                  <dd className="font-mono font-semibold text-emerald-300 num">
+                  <dd className="text-right font-mono font-semibold text-emerald-300 num">
                     {formatInr(activeQuote.subtotalInr)} + GST ({formatInr(activeQuote.totalInr)} total)
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
-                  <dt className="text-slate-300">Rate</dt>
-                  <dd className="font-mono font-semibold text-white num">
+                <div className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-2">
+                  <dt className="shrink-0 text-slate-300">Rate</dt>
+                  <dd className="text-right font-mono font-semibold text-white num">
                     {focusProtocol === 'ipv6' ? '₹150/mo + GST' : '₹350/mo + GST'}
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-3 pt-0.5">
-                  <dt className="text-slate-300">Protocol fallback</dt>
-                  <dd className="font-mono text-xs text-slate-200">Strict isolation (no fallback)</dd>
+                <div className="flex items-baseline justify-between gap-3 pt-0.5">
+                  <dt className="shrink-0 text-slate-300">Protocol fallback</dt>
+                  <dd className="text-right font-mono text-xs text-slate-200">Strict isolation (no fallback)</dd>
                 </div>
               </dl>
             </div>
@@ -751,10 +751,10 @@ export function Ipv6GuidePage() {
                   >
                     <svg viewBox="0 0 340 54" className="mx-auto h-auto max-h-[40px] w-full" fill="none">
                       <rect x="2" y="4" width="100" height="46" rx="7" fill="var(--diagram-card)" stroke="var(--diagram-mint-border)" />
-                      <text x="12" y="21" fill="var(--diagram-emerald)" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+                      <text x="52" y="21" textAnchor="middle" fill="var(--diagram-emerald)" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
                         128-BIT IPv6
                       </text>
-                      <text x="12" y="38" fill="var(--diagram-ink)" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+                      <text x="52" y="38" textAnchor="middle" fill="var(--diagram-ink)" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace">
                         2001:db8::x
                       </text>
 
@@ -840,10 +840,10 @@ export function Ipv6GuidePage() {
                   >
                     <svg viewBox="0 0 340 54" className="mx-auto h-auto max-h-[40px] w-full" fill="none">
                       <rect x="2" y="4" width="100" height="46" rx="7" fill="var(--diagram-card)" stroke="var(--diagram-indigo-border)" />
-                      <text x="12" y="21" fill="var(--diagram-indigo-text)" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+                      <text x="52" y="21" textAnchor="middle" fill="var(--diagram-indigo-text)" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
                         32-BIT IPv4
                       </text>
-                      <text x="12" y="38" fill="var(--diagram-ink)" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+                      <text x="52" y="38" textAnchor="middle" fill="var(--diagram-ink)" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace">
                         103.x.x.x
                       </text>
 
@@ -1149,21 +1149,21 @@ export function AboutPage() {
                   Corporate &amp; platform profile
                 </p>
                 <dl className="mt-2.5 space-y-1.5 text-xs sm:text-sm">
-                  <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-1.5">
-                    <dt className="text-slate-300">Operated by</dt>
+                  <div className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-1.5">
+                    <dt className="shrink-0 text-slate-300">Operated by</dt>
                     <dd className="text-right font-semibold text-white">K&amp;I Wealth Tech Pvt. Ltd.</dd>
                   </div>
-                  <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-1.5">
-                    <dt className="text-slate-300">Data centre region</dt>
-                    <dd className="font-mono text-emerald-300">Mumbai, India</dd>
+                  <div className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-1.5">
+                    <dt className="shrink-0 text-slate-300">Data centre region</dt>
+                    <dd className="text-right font-mono text-emerald-300">Mumbai, India</dd>
                   </div>
-                  <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-1.5">
-                    <dt className="text-slate-300">Access model</dt>
-                    <dd className="font-mono text-xs text-slate-200">Dedicated IPv4 / IPv6 Proxy</dd>
+                  <div className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-1.5">
+                    <dt className="shrink-0 text-slate-300">Access model</dt>
+                    <dd className="text-right font-mono text-xs text-slate-200">Dedicated IPv4 / IPv6 Proxy</dd>
                   </div>
-                  <div className="flex items-center justify-between gap-3 pt-0.5">
-                    <dt className="text-slate-300">Governing terms</dt>
-                    <dd className="font-mono text-xs text-slate-200">Clause-bound lease · Ver 1.0</dd>
+                  <div className="flex items-baseline justify-between gap-3 pt-0.5">
+                    <dt className="shrink-0 text-slate-300">Governing terms</dt>
+                    <dd className="text-right font-mono text-xs text-slate-200">Clause-bound lease · Ver 1.0</dd>
                   </div>
                 </dl>
               </div>
@@ -1378,10 +1378,10 @@ export function ContactPage() {
                 Support desk
               </p>
               <dl className="mt-3 space-y-2.5 text-sm">
-                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-white/10 pb-2.5 sm:items-center">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 pb-2.5">
                   <dt className="shrink-0 text-slate-300">Email</dt>
-                  <dd className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2">
-                    <span className="break-all font-mono text-[12.5px] text-white sm:text-sm">{operationalCopy.supportEmail}</span>
+                  <dd className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2 text-right">
+                    <span className="break-all text-right font-mono text-[12.5px] text-white sm:text-sm">{operationalCopy.supportEmail}</span>
                     <CopyButton
                       variant="dark"
                       value={operationalCopy.supportEmail}
@@ -1391,13 +1391,13 @@ export function ContactPage() {
                     />
                   </dd>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
-                  <dt className="text-slate-300">Support window</dt>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 pb-2.5">
+                  <dt className="shrink-0 text-slate-300">Support window</dt>
                   <dd className="text-right font-mono text-xs text-emerald-300">{operationalCopy.supportHoursWindow}</dd>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                  <dt className="text-slate-300">Email escalation SLA</dt>
-                  <dd className="font-mono text-xs text-slate-200">Within 24 hours</dd>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 pt-0.5">
+                  <dt className="shrink-0 text-slate-300">Email escalation SLA</dt>
+                  <dd className="text-right font-mono text-xs text-slate-200">Within 24 hours</dd>
                 </div>
               </dl>
             </div>
@@ -1578,17 +1578,17 @@ export function ReferralPage() {
                 Clause 22 rules
               </p>
               <dl className="mt-3 space-y-2 text-sm">
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
-                  <dt className="text-slate-300">Attribution window</dt>
-                  <dd className="font-mono text-xs text-emerald-300">Sign-up link only</dd>
+                <div className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-2">
+                  <dt className="shrink-0 text-slate-300">Attribution window</dt>
+                  <dd className="text-right font-mono text-xs text-emerald-300">Sign-up link only</dd>
                 </div>
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
-                  <dt className="text-slate-300">Retroactive code edits</dt>
-                  <dd className="font-mono text-xs text-slate-200">Not permitted</dd>
+                <div className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-2">
+                  <dt className="shrink-0 text-slate-300">Retroactive code edits</dt>
+                  <dd className="text-right font-mono text-xs text-slate-200">Not permitted</dd>
                 </div>
-                <div className="flex items-center justify-between gap-3 pt-0.5">
-                  <dt className="text-slate-300">Self-referrals</dt>
-                  <dd className="font-mono text-xs text-slate-200">Excluded</dd>
+                <div className="flex items-baseline justify-between gap-3 pt-0.5">
+                  <dt className="shrink-0 text-slate-300">Self-referrals</dt>
+                  <dd className="text-right font-mono text-xs text-slate-200">Excluded</dd>
                 </div>
               </dl>
             </div>

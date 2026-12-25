@@ -69,11 +69,11 @@ function PillarSvg({ id }: { id: string }) {
           <div className="space-y-0.5 rounded-lg border border-slate-200/80 bg-white px-2 py-1 font-mono text-[9.5px] dark:border-white/10 dark:bg-[#0D1626]">
             <div className="flex items-center justify-between gap-1.5">
               <span className="truncate text-slate-500 dark:text-slate-400">Owner</span>
-              <span className="shrink-0 font-semibold text-slate-800 dark:text-slate-100">Single Trader ✓</span>
+              <span className="shrink-0 text-right font-semibold text-slate-800 dark:text-slate-100">Single Trader ✓</span>
             </div>
             <div className="flex items-center justify-between gap-1.5">
               <span className="truncate text-slate-500 dark:text-slate-400">Assigned IP</span>
-              <span className="shrink-0 font-semibold text-emerald-700 dark:text-emerald-300">103.x.x.x</span>
+              <span className="shrink-0 text-right font-semibold text-emerald-700 dark:text-emerald-300">103.x.x.x</span>
             </div>
           </div>
         </div>
