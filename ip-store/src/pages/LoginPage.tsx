@@ -90,7 +90,7 @@ export function LoginPage() {
   };
 
   return (
-    <section className="bg-fintech-hero bg-fintech-grid-light relative flex min-h-[calc(100svh-72px)] items-center justify-center overflow-hidden py-10 sm:py-12">
+    <section className="bg-fintech-hero bg-fintech-grid-light relative flex min-h-[calc(100svh-68px)] items-center justify-center overflow-hidden py-4 sm:py-6">
       <div
         aria-hidden="true"
         className="ambient-glow drift-aura -left-24 -top-16 h-72 w-72 bg-emerald-400/20"
@@ -100,145 +100,147 @@ export function LoginPage() {
         className="ambient-glow drift-aura bottom-0 right-10 h-72 w-72 bg-sky-400/18"
         style={{ animationDelay: '-10s' }}
       />
-      <div className="shell relative flex justify-center">
-        <Reveal className="mx-auto w-full max-w-[420px]">
-          <div className="text-center">
-            <div className="mb-4 flex justify-center">
-              <Logo variant="app" size="md" />
-            </div>
-
-            {referralCode ? (
-              <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-left text-xs text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200">
-                {postClickCopy.referralArrival(inviterName)}
+      <div className="shell relative">
+        <Reveal className="flex w-full justify-center">
+          <div className="mx-auto w-full max-w-[400px]">
+            <div className="text-center">
+              <div className="mb-3 flex justify-center">
+                <Logo variant="app" size="md" />
               </div>
-            ) : null}
 
-            <h1 className="font-display text-2xl font-bold tracking-[-0.025em] text-ink dark:text-white sm:text-[28px]">
-              {needsProfileCompletion ? 'One more step' : 'Log in'}
-            </h1>
-            <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
-              {needsProfileCompletion ? postClickCopy.googleProfileStep : postClickCopy.signIn}
-            </p>
-          </div>
+              {referralCode ? (
+                <div className="mb-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-left text-xs text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200">
+                  {postClickCopy.referralArrival(inviterName)}
+                </div>
+              ) : null}
 
-          <div className="mt-6">
-            <div className="fx-card p-5 shadow-[0_16px_40px_-20px_rgba(15,23,42,0.16)] sm:p-6">
-              {needsProfileCompletion ? (
-                <form onSubmit={handleCompleteProfile} className="space-y-4">
-                  <Field
-                    label="Mobile number"
-                    type="tel"
-                    value={mobile}
-                    onChange={(event) => setMobile(event.target.value)}
-                    placeholder="+91 98XXXXXXXX"
-                    error={errors.mobile}
-                    autoComplete="tel"
-                  />
-                  <Field
-                    label={checkoutCopy.config.gstinLabel}
-                    value={gstin}
-                    onChange={(event) => setGstin(event.target.value.toUpperCase())}
-                    placeholder="29ABCDE1234F1Z5"
-                    maxLength={15}
-                  />
-                  <label className="flex cursor-pointer items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
-                    <input
-                      type="checkbox"
-                      checked={acceptedTerms}
-                      onChange={(e) => setAcceptedTerms(e.target.checked)}
-                      className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25 dark:border-slate-600 dark:bg-[#111322]"
-                    />
-                    <span>
-                      I accept the{' '}
-                      <SmartLink to={routes.terms} className="link-underline text-sm">
-                        Master IP Address Leasing Agreement (Terms)
-                      </SmartLink>
-                      .
-                    </span>
-                  </label>
-                  {errors.terms ? <p className="text-xs text-red-700 dark:text-rose-400">{errors.terms}</p> : null}
-                  <Button type="submit" full size="lg" disabled={busy}>
-                    Continue
-                  </Button>
-                </form>
-              ) : (
-                <>
-                  {!referralCode ? (
-                    <>
-                      <Button
-                        variant="outline"
-                        full
-                        size="lg"
-                        disabled={busy}
-                        onClick={async () => {
-                          setBusy(true);
-                          try {
-                            await signInWithGoogle();
-                          } finally {
-                            setBusy(false);
-                          }
-                        }}
-                      >
-                        <GoogleMark />
-                        {checkoutCopy.auth.googleCta}
-                      </Button>
-
-                      <div className="my-5 flex items-center gap-3">
-                        <span className="h-px flex-1 bg-line dark:bg-slate-700" />
-                        <span className="text-sm font-medium uppercase tracking-[0.08em] text-slate-600 dark:text-slate-400">or</span>
-                        <span className="h-px flex-1 bg-line dark:bg-slate-700" />
-                      </div>
-                    </>
-                  ) : null}
-
-                  {!otpSent ? (
-                    <form onSubmit={handleSendOtp} className="space-y-4">
-                      <Field
-                        label={checkoutCopy.auth.emailLabel}
-                        type="email"
-                        value={email}
-                        onChange={(event) => setEmail(event.target.value)}
-                        error={errors.email}
-                        autoComplete="email"
-                      />
-                      {referralCode ? (
-                        <Field label="Referral code" value={referralCode} readOnly />
-                      ) : null}
-                      <Button type="submit" full size="lg" disabled={busy}>
-                        {checkoutCopy.auth.submitEmail}
-                      </Button>
-                    </form>
-                  ) : (
-                    <form onSubmit={handleVerifyOtp} className="space-y-4 fade-in">
-                      <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200">
-                        One-time code sent to <strong className="font-mono">{email}</strong>. Enter any 6 digits in demo mode.
-                      </p>
-                      <Field
-                        label={checkoutCopy.auth.otpLabel}
-                        value={otp}
-                        onChange={(event) => setOtp(event.target.value)}
-                        placeholder="123456"
-                        maxLength={6}
-                        error={errors.otp}
-                      />
-                      <div className="flex items-center gap-3">
-                        <Button type="button" variant="ghost" onClick={() => setOtpSent(false)}>
-                          Edit email
-                        </Button>
-                        <Button type="submit" full size="lg" disabled={busy}>
-                          {checkoutCopy.auth.verifyOtpCta}
-                        </Button>
-                      </div>
-                    </form>
-                  )}
-                </>
-              )}
+              <h1 className="font-display text-2xl font-bold tracking-[-0.025em] text-ink dark:text-white sm:text-[26px]">
+                {needsProfileCompletion ? 'One more step' : 'Log in'}
+              </h1>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                {needsProfileCompletion ? postClickCopy.googleProfileStep : postClickCopy.signIn}
+              </p>
             </div>
-          </div>
 
-          <div className="mt-6 flex flex-col items-center gap-1 text-center text-[11px] text-slate-500 dark:text-slate-400">
-            <span className="font-mono">K&amp;I Wealth Tech Private Limited</span>
-            <span className="font-display font-semibold uppercase tracking-[0.09em]">COMPLIANT. RELIABLE. SECURE. FAST.</span>
+            <div className="mt-4">
+              <div className="fx-card p-4 shadow-[0_16px_40px_-20px_rgba(15,23,42,0.16)] sm:p-5">
+                {needsProfileCompletion ? (
+                  <form onSubmit={handleCompleteProfile} className="space-y-3">
+                    <Field
+                      label="Mobile number"
+                      type="tel"
+                      value={mobile}
+                      onChange={(event) => setMobile(event.target.value)}
+                      placeholder="+91 98XXXXXXXX"
+                      error={errors.mobile}
+                      autoComplete="tel"
+                    />
+                    <Field
+                      label={checkoutCopy.config.gstinLabel}
+                      value={gstin}
+                      onChange={(event) => setGstin(event.target.value.toUpperCase())}
+                      placeholder="29ABCDE1234F1Z5"
+                      maxLength={15}
+                    />
+                    <label className="flex cursor-pointer items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
+                      <input
+                        type="checkbox"
+                        checked={acceptedTerms}
+                        onChange={(e) => setAcceptedTerms(e.target.checked)}
+                        className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25 dark:border-slate-600 dark:bg-[#111322]"
+                      />
+                      <span>
+                        I accept the{' '}
+                        <SmartLink to={routes.terms} className="link-underline text-sm">
+                          Master IP Address Leasing Agreement (Terms)
+                        </SmartLink>
+                        .
+                      </span>
+                    </label>
+                    {errors.terms ? <p className="text-xs text-red-700 dark:text-rose-400">{errors.terms}</p> : null}
+                    <Button type="submit" full size="md" disabled={busy}>
+                      Continue
+                    </Button>
+                  </form>
+                ) : (
+                  <>
+                    {!referralCode ? (
+                      <>
+                        <Button
+                          variant="outline"
+                          full
+                          size="md"
+                          disabled={busy}
+                          onClick={async () => {
+                            setBusy(true);
+                            try {
+                              await signInWithGoogle();
+                            } finally {
+                              setBusy(false);
+                            }
+                          }}
+                        >
+                          <GoogleMark />
+                          {checkoutCopy.auth.googleCta}
+                        </Button>
+
+                        <div className="my-3.5 flex items-center gap-3">
+                          <span className="h-px flex-1 bg-line dark:bg-slate-700" />
+                          <span className="text-xs font-medium uppercase tracking-[0.08em] text-slate-600 dark:text-slate-400">or</span>
+                          <span className="h-px flex-1 bg-line dark:bg-slate-700" />
+                        </div>
+                      </>
+                    ) : null}
+
+                    {!otpSent ? (
+                      <form onSubmit={handleSendOtp} className="space-y-3">
+                        <Field
+                          label={checkoutCopy.auth.emailLabel}
+                          type="email"
+                          value={email}
+                          onChange={(event) => setEmail(event.target.value)}
+                          error={errors.email}
+                          autoComplete="email"
+                        />
+                        {referralCode ? (
+                          <Field label="Referral code" value={referralCode} readOnly />
+                        ) : null}
+                        <Button type="submit" full size="md" disabled={busy}>
+                          {checkoutCopy.auth.submitEmail}
+                        </Button>
+                      </form>
+                    ) : (
+                      <form onSubmit={handleVerifyOtp} className="space-y-3 fade-in">
+                        <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200">
+                          One-time code sent to <strong className="font-mono">{email}</strong>. Enter any 6 digits in demo mode.
+                        </p>
+                        <Field
+                          label={checkoutCopy.auth.otpLabel}
+                          value={otp}
+                          onChange={(event) => setOtp(event.target.value)}
+                          placeholder="123456"
+                          maxLength={6}
+                          error={errors.otp}
+                        />
+                        <div className="flex items-center gap-3">
+                          <Button type="button" variant="ghost" onClick={() => setOtpSent(false)}>
+                            Edit email
+                          </Button>
+                          <Button type="submit" full size="md" disabled={busy}>
+                            {checkoutCopy.auth.verifyOtpCta}
+                          </Button>
+                        </div>
+                      </form>
+                    )}
+                  </>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-col items-center gap-0.5 text-center text-[11px] text-slate-500 dark:text-slate-400">
+              <span className="font-mono">K&amp;I Wealth Tech Private Limited</span>
+              <span className="font-display font-semibold uppercase tracking-[0.09em]">COMPLIANT. RELIABLE. SECURE. FAST.</span>
+            </div>
           </div>
         </Reveal>
       </div>

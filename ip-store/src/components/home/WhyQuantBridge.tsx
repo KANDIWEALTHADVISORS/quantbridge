@@ -18,10 +18,10 @@ function PillarSvg({ id }: { id: string }) {
     return (
       <div
         aria-hidden="true"
-        className="mt-2.5 flex h-[80px] items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200/85 bg-slate-50/85 px-2.5 py-1.5 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729] sm:h-[84px] sm:gap-2.5 sm:px-3"
+        className="mt-2 flex h-[66px] items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200/85 bg-slate-50/85 px-2.5 py-1 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729] sm:h-[70px] sm:gap-2.5 sm:px-3"
       >
-        <div className="relative flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-xl border border-emerald-200/90 bg-white dark:border-emerald-400/25 dark:bg-[#0F1B2E] sm:h-[58px] sm:w-[58px]">
-          <svg viewBox="0 0 64 64" className="h-10 w-10 sm:h-11 sm:w-11" fill="none">
+        <div className="relative flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl border border-emerald-200/90 bg-white dark:border-emerald-400/25 dark:bg-[#0F1B2E] sm:h-[50px] sm:w-[50px]">
+          <svg viewBox="0 0 64 64" className="h-9 w-9 sm:h-10 sm:w-10" fill="none">
             <circle cx="32" cy="32" r="26" className="stroke-emerald-500/20 dark:stroke-emerald-400/20" strokeWidth="1.5" strokeDasharray="3 3" />
             <circle
               cx="32"
@@ -92,7 +92,7 @@ function PillarSvg({ id }: { id: string }) {
     return (
       <div
         onMouseLeave={() => setSourceIndex(0)}
-        className="mt-2.5 flex h-[80px] flex-col justify-between overflow-hidden rounded-xl border border-slate-200/85 bg-slate-50/85 px-2.5 py-1.5 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729] sm:h-[84px] sm:px-3"
+        className="mt-2 flex h-[66px] flex-col justify-between overflow-hidden rounded-xl border border-slate-200/85 bg-slate-50/85 px-2.5 py-1 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729] sm:h-[70px] sm:px-3"
       >
         <div className="flex items-center justify-between gap-1.5">
           <span className="inline-flex min-w-0 items-center gap-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.04em] text-slate-600 dark:text-slate-300">
@@ -110,7 +110,7 @@ function PillarSvg({ id }: { id: string }) {
         </div>
 
         <div className="flex items-end justify-between gap-2">
-          <div className="flex h-9 shrink-0 items-end gap-1 rounded-lg border border-slate-200/80 bg-white px-2 py-1 dark:border-white/10 dark:bg-[#0D1626]" aria-hidden="true">
+          <div className="flex h-8 shrink-0 items-end gap-1 rounded-lg border border-slate-200/80 bg-white px-2 py-1 dark:border-white/10 dark:bg-[#0D1626]" aria-hidden="true">
             {metrics.bars.map((pct, i) => (
               <span
                 key={`${sourceIndex}-${i}`}
@@ -143,10 +143,10 @@ function PillarSvg({ id }: { id: string }) {
     return (
       <div
         aria-hidden="true"
-        className="mt-2.5 flex h-[80px] items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200/85 bg-slate-50/85 px-2.5 py-1.5 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729] sm:h-[84px] sm:gap-2.5 sm:px-3"
+        className="mt-2 flex h-[66px] items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200/85 bg-slate-50/85 px-2.5 py-1 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729] sm:h-[70px] sm:gap-2.5 sm:px-3"
       >
-        <div className="relative grid h-[50px] w-[50px] shrink-0 place-items-center rounded-xl border border-slate-800/15 bg-[#0D1526] text-emerald-400 shadow-inner dark:border-emerald-400/25 sm:h-[58px] sm:w-[58px]">
-          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" className="sm:h-[28px] sm:w-[28px]">
+        <div className="relative grid h-[44px] w-[44px] shrink-0 place-items-center rounded-xl border border-slate-800/15 bg-[#0D1526] text-emerald-400 shadow-inner dark:border-emerald-400/25 sm:h-[50px] sm:w-[50px]">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none" className="sm:h-[24px] sm:w-[24px]">
             <rect x="5" y="12.5" width="18" height="11.5" rx="3" stroke="currentColor" strokeWidth="1.6" fill="rgba(16,185,129,0.12)" />
             <path d="M9.5 12.5V9.5a4.5 4.5 0 0 1 9 0v3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             <circle cx="14" cy="18" r="1.6" fill="currentColor" />
@@ -179,10 +179,10 @@ function PillarSvg({ id }: { id: string }) {
   return (
     <div
       aria-hidden="true"
-      className="mt-2.5 flex h-[80px] items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200/85 bg-slate-50/85 px-2.5 py-1.5 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729] sm:h-[84px] sm:gap-2.5 sm:px-3"
+      className="mt-2 flex h-[66px] items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200/85 bg-slate-50/85 px-2.5 py-1 transition-[border-color,background-color] duration-200 ease-out group-hover:border-emerald-500/45 group-hover:bg-emerald-50/40 dark:border-white/12 dark:bg-[#08101E] dark:group-hover:border-emerald-400/45 dark:group-hover:bg-[#0B1729] sm:h-[70px] sm:gap-2.5 sm:px-3"
     >
-      <div className="relative flex h-[50px] w-[50px] shrink-0 flex-col items-center justify-center rounded-xl border border-emerald-200/90 bg-white dark:border-emerald-400/25 dark:bg-[#0F1B2E] sm:h-[58px] sm:w-[58px]">
-        <svg viewBox="0 0 56 56" className="h-10 w-10 sm:h-11 sm:w-11" fill="none">
+      <div className="relative flex h-[44px] w-[44px] shrink-0 flex-col items-center justify-center rounded-xl border border-emerald-200/90 bg-white dark:border-emerald-400/25 dark:bg-[#0F1B2E] sm:h-[50px] sm:w-[50px]">
+        <svg viewBox="0 0 56 56" className="h-9 w-9 sm:h-10 sm:w-10" fill="none">
           <circle cx="28" cy="28" r="21" className="stroke-slate-200 dark:stroke-white/12" strokeWidth="3.5" />
           <circle
             cx="28"
@@ -275,7 +275,7 @@ export function WhyQuantBridge() {
           id={card.id}
           data-highlighted={isHighlighted || undefined}
           className={cn(
-            'fx-card group relative flex h-full w-full flex-col justify-between overflow-hidden p-3.5 transition-[border-color,background-color,box-shadow] duration-200 ease-out hover:border-emerald-500/55 dark:hover:border-emerald-400/55 sm:p-4',
+            'fx-card group relative flex h-full w-full flex-col justify-between overflow-hidden p-3 transition-[border-color,background-color,box-shadow] duration-200 ease-out hover:border-emerald-500/55 dark:hover:border-emerald-400/55 sm:p-3.5',
             isHighlighted && 'border-emerald-500 bg-emerald-50/75 ring-2 ring-emerald-500/50 dark:border-emerald-400 dark:bg-emerald-500/15 dark:ring-emerald-400/60',
           )}
         >
@@ -296,10 +296,10 @@ export function WhyQuantBridge() {
                   0{index + 1}
                 </span>
               </div>
-              <h3 className="mt-1.5 font-display text-[16px] font-bold leading-snug tracking-[-0.02em] text-ink transition-colors duration-150 group-hover:text-emerald-950 dark:text-slate-100 dark:group-hover:text-white sm:text-[17px]">
+              <h3 className="mt-1 font-display text-[15px] font-bold leading-snug tracking-[-0.02em] text-ink transition-colors duration-150 group-hover:text-emerald-950 dark:text-slate-100 dark:group-hover:text-white sm:text-[16px]">
                 {card.lead}
               </h3>
-              <p className="mt-1 text-[12.5px] leading-snug text-slate-600 dark:text-slate-300 sm:text-[13px]">
+              <p className="mt-0.5 text-[12px] leading-snug text-slate-600 dark:text-slate-300 sm:text-[12.5px]">
                 {card.body}
               </p>
             </div>
@@ -308,12 +308,12 @@ export function WhyQuantBridge() {
           {card.link ? (
             <SmartLink
               to={card.link.to}
-              className="link-underline group/link mt-2.5 inline-flex min-h-[20px] items-center text-[12.5px] transition-transform duration-150 ease-out group-hover:translate-x-0.5 sm:text-[13px]"
+              className="link-underline group/link mt-1.5 inline-flex min-h-[18px] items-center text-[12px] transition-transform duration-150 ease-out group-hover:translate-x-0.5 sm:text-[12.5px]"
             >
               {card.link.label}
             </SmartLink>
           ) : (
-            <span className="mt-2.5 inline-flex min-h-[20px] items-center font-mono text-[11px] font-medium text-slate-500 transition-colors duration-150 group-hover:text-emerald-700 dark:text-slate-400 dark:group-hover:text-emerald-300">
+            <span className="mt-1.5 inline-flex min-h-[18px] items-center font-mono text-[10.5px] font-medium text-slate-500 transition-colors duration-150 group-hover:text-emerald-700 dark:text-slate-400 dark:group-hover:text-emerald-300">
               Instant details after checkout · No waiting
             </span>
           )}
@@ -325,26 +325,26 @@ export function WhyQuantBridge() {
   return (
     <section
       id="why-quantbridge"
-      className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6 lg:py-7"
+      className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5 lg:flex lg:min-h-[calc(100svh-68px)] lg:flex-col lg:justify-center"
     >
       <div className="shell">
-        <Reveal className="flex flex-col justify-between gap-1.5 sm:flex-row sm:items-end">
+        <Reveal className="flex flex-col justify-between gap-1 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <p className="eyebrow">{whyQuantBridge.eyebrow}</p>
-            <h2 className="mt-1 font-display text-[clamp(1.45rem,1.15rem+1.3vw,2.1rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink dark:text-slate-50">
+            <h2 className="mt-0.5 font-display text-[clamp(1.35rem,1.05rem+1.25vw,2rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink dark:text-slate-50">
               {whyQuantBridge.h2}
             </h2>
-            <p className="mt-0.5 text-[13.5px] text-slate-600 dark:text-slate-300 sm:text-sm">{whyQuantBridge.sub}</p>
+            <p className="mt-0.5 text-[13px] text-slate-600 dark:text-slate-300 sm:text-sm">{whyQuantBridge.sub}</p>
           </div>
           <span className="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400 num">01 — 04</span>
         </Reveal>
 
         <ScrollableRail
-          className="mt-3.5 py-0.5 sm:overflow-visible"
+          className="mt-2.5 py-0.5 sm:overflow-visible"
           ariaLabel="Why QuantBridge pillars"
           hint="Swipe pillars"
         >
-          <Reveal className="reveal-stagger flex items-stretch snap-x snap-mandatory gap-3.5 sm:grid sm:grid-cols-2 sm:gap-3.5 lg:gap-4">
+          <Reveal className="reveal-stagger flex items-stretch snap-x snap-mandatory gap-3 sm:grid sm:grid-cols-2 sm:gap-3">
             {whyQuantBridge.cards.map((card, idx) => renderCard(card, idx))}
           </Reveal>
         </ScrollableRail>

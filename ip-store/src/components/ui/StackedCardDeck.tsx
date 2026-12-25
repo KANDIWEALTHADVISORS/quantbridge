@@ -73,7 +73,7 @@ export function StackedCardDeck({
   return (
     <div className={cn('w-full min-w-0 select-none', className)}>
       {/* Header controls with Fan-Out / Stack toggle */}
-      <div className={cn('flex items-center justify-between gap-2', compact ? 'mb-2.5' : 'mb-3.5')}>
+      <div className={cn('flex items-center justify-between gap-2', compact ? 'mb-1.5' : 'mb-3.5')}>
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center rounded-md border border-emerald-300/80 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300">
             {isFanned ? 'Fanned view' : '3D stack'}
@@ -182,7 +182,7 @@ export function StackedCardDeck({
         <div>
           <div
             aria-label="Stacked layers"
-            className="mb-2.5 flex flex-wrap items-center gap-1.5"
+            className={cn('flex flex-wrap items-center gap-1.5', compact ? 'mb-1.5' : 'mb-2.5')}
           >
             {items.map((item, idx) => {
               const isFront = idx === active;
@@ -213,7 +213,7 @@ export function StackedCardDeck({
             className={cn(
               'perspective-1200 preserve-3d relative',
               compact
-                ? 'min-h-[186px] min-[420px]:min-h-[178px] sm:min-h-[172px]'
+                ? 'min-h-[154px] min-[420px]:min-h-[148px] sm:min-h-[144px]'
                 : 'min-h-[336px] min-[420px]:min-h-[296px] sm:min-h-[276px]',
             )}
           >
@@ -259,7 +259,7 @@ export function StackedCardDeck({
                   }}
                   className={cn(
                     'backface-hidden preserve-3d absolute inset-x-0 top-0 flex w-full flex-col justify-between rounded-2xl border text-left transition-all duration-[520ms] ease-spring',
-                    compact ? 'min-h-[144px] p-3.5 sm:p-4' : 'min-h-[224px] p-5 sm:p-6',
+                    compact ? 'min-h-[124px] p-3 sm:p-3.5' : 'min-h-[224px] p-5 sm:p-6',
                     isFront
                       ? cn(
                           styles.bg,
@@ -280,7 +280,7 @@ export function StackedCardDeck({
                       <span
                         className={cn(
                           'grid shrink-0 place-items-center rounded-xl border',
-                          compact ? 'h-8 w-8' : 'h-10 w-10',
+                          compact ? 'h-7 w-7' : 'h-10 w-10',
                           styles.iconBox,
                         )}
                       >
@@ -296,15 +296,15 @@ export function StackedCardDeck({
                     <h3
                       className={cn(
                         'font-display font-semibold leading-snug text-ink dark:text-slate-100',
-                        compact ? 'mt-2.5 text-[16.5px] sm:text-[17.5px]' : 'mt-4 text-lg sm:text-[19px]',
+                        compact ? 'mt-2 text-[15.5px] sm:text-[16.5px]' : 'mt-4 text-lg sm:text-[19px]',
                       )}
                     >
                       {item.title}
                     </h3>
                     <p
                       className={cn(
-                        'leading-relaxed text-slate-700 dark:text-slate-300',
-                        compact ? 'mt-1.5 text-[13.5px]' : 'mt-2 text-[14.5px]',
+                        'leading-snug text-slate-700 dark:text-slate-300',
+                        compact ? 'mt-1 text-[12.5px]' : 'mt-2 text-[14.5px] leading-relaxed',
                       )}
                     >
                       {item.summary}
@@ -314,7 +314,7 @@ export function StackedCardDeck({
                   <div
                     className={cn(
                       'flex items-center justify-between gap-3 border-t border-slate-200/75 text-xs transition-opacity duration-150 dark:border-white/10',
-                      compact ? 'mt-3 pt-2.5' : 'mt-4 pt-3',
+                      compact ? 'mt-2 pt-1.5' : 'mt-4 pt-3',
                       isFront ? 'opacity-100' : 'pointer-events-none select-none opacity-0',
                     )}
                   >
@@ -333,7 +333,7 @@ export function StackedCardDeck({
       )}
 
       {/* Tactile step selector controls underneath */}
-      <div className={cn('flex flex-wrap items-center justify-between gap-3', compact ? 'mt-3' : 'mt-9')}>
+      <div className={cn('flex flex-wrap items-center justify-between gap-3', compact ? 'mt-2' : 'mt-9')}>
         <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Select card step">
           {items.map((item, idx) => {
             const selected = idx === active;

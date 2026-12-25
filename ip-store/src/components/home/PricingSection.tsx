@@ -106,21 +106,21 @@ const PRICING_NOTES = [
 
 const PricingNotesStrip = memo(function PricingNotesStrip() {
   return (
-    <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-2.5">
+    <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-2.5">
       {PRICING_NOTES.map((note) => (
         <div
           key={note.id}
-          className="group rounded-xl border border-slate-200/85 bg-white/90 px-3 py-2 transition-[border-color,background-color] duration-150 ease-out hover:border-emerald-500/55 hover:bg-emerald-50/40 dark:border-white/10 dark:bg-[#171A2E]/90 dark:hover:border-emerald-400/50 dark:hover:bg-[#1D233D]"
+          className="group flex h-full flex-col justify-start rounded-xl border border-slate-200/85 bg-white/90 px-3 py-1.5 transition-[border-color,background-color] duration-150 ease-out hover:border-emerald-500/55 hover:bg-emerald-50/40 dark:border-white/10 dark:bg-[#171A2E]/90 dark:hover:border-emerald-400/50 dark:hover:bg-[#1D233D]"
         >
           <div className="flex items-center gap-1.5">
             <span className="font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400 num">
               {note.tag}
             </span>
-            <p className="font-display text-[12px] font-semibold text-ink transition-colors group-hover:text-emerald-800 dark:text-slate-100 dark:group-hover:text-emerald-300">
+            <p className="font-display text-[11.5px] font-semibold text-ink transition-colors group-hover:text-emerald-800 dark:text-slate-100 dark:group-hover:text-emerald-300">
               {note.title}
             </p>
           </div>
-          <p className="mt-0.5 text-[11px] leading-snug text-slate-600 dark:text-slate-300">
+          <p className="mt-0.5 text-[10.5px] leading-snug text-slate-600 dark:text-slate-300">
             {note.body}
           </p>
         </div>
@@ -206,7 +206,7 @@ const PlanCard = memo(function PlanCard({
   const frontFace = (
     <article
       className={cn(
-        'group relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl p-3 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 sm:p-3.5',
+        'group relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl p-2.5 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 sm:p-3',
         isMint
           ? 'border border-emerald-200/85 border-t-[3px] border-t-emerald-600 bg-[#EFFCF6] shadow-[0_6px_18px_-12px_rgba(16,185,129,0.12)] hover:border-emerald-500/75 hover:shadow-[0_14px_30px_-14px_rgba(16,185,129,0.22)] dark:border-emerald-400/25 dark:border-t-emerald-400 dark:bg-[#102523] dark:shadow-[0_8px_22px_-14px_rgba(0,0,0,0.42)] dark:hover:border-emerald-400/70'
           : 'border border-slate-200/85 border-t-[3px] border-t-ink bg-white shadow-[0_6px_18px_-12px_rgba(15,23,42,0.06)] hover:border-emerald-500/65 hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.14)] dark:border-white/10 dark:border-t-slate-200 dark:bg-[#171A2E] dark:shadow-[0_8px_22px_-14px_rgba(0,0,0,0.42)] dark:hover:border-emerald-400/65',
@@ -248,9 +248,9 @@ const PlanCard = memo(function PlanCard({
           </div>
         </div>
 
-        <div className="mt-1.5 border-b border-slate-200/80 pb-1.5 dark:border-white/10">
+        <div className="mt-1 border-b border-slate-200/80 pb-1 dark:border-white/10">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-display text-[17px] font-bold tracking-[-0.02em] text-ink transition-colors group-hover:text-emerald-800 dark:text-slate-50 dark:group-hover:text-emerald-300 sm:text-[18.5px]">
+            <h3 className="font-display text-[16px] font-bold tracking-[-0.02em] text-ink transition-colors group-hover:text-emerald-800 dark:text-slate-50 dark:group-hover:text-emerald-300 sm:text-[17.5px]">
               {plan.name}
             </h3>
             <span
@@ -264,13 +264,13 @@ const PlanCard = memo(function PlanCard({
               {isMint ? 'Lower cost' : 'Standard'}
             </span>
           </div>
-          <p className="mt-0.5 text-[12.5px] leading-snug text-slate-600 dark:text-slate-300">
+          <p className="mt-0.5 text-[12px] leading-snug text-slate-600 dark:text-slate-300">
             {plan.tagline}
           </p>
         </div>
 
         {/* Price + clear tax summary bar */}
-        <div className="mt-2 min-w-0">
+        <div className="mt-1.5 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
               {discountPercent > 0 ? (
@@ -322,7 +322,7 @@ const PlanCard = memo(function PlanCard({
 
           <div
             className={cn(
-              'mt-1.5 flex w-full min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 rounded-xl border px-3 py-1.5 font-mono text-[11px] num sm:text-[11.5px]',
+              'mt-1 flex w-full min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 rounded-xl border px-2.5 py-1 font-mono text-[10.5px] num sm:text-[11px]',
               isMint
                 ? 'border-emerald-200/80 bg-white/85 dark:border-emerald-400/20 dark:bg-emerald-950/35'
                 : 'border-slate-200/85 bg-slate-50/85 dark:border-white/10 dark:bg-white/[0.04]',
@@ -340,9 +340,9 @@ const PlanCard = memo(function PlanCard({
           </div>
         </div>
 
-        <ul className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 border-t border-slate-200/75 pt-2 dark:border-white/10">
+        <ul className="mt-1.5 grid grid-cols-2 gap-x-2 gap-y-1 border-t border-slate-200/75 pt-1.5 dark:border-white/10">
           {plan.features.map((feature) => (
-            <li key={feature} className="flex min-w-0 items-center gap-1.5 text-[11.5px] font-medium text-slate-700 dark:text-slate-200 sm:text-[12.5px]">
+            <li key={feature} className="flex min-w-0 items-center gap-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-200 sm:text-[12px]">
               <Check />
               <span className="min-w-0 leading-tight">{feature}</span>
             </li>
@@ -350,17 +350,17 @@ const PlanCard = memo(function PlanCard({
         </ul>
       </div>
 
-      <div className="relative mt-2.5 flex min-w-0 flex-col gap-1 pt-0.5">
+      <div className="relative mt-2 flex min-w-0 flex-col gap-1">
         <ButtonLink
           to={`/get-ip/${plan.id}?months=${months}`}
           variant={isMint ? 'accent' : 'primary'}
           size="md"
           full
-          className="py-2 text-[13.5px]"
+          className="py-1.5 text-[13px]"
         >
           {plan.cta}
         </ButtonLink>
-        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] sm:text-[12px]">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[10.5px] sm:text-[11.5px]">
           {isMint ? (
             <SmartLink to={pricingCopy.ipv6SupportLink.to} className="link-underline w-fit">
               {pricingCopy.ipv6SupportLink.label}
@@ -1180,8 +1180,8 @@ export function PricingSection({
         className={cn(
           'bg-fintech-pricing bg-fintech-grid-light relative scroll-mt-[72px] overflow-hidden border-b border-slate-200/80 dark:border-white/10 sm:scroll-mt-[84px]',
           showHeading
-            ? 'py-6 sm:py-7'
-            : 'flex min-h-[calc(100svh-72px)] flex-col justify-center pb-6 pt-8 sm:pb-8 sm:pt-10',
+            ? 'py-3.5 sm:py-4 lg:flex lg:min-h-[calc(100svh-68px)] lg:flex-col lg:justify-center'
+            : 'flex min-h-[calc(100svh-68px)] flex-col justify-center py-4 sm:py-5',
         )}
       >
         <div
@@ -1189,15 +1189,15 @@ export function PricingSection({
           className="ambient-glow -left-20 top-8 h-64 w-64 bg-emerald-400/14"
         />
         <div className="shell relative">
-          <div className="space-y-1.5 border-b border-slate-200/80 pb-3 dark:border-white/10">
+          <div className="space-y-1 border-b border-slate-200/80 pb-2 dark:border-white/10">
             {showHeading ? (
-              <div className="flex flex-col gap-2.5 lg:flex-row lg:items-end lg:justify-between">
+              <div className="flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between">
                 <div className="max-w-xl">
                   <p className="eyebrow">{pricingCopy.eyebrow}</p>
-                  <h2 className="mt-0.5 font-display text-[clamp(1.6rem,1.25rem+1.5vw,2.35rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink dark:text-slate-50">
+                  <h2 className="mt-0.5 font-display text-[clamp(1.45rem,1.15rem+1.35vw,2.15rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink dark:text-slate-50">
                     {pricingCopy.h2}
                   </h2>
-                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{pricingCopy.sub}</p>
+                  <p className="mt-0.5 text-[13px] text-slate-600 dark:text-slate-300 sm:text-sm">{pricingCopy.sub}</p>
                 </div>
                 <div id="pricing-term-selector" className="scroll-mt-[84px] sm:scroll-mt-[96px]">
                   <TermSelector value={months} onChange={setMonths} align="end" />
@@ -1211,7 +1211,7 @@ export function PricingSection({
           </div>
 
           {/* Fast GPU-composited Flip Plan Stage — aligned flush with title & container */}
-          <div className="mt-4 grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-2 lg:gap-4">
+          <div className="mt-2.5 grid grid-cols-1 items-stretch gap-3 md:grid-cols-2 lg:gap-4">
             <PlanCard protocol="ipv4" months={months} highlighted={highlighted} />
             <PlanCard protocol="ipv6" months={months} highlighted={highlighted} />
           </div>
@@ -1226,14 +1226,14 @@ export function PricingSection({
       {/* Soft Sky Atmospheric Studio Section for Per-IP Order Estimator (own clean viewport before Compare) */}
       <section
         id="estimator"
-        className="bg-fintech-sky flex min-h-[calc(100svh-72px)] scroll-mt-[84px] flex-col justify-center border-b border-slate-200/80 py-8 dark:border-white/10 sm:py-10"
+        className="bg-fintech-sky flex min-h-[calc(100svh-68px)] scroll-mt-[84px] flex-col justify-center border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5"
       >
         <div className="shell">
           <Reveal>
             <OrderCalculator months={months} onMonthsChange={setMonths} />
           </Reveal>
 
-          <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-slate-200/80 pt-3 text-[11.5px] leading-snug text-slate-500 dark:border-white/10 dark:text-slate-400 sm:grid-cols-2 sm:gap-6">
+          <div className="mt-3 grid grid-cols-1 gap-2 border-t border-slate-200/80 pt-2.5 text-[11px] leading-snug text-slate-500 dark:border-white/10 dark:text-slate-400 sm:grid-cols-2 sm:gap-6">
             <p>{pricingCopy.moreBrokers}</p>
             <p>{pricingCopy.smallPrint}</p>
           </div>

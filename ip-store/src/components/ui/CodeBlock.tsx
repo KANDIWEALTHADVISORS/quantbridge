@@ -92,12 +92,12 @@ export function DeveloperTab({ label, caption, code, copyLabel, copiedLabel }: D
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-150 ease-smooth hover:border-slate-300 dark:border-white/15 dark:bg-[#171A2E] dark:hover:border-white/25">
+    <div className="mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-150 ease-smooth hover:border-slate-300 dark:border-white/15 dark:bg-[#171A2E] dark:hover:border-white/25">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-4 px-4 py-2.5 text-left transition-colors duration-150 ease-smooth hover:bg-slate-50/70 dark:hover:bg-white/[0.04]"
+        className="flex w-full items-center justify-between gap-4 px-3.5 py-2 text-left transition-colors duration-150 ease-smooth hover:bg-slate-50/70 dark:hover:bg-white/[0.04]"
       >
         <span className="flex flex-wrap items-center gap-2.5">
           <span className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200">

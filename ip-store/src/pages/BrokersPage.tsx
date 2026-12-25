@@ -107,9 +107,9 @@ export function BrokersPage() {
         }
       />
 
-      <section className="bg-fintech-mint section-band border-b border-slate-200 dark:border-white/10">
-        <div className="shell space-y-5">
-          <Reveal className="reveal-stagger grid grid-cols-1 items-stretch gap-4 md:grid-cols-3">
+      <section className="bg-fintech-indigo border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
+        <div className="shell">
+          <Reveal className="reveal-stagger grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-3">
             {[
               {
                 num: '01',
@@ -149,7 +149,7 @@ export function BrokersPage() {
               },
             ].map((step) => (
               <div key={step.num} className="h-full">
-                <div className="fx-card group relative flex h-full min-h-[184px] flex-col justify-between overflow-hidden p-5 transition-[border-color,box-shadow,background-color] duration-150 ease-out hover:border-emerald-500/70 hover:shadow-md dark:hover:border-emerald-400/65">
+                <div className="fx-card group relative flex h-full min-h-[154px] flex-col justify-between overflow-hidden p-4 transition-[border-color,box-shadow,background-color] duration-150 ease-out hover:border-emerald-500/70 hover:shadow-md dark:hover:border-emerald-400/65">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-500/70 via-teal-400/40 to-transparent opacity-60 transition-opacity duration-150 group-hover:opacity-100"
@@ -157,16 +157,16 @@ export function BrokersPage() {
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 num">{step.num}</span>
-                      <span className="grid h-8 w-8 place-items-center rounded-lg border border-emerald-200/80 bg-emerald-50/70 text-emerald-700 transition-colors duration-150 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+                      <span className="grid h-7 w-7 place-items-center rounded-lg border border-emerald-200/80 bg-emerald-50/70 text-emerald-700 transition-colors duration-150 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300">
                         {step.icon}
                       </span>
                     </div>
-                    <h2 className="h4 mt-3 text-ink transition-colors duration-150 group-hover:text-emerald-700 dark:text-slate-100 dark:group-hover:text-emerald-300">
+                    <h2 className="h4 mt-2 text-ink transition-colors duration-150 group-hover:text-emerald-700 dark:text-slate-100 dark:group-hover:text-emerald-300">
                       {step.title}
                     </h2>
-                    <p className="body-sm mt-2">{step.body}</p>
+                    <p className="body-sm mt-1.5">{step.body}</p>
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-[11px] font-medium text-slate-500 dark:border-white/10 dark:text-slate-400">
+                  <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 font-mono text-[11px] font-medium text-slate-500 dark:border-white/10 dark:text-slate-400">
                     <span>{step.spec}</span>
                     <span className="text-emerald-700 dark:text-emerald-400">Step {step.num}</span>
                   </div>
@@ -174,10 +174,14 @@ export function BrokersPage() {
               </div>
             ))}
           </Reveal>
+        </div>
+      </section>
 
-          {/* Split Interactive Protocol & Route Simulator */}
-          <Reveal delay={80} className="fx-card bg-white p-4 dark:bg-[#171A2E] sm:p-6">
-            <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-6">
+      {/* Separate dedicated 1-view band for Interactive Route Simulator */}
+      <section className="bg-fintech-mint flex min-h-[calc(100svh-68px)] flex-col justify-center border-b border-slate-200 py-4 dark:border-white/10 sm:py-6">
+        <div className="shell">
+          <Reveal delay={60} className="fx-card bg-white p-4 dark:bg-[#171A2E] sm:p-5">
+            <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-5">
               <div className="min-w-0">
                 <p className="eyebrow">Interactive route simulator</p>
                 <h2 className="h3 mt-1.5 text-ink dark:text-slate-100">Compare how brokers see each route</h2>
@@ -224,7 +228,7 @@ export function BrokersPage() {
               </div>
 
               <div className="min-w-0">
-                <div className="surface-dark relative flex min-h-[268px] flex-col justify-between overflow-hidden rounded-2xl p-5 text-white sm:p-6">
+                <div className="surface-dark relative flex min-h-[240px] flex-col justify-between overflow-hidden rounded-2xl p-4 text-white sm:p-5">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent"
@@ -312,7 +316,7 @@ export function BrokersPage() {
 
       <BrokerCheck />
 
-      <section className="bg-fintech-indigo section-band border-b border-slate-200/80 dark:border-white/10">
+      <section className="bg-fintech-indigo flex min-h-[calc(100svh-68px)] flex-col justify-center border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
         <div className="shell">
           <Reveal>
             <BrokerVerifyDiagram />

@@ -10,7 +10,7 @@ export function SebiRuleGraphic({ index, compact = false }: { index: number; com
       aria-hidden="true"
       className={
         compact
-          ? 'relative overflow-hidden rounded-xl border border-slate-200/85 bg-[#F6FAF8] px-3 py-2 dark:border-white/10 dark:bg-[#08101E] [&>svg]:mx-auto [&>svg]:max-h-[118px] [&>svg]:w-auto [&>svg]:max-w-full'
+          ? 'relative overflow-hidden rounded-xl border border-slate-200/85 bg-[#F6FAF8] px-3 py-1.5 dark:border-white/10 dark:bg-[#08101E] [&>svg]:mx-auto [&>svg]:max-h-[92px] [&>svg]:w-auto [&>svg]:max-w-full'
           : 'relative overflow-hidden rounded-xl border border-slate-200/80 bg-[#F6FAF8] p-4 dark:border-white/10 dark:bg-[#08101E] sm:p-5'
       }
     >

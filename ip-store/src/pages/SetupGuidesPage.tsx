@@ -273,14 +273,14 @@ export function SetupGuidesPage() {
       )}
 
       {/* Visual 4-step timeline with synchronized hover-active 3D stacked deck & live console preview in ONE clean viewport */}
-      <section id="timeline" className="bg-fintech-mint flex min-h-[calc(100svh-72px)] flex-col justify-center scroll-mt-[72px] border-b border-slate-200 py-5 dark:border-white/10 sm:py-6">
+      <section id="timeline" className="bg-fintech-mint flex min-h-[calc(100svh-68px)] flex-col justify-center scroll-mt-[68px] border-b border-slate-200 py-3 dark:border-white/10 sm:py-4">
         <div className="shell">
           <Reveal>
-            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               {broker ? (
                 <div className="max-w-2xl">
                   <p className="eyebrow">Setup guides · Step-by-step</p>
-                  <h2 className="mt-0.5 font-display text-[clamp(1.32rem,1.08rem+1.1vw,1.82rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink dark:text-slate-50">
+                  <h2 className="mt-0.5 font-display text-[clamp(1.3rem,1.05rem+1.05vw,1.78rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink dark:text-slate-50">
                     {howItWorks.h2}
                   </h2>
                 </div>
@@ -318,7 +318,7 @@ export function SetupGuidesPage() {
                   <li key={step.title} className="h-full">
                     <div
                       className={cn(
-                        'group relative flex h-full min-h-[124px] w-full flex-col justify-between overflow-hidden rounded-2xl border p-3 text-left transition-[background-color,border-color,box-shadow] duration-150 ease-out focus-within:ring-2 focus-within:ring-emerald-500/40 sm:p-3.5',
+                        'group relative flex h-full min-h-[104px] w-full flex-col justify-between overflow-hidden rounded-2xl border p-2.5 text-left transition-[background-color,border-color,box-shadow] duration-150 ease-out focus-within:ring-2 focus-within:ring-emerald-500/40 sm:p-3',
                         selected
                           ? 'border-emerald-500/75 bg-white shadow-sm ring-2 ring-emerald-500/20 dark:border-emerald-400/65 dark:bg-[#171A2E] dark:ring-emerald-400/25'
                           : passed
@@ -378,15 +378,15 @@ export function SetupGuidesPage() {
                               ) : null}
                             </div>
                           </div>
-                          <h3 className="mt-1.5 font-display text-[14.5px] font-bold leading-snug text-ink transition-colors duration-150 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300">
+                          <h3 className="mt-1 font-display text-[14px] font-bold leading-snug text-ink transition-colors duration-150 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300">
                             {step.title}
                           </h3>
-                          <p className="mt-0.5 text-[12px] leading-snug text-slate-600 dark:text-slate-300">{step.body}</p>
+                          <p className="mt-0.5 text-[11.5px] leading-snug text-slate-600 dark:text-slate-300">{step.body}</p>
                         </div>
 
                         <div
                           className={cn(
-                            'mt-1.5 flex items-center justify-between border-t pt-1.5 font-mono text-[10px]',
+                            'mt-1 flex items-center justify-between border-t pt-1 font-mono text-[10px]',
                             selected ? 'border-emerald-200/80 dark:border-emerald-400/25' : 'border-slate-100 dark:border-white/10',
                           )}
                         >
@@ -425,7 +425,7 @@ export function SetupGuidesPage() {
           {/* Split Visual-Left (Interactive Stacked Cards) / Live Dynamic Dark Console Preview Right */}
           <Reveal
             delay={90}
-            className="doc-sheet mt-2.5 grid grid-cols-1 items-center gap-4 bg-white p-3.5 dark:bg-[#171A2E] sm:p-4 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]"
+            className="doc-sheet mt-2 grid grid-cols-1 items-center gap-3.5 bg-white p-3 dark:bg-[#171A2E] sm:p-3.5 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]"
           >
             <div className="min-w-0">
               <StackedCardDeck
@@ -456,13 +456,13 @@ export function SetupGuidesPage() {
 
             <div key={activeStepIndex} className="min-w-0 fade-in">
               <p className="eyebrow">{activePreview.eyebrow}</p>
-              <h3 className="mt-0.5 font-display text-[17px] font-bold tracking-[-0.02em] text-ink dark:text-slate-100">{activePreview.heading}</h3>
-              <p className="mt-0.5 text-[13px] leading-snug text-slate-600 dark:text-slate-300">
+              <h3 className="mt-0.5 font-display text-[16px] font-bold tracking-[-0.02em] text-ink dark:text-slate-100">{activePreview.heading}</h3>
+              <p className="mt-0.5 text-[12.5px] leading-snug text-slate-600 dark:text-slate-300">
                 {activePreview.description}
               </p>
 
-              <TiltCard maxTilt={2.6} className="mt-2">
-                <div aria-hidden="true" className="surface-dark relative overflow-hidden rounded-2xl p-3.5 text-white">
+              <TiltCard maxTilt={2.6} className="mt-1.5">
+                <div aria-hidden="true" className="surface-dark relative overflow-hidden rounded-2xl p-3 text-white">
                   <div
                     aria-hidden="true"
                     className="flow-beam pointer-events-none absolute -top-20 left-0 h-40 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"

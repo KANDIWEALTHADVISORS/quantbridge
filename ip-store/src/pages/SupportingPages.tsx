@@ -647,9 +647,9 @@ export function Ipv6GuidePage() {
         }
       />
 
-      <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 py-3.5 dark:border-white/10 sm:py-4">
-        <div className="shell space-y-3">
-          <Reveal className="flex flex-col justify-between gap-2 border-b border-emerald-900/12 pb-2.5 dark:border-white/10 lg:flex-row lg:items-end">
+      <section className="bg-fintech-mint flex min-h-[calc(100svh-68px)] flex-col justify-center overflow-x-clip border-b border-slate-200/80 py-3 dark:border-white/10 sm:py-4">
+        <div className="shell space-y-2.5">
+          <Reveal className="flex flex-col justify-between gap-2 border-b border-emerald-900/12 pb-2 dark:border-white/10 lg:flex-row lg:items-end">
             <div>
               <p className="eyebrow">Cost comparison</p>
               <h2 className="mt-0.5 h3">Compare term totals before you choose</h2>
@@ -685,7 +685,7 @@ export function Ipv6GuidePage() {
                 onMouseEnter={() => setFocusProtocol('ipv6')}
                 onClick={() => setFocusProtocol('ipv6')}
                 className={cn(
-                  'fx-card group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden p-3.5 transition-all duration-200 ease-out sm:p-4',
+                  'fx-card group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden p-3 transition-all duration-200 ease-out sm:p-3.5',
                   focusProtocol === 'ipv6'
                     ? 'border-emerald-500/75 ring-1 ring-emerald-500/30 shadow-[0_14px_34px_-14px_rgba(16,185,129,0.28)] dark:border-emerald-400/70 dark:ring-emerald-400/30'
                     : 'hover:border-emerald-500/50 dark:hover:border-emerald-400/45',
@@ -706,7 +706,7 @@ export function Ipv6GuidePage() {
                     </span>
                   </div>
                   <h3 className="mt-1 h3">Zerodha &amp; IPv6-ready brokers</h3>
-                  <p className="mt-1 text-[13px] leading-snug text-slate-600 dark:text-slate-300">
+                  <p className="mt-1 text-[12.5px] leading-snug text-slate-600 dark:text-slate-300">
                     Zerodha accepts both IPv4 and IPv6 static IPs (2001:db8::x). If you trade on Zerodha and want the lowest
                     monthly rate, IPv6 works out of the box and saves{' '}
                     <span key={`sav-txt-${selectedMonths}`} className="qb-digit-roll inline-block font-semibold text-emerald-700 dark:text-emerald-300">
@@ -720,7 +720,7 @@ export function Ipv6GuidePage() {
                     aria-hidden="true"
                     className="mt-2 rounded-xl border border-emerald-500/25 bg-slate-50/90 p-2 dark:border-emerald-400/25 dark:bg-[#0D1324]"
                   >
-                    <svg viewBox="0 0 340 54" className="mx-auto h-auto max-h-[50px] w-full" fill="none">
+                    <svg viewBox="0 0 340 54" className="mx-auto h-auto max-h-[40px] w-full" fill="none">
                       <rect x="2" y="4" width="100" height="46" rx="7" fill="var(--diagram-card)" stroke="var(--diagram-mint-border)" />
                       <text x="12" y="21" fill="var(--diagram-emerald)" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
                         128-BIT IPv6
@@ -762,7 +762,7 @@ export function Ipv6GuidePage() {
                   </div>
                 </div>
 
-                <div className="mt-2.5 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-2 dark:border-white/10">
+                <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-2 dark:border-white/10">
                   <ButtonLink to={`${routes.getIp}/ipv6?months=${selectedMonths}`} size="sm">
                     Get IPv6 (₹150/mo + GST)
                   </ButtonLink>
@@ -780,7 +780,7 @@ export function Ipv6GuidePage() {
                 onMouseEnter={() => setFocusProtocol('ipv4')}
                 onClick={() => setFocusProtocol('ipv4')}
                 className={cn(
-                  'fx-card group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden p-3.5 transition-all duration-200 ease-out sm:p-4',
+                  'fx-card group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden p-3 transition-all duration-200 ease-out sm:p-3.5',
                   focusProtocol === 'ipv4'
                     ? 'border-sky-500/75 ring-1 ring-sky-500/30 shadow-[0_14px_34px_-14px_rgba(14,165,233,0.25)] dark:border-sky-400/70 dark:ring-sky-400/30'
                     : 'hover:border-sky-500/50 dark:hover:border-sky-400/45',
@@ -801,7 +801,7 @@ export function Ipv6GuidePage() {
                     </span>
                   </div>
                   <h3 className="mt-1 h3">All listed brokers</h3>
-                  <p className="mt-1 text-[13px] leading-snug text-slate-600 dark:text-slate-300">
+                  <p className="mt-1 text-[12.5px] leading-snug text-slate-600 dark:text-slate-300">
                     If your broker only accepts IPv4 whitelisting or you aren&apos;t sure yet, choose IPv4 (103.x.x.x). Note that
                     IPv4 traffic never falls back to IPv6, and under Clause 10.6 fees are non-refundable once allotted.
                   </p>
@@ -811,7 +811,7 @@ export function Ipv6GuidePage() {
                     aria-hidden="true"
                     className="mt-2 rounded-xl border border-sky-500/25 bg-slate-50/90 p-2 dark:border-sky-400/25 dark:bg-[#0D1324]"
                   >
-                    <svg viewBox="0 0 340 54" className="mx-auto h-auto max-h-[50px] w-full" fill="none">
+                    <svg viewBox="0 0 340 54" className="mx-auto h-auto max-h-[40px] w-full" fill="none">
                       <rect x="2" y="4" width="100" height="46" rx="7" fill="var(--diagram-card)" stroke="var(--diagram-indigo-border)" />
                       <text x="12" y="21" fill="var(--diagram-indigo-text)" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
                         32-BIT IPv4
@@ -853,7 +853,7 @@ export function Ipv6GuidePage() {
                   </div>
                 </div>
 
-                <div className="mt-2.5 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-2 dark:border-white/10">
+                <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-2 dark:border-white/10">
                   <ButtonLink to={`${routes.getIp}/ipv4?months=${selectedMonths}`} variant="outline" size="sm">
                     Get IPv4 (₹350/mo + GST)
                   </ButtonLink>
@@ -881,14 +881,14 @@ export function StatusPage() {
 
   return (
     <>
-      <div className="flex min-h-[calc(100svh-72px)] flex-col">
+      <div className="flex min-h-[calc(100svh-68px)] flex-col">
         <PageHeader
           compact
           eyebrow="Status"
           title="Service health & operational transparency"
           intro={<p>{operationalCopy.statusNote}</p>}
           aside={
-            <div className="surface-dark flex items-center justify-between gap-4 rounded-2xl px-4 py-3.5 text-white">
+            <div className="surface-dark flex items-center justify-between gap-4 rounded-2xl px-4 py-3 text-white">
               <div>
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
                   Data plane · Mumbai
@@ -904,14 +904,14 @@ export function StatusPage() {
           }
         />
 
-        <section className="bg-fintech-mint flex flex-1 flex-col justify-center overflow-x-clip border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
+        <section className="bg-fintech-mint flex flex-1 flex-col justify-center overflow-x-clip border-b border-slate-200/80 py-3 dark:border-white/10 sm:py-4">
           <div className="shell">
             <StatusTopologyDiagram />
           </div>
         </section>
       </div>
 
-      <section className="bg-fintech-warm overflow-x-clip border-b border-slate-200/80 py-6 dark:border-white/10 sm:py-8">
+      <section className="bg-fintech-warm flex min-h-[calc(100svh-68px)] flex-col justify-center overflow-x-clip border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
         <div className="shell grid grid-cols-1 gap-5 md:grid-cols-2">
           <div className="surface-dark relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 text-white sm:p-6">
             <div
@@ -1014,11 +1014,11 @@ function CheckoutPipelinePreview() {
   const current = checkoutStages[stageIdx] ?? checkoutStages[0];
 
   return (
-    <div key="checkout" className="fade-in fx-card overflow-hidden p-5 sm:p-7">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-4 dark:border-white/10">
+    <div key="checkout" className="fade-in fx-card overflow-hidden p-4 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-3 dark:border-white/10">
         <div>
           <p className="eyebrow">Product screen · 4-step allotment</p>
-          <h3 className="mt-1 h3">Sign up, pick protocol &amp; broker, pay via UPI/card, receive credentials</h3>
+          <h3 className="mt-0.5 h3">Sign up, pick protocol &amp; broker, pay via UPI/card, receive credentials</h3>
         </div>
         <ButtonLink to={routes.getIp} size="sm">
           Go to checkout →
@@ -1026,14 +1026,14 @@ function CheckoutPipelinePreview() {
       </div>
 
       {/* Continuous progression bar */}
-      <div className="relative mt-5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/10">
+      <div className="relative mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/10">
         <div
           className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-[width] duration-300 ease-smooth"
           style={{ width: `${((stageIdx + 1) / checkoutStages.length) * 100}%` }}
         />
       </div>
 
-      <div role="tablist" aria-label="4-step allotment pipeline" className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div role="tablist" aria-label="4-step allotment pipeline" className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
         {checkoutStages.map((stage, idx) => {
           const active = idx === stageIdx;
           const completed = idx < stageIdx;
@@ -1047,7 +1047,7 @@ function CheckoutPipelinePreview() {
               onFocus={() => setStageIdx(idx)}
               onClick={() => setStageIdx(idx)}
               className={cn(
-                'flex flex-col justify-between rounded-xl border p-4 text-left transition-[border-color,background-color,box-shadow] duration-200 ease-smooth',
+                'flex flex-col justify-between rounded-xl border p-3 text-left transition-[border-color,background-color,box-shadow] duration-200 ease-smooth',
                 active
                   ? 'border-emerald-500 bg-emerald-50/70 ring-2 ring-emerald-500/20 dark:border-emerald-400 dark:bg-emerald-500/15'
                   : completed
@@ -1064,28 +1064,28 @@ function CheckoutPipelinePreview() {
                     {active ? 'Active' : completed ? 'Done' : stage.tag}
                   </span>
                 </div>
-                <p className="mt-1.5 text-sm font-medium leading-snug text-ink dark:text-slate-100">{stage.title}</p>
+                <p className="mt-1 text-[13px] font-medium leading-snug text-ink dark:text-slate-100">{stage.title}</p>
               </div>
-              <p className="mt-3 font-mono text-[11px] text-emerald-700 dark:text-emerald-400">{stage.highlight}</p>
+              <p className="mt-2 font-mono text-[11px] text-emerald-700 dark:text-emerald-400">{stage.highlight}</p>
             </button>
           );
         })}
       </div>
 
       {/* Synchronized live stage detail console */}
-      <div className="surface-dark relative mt-4 overflow-hidden rounded-xl p-4 text-white sm:p-5">
+      <div className="surface-dark relative mt-3 overflow-hidden rounded-xl p-3.5 text-white sm:p-4">
         <div
           aria-hidden="true"
           className="flow-beam pointer-events-none absolute -top-16 left-0 h-32 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/12 to-transparent blur-2xl"
         />
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
             {current.panelLabel}
           </span>
           <span className="font-mono text-[11px] text-slate-300">{current.status}</span>
         </div>
-        <div key={current.step} className="mt-3 flex flex-col justify-between gap-3 fade-in sm:flex-row sm:items-center">
-          <p className="max-w-3xl text-sm leading-relaxed text-slate-200">{current.summary}</p>
+        <div key={current.step} className="mt-2 flex flex-col justify-between gap-3 fade-in sm:flex-row sm:items-center">
+          <p className="max-w-3xl text-[13px] leading-snug text-slate-200">{current.summary}</p>
           <span className="shrink-0 font-mono text-xs font-semibold text-emerald-400 num">
             Step {stageIdx + 1} / 4
           </span>
@@ -1143,14 +1143,14 @@ export function AboutPage() {
         }
       />
 
-      {/* Interactive Real Product Showcase */}
-      <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 section-band dark:border-white/10">
+      {/* Interactive Real Product Showcase — fitted to one viewport across Dashboard, Checkout, and Routing tabs */}
+      <section className="bg-fintech-mint flex min-h-[calc(100svh-68px)] flex-col justify-center overflow-x-clip border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
         <div className="shell">
-          <Reveal className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <Reveal className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <p className="eyebrow">How the product works</p>
-              <h2 className="mt-2 h2">Built for broker API whitelisting, not DIY servers</h2>
-              <p className="mt-2 body">
+              <h2 className="mt-1 h2">Built for broker API whitelisting, not DIY servers</h2>
+              <p className="mt-1 text-sm leading-snug text-slate-600 dark:text-slate-300">
                 Inspect each part of the QuantBridge workflow before creating an account — from protocol selection to
                 dashboard credentials and encrypted broker routing.
               </p>
@@ -1169,56 +1169,56 @@ export function AboutPage() {
             />
           </Reveal>
 
-          <Reveal delay={70} className="mt-6">
+          <Reveal delay={70} className="mt-3.5">
             {previewTab === 'dashboard' ? (
-              <div key="dashboard" className="fade-in fx-card overflow-hidden p-5 sm:p-7">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-4 dark:border-white/10">
+              <div key="dashboard" className="fade-in fx-card overflow-hidden p-4 sm:p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-3 dark:border-white/10">
                   <div>
                     <p className="eyebrow">Product screen · Your dashboard</p>
-                    <h3 className="mt-1 h3">Manage leased IPs, broker credentials, renewals &amp; GST invoices</h3>
+                    <h3 className="mt-0.5 h3">Manage leased IPs, broker credentials, renewals &amp; GST invoices</h3>
                   </div>
                   <ButtonLink to={routes.dashboard} size="sm">
                     Open dashboard →
                   </ButtonLink>
                 </div>
 
-                <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
-                  <div className="surface-dark min-w-0 rounded-xl p-5 text-white">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <div className="mt-3.5 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
+                  <div className="surface-dark min-w-0 rounded-xl p-4 text-white">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
                       <span className="font-mono text-xs font-semibold text-emerald-300">Active lease · IPv4 static IP</span>
                       <span className="font-mono text-xs text-slate-300 num">Expires 31 Dec 2026</span>
                     </div>
-                    <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div>
                         <p className="text-[11px] uppercase tracking-wider text-slate-400">Assigned Static IP</p>
-                        <p className="mt-1 font-mono text-lg font-semibold text-white num">103.x.x.x</p>
+                        <p className="mt-0.5 font-mono text-lg font-semibold text-white num">103.x.x.x</p>
                       </div>
                       <div>
                         <p className="text-[11px] uppercase tracking-wider text-slate-400">Designated Brokers</p>
-                        <p className="mt-1 text-sm font-medium text-emerald-300">Zerodha, Upstox</p>
+                        <p className="mt-0.5 text-sm font-medium text-emerald-300">Zerodha, Upstox</p>
                       </div>
                       <div>
                         <p className="text-[11px] uppercase tracking-wider text-slate-400">Proxy Username</p>
-                        <p className="mt-1 font-mono text-xs text-slate-200">qb_algo_user_01</p>
+                        <p className="mt-0.5 font-mono text-xs text-slate-200">qb_algo_user_01</p>
                       </div>
                       <div>
                         <p className="text-[11px] uppercase tracking-wider text-slate-400">Quick Actions</p>
-                        <p className="mt-1 font-mono text-xs text-slate-300">
+                        <p className="mt-0.5 font-mono text-xs text-slate-300">
                           Reveal · Copy password · Renew · Add broker · GST PDF
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex flex-col justify-between space-y-3 rounded-xl border border-slate-200/90 bg-slate-50/75 p-5 dark:border-white/10 dark:bg-[#111322]">
+                  <div className="flex flex-col justify-between space-y-2.5 rounded-xl border border-slate-200/90 bg-slate-50/75 p-4 dark:border-white/10 dark:bg-[#111322]">
                     {[
                       ['No auto-renewal surprises', 'Courtesy reminders at 7, 3 & 1 day before expiry; 3-day grace window preserves your IP.'],
                       ['Broker change in place', 'Add extra brokers (₹50/mo) or switch primary broker while keeping the exact same IP.'],
                       ['GST invoices archived', 'Download itemized GST tax invoices and review past lease records anytime.'],
                     ].map(([heading, desc]) => (
-                      <div key={heading} className="border-b border-slate-200/70 pb-2.5 last:border-b-0 last:pb-0 dark:border-white/10">
-                        <p className="font-display text-sm font-semibold text-ink dark:text-white">{heading}</p>
-                        <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{desc}</p>
+                      <div key={heading} className="border-b border-slate-200/70 pb-2 last:border-b-0 last:pb-0 dark:border-white/10">
+                        <p className="font-display text-[13.5px] font-semibold text-ink dark:text-white">{heading}</p>
+                        <p className="mt-0.5 text-xs leading-snug text-slate-600 dark:text-slate-400">{desc}</p>
                       </div>
                     ))}
                   </div>

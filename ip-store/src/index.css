@@ -18,7 +18,7 @@
      * Update these tokens in one place when applying the team palette.
      * ================================================================ */
     --bg-page-body: #f8fafc;
-    --section-py: clamp(2rem, 1.4rem + 2.2vw, 3.5rem);
+    --section-py: clamp(1.75rem, 1.2rem + 1.8vw, 3.25rem);
     --container-max: 1280px;
 
     /* Deep Obsidian-Emerald Anchor Tokens (#05070D to #0D2B26) */

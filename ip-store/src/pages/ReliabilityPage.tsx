@@ -33,8 +33,8 @@ const securityIconPaths = [
 
 function SafeguardGraphic({ index }: { index: number }) {
   return (
-    <div aria-hidden="true" className="mt-1.5 rounded-xl border border-white/10 bg-[#050810]/90 p-2 sm:p-2.5">
-      <svg viewBox="0 0 340 74" className="mx-auto h-auto max-h-[58px] w-full" fill="none">
+    <div aria-hidden="true" className="mt-1 rounded-xl border border-white/10 bg-[#050810]/90 p-1.5 sm:p-2">
+      <svg viewBox="0 0 340 74" className="mx-auto h-auto max-h-[44px] w-full" fill="none">
         {index === 0 ? (
           <>
             <rect x="4" y="14" width="96" height="46" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(226,232,240,0.2)" />
@@ -188,22 +188,24 @@ export function ReliabilityPage() {
 
   return (
     <>
-      <PageHeader
-        compact
-        eyebrow="Reliability and security"
-        title={reliabilityPage.h1}
-        intro={<p>{reliabilityPage.intro}</p>}
-      />
+      <div className="flex min-h-[calc(100svh-68px)] flex-col">
+        <PageHeader
+          compact
+          eyebrow="Reliability and security"
+          title={reliabilityPage.h1}
+          intro={<p>{reliabilityPage.intro}</p>}
+        />
 
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
-        <Reveal className="shell">
-          <SafeguardPipelineDiagram />
-        </Reveal>
-      </section>
+        <section className="bg-fintech-indigo flex flex-1 flex-col justify-center border-b border-slate-200/80 py-3 dark:border-white/10 sm:py-4">
+          <Reveal className="shell">
+            <SafeguardPipelineDiagram />
+          </Reveal>
+        </section>
+      </div>
 
       <section
         id="reliable"
-        className="bg-fintech-warm flex min-h-[calc(100svh-72px)] scroll-mt-[84px] flex-col justify-center border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6"
+        className="bg-fintech-warm flex min-h-[calc(100svh-68px)] scroll-mt-[76px] flex-col justify-center border-b border-slate-200/80 py-3 dark:border-white/10 sm:py-4"
       >
         <div className="shell">
           <Reveal className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
@@ -218,12 +220,12 @@ export function ReliabilityPage() {
             </p>
           </Reveal>
 
-          <Reveal className="mt-4 grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-5">
-            {/* Left interactive 5-safeguard selector — fixed height locked to right panel to stop ANY hover shaking */}
+          <Reveal className="mt-2.5 grid grid-cols-1 items-stretch gap-3.5 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-4">
+            {/* Left interactive 5-safeguard selector — strictly locked to right panel height to eliminate hover shake */}
             <div
               role="tablist"
               aria-label="Select reliability safeguard"
-              className="flex flex-col divide-y divide-slate-200/90 border-y border-slate-200/90 dark:divide-white/10 dark:border-white/10 lg:h-[396px]"
+              className="flex flex-col divide-y divide-slate-200/90 border-y border-slate-200/90 dark:divide-white/10 dark:border-white/10 lg:h-[336px] xl:h-[364px]"
             >
               {reliabilityPage.reliability.items.map((item, index) => {
                 const selected = index === activeSafeguard;
@@ -239,7 +241,7 @@ export function ReliabilityPage() {
                     onTouchStart={() => setActiveSafeguard(index)}
                     onFocus={() => setActiveSafeguard(index)}
                     className={cn(
-                      'group relative flex flex-1 items-center justify-between gap-3 px-3.5 py-2.5 text-left transition-[background-color,color] duration-150 ease-out sm:px-4',
+                      'group relative flex flex-1 items-center justify-between gap-3 px-3.5 py-2 text-left transition-[background-color,color] duration-150 ease-out sm:px-4',
                       selected
                         ? 'bg-white/95 shadow-[inset_0_1px_0_rgba(16,185,129,0.08)] dark:bg-[#171A2E]'
                         : 'hover:bg-white/75 dark:hover:bg-white/[0.04]',
@@ -257,13 +259,13 @@ export function ReliabilityPage() {
                     <div className="flex min-w-0 items-center gap-3">
                       <span
                         className={cn(
-                          'grid h-8 w-8 shrink-0 place-items-center rounded-xl border transition-[color,background-color,border-color] duration-150 ease-out',
+                          'grid h-7 w-7 shrink-0 place-items-center rounded-lg border transition-[color,background-color,border-color] duration-150 ease-out',
                           selected
                             ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm'
                             : 'border-slate-200 bg-white text-emerald-700 group-hover:border-emerald-500/50 dark:border-white/15 dark:bg-[#171A2E] dark:text-emerald-300',
                         )}
                       >
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                           <path
                             d={reliabilityIcons[index] ?? reliabilityIcons[0]}
                             stroke="currentColor"
@@ -275,7 +277,7 @@ export function ReliabilityPage() {
                       </span>
                       <span
                         className={cn(
-                          'font-display text-[14px] font-semibold leading-snug transition-colors duration-150',
+                          'font-display text-[13.5px] font-semibold leading-snug transition-colors duration-150',
                           selected ? 'text-ink dark:text-white' : 'text-slate-700 group-hover:text-ink dark:text-slate-200 dark:group-hover:text-white',
                         )}
                       >
@@ -295,16 +297,16 @@ export function ReliabilityPage() {
               })}
             </div>
 
-            {/* Right: Solid flat obsidian safeguard architecture detail panel — FIXED desktop height prevents 04/05 expansion bounce & shaking */}
+            {/* Right: Solid flat obsidian safeguard architecture detail panel — fixed height stops 04/05 bounce */}
             <div className="w-full min-w-0">
-              <div className="surface-dark relative flex min-h-[360px] w-full flex-col overflow-hidden rounded-2xl border border-white/10 p-4 text-white lg:h-[396px] sm:px-5 sm:py-4">
+              <div className="surface-dark relative flex min-h-[320px] w-full flex-col overflow-hidden rounded-2xl border border-white/10 p-3.5 text-white lg:h-[336px] xl:h-[364px] sm:px-4 sm:py-3">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent"
                 />
-                <div className="flex flex-1 flex-col gap-2.5">
+                <div className="flex flex-1 flex-col gap-2">
                   <div>
-                    <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
+                    <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-1.5">
                       <span className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-emerald-400">
                         Safeguard architecture
                       </span>
@@ -313,10 +315,10 @@ export function ReliabilityPage() {
                       </span>
                     </div>
 
-                    <h3 className="mt-2 font-display text-[17px] font-bold tracking-[-0.02em] text-white sm:text-lg">
+                    <h3 className="mt-1.5 font-display text-[16px] font-bold tracking-[-0.02em] text-white sm:text-[17px]">
                       {currentSafeguard.title}
                     </h3>
-                    <p className="mt-0.5 min-h-[32px] text-[13px] leading-snug text-slate-300">
+                    <p className="mt-0.5 min-h-[30px] text-[12.5px] leading-snug text-slate-300">
                       {currentSafeguard.problem ??
                         (activeSafeguard === 3
                           ? "Missing a renewal email shouldn't disconnect a live strategy or cost you your registered IP."
@@ -326,17 +328,17 @@ export function ReliabilityPage() {
 
                   <SafeguardGraphic index={activeSafeguard} />
 
-                  <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-3 py-2.5">
-                    <p className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-emerald-300">
+                  <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-3 py-2">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
                       What we do
                     </p>
-                    <p className="mt-0.5 text-[13px] leading-snug text-white">
+                    <p className="mt-0.5 text-[12.5px] leading-snug text-white">
                       {currentSafeguard.response}
                     </p>
                   </div>
 
                   {currentSafeguard.footnotes?.length ? (
-                    <ul className="mt-auto space-y-0.5 border-t border-white/10 pt-1.5">
+                    <ul className="mt-auto space-y-0.5 border-t border-white/10 pt-1">
                       {currentSafeguard.footnotes.map((note) => (
                         <li key={note} className="text-[11px] leading-snug text-slate-400">
                           {note}
@@ -349,8 +351,8 @@ export function ReliabilityPage() {
             </div>
           </Reveal>
 
-          <div className="mt-3.5">
-            <div className="surface-dark grid grid-cols-1 gap-3 rounded-2xl px-4 py-3 text-white sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] sm:items-center sm:gap-5 sm:px-5">
+          <div className="mt-2.5">
+            <div className="surface-dark grid grid-cols-1 gap-2.5 rounded-2xl px-4 py-2.5 text-white sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] sm:items-center sm:gap-5 sm:px-5">
               <span className="font-display text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
                 {reliabilityPage.reliability.whereWeRun.label}
               </span>
@@ -370,7 +372,7 @@ export function ReliabilityPage() {
 
       <section
         id="secure"
-        className="bg-fintech-mint flex min-h-[calc(100svh-72px)] scroll-mt-[84px] flex-col justify-center py-6 sm:py-8"
+        className="bg-fintech-mint flex min-h-[calc(100svh-68px)] scroll-mt-[76px] flex-col justify-center py-4 sm:py-5"
       >
         <div className="shell">
           <Reveal className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
@@ -386,7 +388,7 @@ export function ReliabilityPage() {
           <div
             onPointerLeave={() => setActiveSecurity(null)}
             onMouseLeave={() => setActiveSecurity(null)}
-            className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12"
+            className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12"
           >
             {reliabilityPage.security.items.map((item, index) => {
               const isHovered = activeSecurity === index;
@@ -401,7 +403,7 @@ export function ReliabilityPage() {
                   onFocus={() => setActiveSecurity(index)}
                   onBlur={() => setActiveSecurity((prev) => (prev === index ? null : prev))}
                   className={cn(
-                    'group relative flex h-full min-h-[172px] flex-col justify-between rounded-2xl border p-4 outline-none transition-[border-color,box-shadow,background-color] duration-150 ease-out sm:p-5',
+                    'group relative flex h-full min-h-[144px] flex-col justify-start rounded-2xl border p-3.5 outline-none transition-[border-color,box-shadow,background-color] duration-150 ease-out sm:p-4',
                     colClass,
                     isHovered
                       ? 'border-emerald-500/75 bg-white shadow-[0_12px_28px_-14px_rgba(16,185,129,0.22),inset_0_0_0_1px_rgba(16,185,129,0.18)] dark:border-emerald-400/70 dark:bg-[#1B223C] dark:shadow-[0_12px_28px_-14px_rgba(16,185,129,0.26),inset_0_0_0_1px_rgba(52,211,153,0.24)]'
@@ -411,13 +413,13 @@ export function ReliabilityPage() {
                   <div className="flex items-start justify-between gap-2">
                     <span
                       className={cn(
-                        'grid h-9 w-9 shrink-0 place-items-center rounded-xl border transition-[border-color,background-color,color] duration-150 ease-out',
+                        'grid h-8 w-8 shrink-0 place-items-center rounded-xl border transition-[border-color,background-color,color] duration-150 ease-out',
                         isHovered
                           ? 'border-emerald-600 bg-emerald-600 text-white dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950'
                           : 'border-emerald-200/85 bg-emerald-50/75 text-emerald-700 dark:border-white/15 dark:bg-[#0D1324] dark:text-emerald-300',
                       )}
                     >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path
                           d={securityIconPaths[index] ?? securityIconPaths[0]}
                           stroke="currentColor"
@@ -436,16 +438,16 @@ export function ReliabilityPage() {
                       {String(index + 1).padStart(2, '0')} / 07
                     </span>
                   </div>
-                  <div className="mt-3 min-w-0 flex-1">
+                  <div className="mt-2.5 min-w-0">
                     <h3
                       className={cn(
-                        'font-display text-[15px] font-bold leading-snug transition-colors duration-150',
+                        'font-display text-[14.5px] font-bold leading-snug transition-colors duration-150',
                         isHovered ? 'text-emerald-800 dark:text-emerald-300' : 'text-ink dark:text-slate-100',
                       )}
                     >
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-[12.5px] leading-snug text-slate-600 dark:text-slate-300">
+                    <p className="mt-1 text-[12.5px] leading-snug text-slate-600 dark:text-slate-300">
                       {item.body}
                     </p>
                   </div>

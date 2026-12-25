@@ -50,7 +50,7 @@ export function RoutingDiagram({
       <div
         onMouseLeave={() => setSourceIndex(0)}
         className={cn(
-          'relative w-full min-w-0 overflow-hidden rounded-2xl p-3.5 sm:p-4',
+          'relative w-full min-w-0 overflow-hidden rounded-2xl p-3 sm:p-3.5',
           isDark
             ? 'surface-dark bg-fintech-grid-dark text-white'
             : 'fx-card bg-white dark:bg-[#171A2E]',
@@ -62,7 +62,7 @@ export function RoutingDiagram({
         />
 
         {/* Header + interactive local source switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/10 pb-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
           <div>
             <span
               className={cn(
@@ -121,16 +121,16 @@ export function RoutingDiagram({
         </div>
 
         {/* Asymmetric 2-column trace visualization + live header readout */}
-        <div className="mt-3 grid grid-cols-1 items-stretch gap-3.5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
+        <div className="mt-2.5 grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
           {/* Left: Vertical layered network trace rail */}
-          <div className="relative flex flex-col justify-between space-y-2 pl-5">
+          <div className="relative flex flex-col justify-between space-y-1.5 pl-5">
             <span
               aria-hidden="true"
-              className="absolute bottom-4 left-[9px] top-4 w-px bg-gradient-to-b from-slate-400/50 via-emerald-400 to-emerald-400/70"
+              className="absolute bottom-3.5 left-[9px] top-3.5 w-px bg-gradient-to-b from-slate-400/50 via-emerald-400 to-emerald-400/70"
             />
 
             {/* Layer 1: Origin */}
-            <div className="relative flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">
+            <div className="relative flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5">
               <span
                 aria-hidden="true"
                 className="absolute -left-[16px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full border-2 border-slate-400 bg-[#0B111E]"
@@ -149,7 +149,7 @@ export function RoutingDiagram({
             </div>
 
             {/* Layer 2: Dedicated QuantBridge Gateway */}
-            <div className="relative flex items-center justify-between gap-3 rounded-xl border border-emerald-400/45 bg-emerald-500/12 px-3 py-2">
+            <div className="relative flex items-center justify-between gap-3 rounded-xl border border-emerald-400/45 bg-emerald-500/12 px-3 py-1.5">
               <span
                 aria-hidden="true"
                 className="absolute -left-[16px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]"
@@ -168,7 +168,7 @@ export function RoutingDiagram({
             </div>
 
             {/* Layer 3: Broker API Allowlist */}
-            <div className="relative flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">
+            <div className="relative flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5">
               <span
                 aria-hidden="true"
                 className="absolute -left-[16px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full border-2 border-emerald-400 bg-emerald-500"
@@ -188,16 +188,16 @@ export function RoutingDiagram({
           </div>
 
           {/* Right: Live Request Inspection Card */}
-          <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#050811]/90 p-3.5 font-mono text-xs">
+          <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#050811]/90 p-3 font-mono text-xs">
             <div>
-              <div className="flex items-center justify-between border-b border-white/10 pb-2">
+              <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
                   What your broker verifies
                 </span>
                 <span className="text-[10.5px] text-slate-400">SEBI 5.I(d)</span>
               </div>
 
-              <dl className="mt-2.5 space-y-2">
+              <dl className="mt-2 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <dt className="text-slate-400">Your local IP</dt>
                   <dd className="text-slate-300 num">{source.localIp}</dd>
@@ -206,14 +206,14 @@ export function RoutingDiagram({
                   <dt className="text-slate-400">Payload contents</dt>
                   <dd className="text-slate-200">TLS Encrypted (unread)</dd>
                 </div>
-                <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-2">
+                <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-1.5">
                   <dt className="text-emerald-300">Source IP seen</dt>
                   <dd className="font-semibold text-white num">{source.brokerSaw}</dd>
                 </div>
               </dl>
             </div>
 
-            <p className="mt-3 flex min-h-[44px] items-center rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 font-sans text-xs leading-snug text-slate-200">
+            <p className="mt-2 flex min-h-[38px] items-center rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1.5 font-sans text-xs leading-snug text-slate-200">
               {source.note}
             </p>
           </div>

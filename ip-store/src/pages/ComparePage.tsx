@@ -61,7 +61,7 @@ export function ComparePage() {
 
   return (
     <>
-      <div className="flex min-h-[calc(100svh-72px)] flex-col">
+      <div className="flex min-h-[calc(100svh-68px)] flex-col">
         <PageHeader
           compact
           eyebrow="Compare"
@@ -69,14 +69,14 @@ export function ComparePage() {
           intro={<p>{comparePage.intro}</p>}
         />
 
-        <section className="bg-fintech-mint flex flex-1 flex-col justify-center border-b border-slate-200 py-5 dark:border-white/10 sm:py-6">
+        <section className="bg-fintech-mint flex flex-1 flex-col justify-center border-b border-slate-200 py-3 dark:border-white/10 sm:py-4">
           <Reveal className="shell">
             <CompareArchitectureVisual />
           </Reveal>
         </section>
       </div>
 
-      <section className="bg-fintech-warm flex min-h-[calc(100svh-72px)] flex-col justify-center border-b border-slate-200/80 py-8 dark:border-white/10 sm:py-10">
+      <section className="bg-fintech-warm flex min-h-[calc(100svh-68px)] flex-col justify-center border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
         <div className="shell">
           <Reveal>
             <h2 className="h2">{comparePage.whichIsRight.title}</h2>
@@ -216,12 +216,12 @@ export function ComparePage() {
         </div>
       </section>
 
-      <section className="bg-fintech-sky section-band border-b border-slate-200/80 dark:border-white/10">
+      <section className="bg-fintech-sky flex min-h-[calc(100svh-68px)] flex-col justify-center border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
         <div className="shell">
           <Reveal>
             <h2 className="h2">{comparePage.whatEachInvolves.title}</h2>
           </Reveal>
-          <Reveal className="reveal-stagger mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <Reveal className="reveal-stagger mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
             {comparePage.whatEachInvolves.options.map((option, optIdx) => {
               const isFlipped = Boolean(flippedOptions[option.title]);
               const colKey = optIdx === 0 ? 'cloud' : optIdx === 1 ? 'isp' : 'product';
@@ -230,7 +230,7 @@ export function ComparePage() {
                   <FlipCard3D
                     flipped={isFlipped}
                     front={
-                      <div className="fx-card flex h-full w-full min-w-0 flex-col justify-between bg-white p-5 dark:bg-[#171A2E] sm:p-6">
+                      <div className="fx-card flex h-full w-full min-w-0 flex-col justify-between bg-white p-4 dark:bg-[#171A2E] sm:p-5">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-start justify-between gap-2">
                             <h3 className="h4">{option.title}</h3>
@@ -242,10 +242,10 @@ export function ComparePage() {
                               Summary ↻
                             </button>
                           </div>
-                          <ol className="mt-4 space-y-2.5">
+                          <ol className="mt-2.5 space-y-1.5">
                             {option.steps.map((step, index) => (
-                              <li key={step} className="flex gap-2.5 body-sm">
-                                <span className="mt-[3px] grid h-5 w-5 shrink-0 place-items-center rounded bg-slate-100 font-mono text-[11px] font-semibold text-slate-600 dark:bg-white/10 dark:text-slate-300 num">
+                              <li key={step} className="flex gap-2.5 text-[13px] leading-snug text-slate-600 dark:text-slate-300">
+                                <span className="mt-[2px] grid h-5 w-5 shrink-0 place-items-center rounded bg-slate-100 font-mono text-[11px] font-semibold text-slate-600 dark:bg-white/10 dark:text-slate-300 num">
                                   {index + 1}
                                 </span>
                                 <span>{step}</span>
@@ -256,9 +256,9 @@ export function ComparePage() {
                       </div>
                     }
                     back={
-                      <div className="surface-dark flex h-full w-full min-w-0 flex-col justify-between rounded-2xl p-5 text-white sm:p-6">
+                      <div className="surface-dark flex h-full w-full min-w-0 flex-col justify-between rounded-2xl p-4 text-white sm:p-5">
                         <div className="min-w-0">
-                          <div className="flex flex-wrap items-start justify-between gap-2 border-b border-white/10 pb-3">
+                          <div className="flex flex-wrap items-start justify-between gap-2 border-b border-white/10 pb-2.5">
                             <h3 className="h4 text-white">{option.title}</h3>
                             <button
                               type="button"
@@ -268,7 +268,7 @@ export function ComparePage() {
                               ← Steps
                             </button>
                           </div>
-                          <dl className="mt-4 space-y-2.5 text-sm">
+                          <dl className="mt-3 space-y-2 text-[13px]">
                             <div className="flex items-baseline justify-between gap-3">
                               <dt className="text-slate-400">Monthly cost</dt>
                               <dd className="font-mono font-medium text-emerald-300 num">
@@ -290,11 +290,11 @@ export function ComparePage() {
                           </dl>
                         </div>
                         {optIdx === 2 ? (
-                          <ButtonLink to={comparePage.cta.to} variant="accent" size="sm" full className="mt-5">
+                          <ButtonLink to={comparePage.cta.to} variant="accent" size="sm" full className="mt-3.5">
                             {comparePage.cta.label}
                           </ButtonLink>
                         ) : (
-                          <p className="mt-5 border-t border-white/10 pt-3 text-xs text-slate-400">
+                          <p className="mt-3.5 border-t border-white/10 pt-2.5 text-xs text-slate-400">
                             {comparePage.table.rows[5][colKey]}
                           </p>
                         )}
@@ -306,15 +306,15 @@ export function ComparePage() {
             })}
           </Reveal>
 
-          <div className="mt-9 flex flex-col gap-4 border-t border-slate-200 pt-5 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-4 flex flex-col gap-3 border-t border-slate-200 pt-3.5 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-2xl footnote">
               {withPlaceholder.compareFootnote()}
             </p>
-            <ButtonLink to={comparePage.cta.to} size="lg" className="shrink-0 self-start sm:self-auto">
+            <ButtonLink to={comparePage.cta.to} size="md" className="shrink-0 self-start sm:self-auto">
               {comparePage.cta.label}
             </ButtonLink>
           </div>
-          <p className="mt-4 footnote">{comparePage.sourcesLine}</p>
+          <p className="mt-2 footnote">{comparePage.sourcesLine}</p>
         </div>
       </section>
     </>

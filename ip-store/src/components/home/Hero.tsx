@@ -35,31 +35,31 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[340px] bg-[radial-gradient(ellipse_85%_60%_at_50%_0%,rgba(16,185,129,0.14),rgba(20,184,166,0.05)_55%,transparent_85%)]"
       />
 
-      {/* Desktop full-bleed background GIF animation with soft top and edge radial fade */}
+      {/* Desktop full-bleed background GIF animation shifted gently downward so beams pass cleanly beneath CTAs & pillars */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden lg:block"
+        className="pointer-events-none absolute inset-x-0 bottom-0 top-6 z-0 hidden overflow-hidden lg:top-8 lg:block"
         style={{
           WebkitMaskImage:
-            'radial-gradient(ellipse 92% 88% at 50% 66%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.9) 74%, rgba(0,0,0,0.22) 96%, rgba(0,0,0,0) 100%)',
+            'radial-gradient(ellipse 92% 86% at 50% 72%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.88) 72%, rgba(0,0,0,0.18) 95%, rgba(0,0,0,0) 100%)',
           maskImage:
-            'radial-gradient(ellipse 92% 88% at 50% 66%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.9) 74%, rgba(0,0,0,0.22) 96%, rgba(0,0,0,0) 100%)',
+            'radial-gradient(ellipse 92% 86% at 50% 72%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.88) 72%, rgba(0,0,0,0.18) 95%, rgba(0,0,0,0) 100%)',
         }}
       >
         <HeroAnimationSlot />
       </div>
 
-      {/* Desktop wide smooth readability scrim */}
+      {/* Desktop wide smooth readability scrim protecting headline, CTAs, and pillar strip */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 hidden bg-[linear-gradient(180deg,rgba(6,9,19,0.82)_0%,rgba(6,9,19,0.46)_38%,rgba(6,9,19,0.12)_70%,rgba(6,9,19,0.38)_100%)] lg:block"
+        className="pointer-events-none absolute inset-0 z-10 hidden bg-[linear-gradient(180deg,rgba(6,9,19,0.92)_0%,rgba(6,9,19,0.78)_36%,rgba(6,9,19,0.44)_54%,rgba(6,9,19,0.1)_74%,rgba(6,9,19,0.38)_100%)] lg:block"
       />
 
       {/* Centered Upper-Aligned Copy, CTAs, and Core Pillars below buttons */}
-      <div className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-2 pt-6 text-center sm:px-6 sm:pb-4 sm:pt-8 lg:pb-[clamp(7rem,18svh,12rem)] lg:pt-[clamp(1.25rem,3.2svh,2.75rem)]">
+      <div className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-2 pt-5 text-center sm:px-6 sm:pb-4 sm:pt-7 lg:pb-[clamp(8.5rem,23svh,14rem)] lg:pt-[clamp(0.95rem,2.3svh,2.2rem)]">
         <Reveal className="flex flex-col items-center">
           {/* Bold Display Headline with QuantBridge logo bridge-green gradient on accent phrase */}
-          <h1 className="font-display text-[clamp(1.65rem,1.05rem+2.3vw,3.35rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
+          <h1 className="font-display text-[clamp(1.65rem,1.05rem+2.25vw,3.3rem)] font-bold leading-[1.07] tracking-[-0.03em] text-white">
             <span className="block">{headline.line1}</span>
             <span className="mt-1 block sm:mt-1.5">
               {line2Parts.lead ? <span className="text-white">{line2Parts.lead} </span> : null}
@@ -70,38 +70,38 @@ export function Hero() {
           </h1>
 
           {/* Subheadline */}
-          <p className="mt-2.5 max-w-[54ch] text-center text-[clamp(0.875rem,0.8rem+0.26vw,1.05rem)] leading-[1.55] text-slate-200 sm:mt-3.5">
+          <p className="mt-2 max-w-[54ch] text-center text-[clamp(0.875rem,0.8rem+0.24vw,1.03rem)] leading-[1.5] text-slate-200 sm:mt-3">
             {hero.sub}
           </p>
 
           {/* Primary & Secondary CTA Buttons */}
-          <div className="mt-3.5 flex w-full max-w-[300px] flex-col items-stretch justify-center gap-2.5 sm:mt-5 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+          <div className="mt-3 flex w-full max-w-[300px] flex-col items-stretch justify-center gap-2.5 sm:mt-4 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
             <Link
               to={hero.primaryCta.to}
-              className="inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-emerald-500 px-6 py-2.5 text-center text-[14px] font-semibold text-slate-950 shadow-[0_12px_28px_-10px_rgba(16,185,129,0.55)] transition-[background-color,transform] duration-200 ease-smooth hover:bg-emerald-400 active:translate-y-px sm:px-7 sm:py-3 sm:text-[15px]"
+              className="inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-emerald-500 px-6 py-2.5 text-center text-[14px] font-semibold text-slate-950 shadow-[0_12px_28px_-10px_rgba(16,185,129,0.55)] transition-[background-color,transform] duration-200 ease-smooth hover:bg-emerald-400 active:translate-y-px sm:px-7 sm:py-2.5 sm:text-[15px]"
             >
               {hero.primaryCta.label}
             </Link>
             <a
               href={hero.secondaryCta.to}
               onClick={(event) => scrollToAndHighlight(event, hero.secondaryCta.to.slice(1))}
-              className="inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/25 bg-[#0B1221]/85 px-6 py-2.5 text-center text-[14px] font-medium text-slate-100 shadow-sm backdrop-blur-md transition-[background-color,border-color,transform] duration-200 ease-smooth hover:border-emerald-400/55 hover:bg-white/[0.14] active:translate-y-px sm:px-7 sm:py-3 sm:text-[15px]"
+              className="inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/25 bg-[#0B1221]/90 px-6 py-2.5 text-center text-[14px] font-medium text-slate-100 shadow-sm backdrop-blur-md transition-[background-color,border-color,transform] duration-200 ease-smooth hover:border-emerald-400/55 hover:bg-white/[0.14] active:translate-y-px sm:px-7 sm:py-2.5 sm:text-[15px]"
             >
               {hero.secondaryCta.label}
             </a>
           </div>
 
-          {/* Core pillar eyebrow placed cleanly below CTA buttons with matching QuantBridge bridge gradient */}
+          {/* Core pillar eyebrow placed cleanly below CTA buttons inside subtle dark pill backdrop so bridge beams never wash over FAST. */}
           <div
             aria-label="Core pillars"
-            className="mt-3.5 inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:mt-4 sm:gap-x-4"
+            className="mt-3 inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border border-white/10 bg-[#060913]/75 px-4 py-1 backdrop-blur-sm sm:mt-3.5 sm:gap-x-4"
           >
             {hero.eyebrow.map((word) => (
               <a
                 key={word.label}
                 href={word.anchor}
                 onClick={(event) => scrollToAndHighlight(event, word.anchor.slice(1), word.cardId)}
-                className="font-display text-[11px] font-bold uppercase tracking-[0.16em] bg-gradient-to-r from-[#2DD4BF] via-[#10B981] to-[#84CC16] bg-clip-text text-transparent transition-opacity duration-150 ease-smooth hover:opacity-80 sm:text-[12px]"
+                className="font-display text-[11px] font-bold uppercase tracking-[0.16em] bg-gradient-to-r from-[#2DD4BF] via-[#10B981] to-[#84CC16] bg-clip-text text-transparent transition-opacity duration-150 ease-smooth hover:opacity-80 sm:text-[11.5px]"
               >
                 {word.label}
               </a>

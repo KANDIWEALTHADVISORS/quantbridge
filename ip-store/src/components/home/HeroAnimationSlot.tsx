@@ -77,7 +77,7 @@ export function HeroAnimationSlot({
         <img
           src={gifSrc}
           alt={gifAlt}
-          className="h-full w-full object-cover object-center opacity-95"
+          className="h-full w-full translate-y-[6%] object-cover object-[50%_78%] opacity-95"
         />
       </div>
     );
