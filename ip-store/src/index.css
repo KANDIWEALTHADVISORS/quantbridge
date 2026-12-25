@@ -791,6 +791,27 @@
   }
 
   /* ---------------- Quant Bridge Hero Animation Scene ---------------- */
+  .qb-hero-gif-stage {
+    container-type: inline-size;
+  }
+
+  .qb-hero-gif-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  @media (min-width: 1024px) {
+    .qb-hero-gif-frame {
+      position: absolute;
+      left: 0;
+      right: 0;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      top: max(calc(100% - 56.25cqw), -29cqw);
+    }
+  }
+
   .qb-hero-scrim {
     background: var(--bg-hero-scrim);
   }
