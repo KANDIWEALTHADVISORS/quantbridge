@@ -345,7 +345,7 @@ export function GetIpPage() {
   const selectedBrokerName = brokerName(primaryBrokerId);
 
   return (
-    <section className="bg-fintech-hero bg-fintech-grid-light relative flex min-h-[calc(100svh-var(--navbar-height))] flex-col justify-center overflow-hidden py-4 sm:py-5">
+    <section className="bg-fintech-hero bg-fintech-grid-light relative flex min-h-[calc(100svh-var(--navbar-height))] flex-col justify-center overflow-hidden py-3 sm:py-4">
       <div
         aria-hidden="true"
         className="ambient-glow drift-aura -left-24 -top-20 h-72 w-72 bg-emerald-400/20"
@@ -356,19 +356,20 @@ export function GetIpPage() {
         style={{ animationDelay: '-10s' }}
       />
       <div className="shell relative">
-        <Reveal className={cn('w-full transition-all duration-200', step === 2 ? 'max-w-[1120px]' : 'max-w-[920px]')}>
-          <div className="flex flex-col justify-between gap-2 md:flex-row md:items-end">
-            <div>
-              <h1 className="h2 sm:h1">{checkoutCopy.h1}</h1>
-              <p className="mt-1 text-sm leading-snug text-slate-600 dark:text-slate-300">{checkoutCopy.intro}</p>
+        <Reveal className={cn('mx-auto w-full transition-all duration-200', step === 2 ? 'max-w-[1120px]' : 'max-w-[920px]')}>
+          <div className="flex flex-col justify-between gap-2.5 lg:flex-row lg:items-end">
+            <div className="min-w-0">
+              <h1 className="font-display text-[clamp(1.6rem,2.4vw,2.25rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink dark:text-slate-50">
+                {checkoutCopy.h1}
+              </h1>
+              <p className="mt-1 text-[13.5px] leading-snug text-slate-600 dark:text-slate-300">{checkoutCopy.intro}</p>
+            </div>
+            <div className="shrink-0">
+              <Stepper step={step} />
             </div>
           </div>
 
-          <div className="mt-3">
-            <Stepper step={step} />
-          </div>
-
-          <div className="fx-card mt-3 p-4 sm:p-5">
+          <div className="fx-card mt-3 p-3.5 sm:p-4 lg:px-5 lg:py-4">
             {step === 1 ? (
               <div className="fade-in">
                 {referralCode ? (
@@ -579,11 +580,11 @@ export function GetIpPage() {
                     </div>
                   </div>
 
-                  <div className="mt-3">
-                    <p className="mb-1.5 text-[13px] font-medium text-ink-700 dark:text-slate-200">
+                  <div className="mt-2">
+                    <p className="mb-1 text-[12.5px] font-medium text-ink-700 dark:text-slate-200">
                       {checkoutCopy.config.protocolLabel}
                     </p>
-                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                       {plans.map((plan) => {
                         const isSelected = protocol === plan.id;
                         return (
@@ -593,14 +594,14 @@ export function GetIpPage() {
                             onClick={() => chooseProtocol(plan.id)}
                             aria-pressed={isSelected}
                             className={cn(
-                              'group rounded-xl border p-3 text-left transition-all duration-200 ease-out active:scale-[0.99]',
+                              'group rounded-xl border p-2.5 text-left transition-all duration-200 ease-out active:scale-[0.99]',
                               isSelected
                                 ? 'border-emerald-500/70 bg-mint/65 shadow-sm ring-1 ring-emerald-600/20 dark:border-emerald-400 dark:bg-emerald-500/15 dark:ring-emerald-400/30'
                                 : 'border-line bg-white hover:border-emerald-500/40 dark:border-slate-700 dark:bg-[#111322] dark:hover:border-emerald-400/50',
                             )}
                           >
                             <span className="flex items-baseline justify-between gap-2">
-                              <span className="flex items-center gap-2 text-[14.5px] font-semibold text-slate-900 dark:text-slate-100">
+                              <span className="flex items-center gap-2 text-[14px] font-semibold text-slate-900 dark:text-slate-100">
                                 <span
                                   aria-hidden="true"
                                   className={cn(
@@ -618,10 +619,10 @@ export function GetIpPage() {
                                 {formatInr(plan.monthlyInr)}/mo
                               </span>
                             </span>
-                            <span className="mt-1 block text-xs leading-snug text-slate-600 dark:text-slate-300">
+                            <span className="mt-0.5 block text-[11.5px] leading-snug text-slate-600 dark:text-slate-300">
                               {plan.tagline}
                             </span>
-                            <span className="mt-1 block font-mono text-[10.5px] text-slate-500 dark:text-slate-400">
+                            <span className="mt-0.5 block font-mono text-[10.5px] text-slate-500 dark:text-slate-400">
                               {plan.id === 'ipv4' ? '103.x.x.x · All listed brokers' : '2001:db8::x · IPv6-ready brokers'}
                             </span>
                           </button>
@@ -630,7 +631,7 @@ export function GetIpPage() {
                     </div>
                   </div>
 
-                <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   <SelectField
                     label={checkoutCopy.config.brokerLabel}
                     value={primaryBrokerId}
@@ -660,12 +661,14 @@ export function GetIpPage() {
                   </SelectField>
                 </div>
 
-                <div className="mt-3">
-                  <p className="mb-1 text-[13px] font-semibold text-slate-800 dark:text-slate-200">
-                    {checkoutCopy.config.extraBrokersLabel}
-                  </p>
-                  <p className="mb-1.5 text-xs text-slate-600 dark:text-slate-400">{checkoutCopy.config.extraBrokersHelp}</p>
-                  <div className="flex flex-wrap gap-1.5">
+                <div className="mt-2.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p className="text-[12.5px] font-semibold text-slate-800 dark:text-slate-200">
+                      {checkoutCopy.config.extraBrokersLabel}
+                    </p>
+                    <p className="text-[11.5px] text-slate-600 dark:text-slate-400">{checkoutCopy.config.extraBrokersHelp}</p>
+                  </div>
+                  <div className="mt-1 flex flex-wrap gap-1.5">
                     {brokers
                       .filter((broker) => broker.id !== primaryBrokerId)
                       .map((broker) => {
@@ -677,7 +680,7 @@ export function GetIpPage() {
                             onClick={() => toggleExtraBroker(broker.id)}
                             aria-pressed={active}
                             className={cn(
-                              'rounded-lg border px-3 py-1 text-xs font-medium transition-all duration-200 ease-smooth active:scale-[0.98]',
+                              'rounded-lg border px-2.5 py-1 text-xs font-medium transition-all duration-200 ease-smooth active:scale-[0.98]',
                               active
                                 ? 'border-emerald-600/40 bg-emerald-50 text-emerald-800 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-200'
                                 : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-[#111322] dark:text-slate-300 dark:hover:border-slate-500',
@@ -691,7 +694,7 @@ export function GetIpPage() {
                   </div>
                 </div>
 
-                <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   <Field
                     label={checkoutCopy.config.quantityLabel}
                     type="number"
@@ -704,12 +707,12 @@ export function GetIpPage() {
                     }}
                     hint={checkoutCopy.config.businessHelp}
                   />
-                  <label className="mt-5 flex cursor-pointer items-start gap-2.5 text-[13px] text-ink-700 dark:text-slate-200">
+                  <label className="flex cursor-pointer items-center gap-2.5 pt-2 text-[12.5px] text-ink-700 dark:text-slate-200 sm:pt-5">
                     <input
                       type="checkbox"
                       checked={gstOptionalOpen}
                       onChange={(event) => setGstOptionalOpen(event.target.checked)}
-                      className="mt-0.5 h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#111322]"
+                      className="h-4 w-4 rounded border-line text-green-700 focus:ring-green/20 dark:border-slate-600 dark:bg-[#111322]"
                     />
                     {checkoutCopy.config.businessTitle}
                   </label>
@@ -780,8 +783,8 @@ export function GetIpPage() {
                   </p>
                 ) : null}
 
-                  <div className="mt-4 flex items-center justify-between gap-3">
-                    <Button variant="ghost" onClick={() => setStep(1)}>
+                  <div className="mt-3 flex items-center justify-between gap-3 border-t border-slate-200/75 pt-2.5 dark:border-white/10">
+                    <Button variant="ghost" size="sm" onClick={() => setStep(1)}>
                       {checkoutCopy.config.back}
                     </Button>
                     <Button size="md" onClick={goToPayment}>
@@ -1094,7 +1097,7 @@ export function GetIpPage() {
             ) : null}
           </div>
 
-          <p className="mt-3 footnote">{pricingCopy.smallPrint}</p>
+          <p className="mt-2.5 text-center footnote">{pricingCopy.smallPrint}</p>
         </Reveal>
       </div>
     </section>

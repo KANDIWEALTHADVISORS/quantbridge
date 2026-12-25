@@ -315,8 +315,11 @@ export function SebiRulePage() {
         </div>
       </nav>
 
-      {/* Chapter 2A: Why it matters — 3D stacked deck + hairline numbered selector framed cleanly in one viewport */}
-      <section id="why-it-matters" className="bg-fintech-mint viewport-section scroll-mt-[calc(var(--navbar-height)+3.25rem)] border-b border-slate-200/80 dark:border-white/10">
+      {/* Chapter 2A: Why it matters — 3D stacked deck + hairline numbered selector + key thresholds framed cleanly in one viewport */}
+      <section
+        id="why-it-matters"
+        className="bg-fintech-mint viewport-section scroll-mt-[calc(var(--navbar-height)+3.25rem)] border-b border-slate-200/80 dark:border-white/10 lg:!justify-start lg:pt-[clamp(1.25rem,3vh,2rem)] lg:pb-6"
+      >
         <div className="shell">
           <Reveal>
             <div className="max-w-2xl">
@@ -405,6 +408,31 @@ export function SebiRulePage() {
                 );
               })}
             </div>
+          </Reveal>
+
+          {/* Compact SEBI key thresholds bar balancing viewport presence cleanly */}
+          <Reveal delay={60} className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {[
+              { label: 'Mandatory from', value: '1 April 2026', note: 'SEBI circular PoD/2025/132' },
+              { label: 'IP rotation limit', value: 'Max 1 / week', note: 'Keep one steady exit IP' },
+              { label: 'Backup IP limit', value: 'Up to 1 extra', note: 'Allowed under NSE/INVG/67858' },
+              { label: 'Allowed scope', value: 'Family accounts', note: 'Self, spouse, children & parents' },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="rounded-xl border border-emerald-900/12 bg-white/85 px-3.5 py-2.5 dark:border-white/10 dark:bg-[#171A2E]/90"
+              >
+                <p className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                  {item.label}
+                </p>
+                <p className="mt-0.5 font-display text-[15px] font-bold text-ink dark:text-white num">
+                  {item.value}
+                </p>
+                <p className="mt-0.5 text-[11.5px] leading-snug text-slate-600 dark:text-slate-400">
+                  {item.note}
+                </p>
+              </div>
+            ))}
           </Reveal>
         </div>
       </section>

@@ -213,7 +213,7 @@ export function StackedCardDeck({
             className={cn(
               'perspective-1200 preserve-3d relative',
               compact
-                ? 'min-h-[142px] min-[420px]:min-h-[138px] sm:min-h-[134px]'
+                ? 'min-h-[214px] min-[420px]:min-h-[196px] sm:min-h-[188px]'
                 : 'min-h-[336px] min-[420px]:min-h-[296px] sm:min-h-[276px]',
             )}
           >
@@ -259,7 +259,7 @@ export function StackedCardDeck({
                   }}
                   className={cn(
                     'backface-hidden preserve-3d absolute inset-x-0 top-0 flex w-full flex-col justify-between rounded-2xl border text-left transition-all duration-[520ms] ease-spring',
-                    compact ? 'min-h-[114px] p-2.5 sm:p-3' : 'min-h-[224px] p-5 sm:p-6',
+                    compact ? 'min-h-[154px] p-3 sm:p-3.5' : 'min-h-[224px] p-5 sm:p-6',
                     isFront
                       ? cn(
                           styles.bg,
@@ -333,7 +333,7 @@ export function StackedCardDeck({
       )}
 
       {/* Tactile step selector controls underneath */}
-      <div className={cn('flex flex-wrap items-center justify-between gap-3', compact ? 'mt-2' : 'mt-9')}>
+      <div className={cn('flex flex-wrap items-center justify-between gap-3', compact ? 'mt-4' : 'mt-9')}>
         <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Select card step">
           {items.map((item, idx) => {
             const selected = idx === active;
@@ -348,7 +348,7 @@ export function StackedCardDeck({
                 onMouseEnter={() => setActive(idx)}
                 onFocus={() => setActive(idx)}
                 className={cn(
-                  'whitespace-nowrap rounded-lg px-2.5 py-1 font-mono text-xs font-medium transition-all duration-200 ease-smooth num',
+                  'inline-flex min-h-[36px] items-center justify-center whitespace-nowrap rounded-lg px-2.5 py-1 font-mono text-xs font-medium transition-all duration-200 ease-smooth num',
                   selected
                     ? 'bg-ink text-white shadow-2xs dark:bg-emerald-500 dark:text-slate-950'
                     : 'bg-white/90 text-slate-600 ring-1 ring-slate-200 hover:text-ink dark:bg-white/[0.06] dark:text-slate-300 dark:ring-white/15 dark:hover:text-white',
@@ -364,14 +364,14 @@ export function StackedCardDeck({
           <button
             type="button"
             onClick={() => setIsFanned((prev) => !prev)}
-            className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors duration-200 ease-smooth hover:border-emerald-500 hover:bg-emerald-50/70 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-500/15"
+            className="inline-flex min-h-[36px] shrink-0 items-center whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors duration-200 ease-smooth hover:border-emerald-500 hover:bg-emerald-50/70 hover:text-emerald-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-500/15"
           >
             {isFanned ? 'Stack cards' : 'Fan out'}
           </button>
           <button
             type="button"
             onClick={() => setActive(active + 1)}
-            className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition-colors duration-200 ease-smooth hover:border-emerald-500 hover:bg-emerald-50 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-100 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-500/15"
+            className="inline-flex min-h-[36px] shrink-0 items-center whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition-colors duration-200 ease-smooth hover:border-emerald-500 hover:bg-emerald-50 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-100 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-500/15"
           >
             Next card →
           </button>

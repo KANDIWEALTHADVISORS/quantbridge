@@ -17,7 +17,12 @@ export function Reveal({ children, className, delay = 0, as: Tag = 'div', style,
     <Tag
       ref={ref}
       style={delay ? { transitionDelay: `${delay}ms`, ...style } : style}
-      className={cn('reveal min-w-0 max-w-full', visible && 'is-visible', className)}
+      className={cn(
+        'reveal min-w-0',
+        !className?.includes('shell') && !className?.includes('max-w-') && 'max-w-full',
+        visible && 'is-visible',
+        className,
+      )}
       {...rest}
     >
       {children}

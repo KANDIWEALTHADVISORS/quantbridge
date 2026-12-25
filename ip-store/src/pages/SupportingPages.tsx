@@ -588,18 +588,36 @@ export function CheckMyIpPage() {
 
 export function Ipv6GuidePage() {
   useDocumentMeta({ title: seo.ipv6Guide.title, description: seo.home.description });
-  const [selectedMonths, setSelectedMonths] = useState<TermMonths>(1);
+  const [monthsByProtocol, setMonthsByProtocol] = useState<{ ipv6: TermMonths; ipv4: TermMonths }>({
+    ipv6: 1,
+    ipv4: 1,
+  });
   const [focusProtocol, setFocusProtocol] = useState<IpProtocol>('ipv6');
 
+  const activeMonths = monthsByProtocol[focusProtocol];
+  const ipv6Months = monthsByProtocol.ipv6;
+  const ipv4Months = monthsByProtocol.ipv4;
+
+  const setActiveProtocolMonths = (nextMonths: TermMonths) => {
+    setMonthsByProtocol((prev) => ({
+      ...prev,
+      [focusProtocol]: nextMonths,
+    }));
+  };
+
   const ipv6Quote = useMemo(
-    () => pricingService.estimate({ protocol: 'ipv6', months: selectedMonths, quantity: 1, extraBrokers: 0 }),
-    [selectedMonths],
+    () => pricingService.estimate({ protocol: 'ipv6', months: ipv6Months, quantity: 1, extraBrokers: 0 }),
+    [ipv6Months],
   );
   const ipv4Quote = useMemo(
-    () => pricingService.estimate({ protocol: 'ipv4', months: selectedMonths, quantity: 1, extraBrokers: 0 }),
-    [selectedMonths],
+    () => pricingService.estimate({ protocol: 'ipv4', months: ipv4Months, quantity: 1, extraBrokers: 0 }),
+    [ipv4Months],
   );
-  const savingsInr = ipv4Quote.subtotalInr - ipv6Quote.subtotalInr;
+
+  // Comparison savings for IPv6 over the selected IPv6 term vs equivalent IPv4 term
+  const ipv4SameTermForV6 = pricingService.estimate({ protocol: 'ipv4', months: ipv6Months, quantity: 1, extraBrokers: 0 });
+  const ipv6SavingsInr = ipv4SameTermForV6.subtotalInr - ipv6Quote.subtotalInr;
+  const activeQuote = focusProtocol === 'ipv6' ? ipv6Quote : ipv4Quote;
 
   return (
     <div className="lg:fold-frame">
@@ -622,23 +640,34 @@ export function Ipv6GuidePage() {
               />
               <div className="flex items-center justify-between gap-2">
                 <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
-                  Protocol selector guide
+                  {focusProtocol === 'ipv6' ? 'Selected · IPv6 plan' : 'Selected · IPv4 plan'} ({activeMonths} mo)
                 </p>
-                <span key={`sav-top-${selectedMonths}`} className="qb-digit-roll rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-300 num">
-                  Save {formatInr(savingsInr)}
+                <span
+                  key={`sav-top-${focusProtocol}-${activeMonths}`}
+                  className="qb-digit-roll rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-300 num"
+                >
+                  {focusProtocol === 'ipv6'
+                    ? `Save ${formatInr(ipv6SavingsInr)} vs IPv4`
+                    : `${formatInr(ipv4Quote.totalInr)} incl. GST`}
                 </span>
               </div>
               <dl className="mt-3 space-y-2 text-xs sm:text-sm">
                 <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
-                  <dt className="text-slate-300">IPv6 monthly</dt>
-                  <dd className="font-mono font-semibold text-emerald-300 num">₹150/mo + GST</dd>
+                  <dt className="text-slate-300">
+                    {focusProtocol.toUpperCase()} ({activeMonths} mo)
+                  </dt>
+                  <dd className="font-mono font-semibold text-emerald-300 num">
+                    {formatInr(activeQuote.subtotalInr)} + GST ({formatInr(activeQuote.totalInr)} total)
+                  </dd>
                 </div>
                 <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
-                  <dt className="text-slate-300">IPv4 monthly</dt>
-                  <dd className="font-mono font-semibold text-white num">₹350/mo + GST</dd>
+                  <dt className="text-slate-300">Rate</dt>
+                  <dd className="font-mono font-semibold text-white num">
+                    {focusProtocol === 'ipv6' ? '₹150/mo + GST' : '₹350/mo + GST'}
+                  </dd>
                 </div>
                 <div className="flex items-center justify-between gap-3 pt-0.5">
-                  <dt className="text-slate-300">IPv4 fallback</dt>
+                  <dt className="text-slate-300">Protocol fallback</dt>
                   <dd className="font-mono text-xs text-slate-200">Strict isolation (no fallback)</dd>
                 </div>
               </dl>
@@ -652,11 +681,13 @@ export function Ipv6GuidePage() {
           <Reveal className="flex flex-col justify-between gap-2 border-b border-emerald-900/12 pb-2 dark:border-white/10 lg:flex-row lg:items-end">
             <div>
               <p className="eyebrow">Cost comparison</p>
-              <h2 className="mt-0.5 h3">Compare term totals before you choose</h2>
+              <h2 className="mt-0.5 h3">
+                Select {focusProtocol === 'ipv6' ? 'IPv6' : 'IPv4'} term before you choose
+              </h2>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <SlidingTabs
-                ariaLabel="Highlight protocol"
+                ariaLabel="Choose protocol to adjust"
                 size="sm"
                 tone="soft"
                 value={focusProtocol}
@@ -667,11 +698,11 @@ export function Ipv6GuidePage() {
                 ]}
               />
               <SlidingTabs
-                ariaLabel="Compare billing duration"
+                ariaLabel={`Billing duration for ${focusProtocol.toUpperCase()}`}
                 size="sm"
                 tone="light"
-                value={selectedMonths}
-                onChange={setSelectedMonths}
+                value={activeMonths}
+                onChange={setActiveProtocolMonths}
                 options={terms.map((t) => ({ id: t.months, label: t.label }))}
               />
             </div>
@@ -681,8 +712,6 @@ export function Ipv6GuidePage() {
             {/* IPv6 Card */}
             <Reveal className="h-full">
               <article
-                onPointerEnter={() => setFocusProtocol('ipv6')}
-                onMouseEnter={() => setFocusProtocol('ipv6')}
                 onClick={() => setFocusProtocol('ipv6')}
                 className={cn(
                   'fx-card group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden p-3 transition-all duration-200 ease-out sm:p-3.5',
@@ -701,18 +730,18 @@ export function Ipv6GuidePage() {
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="eyebrow">When to pick IPv6</span>
-                    <span key={`v6-${selectedMonths}`} className="qb-digit-roll font-mono text-sm font-bold text-emerald-700 num dark:text-emerald-300">
-                      {formatInr(ipv6Quote.subtotalInr)} + GST ({selectedMonths} mo)
+                    <span key={`v6-${ipv6Months}`} className="qb-digit-roll font-mono text-sm font-bold text-emerald-700 num dark:text-emerald-300">
+                      {formatInr(ipv6Quote.subtotalInr)} + GST ({ipv6Months} mo)
                     </span>
                   </div>
                   <h3 className="mt-1 h3">Zerodha &amp; IPv6-ready brokers</h3>
                   <p className="mt-1 text-[12.5px] leading-snug text-slate-600 dark:text-slate-300">
                     Zerodha accepts both IPv4 and IPv6 static IPs (2001:db8::x). If you trade on Zerodha and want the lowest
                     monthly rate, IPv6 works out of the box and saves{' '}
-                    <span key={`sav-txt-${selectedMonths}`} className="qb-digit-roll inline-block font-semibold text-emerald-700 dark:text-emerald-300">
-                      {formatInr(savingsInr)} + GST
+                    <span key={`sav-txt-${ipv6Months}`} className="qb-digit-roll inline-block font-semibold text-emerald-700 dark:text-emerald-300">
+                      {formatInr(ipv6SavingsInr)} + GST
                     </span>{' '}
-                    over {selectedMonths} month{selectedMonths > 1 ? 's' : ''}.
+                    over {ipv6Months} month{ipv6Months > 1 ? 's' : ''}.
                   </p>
 
                   {/* Complete protocol architecture panel */}
@@ -755,16 +784,16 @@ export function Ipv6GuidePage() {
                         <span className="font-semibold text-emerald-700 dark:text-emerald-300">₹150/mo</span>
                       </div>
                       <div className="min-[380px]:text-right">
-                        <span className="block text-[9.5px] text-slate-500 dark:text-slate-400">Term delta</span>
-                        <span className="font-semibold text-emerald-700 dark:text-emerald-300">−{formatInr(savingsInr)}</span>
+                        <span className="block text-[9.5px] text-slate-500 dark:text-slate-400">Term savings</span>
+                        <span className="font-semibold text-emerald-700 dark:text-emerald-300">−{formatInr(ipv6SavingsInr)}</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-2 dark:border-white/10">
-                  <ButtonLink to={`${routes.getIp}/ipv6?months=${selectedMonths}`} size="sm">
-                    Get IPv6 (₹150/mo + GST)
+                  <ButtonLink to={`${routes.getIp}/ipv6?months=${ipv6Months}`} size="sm">
+                    Get IPv6 ({ipv6Months} mo · {formatInr(ipv6Quote.subtotalInr)})
                   </ButtonLink>
                   <SmartLink to={routes.brokers} className="link-underline text-xs font-medium">
                     Check broker support →
@@ -776,8 +805,6 @@ export function Ipv6GuidePage() {
             {/* IPv4 Card */}
             <Reveal delay={70} className="h-full">
               <article
-                onPointerEnter={() => setFocusProtocol('ipv4')}
-                onMouseEnter={() => setFocusProtocol('ipv4')}
                 onClick={() => setFocusProtocol('ipv4')}
                 className={cn(
                   'fx-card group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden p-3 transition-all duration-200 ease-out sm:p-3.5',
@@ -796,8 +823,8 @@ export function Ipv6GuidePage() {
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="eyebrow text-slate-600 dark:text-slate-400">When to pick IPv4</span>
-                    <span key={`v4-${selectedMonths}`} className="qb-digit-roll font-mono text-sm font-bold text-ink num dark:text-slate-100">
-                      {formatInr(ipv4Quote.subtotalInr)} + GST ({selectedMonths} mo)
+                    <span key={`v4-${ipv4Months}`} className="qb-digit-roll font-mono text-sm font-bold text-ink num dark:text-slate-100">
+                      {formatInr(ipv4Quote.subtotalInr)} + GST ({ipv4Months} mo)
                     </span>
                   </div>
                   <h3 className="mt-1 h3">All listed brokers</h3>
@@ -854,8 +881,8 @@ export function Ipv6GuidePage() {
                 </div>
 
                 <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-2 dark:border-white/10">
-                  <ButtonLink to={`${routes.getIp}/ipv4?months=${selectedMonths}`} variant="outline" size="sm">
-                    Get IPv4 (₹350/mo + GST)
+                  <ButtonLink to={`${routes.getIp}/ipv4?months=${ipv4Months}`} variant="outline" size="sm">
+                    Get IPv4 ({ipv4Months} mo · {formatInr(ipv4Quote.subtotalInr)})
                   </ButtonLink>
                   <SmartLink to={`${routes.terms}#clause-10`} className="link-underline text-xs font-medium">
                     Read Clause 10.6 →

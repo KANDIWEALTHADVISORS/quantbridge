@@ -63,11 +63,14 @@ export function HeroAnimationSlot({
   if (mode === 'gif' && gifSrc) {
     if (fit === 'contain') {
       return (
-        <div aria-hidden="true" className={cn('pointer-events-none h-full w-full overflow-hidden', className)}>
+        <div
+          aria-hidden="true"
+          className={cn('pointer-events-none flex h-full w-full items-center justify-center overflow-hidden', className)}
+        >
           <img
             src={gifSrc}
             alt={gifAlt}
-            className="block h-full w-full object-contain object-center opacity-100"
+            className="block h-full max-h-full w-full max-w-full object-contain object-center opacity-100"
           />
         </div>
       );

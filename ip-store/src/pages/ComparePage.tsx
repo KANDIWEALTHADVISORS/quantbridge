@@ -67,9 +67,24 @@ export function ComparePage() {
           eyebrow="Compare"
           title={comparePage.h1}
           intro={<p>{comparePage.intro}</p>}
+          aside={
+            <div className="surface-dark flex items-center justify-between gap-4 rounded-2xl px-4 py-3 text-white">
+              <div>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
+                  3-Way Exit Snapshot
+                </p>
+                <p className="mt-0.5 text-xs text-slate-300">
+                  QuantBridge ₹150–350 · Cloud VM ₹700–1k+ · ISP router-locked
+                </p>
+              </div>
+              <span className="shrink-0 rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+                Hotspot Safe
+              </span>
+            </div>
+          }
         />
 
-        <section className="bg-fintech-mint border-b border-slate-200 py-4 dark:border-white/10 sm:py-5">
+        <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
           <Reveal className="shell">
             <CompareArchitectureVisual />
           </Reveal>

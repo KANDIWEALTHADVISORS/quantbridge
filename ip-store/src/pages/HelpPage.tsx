@@ -124,7 +124,7 @@ export function HelpPage() {
         />
 
         {/* Visual topic filter cards + instant FAQ keyword search */}
-        <section className="bg-fintech-mint border-b border-slate-200 py-4 dark:border-white/10 sm:py-5">
+        <section className="bg-fintech-mint border-b border-slate-200 py-5 dark:border-white/10 sm:py-6">
           <div className="shell">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -218,7 +218,7 @@ export function HelpPage() {
             </Reveal>
 
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="w-full max-w-xl">
+              <div className="min-w-0 flex-1">
                 <label htmlFor="help-search" className="sr-only">
                   Search help questions
                 </label>
@@ -240,10 +240,10 @@ export function HelpPage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex shrink-0 flex-wrap items-center gap-3">
                 <p
                   aria-live="polite"
-                  className="font-mono text-xs font-medium text-slate-600 num dark:text-slate-400"
+                  className="rounded-lg border border-slate-200/90 bg-white px-3 py-2 font-mono text-xs font-medium text-slate-700 num dark:border-white/10 dark:bg-[#171A2E] dark:text-slate-300"
                 >
                   Showing {filteredFaqs.length} of {faqs.length} questions
                 </p>
@@ -259,6 +259,33 @@ export function HelpPage() {
                     Clear filters
                   </button>
                 ) : null}
+              </div>
+            </div>
+
+            {/* Instant Help Bot & FAQ Jump Bar */}
+            <div className="surface-dark mt-3.5 flex flex-col justify-between gap-3 rounded-xl px-4 py-3 text-white sm:flex-row sm:items-center">
+              <div className="min-w-0">
+                <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
+                  Instant guidance
+                </p>
+                <p className="mt-0.5 text-xs text-slate-200 sm:text-[13px]">
+                  Ask our automated Help Bot for quick rule checks or browse all {faqs.length} answers right below.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => helpBot.open()}
+                  className="inline-flex min-h-[36px] items-center justify-center rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
+                >
+                  Ask Help Bot
+                </button>
+                <a
+                  href="#faq-list"
+                  className="inline-flex min-h-[36px] items-center justify-center rounded-lg border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/15"
+                >
+                  Browse FAQs ↓
+                </a>
               </div>
             </div>
           </div>

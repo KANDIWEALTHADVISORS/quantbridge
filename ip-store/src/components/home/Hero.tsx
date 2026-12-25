@@ -28,40 +28,20 @@ export function Hero() {
     : { lead: '', accent: headline.line2 };
 
   return (
-    <section className="relative isolate flex flex-col items-center justify-between overflow-hidden bg-[#060913] text-white lg:min-h-[calc(100svh-var(--navbar-height))] lg:justify-start">
-      {/* Subtle emerald ambient glow across upper canopy */}
+    <section className="relative isolate flex flex-col items-center justify-between overflow-hidden bg-[#05070d] text-white lg:h-[calc(100svh-var(--navbar-height))] lg:min-h-[540px]">
+      {/* Subtle emerald ambient glow across upper canopy matching GIF tone */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[340px] bg-[radial-gradient(ellipse_85%_60%_at_50%_0%,rgba(16,185,129,0.14),rgba(20,184,166,0.05)_55%,transparent_85%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[280px] bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(16,185,129,0.13),rgba(20,184,166,0.04)_55%,transparent_85%)]"
       />
 
-      {/* Desktop full-bleed background GIF animation aligned cleanly beneath CTAs & pillars across 16:9 & 16:10 viewports */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 top-4 z-0 hidden overflow-hidden lg:top-4 lg:block"
-        style={{
-          WebkitMaskImage:
-            'radial-gradient(ellipse 96% 90% at 50% 66%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.92) 76%, rgba(0,0,0,0.22) 96%, rgba(0,0,0,0) 100%)',
-          maskImage:
-            'radial-gradient(ellipse 96% 90% at 50% 66%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.92) 76%, rgba(0,0,0,0.22) 96%, rgba(0,0,0,0) 100%)',
-        }}
-      >
-        <HeroAnimationSlot />
-      </div>
-
-      {/* Desktop wide smooth readability scrim protecting headline, CTAs, and pillar strip without dimming the lower fiber bridge */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 hidden bg-[linear-gradient(180deg,rgba(6,9,19,0.9)_0%,rgba(6,9,19,0.72)_34%,rgba(6,9,19,0.34)_50%,rgba(6,9,19,0.06)_72%,rgba(6,9,19,0.24)_100%)] lg:block"
-      />
-
-      {/* Centered Upper-Aligned Copy, CTAs, and Core Pillars below buttons */}
-      <div className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-2 pt-[clamp(0.75rem,2vh,1.75rem)] text-center sm:px-6 sm:pb-4 lg:pb-[clamp(6.5rem,17svh,12rem)] lg:pt-[clamp(0.75rem,2vh,1.75rem)]">
+      {/* Centered Upper Copy, CTAs, and Core Pillars kept compact so the animation fills the remaining viewport height cleanly on Windows 125%/150% and macOS */}
+      <div className="relative z-20 mx-auto w-full max-w-5xl shrink-0 px-4 pb-1 pt-[clamp(0.55rem,1.4vh,1.15rem)] text-center sm:px-6">
         <Reveal className="flex flex-col items-center">
-          {/* Bold Display Headline with QuantBridge logo bridge-green gradient on accent phrase */}
-          <h1 className="font-display text-[clamp(1.9rem,3.4vw,3.15rem)] font-bold leading-[1.12] tracking-[-0.03em] text-white">
+          {/* Crisp 2-line Display Headline on desktop */}
+          <h1 className="font-display text-[clamp(1.65rem,2.45vw,2.7rem)] font-bold leading-[1.09] tracking-[-0.03em] text-white">
             <span className="block">{headline.line1}</span>
-            <span className="mt-1 block sm:mt-1.5">
+            <span className="mt-0.5 block sm:mt-1">
               {line2Parts.lead ? <span className="text-white">{line2Parts.lead} </span> : null}
               <span className="bg-gradient-to-r from-[#2DD4BF] via-[#10B981] to-[#84CC16] bg-clip-text text-transparent">
                 {line2Parts.accent}
@@ -70,31 +50,31 @@ export function Hero() {
           </h1>
 
           {/* Subheadline */}
-          <p className="mt-2 max-w-[54ch] text-center text-[clamp(0.875rem,0.8rem+0.24vw,1.03rem)] leading-[1.5] text-slate-200 sm:mt-3">
+          <p className="mt-1.5 max-w-[58ch] text-center text-[clamp(0.84rem,0.78rem+0.2vw,0.98rem)] leading-[1.45] text-slate-200 sm:mt-2">
             {hero.sub}
           </p>
 
           {/* Primary & Secondary CTA Buttons */}
-          <div className="mt-3 flex w-full max-w-[300px] flex-col items-stretch justify-center gap-2.5 sm:mt-4 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+          <div className="mt-2.5 flex w-full max-w-[300px] flex-col items-stretch justify-center gap-2 sm:mt-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             <Link
               to={hero.primaryCta.to}
-              className="inline-flex min-h-[42px] max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-emerald-500 px-6 py-2.5 text-center text-[14px] font-semibold text-slate-950 shadow-[0_12px_28px_-10px_rgba(16,185,129,0.55)] transition-[background-color,transform] duration-200 ease-smooth hover:bg-emerald-400 active:translate-y-px sm:px-7 sm:text-[15px]"
+              className="inline-flex min-h-[40px] max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-emerald-500 px-5 py-2 text-center text-[14px] font-semibold text-slate-950 shadow-[0_12px_28px_-10px_rgba(16,185,129,0.55)] transition-[background-color,transform] duration-200 ease-smooth hover:bg-emerald-400 active:translate-y-px sm:px-6 sm:text-[14.5px]"
             >
               {hero.primaryCta.label}
             </Link>
             <a
               href={hero.secondaryCta.to}
               onClick={(event) => scrollToAndHighlight(event, hero.secondaryCta.to.slice(1))}
-              className="inline-flex min-h-[42px] max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/25 bg-[#0B1221]/90 px-6 py-2.5 text-center text-[14px] font-medium text-slate-100 shadow-sm backdrop-blur-md transition-[background-color,border-color,transform] duration-200 ease-smooth hover:border-emerald-400/55 hover:bg-white/[0.14] active:translate-y-px sm:px-7 sm:text-[15px]"
+              className="inline-flex min-h-[40px] max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/25 bg-[#0B1221]/90 px-5 py-2 text-center text-[14px] font-medium text-slate-100 shadow-sm backdrop-blur-md transition-[background-color,border-color,transform] duration-200 ease-smooth hover:border-emerald-400/55 hover:bg-white/[0.14] active:translate-y-px sm:px-6 sm:text-[14.5px]"
             >
               {hero.secondaryCta.label}
             </a>
           </div>
 
-          {/* Core pillar eyebrow placed cleanly below CTA buttons inside subtle dark pill backdrop so bridge beams never wash over FAST. */}
+          {/* Core pillar eyebrow directly below CTA buttons */}
           <div
             aria-label="Core pillars"
-            className="mt-3 inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border border-white/10 bg-[#060913]/75 px-4 py-1 backdrop-blur-sm sm:mt-3.5 sm:gap-x-4"
+            className="mt-2 inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border border-white/10 bg-[#05070d]/85 px-4 py-1 backdrop-blur-sm sm:mt-2.5 sm:gap-x-4"
           >
             {hero.eyebrow.map((word) => (
               <a
@@ -110,18 +90,20 @@ export function Hero() {
         </Reveal>
       </div>
 
-      {/* Mobile & tablet dedicated uncropped full-width animation stage */}
+      {/* Responsive uncropped 16:9 animation stage auto-fitting exact remaining height across Windows laptops, tablets, and macOS */}
       <div
         aria-hidden="true"
-        className="pointer-events-none relative z-10 mt-2 w-full overflow-hidden bg-[#060913] sm:mt-4 lg:hidden"
-        style={{
-          WebkitMaskImage:
-            'linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.92) 14%, rgba(0,0,0,1) 92%, rgba(0,0,0,0.85) 100%)',
-          maskImage:
-            'linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.92) 14%, rgba(0,0,0,1) 92%, rgba(0,0,0,0.85) 100%)',
-        }}
+        className="pointer-events-none relative z-10 mt-1 flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden bg-[#05070d] px-2 pb-2 sm:px-4 lg:mt-0 lg:pb-3"
       >
-        <div className="mx-auto w-full max-w-[920px] aspect-[16/9]">
+        <div
+          className="relative flex aspect-[16/9] w-full max-w-[920px] items-center justify-center lg:aspect-auto lg:h-full lg:max-w-[1160px]"
+          style={{
+            WebkitMaskImage:
+              'radial-gradient(ellipse 96% 94% at 50% 50%, rgba(0,0,0,1) 76%, rgba(0,0,0,0.85) 90%, rgba(0,0,0,0) 100%)',
+            maskImage:
+              'radial-gradient(ellipse 96% 94% at 50% 50%, rgba(0,0,0,1) 76%, rgba(0,0,0,0.85) 90%, rgba(0,0,0,0) 100%)',
+          }}
+        >
           <HeroAnimationSlot fit="contain" />
         </div>
       </div>
