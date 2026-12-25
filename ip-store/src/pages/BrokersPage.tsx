@@ -73,109 +73,111 @@ export function BrokersPage() {
 
   return (
     <>
-      <PageHeader
-        compact
-        eyebrow="Brokers"
-        title="Supported brokers & static IP setup"
-        intro={<p>Check IPv4 and IPv6 support for your broker, test how orders verify, and open your broker’s setup guide.</p>}
-        aside={
-          <TiltCard maxTilt={3.2} float>
-            <div className="surface-dark relative overflow-hidden rounded-xl p-5 text-white">
-              <div
-                aria-hidden="true"
-                className="flow-beam pointer-events-none absolute -top-20 left-0 h-40 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
-              />
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-emerald-400">
-                Quick Compatibility Snapshot
-              </p>
-              <dl className="mt-3.5 space-y-2 text-xs">
-                <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                  <dt className="text-slate-300">IPv4 static IP (₹350/mo + GST)</dt>
-                  <dd className="font-mono font-semibold text-emerald-300">All listed brokers</dd>
-                </div>
-                <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                  <dt className="text-slate-300">IPv6 static IP (₹150/mo + GST)</dt>
-                  <dd className="font-mono font-semibold text-slate-200">IPv6-ready brokers</dd>
-                </div>
-                <div className="flex items-center justify-between">
-                  <dt className="text-slate-300">Extra or switch broker</dt>
-                  <dd className="font-mono font-semibold text-slate-200 num">₹50/mo (prorated)</dd>
-                </div>
-              </dl>
-            </div>
-          </TiltCard>
-        }
-      />
-
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
-        <div className="shell">
-          <Reveal className="reveal-stagger grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-3">
-            {[
-              {
-                num: '01',
-                title: 'Search your broker',
-                body: 'Check right below whether your broker accepts IPv4, IPv6, or both.',
-                spec: 'All 7+ listed brokers',
-                icon: (
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.7" />
-                    <path d="m16 16 4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-                  </svg>
-                ),
-              },
-              {
-                num: '02',
-                title: 'Get your dedicated IP',
-                body: 'IPv4 works everywhere (₹350/mo + GST); IPv6 starts at ₹150/mo + GST.',
-                spec: 'IPv4 ₹350 · IPv6 ₹150',
-                icon: (
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <rect x="3.5" y="5" width="17" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.7" />
-                    <path d="M8 10h8M8 14h5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-                  </svg>
-                ),
-              },
-              {
-                num: '03',
-                title: 'Whitelist once in API settings',
-                body: 'Paste the IP in your broker portal. Extra brokers are ₹50/mo; switch once a day per IP (₹50/mo, prorated).',
-                spec: '₹50/mo extra or switch',
-                icon: (
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M12 3 4.5 6.3v5.4c0 4.8 3.2 8.2 7.5 9.8 4.3-1.6 7.5-5 7.5-9.8V6.3L12 3Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-                    <path d="m8.8 12.1 2.2 2.2 4.5-4.6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                ),
-              },
-            ].map((step) => (
-              <div key={step.num} className="h-full">
-                <div className="fx-card group relative flex h-full min-h-[164px] flex-col justify-between overflow-hidden p-4 transition-[border-color,box-shadow,background-color] duration-150 ease-out hover:border-emerald-500/70 hover:shadow-md dark:hover:border-emerald-400/65 sm:p-5">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-500/70 via-teal-400/40 to-transparent opacity-60 transition-opacity duration-150 group-hover:opacity-100"
-                  />
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 num">{step.num}</span>
-                      <span className="grid h-7 w-7 place-items-center rounded-lg border border-emerald-200/80 bg-emerald-50/70 text-emerald-700 transition-colors duration-150 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300">
-                        {step.icon}
-                      </span>
-                    </div>
-                    <h2 className="h4 mt-2 text-ink transition-colors duration-150 group-hover:text-emerald-700 dark:text-slate-100 dark:group-hover:text-emerald-300">
-                      {step.title}
-                    </h2>
-                    <p className="body-sm mt-1.5">{step.body}</p>
+      <div className="lg:fold-frame">
+        <PageHeader
+          compact
+          eyebrow="Brokers"
+          title="Supported brokers & static IP setup"
+          intro={<p>Check IPv4 and IPv6 support for your broker, test how orders verify, and open your broker’s setup guide.</p>}
+          aside={
+            <TiltCard maxTilt={3.2} float>
+              <div className="surface-dark relative overflow-hidden rounded-xl p-4 text-white sm:p-5">
+                <div
+                  aria-hidden="true"
+                  className="flow-beam pointer-events-none absolute -top-20 left-0 h-40 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
+                />
+                <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-emerald-400">
+                  Quick Compatibility Snapshot
+                </p>
+                <dl className="mt-3 space-y-1.5 text-xs">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
+                    <dt className="text-slate-300">IPv4 static IP (₹350/mo + GST)</dt>
+                    <dd className="font-mono font-semibold text-emerald-300">All listed brokers</dd>
                   </div>
-                  <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 font-mono text-[11px] font-medium text-slate-500 dark:border-white/10 dark:text-slate-400">
-                    <span>{step.spec}</span>
-                    <span className="text-emerald-700 dark:text-emerald-400">Step {step.num}</span>
+                  <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
+                    <dt className="text-slate-300">IPv6 static IP (₹150/mo + GST)</dt>
+                    <dd className="font-mono font-semibold text-slate-200">IPv6-ready brokers</dd>
                   </div>
-                </div>
+                  <div className="flex items-center justify-between">
+                    <dt className="text-slate-300">Extra or switch broker</dt>
+                    <dd className="font-mono font-semibold text-slate-200 num">₹50/mo (prorated)</dd>
+                  </div>
+                </dl>
               </div>
-            ))}
-          </Reveal>
-        </div>
-      </section>
+            </TiltCard>
+          }
+        />
+
+        <section className="bg-fintech-indigo border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
+          <div className="shell">
+            <Reveal className="reveal-stagger grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-3">
+              {[
+                {
+                  num: '01',
+                  title: 'Search your broker',
+                  body: 'Check right below whether your broker accepts IPv4, IPv6, or both.',
+                  spec: 'All 7+ listed brokers',
+                  icon: (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.7" />
+                      <path d="m16 16 4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                    </svg>
+                  ),
+                },
+                {
+                  num: '02',
+                  title: 'Get your dedicated IP',
+                  body: 'IPv4 works everywhere (₹350/mo + GST); IPv6 starts at ₹150/mo + GST.',
+                  spec: 'IPv4 ₹350 · IPv6 ₹150',
+                  icon: (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect x="3.5" y="5" width="17" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.7" />
+                      <path d="M8 10h8M8 14h5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                    </svg>
+                  ),
+                },
+                {
+                  num: '03',
+                  title: 'Whitelist once in API settings',
+                  body: 'Paste the IP in your broker portal. Extra brokers are ₹50/mo; switch once a day per IP (₹50/mo, prorated).',
+                  spec: '₹50/mo extra or switch',
+                  icon: (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 3 4.5 6.3v5.4c0 4.8 3.2 8.2 7.5 9.8 4.3-1.6 7.5-5 7.5-9.8V6.3L12 3Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                      <path d="m8.8 12.1 2.2 2.2 4.5-4.6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  ),
+                },
+              ].map((step) => (
+                <div key={step.num} className="h-full">
+                  <div className="fx-card group relative flex h-full min-h-[164px] flex-col justify-between overflow-hidden p-4 transition-[border-color,box-shadow,background-color] duration-150 ease-out hover:border-emerald-500/70 hover:shadow-md dark:hover:border-emerald-400/65 sm:p-5">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-500/70 via-teal-400/40 to-transparent opacity-60 transition-opacity duration-150 group-hover:opacity-100"
+                    />
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 num">{step.num}</span>
+                        <span className="grid h-7 w-7 place-items-center rounded-lg border border-emerald-200/80 bg-emerald-50/70 text-emerald-700 transition-colors duration-150 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+                          {step.icon}
+                        </span>
+                      </div>
+                      <h2 className="h4 mt-2 text-ink transition-colors duration-150 group-hover:text-emerald-700 dark:text-slate-100 dark:group-hover:text-emerald-300">
+                        {step.title}
+                      </h2>
+                      <p className="body-sm mt-1.5">{step.body}</p>
+                    </div>
+                    <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 font-mono text-[11px] font-medium text-slate-500 dark:border-white/10 dark:text-slate-400">
+                      <span>{step.spec}</span>
+                      <span className="text-emerald-700 dark:text-emerald-400">Step {step.num}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+      </div>
 
       {/* Interactive Route Simulator */}
       <section className="bg-fintech-mint viewport-section border-b border-slate-200 dark:border-white/10">
@@ -316,7 +318,7 @@ export function BrokersPage() {
 
       <BrokerCheck />
 
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-7">
+      <section className="bg-fintech-indigo viewport-section border-b border-slate-200/80 dark:border-white/10">
         <div className="shell">
           <Reveal>
             <BrokerVerifyDiagram />

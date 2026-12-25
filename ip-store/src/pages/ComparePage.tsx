@@ -61,18 +61,20 @@ export function ComparePage() {
 
   return (
     <>
-      <PageHeader
-        compact
-        eyebrow="Compare"
-        title={comparePage.h1}
-        intro={<p>{comparePage.intro}</p>}
-      />
+      <div className="lg:fold-frame">
+        <PageHeader
+          compact
+          eyebrow="Compare"
+          title={comparePage.h1}
+          intro={<p>{comparePage.intro}</p>}
+        />
 
-      <section className="bg-fintech-mint border-b border-slate-200 py-4 dark:border-white/10 sm:py-5">
-        <Reveal className="shell">
-          <CompareArchitectureVisual />
-        </Reveal>
-      </section>
+        <section className="bg-fintech-mint border-b border-slate-200 py-4 dark:border-white/10 sm:py-5">
+          <Reveal className="shell">
+            <CompareArchitectureVisual />
+          </Reveal>
+        </section>
+      </div>
 
       <section className="bg-fintech-warm viewport-section border-b border-slate-200/80 dark:border-white/10">
         <div className="shell">

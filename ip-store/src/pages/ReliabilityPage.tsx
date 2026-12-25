@@ -188,18 +188,20 @@ export function ReliabilityPage() {
 
   return (
     <>
-      <PageHeader
-        compact
-        eyebrow="Reliability and security"
-        title={reliabilityPage.h1}
-        intro={<p>{reliabilityPage.intro}</p>}
-      />
+      <div className="lg:fold-frame">
+        <PageHeader
+          compact
+          eyebrow="Reliability and security"
+          title={reliabilityPage.h1}
+          intro={<p>{reliabilityPage.intro}</p>}
+        />
 
-      <section className="bg-fintech-indigo border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
-        <Reveal className="shell">
-          <SafeguardPipelineDiagram />
-        </Reveal>
-      </section>
+        <section className="bg-fintech-indigo border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
+          <Reveal className="shell">
+            <SafeguardPipelineDiagram />
+          </Reveal>
+        </section>
+      </div>
 
       <section
         id="reliable"

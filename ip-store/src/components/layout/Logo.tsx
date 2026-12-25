@@ -55,7 +55,7 @@ export function Logo({
         : '/assets/logos/quantbridge-light.svg';
 
   const widthClass =
-    size === 'sm' ? 'w-[132px] sm:w-[144px]' : size === 'lg' ? 'w-[176px] sm:w-[196px]' : 'w-[148px] sm:w-[168px]';
+    size === 'sm' ? 'w-[132px] sm:w-[144px]' : size === 'lg' ? 'w-[176px] sm:w-[196px]' : 'w-[142px] sm:w-[152px] xl:w-[164px]';
 
   return (
     <Link
@@ -77,7 +77,7 @@ export function Logo({
       {showTagline ? (
         <span
           className={cn(
-            'mt-1.5 whitespace-nowrap font-display text-[8.5px] font-semibold uppercase tracking-[0.08em] leading-none sm:text-[9px]',
+            'mt-1 whitespace-nowrap font-display text-[8.5px] font-semibold uppercase tracking-[0.08em] leading-none sm:text-[9px]',
             isDarkSurface ? 'text-slate-400' : 'text-slate-600',
           )}
         >

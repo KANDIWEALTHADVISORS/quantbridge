@@ -182,7 +182,7 @@ export function StackedCardDeck({
         <div>
           <div
             aria-label="Stacked layers"
-            className={cn('flex flex-wrap items-center gap-1.5', compact ? 'mb-1.5' : 'mb-2.5')}
+            className={cn('flex items-center gap-1.5 overflow-x-auto no-scrollbar', compact ? 'mb-1.5 flex-nowrap' : 'mb-2.5 flex-wrap')}
           >
             {items.map((item, idx) => {
               const isFront = idx === active;
@@ -196,14 +196,14 @@ export function StackedCardDeck({
                   onClick={() => setActive(idx)}
                   aria-pressed={isFront}
                   className={cn(
-                    'flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors duration-150',
+                    'flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2 py-0.5 text-[11.5px] font-medium transition-colors duration-150',
                     isFront
                       ? 'border-emerald-600 bg-emerald-600 text-white shadow-xs dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950'
                       : 'border-slate-200/90 bg-white/85 text-slate-600 hover:border-emerald-500/50 hover:bg-emerald-50/70 hover:text-ink dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-300 dark:hover:border-emerald-400/50 dark:hover:text-white',
                   )}
                 >
                   <span className="font-mono text-[10.5px] font-bold num">{item.step}</span>
-                  <span className="hidden sm:inline">{item.title}</span>
+                  <span className="hidden sm:inline">{compact ? item.tag : item.title}</span>
                 </button>
               );
             })}
@@ -213,7 +213,7 @@ export function StackedCardDeck({
             className={cn(
               'perspective-1200 preserve-3d relative',
               compact
-                ? 'min-h-[154px] min-[420px]:min-h-[148px] sm:min-h-[144px]'
+                ? 'min-h-[142px] min-[420px]:min-h-[138px] sm:min-h-[134px]'
                 : 'min-h-[336px] min-[420px]:min-h-[296px] sm:min-h-[276px]',
             )}
           >
@@ -227,10 +227,10 @@ export function StackedCardDeck({
                 ? offset === 0
                   ? 'perspective(1100px) translate3d(0, 0px, 0px) rotateX(0deg) scale(1)'
                   : offset === 1
-                    ? 'perspective(1100px) translate3d(0, 10px, -44px) rotateX(-3deg) scale(0.96)'
+                    ? 'perspective(1100px) translate3d(0, 9px, -44px) rotateX(-3deg) scale(0.96)'
                     : offset === 2
-                      ? 'perspective(1100px) translate3d(0, 19px, -84px) rotateX(-5deg) scale(0.92)'
-                      : 'perspective(1100px) translate3d(0, 27px, -118px) rotateX(-7deg) scale(0.885)'
+                      ? 'perspective(1100px) translate3d(0, 17px, -84px) rotateX(-5deg) scale(0.92)'
+                      : 'perspective(1100px) translate3d(0, 24px, -118px) rotateX(-7deg) scale(0.885)'
                 : offset === 0
                   ? 'perspective(1100px) translate3d(0, 0px, 0px) rotateX(0deg) scale(1)'
                   : offset === 1
@@ -259,7 +259,7 @@ export function StackedCardDeck({
                   }}
                   className={cn(
                     'backface-hidden preserve-3d absolute inset-x-0 top-0 flex w-full flex-col justify-between rounded-2xl border text-left transition-all duration-[520ms] ease-spring',
-                    compact ? 'min-h-[124px] p-3 sm:p-3.5' : 'min-h-[224px] p-5 sm:p-6',
+                    compact ? 'min-h-[114px] p-2.5 sm:p-3' : 'min-h-[224px] p-5 sm:p-6',
                     isFront
                       ? cn(
                           styles.bg,

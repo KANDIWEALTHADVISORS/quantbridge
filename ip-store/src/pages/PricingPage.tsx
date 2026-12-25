@@ -20,67 +20,69 @@ export function PricingPage() {
 
   return (
     <>
-      <PageHeader
-        compact
-        eyebrow={pricingCopy.eyebrow}
-        title={pricingCopy.h2}
-        intro={
-          <div className="space-y-1 text-[13px] leading-snug">
-            <p>{pricingCopy.sub}</p>
-            <p className="text-slate-600 dark:text-slate-300">
-              {pricingCopy.moreBrokers} · Pay by UPI, card or net banking ({pricingConfig.gstPercent}% GST invoice)
-            </p>
-          </div>
-        }
-        aside={
-          <TiltCard maxTilt={3.2} float sheen tone="dark">
-            <div className="surface-dark relative overflow-hidden rounded-2xl border border-white/10 p-3.5 text-white sm:p-4">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
-              />
-              <div className="flex items-center justify-between gap-2 pb-1.5">
-                <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-emerald-400">
-                  At a glance
-                </span>
-                <span className="font-mono text-[10.5px] text-slate-400">INR · Transparent rates</span>
-              </div>
-              <dl className="divide-y divide-white/10 text-[12.5px]">
-                <div className="flex items-center justify-between gap-4 py-1">
-                  <dt className="text-slate-300">IPv4 static IP</dt>
-                  <dd className="whitespace-nowrap font-mono font-semibold text-white num">
-                    {formatInr(350)}/mo + GST
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between gap-4 py-1">
-                  <dt className="text-slate-300">IPv6 static IP</dt>
-                  <dd className="whitespace-nowrap font-mono font-semibold text-emerald-400 num">
-                    {formatInr(150)}/mo + GST
-                  </dd>
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 py-1">
-                  <dt className="text-slate-300">Extra / switch broker</dt>
-                  <dd className="font-mono text-[11.5px] font-semibold text-white num">
-                    {formatInr(pricingConfig.extraBrokerMonthlyInr)}/mo extra · {formatInr(pricingConfig.extraBrokerMonthlyInr)}/mo switch
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between gap-4 pt-1">
-                  <dt className="text-slate-300">Tax</dt>
-                  <dd className="whitespace-nowrap font-mono font-medium text-white num">
-                    {pricingConfig.gstPercent}% GST invoice
-                  </dd>
-                </div>
-              </dl>
+      <div className="lg:fold-frame">
+        <PageHeader
+          compact
+          eyebrow={pricingCopy.eyebrow}
+          title={pricingCopy.h2}
+          intro={
+            <div className="space-y-0.5 text-[12.5px] leading-snug">
+              <p>{pricingCopy.sub}</p>
+              <p className="text-slate-600 dark:text-slate-300">
+                {pricingCopy.moreBrokers} · Pay by UPI, card or net banking ({pricingConfig.gstPercent}% GST invoice)
+              </p>
             </div>
-          </TiltCard>
-        }
-      />
+          }
+          aside={
+            <TiltCard maxTilt={3.2} float sheen tone="dark">
+              <div className="surface-dark relative overflow-hidden rounded-2xl border border-white/10 p-3 text-white sm:p-3.5">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+                />
+                <div className="flex items-center justify-between gap-2 pb-1">
+                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-emerald-400">
+                    At a glance
+                  </span>
+                  <span className="font-mono text-[10.5px] text-slate-400">INR · Transparent rates</span>
+                </div>
+                <dl className="divide-y divide-white/10 text-[12px]">
+                  <div className="flex items-center justify-between gap-4 py-0.5">
+                    <dt className="text-slate-300">IPv4 static IP</dt>
+                    <dd className="whitespace-nowrap font-mono font-semibold text-white num">
+                      {formatInr(350)}/mo + GST
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 py-0.5">
+                    <dt className="text-slate-300">IPv6 static IP</dt>
+                    <dd className="whitespace-nowrap font-mono font-semibold text-emerald-400 num">
+                      {formatInr(150)}/mo + GST
+                    </dd>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 py-0.5">
+                    <dt className="text-slate-300">Extra / switch broker</dt>
+                    <dd className="font-mono text-[11px] font-semibold text-white num">
+                      {formatInr(pricingConfig.extraBrokerMonthlyInr)}/mo extra · {formatInr(pricingConfig.extraBrokerMonthlyInr)}/mo switch
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 pt-0.5">
+                    <dt className="text-slate-300">Tax</dt>
+                    <dd className="whitespace-nowrap font-mono font-medium text-white num">
+                      {pricingConfig.gstPercent}% GST invoice
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </TiltCard>
+          }
+        />
 
-      <PricingSection
-        showHeading={false}
-        months={months}
-        onMonthsChange={(next) => navigate(`/pricing/${next}`, { replace: true })}
-      />
+        <PricingSection
+          showHeading={false}
+          months={months}
+          onMonthsChange={(next) => navigate(`/pricing/${next}`, { replace: true })}
+        />
+      </div>
       <ComparePreview />
     </>
   );

@@ -364,6 +364,20 @@
       flex-direction: column;
       justify-content: center;
     }
+
+    /* Pairs a compact PageHeader with its immediate Fold 1 band cleanly inside one desktop viewport */
+    .fold-frame {
+      min-height: calc(100svh - var(--navbar-height));
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fold-frame > section:last-child {
+      flex: 1 1 0%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
   }
 
   /* ---------------- type roles ---------------- */

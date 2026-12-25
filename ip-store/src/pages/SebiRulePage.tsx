@@ -315,102 +315,104 @@ export function SebiRulePage() {
         </div>
       </nav>
 
-      {/* Chapter 2: Mint-emerald compliance canvas — 3D stacked deck + hairline numbered list + connected timeline */}
-      <section id="why-it-matters" className="bg-fintech-mint scroll-mt-[calc(var(--navbar-height)+3.25rem)] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
+      {/* Chapter 2A: Why it matters — 3D stacked deck + hairline numbered selector framed cleanly in one viewport */}
+      <section id="why-it-matters" className="bg-fintech-mint viewport-section scroll-mt-[calc(var(--navbar-height)+3.25rem)] border-b border-slate-200/80 dark:border-white/10">
         <div className="shell">
-          <div>
-            <Reveal>
-              <div className="max-w-2xl">
-                <p className="eyebrow">At a glance</p>
-                <h2 className="mt-1 font-display text-[clamp(1.4rem,1.1rem+1.25vw,2.05rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink dark:text-slate-50">
-                  Why the static IP rule matters
-                </h2>
-              </div>
-            </Reveal>
+          <Reveal>
+            <div className="max-w-2xl">
+              <p className="eyebrow">At a glance</p>
+              <h2 className="mt-1 font-display text-[clamp(1.4rem,1.1rem+1.25vw,2.05rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink dark:text-slate-50">
+                Why the static IP rule matters
+              </h2>
+            </div>
+          </Reveal>
 
-            <Reveal className="mt-4 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-7">
-              <div className="min-w-0">
-                <StackedCardDeck
-                  compact
-                  activeIndex={activeWhyCard}
-                  onActiveChange={setActiveWhyCard}
-                  items={
-                    whyItMattersCards.map((card, idx) => ({
-                      id: card.id,
-                      step: `0${idx + 1}`,
-                      tag: card.tag,
-                      title: card.title,
-                      summary: card.body,
-                      highlight:
-                        idx === 0
-                          ? 'Static IP keeps API orders uninterrupted'
-                          : idx === 1
-                            ? 'Self · Spouse · Dependent children · Dependent parents'
-                            : idx === 2
-                              ? '1 backup static IP allowed (NSE/INVG/67858)'
-                              : 'SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/132',
-                      tone: deckTones[idx],
-                      icon: card.icon,
-                    })) as StackedCardItem[]
-                  }
-                />
-              </div>
+          <Reveal className="mt-4 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-7">
+            <div className="min-w-0">
+              <StackedCardDeck
+                compact
+                activeIndex={activeWhyCard}
+                onActiveChange={setActiveWhyCard}
+                items={
+                  whyItMattersCards.map((card, idx) => ({
+                    id: card.id,
+                    step: `0${idx + 1}`,
+                    tag: card.tag,
+                    title: card.title,
+                    summary: card.body,
+                    highlight:
+                      idx === 0
+                        ? 'Static IP keeps API orders uninterrupted'
+                        : idx === 1
+                          ? 'Self · Spouse · Dependent children · Dependent parents'
+                          : idx === 2
+                            ? '1 backup static IP allowed (NSE/INVG/67858)'
+                            : 'SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/132',
+                    tone: deckTones[idx],
+                    icon: card.icon,
+                  })) as StackedCardItem[]
+                }
+              />
+            </div>
 
-              {/* Open hairline-divided selector rows — equal-height aligned to deck */}
-              <div className="flex h-full flex-col justify-between divide-y divide-emerald-900/12 border-y border-emerald-900/12 dark:divide-white/10 dark:border-white/10">
-                {whyItMattersCards.map((card, idx) => {
-                  const selected = activeWhyCard === idx;
-                  return (
-                    <button
-                      key={card.id}
-                      type="button"
-                      onMouseEnter={() => setActiveWhyCard(idx)}
-                      onClick={() => setActiveWhyCard(idx)}
-                      aria-pressed={selected}
+            {/* Open hairline-divided selector rows — equal-height aligned to deck */}
+            <div className="flex h-full flex-col justify-between divide-y divide-emerald-900/12 border-y border-emerald-900/12 dark:divide-white/10 dark:border-white/10">
+              {whyItMattersCards.map((card, idx) => {
+                const selected = activeWhyCard === idx;
+                return (
+                  <button
+                    key={card.id}
+                    type="button"
+                    onMouseEnter={() => setActiveWhyCard(idx)}
+                    onClick={() => setActiveWhyCard(idx)}
+                    aria-pressed={selected}
+                    className={cn(
+                      'group relative flex min-h-[60px] w-full flex-1 items-center gap-3.5 px-3.5 py-2 text-left transition-colors duration-100 ease-out sm:px-4',
+                      selected
+                        ? 'bg-white/95 dark:bg-white/[0.08]'
+                        : 'hover:bg-white/60 dark:hover:bg-white/[0.04]',
+                    )}
+                  >
+                    <span
+                      aria-hidden="true"
                       className={cn(
-                        'group relative flex min-h-[64px] w-full flex-1 items-center gap-3.5 px-3.5 py-2.5 text-left transition-colors duration-100 ease-out sm:px-4',
+                        'absolute inset-y-2 left-0 w-[3px] rounded-full transition-opacity duration-100 ease-out',
+                        selected ? 'bg-emerald-600 opacity-100' : 'bg-emerald-500/45 opacity-0 group-hover:opacity-65',
+                      )}
+                    />
+                    <span
+                      className={cn(
+                        'grid h-7 w-7 shrink-0 place-items-center rounded-lg transition-colors duration-100 ease-out',
                         selected
-                          ? 'bg-white/95 dark:bg-white/[0.08]'
-                          : 'hover:bg-white/60 dark:hover:bg-white/[0.04]',
+                          ? 'bg-emerald-600 text-white'
+                          : 'bg-emerald-100/90 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
                       )}
                     >
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          'absolute inset-y-2 left-0 w-[3px] rounded-full transition-opacity duration-100 ease-out',
-                          selected ? 'bg-emerald-600 opacity-100' : 'bg-emerald-500/45 opacity-0 group-hover:opacity-65',
-                        )}
-                      />
-                      <span
-                        className={cn(
-                          'grid h-7 w-7 shrink-0 place-items-center rounded-lg transition-colors duration-100 ease-out',
-                          selected
-                            ? 'bg-emerald-600 text-white'
-                            : 'bg-emerald-100/90 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
-                        )}
-                      >
-                        {card.icon}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-                            {card.tag}
-                          </span>
-                          <span className="font-mono text-xs font-medium text-slate-600 dark:text-slate-400 num">0{idx + 1}</span>
-                        </div>
-                        <h3 className="mt-0.5 font-display text-[14.5px] font-semibold leading-snug text-ink dark:text-slate-100">
-                          {card.title}
-                        </h3>
+                      {card.icon}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                          {card.tag}
+                        </span>
+                        <span className="font-mono text-xs font-medium text-slate-600 dark:text-slate-400 num">0{idx + 1}</span>
                       </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </Reveal>
-          </div>
+                      <h3 className="mt-0.5 font-display text-[14.5px] font-semibold leading-snug text-ink dark:text-slate-100">
+                        {card.title}
+                      </h3>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
-          {/* True Horizontal Connected Regulatory Timeline */}
-          <Reveal delay={80} className="mt-6 border-t border-emerald-900/10 pt-6 dark:border-white/10">
+      {/* Chapter 2B: Regulatory Timeline & Traceability Stack framed in its own clean viewport */}
+      <section className="bg-fintech-warm viewport-section border-b border-slate-200/80 dark:border-white/10">
+        <div className="shell">
+          <Reveal>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <span className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-slate-600 dark:text-slate-300">
                 Regulatory timeline · Select any milestone
@@ -485,7 +487,7 @@ export function SebiRulePage() {
       </section>
 
       {/* Chapter 3: Indigo-slate Band — Official Circulars */}
-      <section id="official-circulars" className="bg-fintech-indigo scroll-mt-[calc(var(--navbar-height)+3.25rem)] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-7">
+      <section id="official-circulars" className="bg-fintech-indigo viewport-section scroll-mt-[calc(var(--navbar-height)+3.25rem)] border-b border-slate-200/80 dark:border-white/10">
         <div className="shell">
           <Reveal>
             <div className="max-w-2xl">
@@ -939,74 +941,74 @@ export function SebiRulePage() {
         </div>
       </section>
 
-      {/* Chapter 6: Sky Blue Compliance Mapping & Open Architectural Boundaries (no box-in-box) */}
-      <section id="compliance-mapping" className="bg-fintech-sky scroll-mt-[calc(var(--navbar-height)+3.25rem)] border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
-        <div className="shell space-y-8">
-          <div>
-            <Reveal>
-              <p className="eyebrow">Compliance mapping</p>
-              <h2 className="mt-1 font-display text-[clamp(1.4rem,1.1rem+1.25vw,2.05rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink dark:text-slate-50">
-                {sebiPage.mapping.title}
-              </h2>
-            </Reveal>
-            <Reveal delay={70}>
-              <div className="fx-card mt-4 max-w-full overflow-hidden">
-                <ScrollableRail
-                  ariaLabel="SEBI rule to setup mapping table"
-                  hint="Scroll table horizontally"
-                  controlsClassName="mb-0 border-b border-slate-200 bg-slate-50 px-4 py-1.5 dark:border-white/10 dark:bg-white/[0.04]"
-                >
-                  <table className="doc-table [&_td]:py-2.5 [&_th]:py-2.5">
-                    <thead>
-                      <tr>
-                        {sebiPage.mapping.columns.map((column) => (
-                          <th key={column} scope="col">
-                            {column}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {sebiPage.mapping.rows.map((row) => (
-                        <tr key={row.asks}>
-                          <th scope="row">{row.asks}</th>
-                          <td>{row.meets}</td>
-                          <td className="font-mono text-xs text-slate-600 dark:text-slate-400 sm:whitespace-nowrap">
-                            {row.reference}
-                          </td>
-                        </tr>
+      {/* Chapter 6A: Sky Blue Compliance Mapping Table framed cleanly in one viewport */}
+      <section id="compliance-mapping" className="bg-fintech-sky viewport-section scroll-mt-[calc(var(--navbar-height)+3.25rem)] border-b border-slate-200/80 dark:border-white/10">
+        <div className="shell">
+          <Reveal>
+            <p className="eyebrow">Compliance mapping</p>
+            <h2 className="mt-1 font-display text-[clamp(1.4rem,1.1rem+1.25vw,2.05rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink dark:text-slate-50">
+              {sebiPage.mapping.title}
+            </h2>
+          </Reveal>
+          <Reveal delay={70}>
+            <div className="fx-card mt-4 max-w-full overflow-hidden">
+              <ScrollableRail
+                ariaLabel="SEBI rule to setup mapping table"
+                hint="Scroll table horizontally"
+                controlsClassName="mb-0 border-b border-slate-200 bg-slate-50 px-4 py-1.5 dark:border-white/10 dark:bg-white/[0.04]"
+              >
+                <table className="doc-table [&_td]:py-2.5 [&_th]:py-2.5">
+                  <thead>
+                    <tr>
+                      {sebiPage.mapping.columns.map((column) => (
+                        <th key={column} scope="col">
+                          {column}
+                        </th>
                       ))}
-                    </tbody>
-                  </table>
-                </ScrollableRail>
-              </div>
-            </Reveal>
-          </div>
-
-          {/* Open Editorial Boundaries Split — zero boxed wrapper */}
-          <Reveal delay={80} className="border-t border-slate-200/90 pt-8 dark:border-white/10">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-start">
-              <div>
-                <p className="eyebrow">Scope &amp; boundaries</p>
-                <h2 className="mt-1.5 h2">{sebiPage.disclaimer.title}</h2>
-                <p className="mt-3 max-w-md body-sm">{sebiPage.closing}</p>
-                <p className="mt-2 footnote">{sebiPage.lastChecked}</p>
-                <ButtonLink to={sebiPage.cta.to} size="lg" className="mt-5">
-                  {sebiPage.cta.label}
-                </ButtonLink>
-              </div>
-
-              <ol className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-white/10 dark:border-white/10">
-                {sebiPage.disclaimer.paragraphs.map((paragraph, idx) => (
-                  <li key={paragraph} className="flex items-start gap-4 py-4">
-                    <span className="mt-0.5 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 num">
-                      0{idx + 1}
-                    </span>
-                    <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">{paragraph}</p>
-                  </li>
-                ))}
-              </ol>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sebiPage.mapping.rows.map((row) => (
+                      <tr key={row.asks}>
+                        <th scope="row">{row.asks}</th>
+                        <td>{row.meets}</td>
+                        <td className="font-mono text-xs text-slate-600 dark:text-slate-400 sm:whitespace-nowrap">
+                          {row.reference}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </ScrollableRail>
             </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Chapter 6B: Scope & Boundaries — standalone viewport section so nothing gets clipped mid-heading */}
+      <section className="bg-fintech-mint viewport-section border-b border-slate-200/80 dark:border-white/10">
+        <div className="shell">
+          <Reveal className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-start">
+            <div>
+              <p className="eyebrow">Scope &amp; boundaries</p>
+              <h2 className="mt-1.5 h2">{sebiPage.disclaimer.title}</h2>
+              <p className="mt-3 max-w-md body-sm">{sebiPage.closing}</p>
+              <p className="mt-2 footnote">{sebiPage.lastChecked}</p>
+              <ButtonLink to={sebiPage.cta.to} size="lg" className="mt-5">
+                {sebiPage.cta.label}
+              </ButtonLink>
+            </div>
+
+            <ol className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-white/10 dark:border-white/10">
+              {sebiPage.disclaimer.paragraphs.map((paragraph, idx) => (
+                <li key={paragraph} className="flex items-start gap-4 py-4">
+                  <span className="mt-0.5 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 num">
+                    0{idx + 1}
+                  </span>
+                  <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">{paragraph}</p>
+                </li>
+              ))}
+            </ol>
           </Reveal>
         </div>
       </section>

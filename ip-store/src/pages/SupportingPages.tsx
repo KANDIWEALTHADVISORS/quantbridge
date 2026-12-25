@@ -602,7 +602,7 @@ export function Ipv6GuidePage() {
   const savingsInr = ipv4Quote.subtotalInr - ipv6Quote.subtotalInr;
 
   return (
-    <>
+    <div className="lg:fold-frame">
       <PageHeader
         compact
         eyebrow="IPv6 guide"
@@ -647,7 +647,7 @@ export function Ipv6GuidePage() {
         }
       />
 
-      <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-6">
+      <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
         <div className="shell space-y-2.5">
           <Reveal className="flex flex-col justify-between gap-2 border-b border-emerald-900/12 pb-2 dark:border-white/10 lg:flex-row lg:items-end">
             <div>
@@ -866,7 +866,7 @@ export function Ipv6GuidePage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
@@ -881,35 +881,37 @@ export function StatusPage() {
 
   return (
     <>
-      <PageHeader
-        compact
-        eyebrow="Status"
-        title="Service health & operational transparency"
-        intro={<p>{operationalCopy.statusNote}</p>}
-        aside={
-          <div className="surface-dark flex items-center justify-between gap-4 rounded-2xl px-4 py-3 text-white">
-            <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
-                Data plane · Mumbai
-              </p>
-              <p className="mt-0.5 text-xs text-slate-300">
-                Control &amp; data planes isolated (6h resilience)
-              </p>
+      <div className="lg:fold-frame">
+        <PageHeader
+          compact
+          eyebrow="Status"
+          title="Service health & operational transparency"
+          intro={<p>{operationalCopy.statusNote}</p>}
+          aside={
+            <div className="surface-dark flex items-center justify-between gap-4 rounded-2xl px-4 py-3 text-white">
+              <div>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
+                  Data plane · Mumbai
+                </p>
+                <p className="mt-0.5 text-xs text-slate-300">
+                  Control &amp; data planes isolated (6h resilience)
+                </p>
+              </div>
+              <span className="shrink-0 rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+                Operational
+              </span>
             </div>
-            <span className="shrink-0 rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
-              Operational
-            </span>
+          }
+        />
+
+        <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
+          <div className="shell">
+            <StatusTopologyDiagram />
           </div>
-        }
-      />
+        </section>
+      </div>
 
-      <section className="bg-fintech-mint overflow-x-clip border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
-        <div className="shell">
-          <StatusTopologyDiagram />
-        </div>
-      </section>
-
-      <section className="bg-fintech-warm overflow-x-clip border-b border-slate-200/80 py-5 dark:border-white/10 sm:py-6">
+      <section className="bg-fintech-warm viewport-section overflow-x-clip border-b border-slate-200/80 dark:border-white/10">
         <div className="shell grid grid-cols-1 gap-5 md:grid-cols-2">
           <div className="surface-dark relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 text-white sm:p-6">
             <div
@@ -1099,47 +1101,115 @@ export function AboutPage() {
 
   return (
     <>
-      <PageHeader
-        compact
-        eyebrow="Company"
-        title="About QuantBridge"
-        intro={<p>{brand.brandLine}</p>}
-        aside={
-          <TiltCard maxTilt={3.2} float tone="dark">
-            <div className="surface-dark relative overflow-hidden rounded-2xl p-4 text-white sm:p-5">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
-              />
-              <div
-                aria-hidden="true"
-                className="flow-beam pointer-events-none absolute -top-20 left-0 h-44 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
-              />
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
-                Corporate &amp; platform profile
-              </p>
-              <dl className="mt-3 space-y-2 text-xs sm:text-sm">
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
-                  <dt className="text-slate-300">Operated by</dt>
-                  <dd className="text-right font-semibold text-white">K&amp;I Wealth Tech Pvt. Ltd.</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
-                  <dt className="text-slate-300">Data centre region</dt>
-                  <dd className="font-mono text-emerald-300">Mumbai, India</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
-                  <dt className="text-slate-300">Access model</dt>
-                  <dd className="font-mono text-xs text-slate-200">Dedicated IPv4 / IPv6 Proxy</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3 pt-0.5">
-                  <dt className="text-slate-300">Governing terms</dt>
-                  <dd className="font-mono text-xs text-slate-200">Clause-bound lease · Ver 1.0</dd>
-                </div>
-              </dl>
-            </div>
-          </TiltCard>
-        }
-      />
+      <div className="lg:fold-frame">
+        <PageHeader
+          compact
+          eyebrow="Company"
+          title="About QuantBridge"
+          intro={<p>{brand.brandLine}</p>}
+          aside={
+            <TiltCard maxTilt={3.2} float tone="dark">
+              <div className="surface-dark relative overflow-hidden rounded-2xl p-4 text-white sm:p-5">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="flow-beam pointer-events-none absolute -top-20 left-0 h-44 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
+                />
+                <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-emerald-400">
+                  Corporate &amp; platform profile
+                </p>
+                <dl className="mt-2.5 space-y-1.5 text-xs sm:text-sm">
+                  <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-1.5">
+                    <dt className="text-slate-300">Operated by</dt>
+                    <dd className="text-right font-semibold text-white">K&amp;I Wealth Tech Pvt. Ltd.</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-1.5">
+                    <dt className="text-slate-300">Data centre region</dt>
+                    <dd className="font-mono text-emerald-300">Mumbai, India</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-1.5">
+                    <dt className="text-slate-300">Access model</dt>
+                    <dd className="font-mono text-xs text-slate-200">Dedicated IPv4 / IPv6 Proxy</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 pt-0.5">
+                    <dt className="text-slate-300">Governing terms</dt>
+                    <dd className="font-mono text-xs text-slate-200">Clause-bound lease · Ver 1.0</dd>
+                  </div>
+                </dl>
+              </div>
+            </TiltCard>
+          }
+        />
+
+        {/* Company Governance & Operational Architecture */}
+        <section className="bg-fintech-indigo overflow-x-clip border-b border-slate-200/80 py-4 dark:border-white/10 sm:py-5">
+          <div className="shell grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <Reveal className="fx-card flex flex-col justify-between p-5 sm:p-6">
+              <div>
+                <p className="eyebrow">Legal entity &amp; mission</p>
+                <h2 className="mt-1.5 h3">Operated by K&amp;I Wealth Tech Private Limited</h2>
+                <p className="mt-2.5 body-sm">
+                  QuantBridge provides dedicated static IPv4 and IPv6 HTTP/HTTPS proxy infrastructure hosted in Mumbai so retail
+                  and desk algorithmic traders can meet broker IP whitelisting rules without running their own servers.
+                </p>
+                <p className="mt-2.5 body-sm">
+                  We are not affiliated with SEBI, NSE, BSE, or any broker, and we do not provide trading advice or order
+                  execution software.
+                </p>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-3 border-t border-slate-200/80 pt-4 dark:border-white/10">
+                <ButtonLink to={routes.sebiRule} variant="outline" size="sm">
+                  Read SEBI rules summary →
+                </ButtonLink>
+                <ButtonLink to={routes.terms} variant="outline" size="sm">
+                  Master IP Leasing Agreement →
+                </ButtonLink>
+              </div>
+            </Reveal>
+
+            <Reveal delay={80} className="fx-card flex flex-col justify-between p-5 sm:p-6">
+              <div>
+                <p className="eyebrow">Architecture principles</p>
+                <h2 className="mt-1.5 h3">Designed for trading continuity &amp; privacy</h2>
+                <dl className="mt-3 divide-y divide-slate-200/80 text-sm dark:divide-white/10">
+                  <div className="py-2.5 first:pt-0">
+                    <dt className="font-semibold text-ink dark:text-slate-100">Isolated proxy data plane</dt>
+                    <dd className="mt-0.5 text-[13px] leading-snug text-slate-600 dark:text-slate-400">
+                      The proxy data plane runs separately from our website and billing, keeping active IPs routing up to 6 hours during site faults.
+                    </dd>
+                  </div>
+                  <div className="py-2.5">
+                    <dt className="font-semibold text-ink dark:text-slate-100">Zero payload inspection</dt>
+                    <dd className="mt-0.5 text-[13px] leading-snug text-slate-600 dark:text-slate-400">
+                      Your broker API keys, access tokens, and orders travel inside end-to-end TLS encryption we cannot read.
+                    </dd>
+                  </div>
+                  <div className="py-2.5 last:pb-0">
+                    <dt className="font-semibold text-ink dark:text-slate-100">Compare before ordering</dt>
+                    <dd className="mt-0.5 text-[13px] leading-snug text-slate-600 dark:text-slate-400">
+                      Honest cost breakdown against AWS cloud servers and ISP static IP add-ons.
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-4 border-t border-slate-200/80 pt-3.5 text-sm dark:border-white/10">
+                <SmartLink to={routes.reliability} className="link-underline">
+                  Reliability &amp; security →
+                </SmartLink>
+                <SmartLink to={routes.compare} className="link-underline">
+                  Compare options →
+                </SmartLink>
+                <SmartLink to={routes.contact} className="link-underline">
+                  Contact support →
+                </SmartLink>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      </div>
 
       {/* Interactive Real Product Showcase */}
       <section className="bg-fintech-mint viewport-section overflow-x-clip border-b border-slate-200/80 dark:border-white/10">
@@ -1229,72 +1299,6 @@ export function AboutPage() {
                 <ProductSnapshotDiagram />
               </div>
             )}
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Company Governance & Operational Architecture */}
-      <section className="bg-fintech-indigo overflow-x-clip border-b border-slate-200/80 section-band dark:border-white/10">
-        <div className="shell grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <Reveal className="fx-card flex flex-col justify-between p-6 sm:p-7">
-            <div>
-              <p className="eyebrow">Legal entity &amp; mission</p>
-              <h2 className="mt-2 h3">Operated by K&amp;I Wealth Tech Private Limited</h2>
-              <p className="mt-3 body-sm">
-                QuantBridge provides dedicated static IPv4 and IPv6 HTTP/HTTPS proxy infrastructure hosted in Mumbai so retail
-                and desk algorithmic traders can meet broker IP whitelisting rules without running their own servers.
-              </p>
-              <p className="mt-3 body-sm">
-                We are not affiliated with SEBI, NSE, BSE, or any broker, and we do not provide trading advice or order
-                execution software.
-              </p>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-3 border-t border-slate-200/80 pt-5 dark:border-white/10">
-              <ButtonLink to={routes.sebiRule} variant="outline" size="md">
-                Read SEBI rules summary →
-              </ButtonLink>
-              <ButtonLink to={routes.terms} variant="outline" size="md">
-                Master IP Leasing Agreement →
-              </ButtonLink>
-            </div>
-          </Reveal>
-
-          <Reveal delay={80} className="fx-card flex flex-col justify-between p-6 sm:p-7">
-            <div>
-              <p className="eyebrow">Architecture principles</p>
-              <h2 className="mt-2 h3">Designed for trading continuity &amp; privacy</h2>
-              <dl className="mt-4 divide-y divide-slate-200/80 text-sm dark:divide-white/10">
-                <div className="py-3 first:pt-0">
-                  <dt className="font-semibold text-ink dark:text-slate-100">Isolated proxy data plane</dt>
-                  <dd className="mt-1 text-slate-600 dark:text-slate-400">
-                    The proxy data plane runs separately from our website and billing, keeping active IPs routing up to 6 hours during site faults.
-                  </dd>
-                </div>
-                <div className="py-3">
-                  <dt className="font-semibold text-ink dark:text-slate-100">Zero payload inspection</dt>
-                  <dd className="mt-1 text-slate-600 dark:text-slate-400">
-                    Your broker API keys, access tokens, and orders travel inside end-to-end TLS encryption we cannot read.
-                  </dd>
-                </div>
-                <div className="py-3 last:pb-0">
-                  <dt className="font-semibold text-ink dark:text-slate-100">Compare before ordering</dt>
-                  <dd className="mt-1 text-slate-600 dark:text-slate-400">
-                    Honest cost breakdown against AWS cloud servers and ISP static IP add-ons.
-                  </dd>
-                </div>
-              </dl>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-4 border-t border-slate-200/80 pt-5 text-sm dark:border-white/10">
-              <SmartLink to={routes.reliability} className="link-underline">
-                Reliability &amp; security →
-              </SmartLink>
-              <SmartLink to={routes.compare} className="link-underline">
-                Compare options →
-              </SmartLink>
-              <SmartLink to={routes.contact} className="link-underline">
-                Contact support →
-              </SmartLink>
-            </div>
           </Reveal>
         </div>
       </section>

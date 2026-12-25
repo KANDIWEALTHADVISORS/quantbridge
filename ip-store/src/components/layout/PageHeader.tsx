@@ -36,13 +36,13 @@ export function PageHeader({ eyebrow, title, intro, aside, compact = false, clas
       <div
         className={cn(
           'shell relative',
-          compact ? 'py-[clamp(0.75rem,1.5vh,1.25rem)]' : 'section-band',
+          compact ? 'py-[clamp(0.55rem,1.15vh,0.95rem)]' : 'section-band',
         )}
       >
         <div
           className={cn(
             'grid grid-cols-1 lg:items-center',
-            compact ? 'gap-4 lg:gap-6' : 'gap-6 lg:gap-8',
+            compact ? 'gap-3.5 lg:gap-6' : 'gap-6 lg:gap-8',
             aside ? 'lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]' : '',
           )}
         >
@@ -50,13 +50,13 @@ export function PageHeader({ eyebrow, title, intro, aside, compact = false, clas
             {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
             <h1
               className={cn(
-                'h1 mt-1 max-w-[24ch]',
-                (compact || isLongTitle) && 'text-[clamp(1.6rem,2.5vw,2.3rem)] leading-[1.15]',
+                'h1 mt-0.5 max-w-[24ch]',
+                (compact || isLongTitle) && 'text-[clamp(1.5rem,2.35vw,2.15rem)] leading-[1.13]',
               )}
             >
               {title}
             </h1>
-            <div className={cn('body-lg max-w-3xl', compact ? 'mt-1.5 text-[clamp(0.875rem,0.95vw,0.975rem)] leading-[1.45]' : 'mt-3')}>{intro}</div>
+            <div className={cn('body-lg max-w-3xl', compact ? 'mt-1 text-[clamp(0.85rem,0.92vw,0.95rem)] leading-[1.4]' : 'mt-3')}>{intro}</div>
           </div>
           {aside ? (
             <div

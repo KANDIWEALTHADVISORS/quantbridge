@@ -206,305 +206,317 @@ export function SetupGuidesPage() {
   const toolUser = pickSetup.personas[1];
   const activePreview = stepPreviewPanels[activeStepIndex] ?? stepPreviewPanels[0];
 
-  return (
-    <>
-      {/* Compact broker-specific header ONLY when viewing /setup-guides/:brokerId, keeping main /setup-guides one-view clean */}
-      {broker ? (
-        <PageHeader
-          compact
-          eyebrow="Setup guides"
-          title={broker.name}
-          intro={
-            <div className="space-y-2">
-              <p>
-                {broker.protocols
-                  ? brokerCheck.foundTemplate(
-                      broker.name,
-                      broker.protocols.map((p) => (p === 'ipv4' ? 'IPv4' : 'IPv6')),
-                    )
-                  : brokerCheck.foundWithoutProtocolsTemplate(broker.name)}
-              </p>
-              <p>{howItWorks.steps[3].body}</p>
-            </div>
-          }
-          aside={
-            <TiltCard maxTilt={3.2} float sheen>
-              <div className="fx-card p-5">
-                <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
-                  Protocols
-                </p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {broker.protocols ? (
-                    broker.protocols.map((protocol) => (
-                      <Badge key={protocol} tone="mint">
-                        {protocol === 'ipv4' ? 'IPv4' : 'IPv6'}
-                      </Badge>
-                    ))
-                  ) : (
-                    <Badge tone="neutral">Check with your broker</Badge>
-                  )}
-                </div>
-                <ButtonLink
-                  to={`${routes.getIp}/${broker.protocols?.includes('ipv6') ? 'ipv6' : 'ipv4'}`}
-                  full
-                  className="mt-5"
-                >
-                  Get your static IP
-                </ButtonLink>
-                {broker.note ? (
-                  <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-950 dark:border-amber-400/30 dark:bg-amber-950/45 dark:text-amber-200">
-                    {broker.note}
-                  </p>
-                ) : null}
-              </div>
-            </TiltCard>
-          }
-        />
-      ) : (
-        <PageHeader
-          compact
-          eyebrow="Setup guides"
-          title="From sign-up to your first order in four steps"
-          intro={
-            <p className="max-w-2xl">
-              {howItWorks.steps[3].body} Everything you need — step-by-step walkthrough, copy-paste proxy snippets, and per-broker API settings — starts below.
-            </p>
-          }
-        />
+  const timelineSection = (
+    <section
+      id="timeline"
+      className={cn(
+        'bg-fintech-mint scroll-mt-[calc(var(--navbar-height)+0.5rem)] border-b border-slate-200 dark:border-white/10',
+        broker ? 'viewport-section' : 'flex flex-1 flex-col justify-center py-[clamp(0.45rem,1vh,1rem)]',
       )}
+    >
+      <div className="shell">
+        <Reveal>
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+            {broker ? (
+              <div className="max-w-2xl">
+                <p className="eyebrow">Setup guides · Step-by-step</p>
+                <h2 className="mt-0.5 font-display text-[clamp(1.3rem,1.05rem+1.05vw,1.78rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink dark:text-slate-50">
+                  {howItWorks.h2}
+                </h2>
+              </div>
+            ) : (
+              <p className="eyebrow">Step-by-step timeline · 01 — 04</p>
+            )}
+            <p className="shrink-0 font-mono text-[11px] text-slate-600 dark:text-slate-300">
+              Hover any step or layer to inspect
+            </p>
+          </div>
+        </Reveal>
 
-      {/* Visual 4-step timeline with synchronized hover-active 3D stacked deck & live console preview in ONE clean viewport */}
-      <section id="timeline" className="bg-fintech-mint viewport-section scroll-mt-[calc(var(--navbar-height)+0.5rem)] border-b border-slate-200 dark:border-white/10">
-        <div className="shell">
-          <Reveal>
-            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              {broker ? (
-                <div className="max-w-2xl">
-                  <p className="eyebrow">Setup guides · Step-by-step</p>
-                  <h2 className="mt-0.5 font-display text-[clamp(1.3rem,1.05rem+1.05vw,1.78rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink dark:text-slate-50">
-                    {howItWorks.h2}
-                  </h2>
-                </div>
-              ) : (
-                <p className="eyebrow">Step-by-step timeline · 01 — 04</p>
-              )}
-              <p className="shrink-0 font-mono text-[11px] text-slate-600 dark:text-slate-300">
-                Hover any step or layer to inspect
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="relative">
-            {/* Illuminated horizontal track connecting the 4 step cards on desktop (GPU scaleX transform) */}
+        <div className="relative">
+          {/* Illuminated horizontal track connecting the 4 step cards on desktop (GPU scaleX transform) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-5 hidden h-1 overflow-hidden rounded-full bg-slate-200/90 dark:bg-white/15 lg:block"
+          >
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-6 hidden h-1 overflow-hidden rounded-full bg-slate-200/90 dark:bg-white/15 lg:block"
-            >
-              <div
-                className="h-full w-full origin-left rounded-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 shadow-[0_0_12px_rgba(16,185,129,0.5)] transition-transform duration-300 ease-spring"
-                style={{
-                  transform: `scaleX(${activeStepIndex / Math.max(1, howItWorks.steps.length - 1)})`,
-                }}
-              />
-            </div>
-
-            <Reveal
-              as="ol"
-              className="reveal-stagger relative z-10 grid grid-cols-1 items-stretch gap-2.5 sm:grid-cols-2 lg:grid-cols-4"
-            >
-              {howItWorks.steps.map((step, index) => {
-                const selected = activeStepIndex === index;
-                const passed = index < activeStepIndex;
-                return (
-                  <li key={step.title} className="h-full">
-                    <div
-                      className={cn(
-                        'group relative flex h-full min-h-[104px] w-full flex-col justify-between overflow-hidden rounded-2xl border p-2.5 text-left transition-[background-color,border-color,box-shadow] duration-150 ease-out focus-within:ring-2 focus-within:ring-emerald-500/40 sm:p-3',
-                        selected
-                          ? 'border-emerald-500/75 bg-white shadow-sm ring-2 ring-emerald-500/20 dark:border-emerald-400/65 dark:bg-[#171A2E] dark:ring-emerald-400/25'
-                          : passed
-                            ? 'border-emerald-300/75 bg-white hover:border-emerald-500/50 dark:border-emerald-400/30 dark:bg-[#171A2E] dark:hover:border-emerald-400/45'
-                            : 'border-slate-200/85 bg-white hover:border-emerald-500/50 dark:border-white/10 dark:bg-[#171A2E] dark:hover:border-emerald-400/45',
-                      )}
-                    >
-                      <button
-                        type="button"
-                        onPointerEnter={() => setActiveStepIndex(index)}
-                        onMouseEnter={() => setActiveStepIndex(index)}
-                        onFocus={() => setActiveStepIndex(index)}
-                        onClick={() => setActiveStepIndex(index)}
-                        aria-pressed={selected}
-                        className="relative z-10 flex h-full w-full flex-col justify-between text-left focus:outline-none"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between gap-2">
-                            <span
-                              className={cn(
-                                'grid h-7 w-7 shrink-0 place-items-center rounded-lg border transition-colors duration-150 ease-out',
-                                selected
-                                  ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-600/25 dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950'
-                                  : passed
-                                    ? 'border-emerald-300 bg-[#ECFDF5] text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300'
-                                    : 'border-emerald-200 bg-[#ECFDF5] text-emerald-700 group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300',
-                              )}
-                            >
-                              <TimelineIcon index={index} />
-                            </span>
-                            <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold num">
-                              <span
-                                className={cn(
-                                  selected
-                                    ? 'text-emerald-700 dark:text-emerald-300'
-                                    : passed
-                                      ? 'text-emerald-700 dark:text-emerald-300'
-                                      : 'text-slate-400 dark:text-slate-500',
-                                )}
-                              >
-                                {String(index + 1).padStart(2, '0')}
-                              </span>
-                              {index < howItWorks.steps.length - 1 ? (
-                                <span
-                                  aria-hidden="true"
-                                  className={cn(
-                                    'hidden lg:inline',
-                                    selected
-                                      ? 'text-emerald-600 dark:text-emerald-300'
-                                      : passed
-                                        ? 'text-emerald-600 dark:text-emerald-400'
-                                        : 'text-slate-300 dark:text-slate-600',
-                                  )}
-                                >
-                                  →
-                                </span>
-                              ) : null}
-                            </div>
-                          </div>
-                          <h3 className="mt-1 font-display text-[14px] font-bold leading-snug text-ink transition-colors duration-150 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300">
-                            {step.title}
-                          </h3>
-                          <p className="mt-0.5 text-[11.5px] leading-snug text-slate-600 dark:text-slate-300">{step.body}</p>
-                        </div>
-
-                        <div
-                          className={cn(
-                            'mt-1 flex items-center justify-between border-t pt-1 font-mono text-[10px]',
-                            selected ? 'border-emerald-200/80 dark:border-emerald-400/25' : 'border-slate-100 dark:border-white/10',
-                          )}
-                        >
-                          <span
-                            className={cn(
-                              selected
-                                ? 'font-semibold text-emerald-700 dark:text-emerald-300'
-                                : passed
-                                  ? 'text-emerald-700 dark:text-emerald-300'
-                                  : 'text-slate-400 dark:text-slate-500',
-                            )}
-                          >
-                            {selected ? 'Active step' : passed ? 'Completed' : `Step ${index + 1}`}
-                          </span>
-                          <span
-                            aria-hidden="true"
-                            className={cn(
-                              selected
-                                ? 'text-emerald-600 dark:text-emerald-300'
-                                : passed
-                                  ? 'text-emerald-600 dark:text-emerald-400'
-                                  : 'text-slate-300 dark:text-slate-600',
-                            )}
-                          >
-                            {selected ? '●' : passed ? '✓' : '○'}
-                          </span>
-                        </div>
-                      </button>
-                    </div>
-                  </li>
-                );
-              })}
-            </Reveal>
+              className="h-full w-full origin-left rounded-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 shadow-[0_0_12px_rgba(16,185,129,0.5)] transition-transform duration-300 ease-spring"
+              style={{
+                transform: `scaleX(${activeStepIndex / Math.max(1, howItWorks.steps.length - 1)})`,
+              }}
+            />
           </div>
 
-          {/* Split Visual-Left (Interactive Stacked Cards) / Live Dynamic Dark Console Preview Right */}
           <Reveal
-            delay={90}
-            className="doc-sheet mt-2 grid grid-cols-1 items-center gap-3.5 bg-white p-3 dark:bg-[#171A2E] sm:p-3.5 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]"
+            as="ol"
+            className="reveal-stagger relative z-10 grid grid-cols-1 items-stretch gap-2 sm:grid-cols-2 lg:grid-cols-4"
           >
-            <div className="min-w-0">
-              <StackedCardDeck
-                compact
-                activeIndex={activeStepIndex}
-                onActiveChange={setActiveStepIndex}
-                items={
-                  howItWorks.steps.map((step, idx) => ({
-                    id: `stack-step-${idx}`,
-                    step: `Step ${String(idx + 1).padStart(2, '0')}`,
-                    tag: idx === 3 ? 'Final link' : idx === 2 ? 'Instant' : idx === 1 ? 'IPv4 / IPv6' : 'Account',
-                    title: step.title,
-                    summary: step.body,
-                    highlight:
-                      idx === 0
-                        ? 'Takes under a minute'
-                        : idx === 1
-                          ? 'Dedicated IPv4 or IPv6'
-                          : idx === 2
-                            ? 'IP & password shown right away'
-                            : 'Paste once in broker API settings',
-                    tone: stepDeckTones[idx],
-                    icon: <TimelineIcon index={idx} />,
-                  })) as StackedCardItem[]
-                }
-              />
-            </div>
-
-            <div key={activeStepIndex} className="min-w-0 fade-in">
-              <p className="eyebrow">{activePreview.eyebrow}</p>
-              <h3 className="mt-0.5 font-display text-[16px] font-bold tracking-[-0.02em] text-ink dark:text-slate-100">{activePreview.heading}</h3>
-              <p className="mt-0.5 text-[12.5px] leading-snug text-slate-600 dark:text-slate-300">
-                {activePreview.description}
-              </p>
-
-              <TiltCard maxTilt={2.6} className="mt-1.5">
-                <div aria-hidden="true" className="surface-dark relative overflow-hidden rounded-2xl p-3 text-white">
+            {howItWorks.steps.map((step, index) => {
+              const selected = activeStepIndex === index;
+              const passed = index < activeStepIndex;
+              return (
+                <li key={step.title} className="h-full">
                   <div
-                    aria-hidden="true"
-                    className="flow-beam pointer-events-none absolute -top-20 left-0 h-40 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
-                  />
-                  <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
-                    <span className="font-display text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
-                      {activePreview.panelTitle} · Live Preview
-                    </span>
-                    <span className="font-mono text-[11px] text-slate-400 num">
-                      Step {String(activeStepIndex + 1).padStart(2, '0')} / 04
-                    </span>
-                  </div>
-                  <div className="mt-2 space-y-1.5 text-xs">
-                    <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5">
-                      <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                        {activePreview.row1Label}
-                      </span>
-                      <div className="mt-0.5 flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-[13px] font-semibold text-white num">
-                          {activePreview.row1Value}
+                    className={cn(
+                      'group relative flex h-full min-h-[84px] w-full flex-col justify-between overflow-hidden rounded-2xl border p-2 text-left transition-[background-color,border-color,box-shadow] duration-150 ease-out focus-within:ring-2 focus-within:ring-emerald-500/40 sm:p-2.5',
+                      selected
+                        ? 'border-emerald-500/75 bg-white shadow-sm ring-2 ring-emerald-500/20 dark:border-emerald-400/65 dark:bg-[#171A2E] dark:ring-emerald-400/25'
+                        : passed
+                          ? 'border-emerald-300/75 bg-white hover:border-emerald-500/50 dark:border-emerald-400/30 dark:bg-[#171A2E] dark:hover:border-emerald-400/45'
+                          : 'border-slate-200/85 bg-white hover:border-emerald-500/50 dark:border-white/10 dark:bg-[#171A2E] dark:hover:border-emerald-400/45',
+                    )}
+                  >
+                    <button
+                      type="button"
+                      onPointerEnter={() => setActiveStepIndex(index)}
+                      onMouseEnter={() => setActiveStepIndex(index)}
+                      onFocus={() => setActiveStepIndex(index)}
+                      onClick={() => setActiveStepIndex(index)}
+                      aria-pressed={selected}
+                      className="relative z-10 flex h-full w-full flex-col justify-between text-left focus:outline-none"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={cn(
+                              'grid h-6 w-6 shrink-0 place-items-center rounded-lg border transition-colors duration-150 ease-out',
+                              selected
+                                ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-600/25 dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950'
+                                : passed
+                                  ? 'border-emerald-300 bg-[#ECFDF5] text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                  : 'border-emerald-200 bg-[#ECFDF5] text-emerald-700 group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300',
+                            )}
+                          >
+                            <TimelineIcon index={index} />
+                          </span>
+                          <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold num">
+                            <span
+                              className={cn(
+                                selected
+                                  ? 'text-emerald-700 dark:text-emerald-300'
+                                  : passed
+                                    ? 'text-emerald-700 dark:text-emerald-300'
+                                    : 'text-slate-400 dark:text-slate-500',
+                              )}
+                            >
+                              {String(index + 1).padStart(2, '0')}
+                            </span>
+                            {index < howItWorks.steps.length - 1 ? (
+                              <span
+                                aria-hidden="true"
+                                className={cn(
+                                  'hidden lg:inline',
+                                  selected
+                                    ? 'text-emerald-600 dark:text-emerald-300'
+                                    : passed
+                                      ? 'text-emerald-600 dark:text-emerald-400'
+                                      : 'text-slate-300 dark:text-slate-600',
+                                )}
+                              >
+                                →
+                              </span>
+                            ) : null}
+                          </div>
+                        </div>
+                        <h3 className="mt-1 font-display text-[13.5px] font-bold leading-snug text-ink transition-colors duration-150 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300">
+                          {step.title}
+                        </h3>
+                        <p className="mt-0.5 text-[11px] leading-snug text-slate-600 dark:text-slate-300">{step.body}</p>
+                      </div>
+
+                      <div
+                        className={cn(
+                          'mt-1 flex items-center justify-between border-t pt-1 font-mono text-[10px]',
+                          selected ? 'border-emerald-200/80 dark:border-emerald-400/25' : 'border-slate-100 dark:border-white/10',
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            selected
+                              ? 'font-semibold text-emerald-700 dark:text-emerald-300'
+                              : passed
+                                ? 'text-emerald-700 dark:text-emerald-300'
+                                : 'text-slate-400 dark:text-slate-500',
+                          )}
+                        >
+                          {selected ? 'Active step' : passed ? 'Completed' : `Step ${index + 1}`}
                         </span>
-                        <span className="font-mono text-[11px] font-medium text-emerald-400">
-                          {activePreview.row1Status}
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            selected
+                              ? 'text-emerald-600 dark:text-emerald-300'
+                              : passed
+                                ? 'text-emerald-600 dark:text-emerald-400'
+                                : 'text-slate-300 dark:text-slate-600',
+                          )}
+                        >
+                          {selected ? '●' : passed ? '✓' : '○'}
                         </span>
                       </div>
-                    </div>
-                    <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5">
-                      <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                        {activePreview.row2Label}
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </Reveal>
+        </div>
+
+        {/* Split Visual-Left (Interactive Stacked Cards) / Live Dynamic Dark Console Preview Right */}
+        <Reveal
+          delay={90}
+          className="doc-sheet mt-2 grid grid-cols-1 items-center gap-3 bg-white p-2.5 dark:bg-[#171A2E] sm:p-3 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]"
+        >
+          <div className="min-w-0">
+            <StackedCardDeck
+              compact
+              activeIndex={activeStepIndex}
+              onActiveChange={setActiveStepIndex}
+              items={
+                howItWorks.steps.map((step, idx) => ({
+                  id: `stack-step-${idx}`,
+                  step: `Step ${String(idx + 1).padStart(2, '0')}`,
+                  tag: idx === 3 ? 'Final link' : idx === 2 ? 'Instant' : idx === 1 ? 'IPv4 / IPv6' : 'Account',
+                  title: step.title,
+                  summary: step.body,
+                  highlight:
+                    idx === 0
+                      ? 'Takes under a minute'
+                      : idx === 1
+                        ? 'Dedicated IPv4 or IPv6'
+                        : idx === 2
+                          ? 'IP & password shown right away'
+                          : 'Paste once in broker API settings',
+                  tone: stepDeckTones[idx],
+                  icon: <TimelineIcon index={idx} />,
+                })) as StackedCardItem[]
+              }
+            />
+          </div>
+
+          <div key={activeStepIndex} className="min-w-0 fade-in">
+            <p className="eyebrow">{activePreview.eyebrow}</p>
+            <h3 className="mt-0.5 font-display text-[15.5px] font-bold tracking-[-0.02em] text-ink dark:text-slate-100">{activePreview.heading}</h3>
+            <p className="mt-0.5 text-[12px] leading-snug text-slate-600 dark:text-slate-300">
+              {activePreview.description}
+            </p>
+
+            <TiltCard maxTilt={2.6} className="mt-1.5">
+              <div aria-hidden="true" className="surface-dark relative overflow-hidden rounded-2xl p-2.5 text-white sm:p-3">
+                <div
+                  aria-hidden="true"
+                  className="flow-beam pointer-events-none absolute -top-20 left-0 h-40 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
+                />
+                <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
+                  <span className="font-display text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
+                    {activePreview.panelTitle} · Live Preview
+                  </span>
+                  <span className="font-mono text-[11px] text-slate-400 num">
+                    Step {String(activeStepIndex + 1).padStart(2, '0')} / 04
+                  </span>
+                </div>
+                <div className="mt-1.5 space-y-1.5 text-xs">
+                  <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5">
+                    <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                      {activePreview.row1Label}
+                    </span>
+                    <div className="mt-0.5 flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-[12.5px] font-semibold text-white num">
+                        {activePreview.row1Value}
                       </span>
-                      <span className="mt-0.5 block font-mono text-[11.5px] text-slate-300">
-                        {activePreview.row2Value}
+                      <span className="font-mono text-[11px] font-medium text-emerald-400">
+                        {activePreview.row1Status}
                       </span>
                     </div>
                   </div>
+                  <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5">
+                    <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                      {activePreview.row2Label}
+                    </span>
+                    <span className="mt-0.5 block font-mono text-[11px] text-slate-300">
+                      {activePreview.row2Value}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </TiltCard>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+
+  return (
+    <>
+      {broker ? (
+        <>
+          <PageHeader
+            compact
+            eyebrow="Setup guides"
+            title={broker.name}
+            intro={
+              <div className="space-y-2">
+                <p>
+                  {broker.protocols
+                    ? brokerCheck.foundTemplate(
+                        broker.name,
+                        broker.protocols.map((p) => (p === 'ipv4' ? 'IPv4' : 'IPv6')),
+                      )
+                    : brokerCheck.foundWithoutProtocolsTemplate(broker.name)}
+                </p>
+                <p>{howItWorks.steps[3].body}</p>
+              </div>
+            }
+            aside={
+              <TiltCard maxTilt={3.2} float sheen>
+                <div className="fx-card p-5">
+                  <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+                    Protocols
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {broker.protocols ? (
+                      broker.protocols.map((protocol) => (
+                        <Badge key={protocol} tone="mint">
+                          {protocol === 'ipv4' ? 'IPv4' : 'IPv6'}
+                        </Badge>
+                      ))
+                    ) : (
+                      <Badge tone="neutral">Check with your broker</Badge>
+                    )}
+                  </div>
+                  <ButtonLink
+                    to={`${routes.getIp}/${broker.protocols?.includes('ipv6') ? 'ipv6' : 'ipv4'}`}
+                    full
+                    className="mt-5"
+                  >
+                    Get your static IP
+                  </ButtonLink>
+                  {broker.note ? (
+                    <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-950 dark:border-amber-400/30 dark:bg-amber-950/45 dark:text-amber-200">
+                      {broker.note}
+                    </p>
+                  ) : null}
                 </div>
               </TiltCard>
-            </div>
-          </Reveal>
+            }
+          />
+          {timelineSection}
+        </>
+      ) : (
+        <div className="lg:fold-frame">
+          <PageHeader
+            compact
+            eyebrow="Setup guides"
+            title="From sign-up to your first order in four steps"
+            intro={
+              <p className="max-w-3xl">
+                {howItWorks.steps[3].body} Everything you need — step-by-step walkthrough, copy-paste proxy snippets, and per-broker API settings — starts below.
+              </p>
+            }
+          />
+          {timelineSection}
         </div>
-      </section>
+      )}
 
       <section id="code" className="bg-fintech-indigo viewport-section scroll-mt-[calc(var(--navbar-height)+0.5rem)] border-b border-slate-200 dark:border-white/10">
         <Reveal className="shell grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">

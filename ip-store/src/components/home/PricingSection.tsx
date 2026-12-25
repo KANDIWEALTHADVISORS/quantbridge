@@ -188,10 +188,12 @@ const PlanCard = memo(function PlanCard({
   protocol,
   months,
   highlighted = false,
+  compact = false,
 }: {
   protocol: IpProtocol;
   months: TermMonths;
   highlighted?: boolean;
+  compact?: boolean;
 }) {
   const [flipped, setFlipped] = useState(false);
   const plan = plans.find((item) => item.id === protocol);
@@ -209,7 +211,8 @@ const PlanCard = memo(function PlanCard({
   const frontFace = (
     <article
       className={cn(
-        'group relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl p-3 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 sm:p-3.5',
+        'group relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5',
+        compact ? 'p-2.5 sm:p-3' : 'p-3 sm:p-3.5',
         isMint
           ? 'border border-emerald-200/85 border-t-[3px] border-t-emerald-600 bg-[#EFFCF6] shadow-[0_6px_18px_-12px_rgba(16,185,129,0.12)] hover:border-emerald-500/75 hover:shadow-[0_14px_30px_-14px_rgba(16,185,129,0.22)] dark:border-emerald-400/25 dark:border-t-emerald-400 dark:bg-[#102523] dark:shadow-[0_8px_22px_-14px_rgba(0,0,0,0.42)] dark:hover:border-emerald-400/70'
           : 'border border-slate-200/85 border-t-[3px] border-t-ink bg-white shadow-[0_6px_18px_-12px_rgba(15,23,42,0.06)] hover:border-emerald-500/65 hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.14)] dark:border-white/10 dark:border-t-slate-200 dark:bg-[#171A2E] dark:shadow-[0_8px_22px_-14px_rgba(0,0,0,0.42)] dark:hover:border-emerald-400/65',
@@ -1183,7 +1186,7 @@ export function PricingSection({
           'bg-fintech-pricing bg-fintech-grid-light relative scroll-mt-[calc(var(--navbar-height)+0.5rem)] overflow-hidden border-b border-slate-200/80 dark:border-white/10',
           showHeading
             ? 'viewport-section'
-            : 'py-[clamp(0.45rem,1vh,0.9rem)]',
+            : 'flex flex-1 flex-col justify-center py-[clamp(0.35rem,0.8vh,0.75rem)]',
         )}
       >
         <div
@@ -1214,8 +1217,8 @@ export function PricingSection({
 
           {/* Fast GPU-composited Flip Plan Stage — aligned flush with title & container */}
           <div className={cn('grid grid-cols-1 items-stretch gap-3 md:grid-cols-2 lg:gap-4', showHeading ? 'mt-2.5' : 'mt-1.5')}>
-            <PlanCard protocol="ipv4" months={months} highlighted={highlighted} />
-            <PlanCard protocol="ipv6" months={months} highlighted={highlighted} />
+            <PlanCard protocol="ipv4" months={months} highlighted={highlighted} compact={!showHeading} />
+            <PlanCard protocol="ipv6" months={months} highlighted={highlighted} compact={!showHeading} />
           </div>
 
           {/* All 3 key rules visible side-by-side in the same view */}
