@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
 export type HeroAnimationMode = 'quant-bridge' | 'gif' | 'html' | 'custom';
@@ -20,7 +20,7 @@ export interface HeroAnimationSlotConfig {
  */
 export const heroAnimationConfig: HeroAnimationSlotConfig = {
   mode: 'gif',
-  gifSrc: '/assets/animation/quant-bridge-animation_020e7efc.gif',
+  gifSrc: '/assets/animations/quant-bridge-animation_020e7efc.gif',
   gifAlt: 'Isometric network bridge routing static IP traffic between algo nodes and broker infrastructure',
   htmlSrc: '',
   htmlTitle: 'QuantBridge routing animation',
@@ -52,6 +52,8 @@ export function HeroAnimationSlot({
   children,
   className,
 }: HeroAnimationSlotProps) {
+  const [gifFailed, setGifFailed] = useState(false);
+
   if (mode === 'custom' && children) {
     return (
       <div aria-hidden="true" className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)}>
@@ -60,7 +62,7 @@ export function HeroAnimationSlot({
     );
   }
 
-  if (mode === 'gif' && gifSrc) {
+  if (mode === 'gif' && gifSrc && !gifFailed) {
     if (fit === 'contain') {
       return (
         <div
@@ -70,6 +72,7 @@ export function HeroAnimationSlot({
           <img
             src={gifSrc}
             alt={gifAlt}
+            onError={() => setGifFailed(true)}
             className="block h-full max-h-full w-full max-w-full object-contain object-center opacity-100"
           />
         </div>
@@ -80,6 +83,7 @@ export function HeroAnimationSlot({
         <img
           src={gifSrc}
           alt={gifAlt}
+          onError={() => setGifFailed(true)}
           className="h-full w-full object-cover object-[50%_62%] opacity-95 xl:object-[50%_66%]"
         />
       </div>
