@@ -20,7 +20,7 @@ export interface HeroAnimationSlotConfig {
  */
 export const heroAnimationConfig: HeroAnimationSlotConfig = {
   mode: 'gif',
-  gifSrc: '/assets/aistudio/quant-bridge-animation_020e7efc.gif',
+  gifSrc: '/assets/animation/quant-bridge-animation_020e7efc.gif',
   gifAlt: 'Isometric network bridge routing static IP traffic between algo nodes and broker infrastructure',
   htmlSrc: '',
   htmlTitle: 'QuantBridge routing animation',
